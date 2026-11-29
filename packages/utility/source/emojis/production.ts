@@ -73,6 +73,7 @@ const MISCELLANEOUS_EMOJIS = {
 		name: "small_placeable_props_category",
 	},
 	SeasonPass: { id: "1562111720732885135", name: "season_pass" },
+	WingBuffLegacy: { id: "1576730153952743634", name: "wing_buff_legacy" },
 } as const satisfies Readonly<Record<string, Emoji>>;
 
 const EMOTE_EMOJIS = {
