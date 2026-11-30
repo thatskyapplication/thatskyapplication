@@ -40,6 +40,7 @@ import {
 } from "@thatskyapplication/utility";
 import { ActionLink } from "~/components/ActionButton";
 import { EmojiIcon } from "~/components/EmojiIcon.js";
+import { ExternalLink } from "~/components/ExternalLink";
 import { CentredSitePage, SitePage } from "~/components/PageLayout";
 import { PlatformBadges } from "~/components/PlatformBadges.js";
 import { SeasonEmojiBadges } from "~/components/SeasonEmojiBadges.js";
@@ -47,7 +48,6 @@ import { ShareButton } from "~/components/ShareButton.js";
 import { SkyProfileReportDialogue } from "~/components/sky-profile/SkyProfileReportDialogue.js";
 import SkyProfileHeaderCard from "~/components/SkyProfileHeaderCard";
 import { Toggletip } from "~/components/Toggletip";
-import { Tooltip } from "~/components/Tooltip";
 import { CDN_URL } from "~/config.server";
 import database from "~/database.server";
 import {
@@ -72,8 +72,7 @@ const BADGES_CLASS_NAME =
 	"inline-flex items-center gap-2 px-3 py-1 bg-linear-to-r from-purple-100 to-blue-100 dark:from-purple-900/30 dark:to-blue-900/30 border border-purple-200 dark:border-purple-700 rounded-full text-sm font-medium text-purple-800 dark:text-purple-200 shadow-xs focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-purple-500 dark:focus-visible:outline-purple-300" as const;
 
 interface RecognitionBadgeData {
-	description: string;
-	href?: string;
+	description: ReactNode;
 	icon: ReactNode;
 	label: string;
 }
@@ -352,21 +351,7 @@ function RecognitionBadge({ badge }: { badge: RecognitionBadgeData }) {
 		</>
 	);
 
-	return badge.href ? (
-		<Tooltip content={badge.description}>
-			<a
-				className={clsx(
-					BADGES_CLASS_NAME,
-					"cursor-pointer transition-colors hover:from-purple-200 hover:to-blue-200 dark:hover:from-purple-800/40 dark:hover:to-blue-800/40",
-				)}
-				href={badge.href}
-				rel="noopener noreferrer"
-				target="_blank"
-			>
-				{content}
-			</a>
-		</Tooltip>
-	) : (
+	return (
 		<Toggletip content={badge.description}>
 			<button className={BADGES_CLASS_NAME} type="button">
 				{content}
@@ -382,8 +367,12 @@ function RecognitionBadges({ data }: { data: SkyProfileData }) {
 		badges.push({
 			label: "Translator",
 			icon: <Globe className="h-4 w-4" />,
-			description: "This Sky kid helps translate what you see! You can help out on Crowdin!",
-			href: CROWDIN_URL,
+			description: (
+				<>
+					This Sky kid helps translate what you see! You can help out on{" "}
+					<ExternalLink href={CROWDIN_URL}>Crowdin</ExternalLink>!
+				</>
+			),
 		});
 	}
 
