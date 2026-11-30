@@ -632,7 +632,8 @@
 			"93": "",
 			"94": "",
 			"95": "",
-			"96": ""
+			"96": "",
+			"97": ""
 		},
 		"sky-profile-winged-light-types": {
 			"0": "Déduire depuis le catalogue",
@@ -2298,6 +2299,9 @@
 			"lightmending-message-incomplete": "",
 			"lightmending-message-complete": "",
 			"lightmending-wiki-button-url": "",
+			"aviary-village-cafe-bun": "",
+			"aviary-village-cafe-bun-message-incomplete": "",
+			"aviary-village-cafe-bun-message-complete": "",
 			"nothing-to-do": ""
 		},
 		"cosmetics": {
@@ -2380,6 +2384,19 @@
 			"delete-my-data": "Supprimer mes données",
 			"delete-error": "Il y a eu un problème lors de la suppression de vos données. Ne vous inquiétez pas, cet incident est suivi et a été converti en une demande de suppression de données manuelle (au lieu d'une automatique). Vos données seront supprimées sous 30 jours.\n\nSi vous le souhaitez, vous pouvez rejoindre le [serveur d'assistance]({{url}}) et demander de voir le statut de votre demande de suppression de données.",
 			"delete-success": "Vos données ont été supprimées. Vous êtes un papillon de nuit maintenant."
+		},
+		"email": {
+			"notifications": "",
+			"notifications-description": "",
+			"notifications-email": "",
+			"notifications-unverified": "",
+			"notifications-prompt": "",
+			"unsubscribe-description": "",
+			"unsubscribe": "",
+			"unsubscribed": "",
+			"footer": "",
+			"spirits-until_one": "",
+			"spirits-until_other": ""
 		},
 		"friendship-actions": {
 			"hug-self": "Fais en profiter les autres ! Vas câliner quelqu'un d'autre !",
@@ -2902,7 +2919,9 @@
 			"order-natural": "Ordre d'apparence",
 			"order-label": "",
 			"order-rarity": "Ordre de rareté",
-			"order-cost": ""
+			"order-cost": "",
+			"include-unreturned": "",
+			"exclude-unreturned": ""
 		},
 		"thatskylink": {
 			"description": "",
