@@ -19,6 +19,7 @@ import { DatePicker } from "~/components/DatePicker";
 import { InfographicPreview, type SelectedInfographic } from "~/components/InfographicPreview";
 import { SitePage } from "~/components/PageLayout";
 import Pagination from "~/components/Pagination.js";
+import { ShardEruptionScheduleChangeBanner } from "~/components/ShardEruptionScheduleChangeBanner";
 import { ShardEruptionTimestamp } from "~/components/ShardEruptionTimestamp.js";
 import { ShardRewardIcon } from "~/components/ShardRewardIcon.js";
 import { SkeletonText } from "~/components/SkeletonText.js";
@@ -33,6 +34,7 @@ import {
 import { EMOJIS, MISCELLANEOUS_EMOJIS } from "~/utility/emojis.js";
 import { hexColour } from "~/utility/functions.js";
 import { firstDayOfWeek } from "~/utility/locale.js";
+import { isShardEruptionScheduleChangeDismissed } from "~/utility/shard-eruption-schedule-change.server";
 import { DATE_NAVIGATION_CLASS } from "~/utility/styles.js";
 import { shardEruptionTimestampLabels } from "~/utility/time.js";
 import { getTimePreferences } from "~/utility/time.server";
@@ -193,6 +195,7 @@ export const loader = ({ request, context, url }: Route.LoaderArgs) => {
 		minimumDate: startDate.toString(),
 		minimumPage,
 		page,
+		scheduleChangeDismissed: isShardEruptionScheduleChangeDismissed(request),
 		selectedDate: selectedDate?.toString() ?? null,
 		shards,
 		timeZoneEstimated,
@@ -289,6 +292,7 @@ export default function ShardEruption({ loaderData }: Route.ComponentProps) {
 		minimumDate,
 		minimumPage,
 		page,
+		scheduleChangeDismissed,
 		selectedDate,
 		shards,
 		timeZoneEstimated,
@@ -355,6 +359,10 @@ export default function ShardEruption({ loaderData }: Route.ComponentProps) {
 	return (
 		<SitePage>
 			<div className="flex flex-col items-center justify-center">
+				<ShardEruptionScheduleChangeBanner
+					className="mb-4 w-full max-w-2xl"
+					initialDismissed={scheduleChangeDismissed}
+				/>
 				<div className="mb-4 flex w-full justify-center gap-2">
 					<Link className={DATE_NAVIGATION_CLASS} to="?today=1">
 						{t("today", { ns: "general" })}

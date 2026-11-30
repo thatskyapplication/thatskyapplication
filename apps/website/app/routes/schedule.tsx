@@ -29,6 +29,7 @@ import {
 	NestingWorkshopProps,
 } from "~/components/NestingWorkshopProps.js";
 import { CentredSitePage } from "~/components/PageLayout";
+import { ShardEruptionScheduleChangeBanner } from "~/components/ShardEruptionScheduleChangeBanner";
 import { SkeletonText } from "~/components/SkeletonText";
 import { TimeTopBar } from "~/components/TimeTopBar";
 import { useCurrentTimestamp, useSkyDailyResetRevalidator } from "~/hooks/use-current-timestamp.js";
@@ -48,6 +49,7 @@ import {
 	RADIANCE_PERIODS,
 	SCHEDULE_TYPE_TO_WIKI_KEY,
 } from "~/utility/schedule.js";
+import { isShardEruptionScheduleChangeDismissed } from "~/utility/shard-eruption-schedule-change.server";
 import { spiritWikiLink } from "~/utility/spirits.js";
 import { ICON_LINK_CLASS, NOTE_CLASS } from "~/utility/styles.js";
 import { formatClockTimes, maintenanceBannerLabels, type TimePreferences } from "~/utility/time.js";
@@ -427,6 +429,7 @@ export const loader = async ({ request, context, url }: Route.LoaderArgs) => {
 		...preferences,
 		initialView: buildScheduleView(initialTimestamp, preferences, t, nestingWorkshop),
 		nestingWorkshop,
+		scheduleChangeDismissed: isShardEruptionScheduleChangeDismissed(request),
 		title,
 	};
 };
@@ -534,6 +537,7 @@ export default function Schedule({ loaderData }: Route.ComponentProps) {
 		hour12,
 		initialView,
 		nestingWorkshop,
+		scheduleChangeDismissed,
 	} = loaderData;
 	const { t } = useTranslation();
 	const currentTimestamp = useCurrentTimestamp(initialTimestamp);
@@ -547,6 +551,10 @@ export default function Schedule({ loaderData }: Route.ComponentProps) {
 	return (
 		<CentredSitePage>
 			<div className="w-full max-w-2xl space-y-4">
+				<ShardEruptionScheduleChangeBanner
+					className="shadow-xl"
+					initialDismissed={scheduleChangeDismissed}
+				/>
 				<TimeTopBar
 					localTime={timeZoneEstimated ? <SkeletonText>{localTime}</SkeletonText> : localTime}
 					skyTime={skyTime}
