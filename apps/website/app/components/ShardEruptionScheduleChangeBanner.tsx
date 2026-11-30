@@ -44,7 +44,7 @@ export function ShardEruptionScheduleChangeBanner({
 				<p className="text-xs text-amber-700 dark:text-amber-300">
 					Since{" "}
 					<ExternalLink href={SHARD_ERUPTION_SCHEDULE_CHANGE_PATCH_NOTE_URL}>35.5</ExternalLink>,
-					the schedule of dangerous shard eruptions (red) have been modified. thatskyapplication is
+					the schedule of dangerous shard eruptions (red) has been modified. thatskyapplication is
 					updated and you can{" "}
 					<ExternalLink href={SHARD_ERUPTION_SCHEDULE_CHANGE_URL}>read more on Reddit</ExternalLink>
 					.
