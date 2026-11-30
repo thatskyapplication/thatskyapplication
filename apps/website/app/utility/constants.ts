@@ -81,4 +81,4 @@ export const LOCALES = [
 	Locale.Vietnamese,
 	Locale.ChineseCN,
 	Locale.ChineseTW,
-] as const satisfies Readonly<Locale[]>;
+] as const satisfies readonly Locale[];

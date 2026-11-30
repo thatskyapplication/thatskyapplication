@@ -13,7 +13,6 @@ if (PRODUCTION && SENTRY_DATA_SOURCE_NAME && SENTRY_RELEASE) {
 	init({
 		dataCollection: {},
 		dsn: SENTRY_DATA_SOURCE_NAME,
-		enableLogs: true,
 		integrations: [
 			pinoIntegration({ error: { levels: ["error", "fatal"] } }),
 			nodeRuntimeMetricsIntegration(),

@@ -4,6 +4,7 @@ import {
 	init,
 	nodeRuntimeMetricsIntegration,
 	pinoIntegration,
+	serveTunnelIntegration,
 } from "@sentry/node";
 import { eventLoopBlockIntegration } from "@sentry/node-native";
 import { nodeProfilingIntegration } from "@sentry/profiling-node";
@@ -13,7 +14,6 @@ if (PRODUCTION && SENTRY_DATA_SOURCE_NAME && SENTRY_RELEASE) {
 	init({
 		dataCollection: {},
 		dsn: SENTRY_DATA_SOURCE_NAME,
-		enableLogs: true,
 		integrations: [
 			pinoIntegration({ error: { levels: ["error", "fatal"] } }),
 			nodeRuntimeMetricsIntegration(),
@@ -21,6 +21,7 @@ if (PRODUCTION && SENTRY_DATA_SOURCE_NAME && SENTRY_RELEASE) {
 			eventLoopBlockIntegration(),
 			nodeProfilingIntegration(),
 			dedupeIntegration(),
+			serveTunnelIntegration(),
 		],
 		maxBreadcrumbs: 10,
 		profileLifecycle: "trace",

@@ -405,10 +405,8 @@ export function DailyGuidesCard({
 
 	const maintenances = maintenanceBannerLabels(now, { locale, timeZone, hour12 });
 
-	for (const {
-		days,
-		period: { end, start },
-	} of upcomingMaintenancePeriods(now)) {
+	for (const { days, period } of upcomingMaintenancePeriods(now)) {
+		const { end, start } = period;
 		const upcoming = upcomingMaintenanceCountdown(
 			days,
 			timeFormat.format(start.epochMilliseconds),

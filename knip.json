@@ -2,6 +2,7 @@
 	"$schema": "node_modules/knip/schema.json",
 	"ignoreBinaries": ["pre-commit"],
 	"ignore": ["packages/utility/source/database/schema.ts"],
+	"treatConfigHintsAsErrors": true,
 	"workspaces": {
 		"apps/notifications": {
 			"entry": "source/sentry.ts"
@@ -23,6 +24,9 @@
 		"apps/website": {
 			"entry": "app/server.ts",
 			"ignoreDependencies": ["tailwindcss!"]
+		},
+		"packages/friendship-tree-generator": {
+			"ignoreDependencies": ["i18next!"]
 		}
 	}
 }

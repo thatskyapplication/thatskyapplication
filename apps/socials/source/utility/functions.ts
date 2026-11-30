@@ -1,44 +1,21 @@
-import { AppBskyRichtextFacet, type Facet, RichText } from "@atproto/api";
+import { type Facet, RichText } from "@atproto/api";
 
 export function embedLinksInText(text: string, facets: Facet[]): string {
-	const richText = new RichText({ text, facets });
 	let result = "";
-	let lastIndex = 0;
-	const utf8ToUtf16Map = new Map<number, number>();
 
-	for (let i = 0; i < text.length; i++) {
-		const utf8Index = richText.unicodeText.utf16IndexToUtf8Index(i);
-		utf8ToUtf16Map.set(utf8Index, i);
-	}
-
-	// Sort facets by start index.
-	const sortedFacets = (richText.facets ?? []).sort(
-		(a, b) => a.index.byteStart - b.index.byteStart,
-	);
-
-	for (const facet of sortedFacets) {
-		const startUtf16 = utf8ToUtf16Map.get(facet.index.byteStart) ?? lastIndex;
-		const endUtf16 = utf8ToUtf16Map.get(facet.index.byteEnd) ?? text.length;
-		result += text.slice(lastIndex, startUtf16);
-		const facetText = text.slice(startUtf16, endUtf16);
-		const feature = facet.features[0];
-
-		if (AppBskyRichtextFacet.isLink(feature)) {
-			result += `[${facetText}](${feature.uri})`;
-		} else if (AppBskyRichtextFacet.isMention(feature)) {
-			result += `[${facetText}](https://bsky.app/profile/${feature.did})`;
-		} else if (AppBskyRichtextFacet.isTag(feature)) {
-			const tagText = facetText.startsWith("#") ? facetText.slice(1) : facetText;
-			result += `[${facetText}](https://bsky.app/search?q=%23${encodeURIComponent(tagText)})`;
+	for (const segment of new RichText({ text, facets }).segments()) {
+		if (segment.link) {
+			result += `[${segment.text}](${segment.link.uri})`;
+		} else if (segment.mention) {
+			result += `[${segment.text}](https://bsky.app/profile/${segment.mention.did})`;
+		} else if (segment.tag) {
+			const tagText = segment.text.startsWith("#") ? segment.text.slice(1) : segment.text;
+			result += `[${segment.text}](https://bsky.app/search?q=%23${encodeURIComponent(tagText)})`;
 		} else {
-			result += facetText;
+			result += segment.text;
 		}
-
-		lastIndex = endUtf16;
 	}
 
-	// Add remaining text after the last facet.
-	result += text.slice(lastIndex);
 	return result;
 }
 

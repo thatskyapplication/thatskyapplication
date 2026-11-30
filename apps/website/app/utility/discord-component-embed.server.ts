@@ -1,7 +1,8 @@
 import {
 	type APIActionRowComponent,
-	type APIButtonComponentWithURL,
-	type APIComponentInContainer,
+	type APIComponentEmbedButton,
+	type APIComponentEmbedContainer,
+	type APIComponentInEmbedContainer,
 	type APIContainerComponent,
 	ButtonStyle,
 	ComponentType,
@@ -21,7 +22,7 @@ export function fitsDiscordComponentEmbed(component: APIContainerComponent) {
 
 interface CardContainerOptions {
 	colour: number;
-	components?: readonly APIComponentInContainer[];
+	components?: readonly APIComponentInEmbedContainer[];
 	description: string;
 	icon: string;
 	title: string;
@@ -35,7 +36,7 @@ export function cardContainer({
 	icon,
 	title,
 	url,
-}: CardContainerOptions): APIContainerComponent {
+}: CardContainerOptions): APIComponentEmbedContainer {
 	return {
 		type: ComponentType.Container,
 		accent_color: colour,
@@ -54,7 +55,7 @@ export function cardContainer({
 }
 
 export function linkButtonRows(links: readonly { label: string; to: string }[]) {
-	const rows: APIActionRowComponent<APIButtonComponentWithURL>[] = [];
+	const rows: APIActionRowComponent<APIComponentEmbedButton>[] = [];
 
 	for (let index = 0; index < links.length; index += MAXIMUM_ACTION_ROW_BUTTONS) {
 		rows.push({

@@ -95,7 +95,7 @@ export async function getAccessToken(userId: Snowflake) {
 				return null;
 			}
 
-			pino.error({ error, userId }, "Failed to refresh the Discord access token.");
+			pino.error({ err: error, userId }, "Failed to refresh the Discord access token.");
 			throw error;
 		}
 

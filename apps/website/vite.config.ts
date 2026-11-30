@@ -1,5 +1,5 @@
 import { reactRouter } from "@react-router/dev/vite";
-import { sentryReactRouter } from "@sentry/react-router";
+import { sentryReactRouter } from "@sentry/react-router/vite";
 import tailwindcss from "@tailwindcss/vite";
 import { reactRouterHonoServer } from "react-router-hono-server/dev";
 import { defineConfig } from "vite";
@@ -18,7 +18,7 @@ export default defineConfig((config) => ({
 	plugins: [
 		babel({
 			babelConfig: {
-				plugins: ["babel-plugin-react-compiler"],
+				plugins: [["babel-plugin-react-compiler", { panicThreshold: "all_errors" }]],
 				presets: ["@babel/preset-typescript"],
 			},
 			include: /app\/.*\.tsx?$/,

@@ -208,7 +208,8 @@ export async function welcomeSetup({
 
 	if (
 		welcomePacket &&
-		(guild.systemChannelFlags & GuildSystemChannelFlags.SuppressJoinNotifications) === 0
+		(guild.systemChannelFlags & GuildSystemChannelFlags.SuppressJoinNotifications) ===
+			GuildSystemChannelFlags.None
 	) {
 		const appMissingPermission =
 			(BigInt(interaction.app_permissions) & PermissionFlagsBits.ManageGuild) === 0n;

@@ -26,9 +26,9 @@ export default {
 				);
 			} catch (error) {
 				// Unknown member is fine.
-				if (
-					!(error instanceof DiscordAPIError && error.code === RESTJSONErrorCodes.UnknownMember)
-				) {
+				if (!(
+					error instanceof DiscordAPIError && error.code === RESTJSONErrorCodes.UnknownMember
+				)) {
 					pino.error(error, "Error removing supporter state from member.");
 				}
 			}

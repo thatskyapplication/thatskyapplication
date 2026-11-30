@@ -12,7 +12,7 @@
 		"types": "wrangler types"
 	},
 	"dependencies": {
-		"@sentry/cloudflare": "^10.70.0",
+		"@sentry/cloudflare": "^11.21.0",
 		"@thatskyapplication/sky-links": "workspace:^"
 	},
 	"devDependencies": {
@@ -21,6 +21,6 @@
 		"oxlint": "catalog:",
 		"oxlint-tsgolint": "catalog:",
 		"typescript": "catalog:",
-		"wrangler": "^4.125.0"
+		"wrangler": "^4.169.1"
 	}
 }

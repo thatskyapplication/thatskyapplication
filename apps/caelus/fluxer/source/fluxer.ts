@@ -1,4 +1,4 @@
-import { Client, type RESTGetAPIGatewayBotResult, Routes } from "@discordjs/core";
+import { Client, GatewayIntentBits } from "@discordjs/core";
 import { REST } from "@discordjs/rest";
 import { WebSocketManager } from "@discordjs/ws";
 import { FLUXER_TOKEN } from "./utility/configuration.js";
@@ -10,9 +10,7 @@ const rest = new REST({
 
 export const gateway = new WebSocketManager({
 	token: FLUXER_TOKEN,
-	intents: 0,
-	fetchGatewayInformation: () =>
-		rest.get(Routes.gatewayBot()) as Promise<RESTGetAPIGatewayBotResult>,
+	intents: GatewayIntentBits.None,
 	version: "1",
 });
 

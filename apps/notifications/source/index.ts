@@ -104,7 +104,7 @@ let shardData = shardEruption(shardDataInitial);
 const NOTIFICATION_SHARD_ERUPTION_TYPES = [
 	NotificationType.RegularShardEruption,
 	NotificationType.StrongShardEruption,
-] as const satisfies Readonly<NotificationTypes[]>;
+] as const satisfies readonly NotificationTypes[];
 
 type NotificationShardEruptionTypes = (typeof NOTIFICATION_SHARD_ERUPTION_TYPES)[number];
 

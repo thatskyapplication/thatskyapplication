@@ -6,7 +6,6 @@ import {
 	loadImage,
 	type SKRSContext2D,
 } from "@napi-rs/canvas";
-import { fetch } from "undici";
 import {
 	ASSET_SIZE,
 	BACKGROUND_PADDING,
@@ -39,11 +38,11 @@ import {
 } from "@thatskyapplication/utility";
 
 const FONTS = [
-	{ file: "Lato-Light.ttf", family: "Lato" },
-	{ file: "Lato-Regular.ttf", family: "Lato" },
-	{ file: "GenJyuuGothic-Normal.subset.ttf", family: "Gen Jyuu Gothic" },
-	{ file: "NotoSansKR-Regular.subset.otf", family: "Noto Sans KR" },
-	{ file: "NotoSansSC-Regular.subset.otf", family: "Noto Sans SC" },
+	{ file: "Lato-Light.ttf", family: "Lato", weight: 300 },
+	{ file: "Lato-Regular.ttf", family: "Lato", weight: 400 },
+	{ file: "GenJyuuGothic-Normal.subset.ttf", family: "Gen Jyuu Gothic", weight: 300 },
+	{ file: "NotoSansKR-Regular.subset.otf", family: "Noto Sans KR", weight: 400 },
+	{ file: "NotoSansSC-Regular.subset.otf", family: "Noto Sans SC", weight: 400 },
 ] as const;
 
 const TEXT_FONT_FAMILY = "Lato" as const;
@@ -87,11 +86,12 @@ interface FriendshipTreeText {
 	outlineWidth: number;
 }
 
-for (const { file, family } of FONTS) {
+for (const { file, family, weight } of FONTS) {
 	if (
 		!GlobalFonts.registerFromPath(
 			fileURLToPath(new URL(`../assets/${file}`, import.meta.url)),
 			family,
+			{ weight },
 		)
 	) {
 		throw new Error(`Failed to load ${file}.`);

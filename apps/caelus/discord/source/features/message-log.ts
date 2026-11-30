@@ -195,15 +195,13 @@ export async function messageLogHandleMessageUpdate(
 	const channel = guild.channels.get(message.channel_id) ?? guild.threads.get(message.channel_id);
 	const messageLogChannel = guild.channels.get(MESSAGE_LOG_CHANNEL_ID);
 
-	if (
-		!(
-			channel &&
-			messageLogChannel &&
-			isMessageLogChannel(messageLogChannel) &&
-			shouldLogMessage(guild, channel) &&
-			isMessageLogSendable(guild, messageLogChannel, await guild.fetchMe())
-		)
-	) {
+	if (!(
+		channel &&
+		messageLogChannel &&
+		isMessageLogChannel(messageLogChannel) &&
+		shouldLogMessage(guild, channel) &&
+		isMessageLogSendable(guild, messageLogChannel, await guild.fetchMe())
+	)) {
 		return;
 	}
 
@@ -296,15 +294,13 @@ export async function messageLogHandleMessageDelete(
 	const channel = guild.channels.get(message.channel_id) ?? guild.threads.get(message.channel_id);
 	const messageLogChannel = guild.channels.get(MESSAGE_LOG_CHANNEL_ID);
 
-	if (
-		!(
-			channel &&
-			messageLogChannel &&
-			isMessageLogChannel(messageLogChannel) &&
-			shouldLogMessage(guild, channel) &&
-			isMessageLogSendable(guild, messageLogChannel, await guild.fetchMe())
-		)
-	) {
+	if (!(
+		channel &&
+		messageLogChannel &&
+		isMessageLogChannel(messageLogChannel) &&
+		shouldLogMessage(guild, channel) &&
+		isMessageLogSendable(guild, messageLogChannel, await guild.fetchMe())
+	)) {
 		return;
 	}
 
@@ -361,15 +357,13 @@ export async function messageLogHandleMessageDeleteBulk(
 	const channel = guild.channels.get(data.channel_id) ?? guild.threads.get(data.channel_id);
 	const messageLogChannel = guild.channels.get(MESSAGE_LOG_CHANNEL_ID);
 
-	if (
-		!(
-			channel &&
-			messageLogChannel &&
-			isMessageLogChannel(messageLogChannel) &&
-			shouldLogMessage(guild, channel) &&
-			isMessageLogSendable(guild, messageLogChannel, await guild.fetchMe())
-		)
-	) {
+	if (!(
+		channel &&
+		messageLogChannel &&
+		isMessageLogChannel(messageLogChannel) &&
+		shouldLogMessage(guild, channel) &&
+		isMessageLogSendable(guild, messageLogChannel, await guild.fetchMe())
+	)) {
 		return;
 	}
 

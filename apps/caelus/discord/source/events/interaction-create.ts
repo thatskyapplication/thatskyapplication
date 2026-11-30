@@ -215,8 +215,8 @@ async function retireStaleMessage(interaction: APIMessageComponentButtonInteract
 		await client.api.channels.editMessage(
 			interaction.channel.id,
 			interaction.message.id,
-			interaction.message.flags &&
-				(interaction.message.flags & MessageFlags.IsComponentsV2) === MessageFlags.IsComponentsV2
+			((interaction.message.flags ?? MessageFlags.None) & MessageFlags.IsComponentsV2) ===
+				MessageFlags.IsComponentsV2
 				? { components: [{ type: ComponentType.TextDisplay, content }] }
 				: { content, components: [], embeds: [] },
 		);
@@ -229,8 +229,8 @@ async function isNotComponentsV2(
 	interaction: APIMessageComponentButtonInteraction | APIMessageComponentSelectMenuInteraction,
 ) {
 	if (
-		interaction.message.flags &&
-		(interaction.message.flags & MessageFlags.IsComponentsV2) === MessageFlags.IsComponentsV2
+		((interaction.message.flags ?? MessageFlags.None) & MessageFlags.IsComponentsV2) ===
+		MessageFlags.IsComponentsV2
 	) {
 		return false;
 	}
@@ -335,7 +335,10 @@ async function respondWithInteractionError(
 
 	const original = await originalReply(interaction);
 
-	if (original && ((original.flags ?? 0) & MessageFlags.Loading) === MessageFlags.Loading) {
+	if (
+		original &&
+		((original.flags ?? MessageFlags.None) & MessageFlags.Loading) === MessageFlags.Loading
+	) {
 		await client.api.interactions.editReply(
 			interaction.application_id,
 			interaction.token,
@@ -683,8 +686,8 @@ export default {
 				) {
 					await today(data, {
 						ephemeral:
-							data.message.flags &&
-							(data.message.flags & MessageFlags.Ephemeral) === MessageFlags.Ephemeral,
+							((data.message.flags ?? MessageFlags.None) & MessageFlags.Ephemeral) ===
+							MessageFlags.Ephemeral,
 						newMessage: true,
 					});
 
@@ -695,8 +698,8 @@ export default {
 					let flags = MessageFlags.IsComponentsV2;
 
 					if (
-						data.message.flags &&
-						(data.message.flags & MessageFlags.Ephemeral) === MessageFlags.Ephemeral
+						((data.message.flags ?? MessageFlags.None) & MessageFlags.Ephemeral) ===
+						MessageFlags.Ephemeral
 					) {
 						flags |= MessageFlags.Ephemeral;
 					}
@@ -710,8 +713,8 @@ export default {
 						type: SpiritsHistoryOrderType.Natural,
 						page: 1,
 						ephemeral:
-							data.message.flags &&
-							(data.message.flags & MessageFlags.Ephemeral) === MessageFlags.Ephemeral,
+							((data.message.flags ?? MessageFlags.None) & MessageFlags.Ephemeral) ===
+							MessageFlags.Ephemeral,
 						newMessage: true,
 					});
 
@@ -973,7 +976,8 @@ export default {
 			await api.interactions.updateMessage(
 				data.id,
 				data.token,
-				data.message.flags && (data.message.flags & MessageFlags.IsComponentsV2) === 0
+				((data.message.flags ?? MessageFlags.None) & MessageFlags.IsComponentsV2) ===
+					MessageFlags.None
 					? errorResponse(data.locale)
 					: errorResponseV2(data.locale),
 			);
@@ -1154,7 +1158,8 @@ export default {
 			await api.interactions.updateMessage(
 				data.id,
 				data.token,
-				data.message.flags && (data.message.flags & MessageFlags.IsComponentsV2) === 0
+				((data.message.flags ?? MessageFlags.None) & MessageFlags.IsComponentsV2) ===
+					MessageFlags.None
 					? errorResponse(data.locale)
 					: errorResponseV2(data.locale),
 			);
@@ -1181,7 +1186,8 @@ export default {
 			await api.interactions.updateMessage(
 				data.id,
 				data.token,
-				data.message.flags && (data.message.flags & MessageFlags.IsComponentsV2) === 0
+				((data.message.flags ?? MessageFlags.None) & MessageFlags.IsComponentsV2) ===
+					MessageFlags.None
 					? errorResponse(data.locale)
 					: errorResponseV2(data.locale),
 			);
@@ -1213,7 +1219,8 @@ export default {
 			await api.interactions.updateMessage(
 				data.id,
 				data.token,
-				data.message.flags && (data.message.flags & MessageFlags.IsComponentsV2) === 0
+				((data.message.flags ?? MessageFlags.None) & MessageFlags.IsComponentsV2) ===
+					MessageFlags.None
 					? errorResponse(data.locale)
 					: errorResponseV2(data.locale),
 			);

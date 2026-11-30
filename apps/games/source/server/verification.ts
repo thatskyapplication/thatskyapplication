@@ -1,9 +1,9 @@
 import { setInterval } from "node:timers";
-import type { Snowflake } from "@discordjs/core/http-only";
+import type { APIActivityInstance, Snowflake } from "@discordjs/core/http-only";
 import { DiscordAPIError } from "@discordjs/rest";
 import { Coalescer, type InFlight, store, touch } from "./cache.js";
 import { APPLICATION_ID } from "./config.js";
-import { rest } from "./discord.js";
+import discord from "./discord.js";
 import { connectedUserIds } from "./instances.js";
 import pino from "./pino.js";
 
@@ -14,10 +14,6 @@ const VERIFICATION_CLEANUP_INTERVAL = 300_000 as const;
 const MAXIMUM_INSTANCES = 10_000 as const;
 const INSTANCE_GONE_STATUS = 404 as const;
 const NO_USERS: ReadonlySet<Snowflake> = new Set();
-
-interface ActivityInstance {
-	users: readonly Snowflake[];
-}
 
 interface Verification {
 	at: number;
@@ -54,12 +50,10 @@ export function forgetInstance(instanceId: string) {
 }
 
 async function fetchInstanceUsers(instanceId: string, inFlight: InFlight) {
-	let instance: ActivityInstance;
+	let instance: APIActivityInstance;
 
 	try {
-		instance = (await rest.get(
-			`/applications/${APPLICATION_ID}/activity-instances/${instanceId}`,
-		)) as ActivityInstance;
+		instance = await discord.applications.getActivityInstance(APPLICATION_ID, instanceId);
 	} catch (error) {
 		pino.warn(error, "Failed to verify an activity instance.");
 

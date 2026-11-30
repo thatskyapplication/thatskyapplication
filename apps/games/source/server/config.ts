@@ -2,17 +2,15 @@ import process from "node:process";
 
 export const PRODUCTION = process.env.NODE_ENV === "production";
 
-if (
-	!(
-		process.env.SESSION_SECRET &&
-		process.env.DATABASE_URL &&
-		process.env.APPLICATION_ID &&
-		process.env.DISCORD_CLIENT_SECRET &&
-		process.env.DISCORD_TOKEN &&
-		process.env.REDIRECT_URI_LOGIN &&
-		process.env.CDN_URL
-	)
-) {
+if (!(
+	process.env.SESSION_SECRET &&
+	process.env.DATABASE_URL &&
+	process.env.APPLICATION_ID &&
+	process.env.DISCORD_CLIENT_SECRET &&
+	process.env.DISCORD_TOKEN &&
+	process.env.REDIRECT_URI_LOGIN &&
+	process.env.CDN_URL
+)) {
 	throw new Error("Missing required environment variables.");
 }
 

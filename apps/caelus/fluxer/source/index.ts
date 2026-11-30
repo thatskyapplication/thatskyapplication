@@ -23,7 +23,7 @@ client.on(GatewayDispatchEvents.Ready, ({ data }) => {
 
 client.on("error", (error) => console.error(error));
 
-await gateway.connect();
+await gateway.connect({ gatewayInformation: await client.api.gateway.getBot() });
 
 let shuttingDown = false;
 

@@ -1,11 +1,4 @@
-import {
-	ActivityType,
-	Client,
-	GatewayIntentBits,
-	PresenceUpdateStatus,
-	type RESTGetAPIGatewayBotResult,
-	Routes,
-} from "@discordjs/core";
+import { ActivityType, Client, GatewayIntentBits, PresenceUpdateStatus } from "@discordjs/core";
 import { REST } from "@discordjs/rest";
 import { type CreateWebSocketManagerOptions, WebSocketManager } from "@discordjs/ws";
 import database from "./database.js";
@@ -21,8 +14,6 @@ const webSocketManagerOptions: CreateWebSocketManagerOptions = {
 		GatewayIntentBits.GuildMembers |
 		GatewayIntentBits.GuildMessages |
 		GatewayIntentBits.MessageContent,
-	fetchGatewayInformation: () =>
-		rest.get(Routes.gatewayBot()) as Promise<RESTGetAPIGatewayBotResult>,
 	token: DISCORD_TOKEN,
 };
 

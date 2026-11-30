@@ -2,6 +2,7 @@ import { PassThrough } from "node:stream";
 import { createReadableStreamFromReadable } from "@react-router/node";
 import {
 	createSentryHandleError,
+	createSentryServerInstrumentation,
 	getMetaTagTransformer,
 	wrapSentryHandleRequest,
 } from "@sentry/react-router";
@@ -77,3 +78,5 @@ export default wrapSentryHandleRequest(
 export const handleError = createSentryHandleError({
 	logErrors: false,
 });
+
+export const instrumentations = [createSentryServerInstrumentation()];

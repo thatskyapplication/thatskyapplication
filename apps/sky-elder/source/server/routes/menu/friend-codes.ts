@@ -20,7 +20,7 @@ export async function postMenuMegathreadFriendCodes(_: Request, res: Response) {
 
 	res.json({
 		showToast: {
-			text: "Success! Add the post to community highlights as a megathread!!",
+			text: "Success! Reorder the post to the first slot in community highlights!",
 			appearance: "success",
 		} satisfies Toast,
 	});

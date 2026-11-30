@@ -12,7 +12,7 @@
 		"update": "pnpm update --interactive --latest --recursive && pre-commit autoupdate"
 	},
 	"devDependencies": {
-		"knip": "^6.32.2",
+		"knip": "^6.49.0",
 		"oxfmt": "catalog:",
 		"oxlint": "catalog:",
 		"oxlint-tsgolint": "catalog:",
@@ -21,7 +21,7 @@
 	"devEngines": {
 		"packageManager": {
 			"name": "pnpm",
-			"version": "12.16.1",
+			"version": "12.25.1",
 			"onFail": "error"
 		},
 		"runtime": {

@@ -1,5 +1,5 @@
 import {
-	type APIContainerComponent,
+	type APIComponentEmbedContainer,
 	ComponentType,
 	SeparatorSpacingSize,
 } from "@discordjs/core/http-only";
@@ -51,7 +51,7 @@ export function whatsHappeningInSkyDiscordEmbed({
 	t: TFunction;
 	title: string;
 	url: string;
-}): APIContainerComponent {
+}): APIComponentEmbedContainer {
 	const formatting = { emojis: EMOJIS, locale, t };
 
 	const row = (emoji: Emoji | null, type: string, details: string) =>

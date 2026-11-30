@@ -18,7 +18,7 @@ jobs:
           IMAGE_TAG: &image-tag postgres:16-alpine
 
       - name: Deploy via Uncloud
-        uses: thatskyapplication/uncloud-action@898b95231b74d735a044b9aaea91eb321419b5d9 # v1.2.3.
+        uses: thatskyapplication/uncloud-action@c1e0cb6237b292d952003e311375333551ea9647 # v1.2.4.
         with:
           image-tag: *image-tag
           compose-files: compose.yaml

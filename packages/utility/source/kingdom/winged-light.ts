@@ -19,7 +19,7 @@ type WingedLightAreas = (typeof WINGED_LIGHT_AREAS)[number];
 
 export const WINGED_LIGHT_THRESHOLDS = [
 	1, 2, 5, 10, 20, 35, 55, 75, 100, 120, 150, 200, 250, 300,
-] as const satisfies Readonly<number[]>;
+] as const satisfies readonly number[];
 
 function wingedLightForRealm(realmName: RealmName) {
 	return REALMS.find((realm) => realm.name === realmName)!.wingedLight;

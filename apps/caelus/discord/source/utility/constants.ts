@@ -82,7 +82,7 @@ export const LOCALES = [
 	Locale.Vietnamese,
 	Locale.ChineseCN,
 	Locale.ChineseTW,
-] as const satisfies Readonly<Locale[]>;
+] as const satisfies readonly Locale[];
 
 // Catalogue.
 export const CATALOGUE_MAXIMUM_SEASONS_DISPLAY_LIMIT = 8 as const;
@@ -101,7 +101,7 @@ export const HEART_HISTORY_MAXIMUM_DISPLAY_NUMBER = 25 as const;
 export const NOTIFICATION_CHANNEL_TYPES = [
 	ChannelType.GuildText,
 	ChannelType.GuildAnnouncement,
-] as const satisfies Readonly<ChannelType[]>;
+] as const satisfies readonly ChannelType[];
 
 // Sky profiles.
 export const SKY_PROFILE_EXPLORE_DESCRIPTION_LENGTH = 100 as const;

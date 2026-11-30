@@ -78,10 +78,8 @@ async function megathreadCreate(post?: Post) {
 		await post.lock();
 	}
 
-	// Unsticky the old megathread, if necessary.
-	if (post?.isStickied()) {
-		await post.unsticky();
-	}
+	// Unhighlight the old megathread.
+	await post?.unhighlight();
 
 	// Create a new megathread.
 	const newMegathread = await reddit.submitPost({
@@ -129,8 +127,8 @@ async function megathreadCreate(post?: Post) {
 		}
 	}
 
-	// We would also add the new megathread to community highlights, but there is no way to do that.
-	await newMegathread.sticky(1);
+	// Not yet possible to choose a slot.
+	await newMegathread.highlight({ highlightLabelType: "MEGATHREAD" });
 	await newMegathread.distinguish();
 	await newMegathread.setSuggestedCommentSort("NEW");
 

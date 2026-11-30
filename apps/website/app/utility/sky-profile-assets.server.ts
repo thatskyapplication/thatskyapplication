@@ -32,6 +32,7 @@ async function uploadSkyProfileAsset({
 	const gif = file.type === "image/gif";
 	const assetBuffer = sharp(Buffer.from(await file.arrayBuffer()), {
 		animated: true,
+		autoOrient: true,
 		limitInputPixels: MAXIMUM_ASSET_INPUT_PIXELS,
 	})
 		.timeout({ seconds: MAXIMUM_ASSET_PROCESSING_SECONDS })

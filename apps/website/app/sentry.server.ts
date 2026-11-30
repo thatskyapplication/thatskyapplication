@@ -15,7 +15,6 @@ if (
 	init({
 		dataCollection: {},
 		dsn: process.env.SENTRY_DATA_SOURCE_NAME,
-		enableLogs: true,
 		integrations: [
 			pinoIntegration({ error: { levels: ["error", "fatal"] } }),
 			nodeRuntimeMetricsIntegration(),

@@ -11,17 +11,17 @@
 		"test": "tsc --build --noEmit"
 	},
 	"dependencies": {
-		"@devvit/web": "^0.14.1",
+		"@devvit/web": "^0.15.6",
 		"@thatskyapplication/utility": "workspace:^",
 		"discord-api-types": "catalog:",
-		"express": "^5.2.1",
+		"express": "^5.3.0",
 		"obscenity": "^0.4.6"
 	},
 	"devDependencies": {
 		"@types/express": "^5.0.6",
 		"@types/node": "catalog:",
 		"@typescript/native": "catalog:",
-		"devvit": "^0.14.1",
+		"devvit": "^0.15.6",
 		"oxfmt": "catalog:",
 		"oxlint": "catalog:",
 		"oxlint-tsgolint": "catalog:",

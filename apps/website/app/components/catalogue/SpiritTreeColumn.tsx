@@ -14,13 +14,14 @@ export function SpiritTreeColumn({
 	data,
 	locale,
 	spirit,
-	tree = spirit.displayFriendshipTree,
+	tree: treeOverride,
 }: {
 	data: ReadonlySet<number>;
 	locale: string;
 	spirit: Spirit;
 	tree?: Spirit["displayFriendshipTree"];
 }) {
+	const tree = treeOverride ?? spirit.displayFriendshipTree;
 	const { t } = useTranslation();
 	const percentage = useMemo(
 		() => cataloguePercentage(catalogueProgress(friendshipTreeToItems(tree), data)),

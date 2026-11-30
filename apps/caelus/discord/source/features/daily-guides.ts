@@ -325,7 +325,7 @@ async function setup({ guildId, channelId, type }: DailyGuidesSetupOptions) {
 			.insertInto("daily_guides_distribution")
 			.values({
 				guild_id: guildId,
-				type: DailyGuidesDistributionType.Compact,
+				type: updateData.type ?? DailyGuidesDistributionType.Compact,
 				channel_id: updateData.channel_id ?? null,
 				message_id: null,
 			})

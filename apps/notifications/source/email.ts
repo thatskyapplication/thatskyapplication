@@ -279,7 +279,7 @@ async function sendArrivalEmails(arrival: Arrival) {
 			retry = true;
 
 			pino.error(
-				{ error, userId: subscriber.user_id },
+				{ err: error, userId: subscriber.user_id },
 				"Could not send an email notification. Retrying next minute.",
 			);
 		}

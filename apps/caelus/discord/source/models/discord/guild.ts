@@ -86,6 +86,8 @@ export class Guild {
 					return threads.set(thread.id, new PublicThread({ ...thread, guild_id: data.id }));
 				case ChannelType.PrivateThread:
 					return threads.set(thread.id, new PrivateThread({ ...thread, guild_id: data.id }));
+				default:
+					throw new Error("Unknown thread type.");
 			}
 		}, new Collection<Snowflake, AnnouncementThread | PublicThread | PrivateThread>());
 

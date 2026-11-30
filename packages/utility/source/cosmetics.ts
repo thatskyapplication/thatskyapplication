@@ -4147,4 +4147,4 @@ export const WING_BUFFS = [
 	Cosmetic.HunterWingBuff,
 	Cosmetic.FeudalLordWingBuff,
 	Cosmetic.PrincessWingBuff,
-] as const satisfies Readonly<Cosmetic[]>;
+] as const satisfies readonly Cosmetic[];

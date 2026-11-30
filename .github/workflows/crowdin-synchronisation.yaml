@@ -16,7 +16,7 @@ jobs:
     steps:
       - name: Create token
         id: create-token
-        uses: actions/create-github-app-token@bcd2ba49218906704ab6c1aa796996da409d3eb1 # v3.2.0.
+        uses: actions/create-github-app-token@f418cff399f7aef4c2f0ad47e25ca7a6abbdd6fc # v3.4.0.
         with:
           client-id: ${{ vars.APPLICATION_ID }}
           private-key: ${{ secrets.APP_PRIVATE_KEY }}
@@ -30,7 +30,7 @@ jobs:
           token: &github-token ${{ steps.create-token.outputs.token }}
 
       - name: Install pnpm and Node.js
-        uses: pnpm/setup@fbda4c85fc2e1e08721cd8763afea8f48d60f024 # v3.0.0.
+        uses: pnpm/setup@731dfb6463bbd11c11fd0ee11fe00ed0e36d48a1 # v3.2.0.
         with:
           install: false
 
@@ -43,7 +43,7 @@ jobs:
       - name: Create source file
         run: pnpm --filter @thatskyapplication/utility run crowdin
 
-      - uses: crowdin/github-action@8f01d54f70f1713ee3f09d82c2bbb2daeac28689 # v2.17.1.
+      - uses: crowdin/github-action@c056ce8775da27bb0648edc1b2164349b2a25cc0 # v3.6.1.
         with:
           upload_sources: true
           upload_translations: ${{ inputs.upload_translations || false }}

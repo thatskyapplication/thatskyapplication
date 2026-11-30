@@ -79,7 +79,7 @@ if (skyProfileCommandId) {
 	pino.warn(`Command "${skyProfileCommandName}" not found from the API.`);
 }
 
-await gateway.connect();
+await gateway.connect({ gatewayInformation: await client.api.gateway.getBot() });
 
 let shuttingDown = false;
 

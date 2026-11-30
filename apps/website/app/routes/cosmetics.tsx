@@ -1,8 +1,8 @@
 import { Field } from "@base-ui/react/field";
 import { Switch } from "@base-ui/react/switch";
 import {
-	type APIComponentInContainer,
-	type APIContainerComponent,
+	type APIComponentEmbedContainer,
+	type APIComponentInEmbedContainer,
 	type APITextDisplayComponent,
 	ComponentType,
 } from "@discordjs/core/http-only";
@@ -175,13 +175,17 @@ interface CosmeticContainerOptions {
 	tile: CosmeticTileData;
 }
 
-function cosmeticContainer({ locale, t, tile }: CosmeticContainerOptions): APIContainerComponent {
+function cosmeticContainer({
+	locale,
+	t,
+	tile,
+}: CosmeticContainerOptions): APIComponentEmbedContainer {
 	const sources = cosmeticSources(releasedCosmetics().catalogue.get(tile.cosmetic), t);
 	const thumbnail = {
 		type: ComponentType.Thumbnail,
 		media: { url: formatEmojiURL(tile.emoji.id) },
 	} as const;
-	const components: APIComponentInContainer[] = [];
+	const components: APIComponentInEmbedContainer[] = [];
 
 	if (sources.length === 0) {
 		components.push({

@@ -6,7 +6,7 @@ import { captureException } from "@sentry/react-router";
 import type { i18n as I18n, Resource, ResourceKey, ResourceLanguage } from "i18next";
 import { House } from "lucide-react";
 import type React from "react";
-import { useEffect, useMemo } from "react";
+import { useEffect } from "react";
 import { useTranslation } from "react-i18next";
 import {
 	isRouteErrorResponse,
@@ -58,6 +58,16 @@ function localeResourceBundle(i18n: I18n, locale: string): ResourceLanguage {
 		general: i18n.getResourceBundle(locale, "general") as ResourceKey,
 		features: i18n.getResourceBundle(locale, "features") as ResourceKey,
 	};
+}
+
+function serialiseLocaleResources(i18n: I18n, locale: string) {
+	const resources: Resource = { [locale]: localeResourceBundle(i18n, locale) };
+
+	if (locale !== Locale.EnglishGB) {
+		resources[Locale.EnglishGB] = localeResourceBundle(i18n, Locale.EnglishGB);
+	}
+
+	return JSON.stringify(resources).replaceAll("<", String.raw`\u003c`);
 }
 
 async function persistBrowserTimeZone(browserTimeZone: string) {
@@ -149,16 +159,7 @@ export function Layout({ children }: { children: React.ReactNode }) {
 		)?.discordComponentEmbed;
 	const locale = data?.locale ?? Locale.EnglishGB;
 
-	// oxlint-disable-next-line react/preserve-manual-memoization -- Reading resource bundles off the i18next instance is opaque to the compiler, so it skips this component.
-	const localeResources = useMemo(() => {
-		const resources: Resource = { [locale]: localeResourceBundle(i18n, locale) };
-
-		if (locale !== Locale.EnglishGB) {
-			resources[Locale.EnglishGB] = localeResourceBundle(i18n, Locale.EnglishGB);
-		}
-
-		return JSON.stringify(resources).replaceAll("<", String.raw`\u003c`);
-	}, [i18n, locale]);
+	const localeResources = serialiseLocaleResources(i18n, locale);
 
 	return (
 		<html data-locale={i18n.language} dir={i18n.dir(i18n.language)} lang={i18n.language}>

@@ -121,7 +121,8 @@ export function SpiritVisits({
 	const returningVisits: VisitEntry[] = [];
 	const { returning, travelling } = visitsForSpirit(spirit.id);
 
-	for (const [visit, { start }] of travelling) {
+	for (const [visit, period] of travelling) {
+		const { start } = period;
 		travellingVisits.push({
 			id: `travelling-${visit}`,
 			start,
@@ -139,7 +140,8 @@ export function SpiritVisits({
 		});
 	}
 
-	for (const [visit, { start }] of returning) {
+	for (const [visit, period] of returning) {
+		const { start } = period;
 		returningVisits.push({
 			id: `returning-${visit}`,
 			start,

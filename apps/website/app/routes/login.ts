@@ -70,7 +70,7 @@ export const loader = async ({ context, request, url }: Route.LoaderArgs) => {
 
 			return redirect(storedReturnTo);
 		} catch (error) {
-			pino.error({ request, error }, "Failed to log in.");
+			pino.error({ request, err: error }, "Failed to log in.");
 			return redirect(storedReturnTo);
 		}
 	}

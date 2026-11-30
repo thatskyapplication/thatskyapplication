@@ -13,6 +13,7 @@ import S3Client from "~/s3-client.server.js";
 export async function uploadTravellingRock(file: File) {
 	const buffer = await sharp(Buffer.from(await file.arrayBuffer()), {
 		animated: false,
+		autoOrient: true,
 		limitInputPixels: MAXIMUM_ASSET_INPUT_PIXELS,
 	})
 		.timeout({ seconds: MAXIMUM_ASSET_PROCESSING_SECONDS })

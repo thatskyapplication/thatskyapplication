@@ -97,12 +97,10 @@ function isNotificationSendable(
 		);
 	}
 
-	if (
-		!(
-			can({ permission: PermissionFlagsBits.MentionEveryone, guild, member: me, channel }) ||
-			role.mentionable
-		)
-	) {
+	if (!(
+		can({ permission: PermissionFlagsBits.MentionEveryone, guild, member: me, channel }) ||
+		role.mentionable
+	)) {
 		errors.push(
 			t("notifications.error-cannot-mention-role", {
 				lng: locale,
