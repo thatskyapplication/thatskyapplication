@@ -44,6 +44,7 @@ import {
 import { ShardEruptionTimestamp } from "~/components/ShardEruptionTimestamp.js";
 import { ShardRewardIcon } from "~/components/ShardRewardIcon.js";
 import { SkeletonText } from "~/components/SkeletonText.js";
+import { Tooltip } from "~/components/Tooltip.js";
 import { useCDNURL } from "~/hooks/use-cdn-url.js";
 import { cdnAssetURL } from "~/utility/cdn.js";
 import {
@@ -70,6 +71,7 @@ const SECTION_LINK_CLASS = clsx(ICON_LINK_CLASS, "text-xs font-medium");
 interface DaysCountItem extends DailyGuidesDaysCountItem {
 	key: string;
 	content: string | JSX.Element;
+	countdownTarget?: Temporal.ZonedDateTime | undefined;
 	iconURL?: string | undefined;
 }
 
@@ -156,6 +158,18 @@ export function DailyGuidesCard({
 	const season = skyCurrentSeason(now);
 	const timeFormat = new Intl.DateTimeFormat(locale, { timeStyle: "short", timeZone, hour12 });
 
+	const fullDateTimeFormat = new Intl.DateTimeFormat(locale, {
+		weekday: "long",
+		day: "numeric",
+		month: "long",
+		year: "numeric",
+		hour: "2-digit",
+		minute: "2-digit",
+		timeZoneName: "short",
+		timeZone,
+		hour12,
+	});
+
 	const quests = [];
 
 	for (const quest of [quest1, quest2, quest3, quest4]) {
@@ -176,6 +190,8 @@ export function DailyGuidesCard({
 			if (Temporal.ZonedDateTime.compare(period.end, today) > 0) {
 				daysCount.push({
 					content: doublePeriodCountdown(name, period, today, { locale, t }),
+					countdownTarget:
+						Temporal.ZonedDateTime.compare(today, period.start) >= 0 ? period.end : period.start,
 					end: period.end,
 					iconURL: formatEmojiURL(emoji.id),
 					key: `${name}-${period.start.epochMilliseconds}`,
@@ -190,6 +206,7 @@ export function DailyGuidesCard({
 
 		daysCount.push({
 			content: daysLeftText("season", season.end, now, { locale, t }),
+			countdownTarget: season.end,
 			end: season.end,
 			iconURL: seasonEmoji ? formatEmojiURL(seasonEmoji.id) : undefined,
 			key: `season-current-${season.id}`,
@@ -219,6 +236,7 @@ export function DailyGuidesCard({
 				ns: "features",
 				count: Math.floor(daysUntil(next.start, today)),
 			}),
+			countdownTarget: next.start,
 			end: next.end,
 			iconURL: nextSeasonEmoji ? formatEmojiURL(nextSeasonEmoji.id) : undefined,
 			key: `season-upcoming-${next.id}`,
@@ -227,7 +245,7 @@ export function DailyGuidesCard({
 	}
 
 	for (const returningSpirits of returningSpiritsSchedule(today)) {
-		const { start, end, spiritIds } = returningSpirits;
+		const { active, start, end, spiritIds } = returningSpirits;
 
 		const commonSeason = KINGDOM.commonSeasonOf(spiritIds);
 		const returningSpiritsSeasonEmoji = commonSeason && SeasonIdToSeasonalEmoji[commonSeason.id];
@@ -250,6 +268,7 @@ export function DailyGuidesCard({
 					{afterSpiritList}
 				</>
 			),
+			countdownTarget: active ? end : start,
 			end,
 			iconURL: returningSpiritsSeasonEmoji
 				? formatEmojiURL(returningSpiritsSeasonEmoji.id)
@@ -281,6 +300,7 @@ export function DailyGuidesCard({
 					) : (
 						upcoming
 					),
+				countdownTarget: start,
 				end,
 				iconURL,
 				key: `event-upcoming-${name}`,
@@ -292,6 +312,7 @@ export function DailyGuidesCard({
 
 		daysCount.push({
 			content: eventDaysLeftText({ end, endUnconfirmed }, today, { locale, t }, eventName),
+			countdownTarget: endUnconfirmed ? undefined : end,
 			end,
 			iconURL,
 			key: `event-ending-${name}`,
@@ -331,6 +352,7 @@ export function DailyGuidesCard({
 				) : (
 					content
 				),
+			countdownTarget: start,
 			key: `community-event-${name}-${start.epochMilliseconds}`,
 			start,
 		});
@@ -370,6 +392,7 @@ export function DailyGuidesCard({
 					</span>
 				</span>
 			),
+			countdownTarget: daysUntilStart > 0 ? radianceEvent.start : radianceEvent.end,
 			end: radianceEvent.end,
 			iconURL: radianceEmojiURL,
 			key: `radiance-${radianceEvent.start.epochMilliseconds}`,
@@ -394,6 +417,7 @@ export function DailyGuidesCard({
 
 		daysCount.push({
 			content: days === 1 && timeZoneEstimated ? <SkeletonText>{upcoming}</SkeletonText> : upcoming,
+			countdownTarget: start,
 			end,
 			key: `maintenance-upcoming-${start.epochMilliseconds}`,
 			start,
@@ -726,7 +750,7 @@ export function DailyGuidesCard({
 				)}
 				{visibleDaysCount.length > 0 && (
 					<div className="border-t-2 border-gray-200 pt-4 dark:border-gray-700">
-						{visibleDaysCount.map(({ content, iconURL, key }) => (
+						{visibleDaysCount.map(({ content, countdownTarget, iconURL, key }) => (
 							<div className="mb-1 flex items-center gap-2 last:mb-0" key={key}>
 								{iconURL ? (
 									<div
@@ -735,7 +759,13 @@ export function DailyGuidesCard({
 										style={{ backgroundImage: `url(${iconURL})` }}
 									/>
 								) : null}
-								<p className={NOTE_CLASS}>{content}</p>
+								{countdownTarget ? (
+									<Tooltip content={fullDateTimeFormat.format(countdownTarget.epochMilliseconds)}>
+										<p className={NOTE_CLASS}>{content}</p>
+									</Tooltip>
+								) : (
+									<p className={NOTE_CLASS}>{content}</p>
+								)}
 							</div>
 						))}
 					</div>
