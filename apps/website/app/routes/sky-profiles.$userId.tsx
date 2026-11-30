@@ -437,6 +437,7 @@ export default function SkyProfile({ loaderData }: Route.ComponentProps) {
 						</div>
 						{data.seasons && data.seasons.length > 0 && (
 							<SeasonEmojiBadges
+								catalogueLinks
 								className="flex flex-wrap gap-2"
 								emojiClassName="w-10 h-10"
 								seasons={data.seasons}
