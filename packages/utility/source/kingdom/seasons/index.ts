@@ -8,6 +8,7 @@ import {
 	type IndividualSpiritVisit,
 	type ReturningIndividualSpiritVisit,
 	type ReturningSpiritVisit,
+	type SeasonSpiritVisit,
 	type TravellingSpiritVisit,
 	VisitType,
 } from "../../types/index.js";
@@ -172,21 +173,46 @@ for (const { spiritIds, ...returningDate } of RETURNING_DATES.values()) {
 }
 
 export const VISITS_ABSENT: ReadonlyCollection<SpiritIds, IndividualSpiritVisit> = allVisits
-	.sort((a, b) => Temporal.ZonedDateTime.compare(a.start, b.start))
+	.sort((a, b) => Temporal.ZonedDateTime.compare(a.end, b.end))
 	.reduce((visits, visit) => {
 		visits.delete(visit.spiritId);
 		return visits.set(visit.spiritId, visit);
 	}, new Collection<SpiritIds, IndividualSpiritVisit>());
 
+const visitsWithSeasons: (IndividualSpiritVisit | SeasonSpiritVisit)[] = [
+	...VISITS_ABSENT.values(),
+];
+
+for (const season of SEASONS.values()) {
+	for (const spirit of season.spirits.values()) {
+		if (!VISITS_ABSENT.has(spirit.id)) {
+			visitsWithSeasons.push({
+				type: VisitType.Season,
+				start: season.start,
+				end: season.end,
+				spiritId: spirit.id,
+			});
+		}
+	}
+}
+
+export const VISITS_ABSENT_WITH_SEASONS: ReadonlyCollection<
+	SpiritIds,
+	IndividualSpiritVisit | SeasonSpiritVisit
+> = new Collection(
+	visitsWithSeasons
+		.sort((a, b) => Temporal.ZonedDateTime.compare(a.end, b.end))
+		.map((visit) => [visit.spiritId, visit]),
+);
+
 export function skySeasons(date = skyNow()): ReadonlyCollection<SeasonIds, Season> {
 	return SEASONS.filter(({ start }) => Temporal.ZonedDateTime.compare(date, start) >= 0);
 }
 
-export function currentSeasonalSpirits(): ReadonlyCollection<
-	SpiritIds,
-	GuideSpirit | SeasonalSpirit
-> {
-	return skySeasons().reduce(
+export function currentSeasonalSpirits(
+	date = skyNow(),
+): ReadonlyCollection<SpiritIds, GuideSpirit | SeasonalSpirit> {
+	return skySeasons(date).reduce(
 		(spirits, season) => spirits.concat(season.spiritsWithGuide),
 		new Collection<SpiritIds, GuideSpirit | SeasonalSpirit>(),
 	);

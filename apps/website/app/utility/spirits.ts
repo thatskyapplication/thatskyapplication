@@ -5,6 +5,7 @@ import {
 	SpiritsHistoryOrderType,
 	type SpiritsHistoryOrderTypes,
 	spiritsHistoryData,
+	TIME_ZONE,
 } from "@thatskyapplication/utility";
 import type { ExternalLinkListItem } from "~/components/ExternalLinkList";
 import { parsePage } from "~/utility/functions.js";
@@ -55,6 +56,7 @@ export function spiritHistoryOrderURL(
 ) {
 	const parameters = new URLSearchParams(searchParams);
 	const orderParameter = SPIRIT_HISTORY_ORDER_PARAMETERS[order];
+	parameters.delete("exclude");
 	parameters.delete("page");
 	parameters.delete("spirit");
 	parameters.delete("tree");
@@ -69,7 +71,7 @@ export function spiritHistoryOrderURL(
 	return query.length > 0 ? `?${query}` : "/spirits";
 }
 
-export function spiritsHistoryPagination(searchParams: URLSearchParams) {
+export function spiritsHistoryPagination(searchParams: URLSearchParams, now: number) {
 	const orderParameter = searchParams.get("order");
 
 	const order =
@@ -77,13 +79,18 @@ export function spiritsHistoryPagination(searchParams: URLSearchParams) {
 			(type) => SPIRIT_HISTORY_ORDER_PARAMETERS[type] === orderParameter,
 		) ?? SpiritsHistoryOrderType.Natural;
 
+	const excludeUnreturned = searchParams.get("exclude") === "unreturned";
 	const seasonal = searchParams.get("tree") === "seasonal";
+
 	const { entries, maximumPage } = spiritsHistoryData(order, SPIRIT_HISTORY_PAGE_SIZE, {
+		date: Temporal.Instant.fromEpochMilliseconds(now).toZonedDateTimeISO(TIME_ZONE),
+		excludeUnreturned,
 		seasonal,
 	});
 
 	return {
 		entries,
+		excludeUnreturned,
 		maximumPage,
 		order,
 		page: Math.min(parsePage(searchParams), maximumPage),

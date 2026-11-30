@@ -9,15 +9,16 @@ import { resolveCostToString } from "./catalogue.js";
 import { epochSeconds, skyNow } from "./dates.js";
 import { formatEmoji } from "./emojis/emoji.js";
 import {
+	currentSeasonalSpirits,
 	RETURNING_DATES,
 	SEASONS,
 	TRAVELLING_DATES,
 	VISITS_ABSENT,
+	VISITS_ABSENT_WITH_SEASONS,
 	visitsForSpirit,
 } from "./kingdom/seasons/index.js";
-import { spirits } from "./kingdom/spirits.js";
 import type { SeasonalSpiritVisitTravellingErrorData, Spirit } from "./models/spirits.js";
-import type { IndividualSpiritVisit, MessageFormatting } from "./types/index.js";
+import type { MessageFormatting } from "./types/index.js";
 import { type CostEntry, sumCosts } from "./utility/functions.js";
 import {
 	type FriendshipTree,
@@ -33,7 +34,7 @@ import {
 	spiritNotReturnedTranslationKey,
 } from "./utility/spirits.js";
 
-export const MAXIMUM_SPIRITS_HISTORY_ENTRIES = 10 as const;
+export const MAXIMUM_SPIRITS_HISTORY_ENTRIES = 9 as const;
 
 const SPIRITS_HISTORY_COST_UNIT_TYPES = new Set<CostEntry["type"]>([
 	"candles",
@@ -143,30 +144,39 @@ const VISITS_BY_SEASONAL_COST = visitsByCost("seasonal");
 
 const SPIRITS_HISTORY_VISITS = {
 	[SpiritsHistoryOrderType.Natural]: TRAVELLING_DATES,
-	[SpiritsHistoryOrderType.Rarity]: VISITS_ABSENT,
+	[SpiritsHistoryOrderType.Rarity]: VISITS_ABSENT_WITH_SEASONS,
 	[SpiritsHistoryOrderType.Cost]: visitsByCost("postSeason"),
 } as const satisfies Readonly<Record<SpiritsHistoryOrderTypes, unknown>>;
 
 interface SpiritsHistoryEntry {
 	readonly costs: readonly CostEntry[] | null;
+	readonly date: Temporal.ZonedDateTime;
 	readonly number: number;
 	readonly spirit: Spirit;
-	readonly visit: IndividualSpiritVisit;
 }
 
 interface SpiritsHistoryDataOptions {
+	date?: Temporal.ZonedDateTime;
+	excludeUnreturned?: boolean;
 	seasonal?: boolean;
 }
 
 export function spiritsHistoryData(
 	type: SpiritsHistoryOrderTypes,
 	pageSize: number,
-	{ seasonal = false }: SpiritsHistoryDataOptions = {},
+	{ date = skyNow(), excludeUnreturned = false, seasonal = false }: SpiritsHistoryDataOptions = {},
 ) {
-	const availableSpirits = spirits();
+	const availableSpirits = currentSeasonalSpirits(date);
 	const entries: SpiritsHistoryEntry[] = [];
 	const cost = type === SpiritsHistoryOrderType.Cost;
-	const visits = cost && seasonal ? VISITS_BY_SEASONAL_COST : SPIRITS_HISTORY_VISITS[type];
+	const rarity = type === SpiritsHistoryOrderType.Rarity;
+
+	const visits =
+		cost && seasonal
+			? VISITS_BY_SEASONAL_COST
+			: rarity && excludeUnreturned
+				? VISITS_ABSENT
+				: SPIRITS_HISTORY_VISITS[type];
 
 	for (const [key, visit] of visits) {
 		const spirit = availableSpirits.get(visit.spiritId);
@@ -177,9 +187,9 @@ export function spiritsHistoryData(
 					? (spiritsHistoryCosts.get(visit.spiritId)?.[seasonal ? "seasonal" : "postSeason"]
 							.costs ?? null)
 					: null,
+				date: rarity ? visit.end : visit.start,
 				number: type === SpiritsHistoryOrderType.Natural ? key : entries.length + 1,
 				spirit,
-				visit,
 			});
 		}
 	}
@@ -298,6 +308,7 @@ export function spiritContainer({
 }
 
 interface SpiritsHistoryContainerData extends MessageFormatting {
+	excludeUnreturned?: boolean;
 	maximumEntries?: number;
 	page: number;
 	pageSize: number;
@@ -308,6 +319,7 @@ interface SpiritsHistoryContainerData extends MessageFormatting {
 
 export function spiritsHistoryContainer({
 	emojis,
+	excludeUnreturned = false,
 	locale,
 	maximumEntries = MAXIMUM_SPIRITS_HISTORY_ENTRIES,
 	page,
@@ -319,7 +331,11 @@ export function spiritsHistoryContainer({
 }: SpiritsHistoryContainerData) {
 	const offset = (page - 1) * pageSize;
 	const limit = offset + Math.min(pageSize, maximumEntries);
-	const { entries, maximumPage } = spiritsHistoryData(type, pageSize, { seasonal });
+
+	const { entries, maximumPage } = spiritsHistoryData(type, pageSize, {
+		excludeUnreturned,
+		seasonal,
+	});
 
 	const components: APIComponentInContainer[] = [
 		{
@@ -340,7 +356,7 @@ export function spiritsHistoryContainer({
 			break;
 		}
 
-		const { costs, number, spirit, visit } = entry;
+		const { costs, date, number, spirit } = entry;
 
 		// Need to escape # otherwise Discord will not render the heading correctly.
 		const heading = `### \\#${number} ${t(`spirits.${spirit.id}`, { lng: locale, ns: "general" })}`;
@@ -348,8 +364,8 @@ export function spiritsHistoryContainer({
 		let detail: string;
 
 		if (costs === null) {
-			const startUnix = epochSeconds(visit.start);
-			detail = `<t:${startUnix}:s> (<t:${startUnix}:R>)`;
+			const dateUnix = epochSeconds(date);
+			detail = `<t:${dateUnix}:s> (<t:${dateUnix}:R>)`;
 		} else {
 			detail = resolveCostToString(costs, { emojis, locale }).join("");
 		}

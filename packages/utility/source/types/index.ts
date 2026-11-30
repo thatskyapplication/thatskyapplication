@@ -18,6 +18,7 @@ export type Nullable<Type> = {
 export enum VisitType {
 	Travelling = 0,
 	Returning = 1,
+	Season = 2,
 }
 
 export interface VisitPeriod {
@@ -38,6 +39,10 @@ export interface ReturningSpiritVisit extends BaseVisit<VisitType.Returning> {
 }
 
 export interface ReturningIndividualSpiritVisit extends BaseVisit<VisitType.Returning> {
+	readonly spiritId: SpiritIds;
+}
+
+export interface SeasonSpiritVisit extends BaseVisit<VisitType.Season> {
 	readonly spiritId: SpiritIds;
 }
 

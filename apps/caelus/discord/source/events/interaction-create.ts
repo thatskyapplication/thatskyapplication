@@ -839,9 +839,16 @@ export default {
 					return;
 				}
 
-				if (id === CustomId.SpiritsHistoryBack || id === CustomId.SpiritsHistoryNext) {
-					const { type, page } = spiritsParseSpiritsHistoryCustomId(data.data.custom_id);
-					await spiritsHistory(data, { type, page });
+				if (
+					id === CustomId.SpiritsHistoryBack ||
+					id === CustomId.SpiritsHistoryNext ||
+					id === CustomId.SpiritsHistoryToggle
+				) {
+					const { type, page, seasonal, excludeUnreturned } = spiritsParseSpiritsHistoryCustomId(
+						data.data.custom_id,
+					);
+
+					await spiritsHistory(data, { type, page, seasonal, excludeUnreturned });
 					return;
 				}
 

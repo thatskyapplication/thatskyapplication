@@ -172,6 +172,7 @@ export const enum CustomId {
 	ChecklistNestingWorkshopComplete = "167",
 	SpiritsHistoryOrder = "168",
 	ChecklistAviaryVillageCafeBunComplete = "169",
+	SpiritsHistoryToggle = "170",
 }
 
 export const SHARD_ERUPTION_DATES = [

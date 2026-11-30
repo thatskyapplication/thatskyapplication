@@ -8,6 +8,7 @@ import {
 	skySeasons,
 	TRAVELLING_DATES,
 	VISITS_ABSENT,
+	VISITS_ABSENT_WITH_SEASONS,
 } from "../source/kingdom/seasons/index.js";
 import { spirits } from "../source/kingdom/spirits.js";
 import { SpiritKind } from "../source/models/spirits.js";
@@ -232,7 +233,7 @@ test("Absent visits retain the latest visit for each spirit.", () => {
 	const retainLatest = (spiritId: number, visit: BaseVisit) => {
 		const latest = latestVisits.get(spiritId);
 
-		if (!latest || Temporal.ZonedDateTime.compare(visit.start, latest.start) >= 0) {
+		if (!latest || Temporal.ZonedDateTime.compare(visit.end, latest.end) >= 0) {
 			latestVisits.set(spiritId, visit);
 		}
 	};
@@ -254,7 +255,7 @@ test("Absent visits retain the latest visit for each spirit.", () => {
 		equal(visit.spiritId, spiritId);
 
 		if (previous) {
-			ok(Temporal.ZonedDateTime.compare(visit.start, previous.start) >= 0);
+			ok(Temporal.ZonedDateTime.compare(visit.end, previous.end) >= 0);
 		}
 
 		const latest = latestVisits.get(spiritId);
@@ -262,6 +263,40 @@ test("Absent visits retain the latest visit for each spirit.", () => {
 		equal(visit.type, latest.type);
 		equal(Temporal.ZonedDateTime.compare(visit.start, latest.start), 0);
 		equal(Temporal.ZonedDateTime.compare(visit.end, latest.end), 0);
+		previous = visit;
+	}
+});
+
+test("Absent visits with seasons fall back to the season for spirits yet to return.", () => {
+	let seasonalSpirits = 0;
+	let previous: BaseVisit | undefined;
+
+	for (const season of SEASONS.values()) {
+		for (const spirit of season.spirits.values()) {
+			const visit = VISITS_ABSENT_WITH_SEASONS.get(spirit.id);
+			const absentVisit = VISITS_ABSENT.get(spirit.id);
+			ok(visit, `Expected ${spirit.id} to have an absent visit with seasons.`);
+			equal(visit.spiritId, spirit.id);
+
+			if (absentVisit) {
+				equal(visit, absentVisit);
+			} else {
+				equal(visit.type, VisitType.Season);
+				equal(Temporal.ZonedDateTime.compare(visit.start, season.start), 0);
+				equal(Temporal.ZonedDateTime.compare(visit.end, season.end), 0);
+			}
+
+			seasonalSpirits++;
+		}
+	}
+
+	equal(VISITS_ABSENT_WITH_SEASONS.size, seasonalSpirits);
+
+	for (const visit of VISITS_ABSENT_WITH_SEASONS.values()) {
+		if (previous) {
+			ok(Temporal.ZonedDateTime.compare(visit.end, previous.end) >= 0);
+		}
+
 		previous = visit;
 	}
 });

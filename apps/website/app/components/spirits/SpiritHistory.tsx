@@ -4,7 +4,6 @@ import { useTranslation } from "react-i18next";
 import { Link } from "react-router";
 import {
 	type CostEntry,
-	type IndividualSpiritVisit,
 	SpiritsHistoryOrderType,
 	type SpiritsHistoryOrderTypes,
 	SPIRITS_HISTORY_ORDER_LABEL_KEYS,
@@ -27,6 +26,7 @@ import {
 	spiritURL,
 } from "~/utility/spirits.js";
 import type { DateTimeLabels } from "~/utility/time.js";
+import { UnreturnedSpiritsToggle } from "./UnreturnedSpiritsToggle.js";
 import { VisitNumber } from "./VisitNumber.js";
 
 const ORDER_LINK_CLASS =
@@ -40,6 +40,7 @@ const SPIRITS_HISTORY_ORDER_ICONS = {
 
 function SpiritHistoryEntry({
 	costs,
+	date,
 	dateTimeLabels,
 	locale,
 	now,
@@ -48,9 +49,9 @@ function SpiritHistoryEntry({
 	spirit,
 	timeZone,
 	timeZoneEstimated,
-	visit,
 }: {
 	costs: readonly CostEntry[] | null;
+	date: Temporal.ZonedDateTime;
 	dateTimeLabels: DateTimeLabels;
 	locale: string;
 	now: number;
@@ -59,10 +60,9 @@ function SpiritHistoryEntry({
 	spirit: Spirit;
 	timeZone: string;
 	timeZoneEstimated: boolean;
-	visit: IndividualSpiritVisit;
 }) {
 	const { t } = useTranslation();
-	const timestamp = visit.start.toInstant().epochMilliseconds;
+	const timestamp = date.toInstant().epochMilliseconds;
 	const seasonal = spirit.isSeasonalSpirit() || spirit.isGuideSpirit();
 	const seasonEmoji = seasonal ? SeasonIdToSeasonalEmoji[spirit.seasonId] : null;
 
@@ -87,7 +87,7 @@ function SpiritHistoryEntry({
 				<div className="mt-1 flex flex-wrap items-center gap-x-2 gap-y-0.5 text-xs text-gray-600 md:flex-col md:items-start dark:text-gray-400">
 					{costs === null ? (
 						<>
-							<time dateTime={visit.start.toInstant().toString()}>
+							<time dateTime={date.toInstant().toString()}>
 								{timeZoneEstimated ? (
 									<SkeletonText>{dateTimeLabels[timestamp]}</SkeletonText>
 								) : (
@@ -126,11 +126,12 @@ export function SpiritHistory({
 	const { t } = useTranslation();
 	const {
 		entries,
+		excludeUnreturned,
 		maximumPage,
 		order,
 		page: currentPage,
 		seasonal,
-	} = spiritsHistoryPagination(searchParams);
+	} = spiritsHistoryPagination(searchParams, now);
 	const offset = (currentPage - 1) * SPIRIT_HISTORY_PAGE_SIZE;
 	const pageEntries = entries.slice(offset, offset + SPIRIT_HISTORY_PAGE_SIZE);
 
@@ -173,12 +174,20 @@ export function SpiritHistory({
 				/>
 			)}
 
+			{order === SpiritsHistoryOrderType.Rarity && (
+				<UnreturnedSpiritsToggle
+					excludeUnreturned={excludeUnreturned}
+					search={spiritHistoryOrderURL(searchParams, SpiritsHistoryOrderType.Rarity)}
+				/>
+			)}
+
 			<div className="grid grid-cols-1 gap-3 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4">
-				{pageEntries.map(({ costs, number, spirit, visit }) => (
+				{pageEntries.map(({ costs, date, number, spirit }) => (
 					<SpiritHistoryEntry
 						costs={costs}
+						date={date}
 						dateTimeLabels={dateTimeLabels}
-						key={`${visit.spiritId}-${visit.start.epochMilliseconds}`}
+						key={`${spirit.id}-${date.epochMilliseconds}`}
 						locale={locale}
 						now={now}
 						number={number}
@@ -186,7 +195,6 @@ export function SpiritHistory({
 						spirit={spirit}
 						timeZone={timeZone}
 						timeZoneEstimated={timeZoneEstimated}
-						visit={visit}
 					/>
 				))}
 			</div>

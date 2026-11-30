@@ -256,6 +256,7 @@ export {
 	skyUpcomingSeason,
 	TRAVELLING_DATES,
 	VISITS_ABSENT,
+	VISITS_ABSENT_WITH_SEASONS,
 	visitsForSpirit,
 } from "./kingdom/seasons/index.js";
 export { EventFamily, type EventFamilyOccurrences } from "./models/event-family.js";

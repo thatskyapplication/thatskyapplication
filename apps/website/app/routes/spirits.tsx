@@ -10,7 +10,7 @@ import {
 	spiritsHistoryContainer,
 	TRAVELLING_DATES,
 	visitsForSpirit,
-	VISITS_ABSENT,
+	VISITS_ABSENT_WITH_SEASONS,
 	WEBSITE_URL,
 } from "@thatskyapplication/utility";
 import { SitePage } from "~/components/PageLayout";
@@ -98,8 +98,8 @@ function visitTimestamps(spirit: Spirit | undefined) {
 		timestamps.add(visit.start.epochMilliseconds);
 	}
 
-	for (const [, visit] of VISITS_ABSENT) {
-		timestamps.add(visit.start.epochMilliseconds);
+	for (const [, visit] of VISITS_ABSENT_WITH_SEASONS) {
+		timestamps.add(visit.end.epochMilliseconds);
 	}
 
 	if (spirit?.isSeasonalSpirit()) {
@@ -161,10 +161,14 @@ export const loader = ({ context, request, url }: Route.LoaderArgs) => {
 			friendshipTreeImageURLs: friendshipTreeImageURLs(spirit, locale),
 		});
 	} else if (url.searchParams.has("order") || url.searchParams.has("page")) {
-		const { order, page, seasonal } = spiritsHistoryPagination(url.searchParams);
+		const { excludeUnreturned, order, page, seasonal } = spiritsHistoryPagination(
+			url.searchParams,
+			Date.now(),
+		);
 
 		container = spiritsHistoryContainer({
 			emojis: EMOJIS,
+			excludeUnreturned,
 			locale,
 			maximumEntries: SPIRIT_HISTORY_PREVIEW_ENTRIES,
 			page,
@@ -204,6 +208,7 @@ export const loader = ({ context, request, url }: Route.LoaderArgs) => {
 
 function loaderSearchParameters(url: URL) {
 	const parameters = new URLSearchParams(url.search);
+	parameters.delete("exclude");
 	parameters.delete("order");
 	parameters.delete("page");
 	parameters.delete("tree");

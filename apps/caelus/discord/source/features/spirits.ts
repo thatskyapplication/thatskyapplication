@@ -2,6 +2,7 @@ import {
 	type APIApplicationCommandAutocompleteInteraction,
 	type APIApplicationCommandInteractionDataIntegerOption,
 	type APIChatInputApplicationCommandInteraction,
+	type APIComponentInMessageActionRow,
 	type APIInteractionResponseCallbackData,
 	type APIMessageComponentButtonInteraction,
 	type APIMessageComponentSelectMenuInteraction,
@@ -17,6 +18,7 @@ import {
 	type SpiritIds,
 	SPIRITS_HISTORY_ORDER_LABEL_KEYS,
 	SPIRITS_HISTORY_ORDER_TYPE_VALUES,
+	SpiritsHistoryOrderType,
 	type SpiritsHistoryOrderTypes,
 	spiritContainer,
 	spirits,
@@ -157,21 +159,36 @@ interface SpiritsGenerateSpiritsHistoryCustomIdOptions {
 	prefix: string;
 	type: SpiritsHistoryOrderTypes;
 	page: number;
+	seasonal: boolean;
+	excludeUnreturned: boolean;
 }
 
 function generateSpiritsHistoryCustomId({
 	prefix,
 	type,
 	page,
+	seasonal,
+	excludeUnreturned,
 }: SpiritsGenerateSpiritsHistoryCustomIdOptions) {
-	return `${prefix}§${type}§${page}`;
+	const customId = `${prefix}§${type}§${page}`;
+
+	if (seasonal) {
+		return `${customId}§seasonal`;
+	}
+
+	if (excludeUnreturned) {
+		return `${customId}§exclude-unreturned`;
+	}
+
+	return customId;
 }
 
 export function spiritsParseSpiritsHistoryCustomId(customId: string) {
-	const [prefix, rawType, rawPage] = customId.split("§") as [
+	const [prefix, rawType, rawPage, variant] = customId.split("§") as [
 		string,
 		`${SpiritsHistoryOrderTypes}`,
 		`${number}`,
+		string?,
 	];
 
 	const type = Number(rawType);
@@ -181,12 +198,20 @@ export function spiritsParseSpiritsHistoryCustomId(customId: string) {
 		throw new Error(`Invalid spirits history order type: ${type}`);
 	}
 
-	return { prefix, type, page };
+	return {
+		prefix,
+		type,
+		page,
+		seasonal: variant === "seasonal",
+		excludeUnreturned: variant === "exclude-unreturned",
+	};
 }
 
 interface SpiritsHistoryOptions {
 	page: number;
 	type: SpiritsHistoryOrderTypes;
+	seasonal?: boolean;
+	excludeUnreturned?: boolean;
 	ephemeral?: boolean | undefined;
 	newMessage?: boolean;
 }
@@ -196,15 +221,24 @@ export async function spiritsHistory(
 		| APIChatInputApplicationCommandInteraction
 		| APIMessageComponentButtonInteraction
 		| APIMessageComponentSelectMenuInteraction,
-	{ page, type, ephemeral, newMessage }: SpiritsHistoryOptions,
+	{
+		page,
+		type,
+		seasonal = false,
+		excludeUnreturned = false,
+		ephemeral,
+		newMessage,
+	}: SpiritsHistoryOptions,
 ) {
 	const { locale } = interaction;
 
 	const { container, maximumPage } = spiritsHistoryContainer({
 		emojis: EMOJIS,
+		excludeUnreturned,
 		locale,
 		page,
 		pageSize: MAXIMUM_SPIRITS_HISTORY_ENTRIES,
+		seasonal,
 		t: getFixedT(locale),
 		type,
 		viewButton: (spiritId, index) => ({
@@ -215,6 +249,71 @@ export async function spiritsHistory(
 			label: t("view", { lng: locale, ns: "general" }),
 		}),
 	});
+
+	const navigationComponents: APIComponentInMessageActionRow[] = [
+		{
+			type: ComponentType.Button,
+			custom_id: generateSpiritsHistoryCustomId({
+				prefix: CustomId.SpiritsHistoryBack,
+				type,
+				page: page === 1 ? maximumPage : page - 1,
+				seasonal,
+				excludeUnreturned,
+			}),
+			emoji: { name: "⬅️" },
+			label: t("navigation-back", { lng: locale, ns: "general" }),
+			style: ButtonStyle.Secondary,
+		},
+		{
+			type: ComponentType.Button,
+			custom_id: generateSpiritsHistoryCustomId({
+				prefix: CustomId.SpiritsHistoryNext,
+				type,
+				page: page === maximumPage ? 1 : page + 1,
+				seasonal,
+				excludeUnreturned,
+			}),
+			emoji: { name: "➡️" },
+			label: t("navigation-next", { lng: locale, ns: "general" }),
+			style: ButtonStyle.Secondary,
+		},
+	];
+
+	if (type === SpiritsHistoryOrderType.Cost) {
+		navigationComponents.push({
+			type: ComponentType.Button,
+			custom_id: generateSpiritsHistoryCustomId({
+				prefix: CustomId.SpiritsHistoryToggle,
+				type,
+				page: 1,
+				seasonal: !seasonal,
+				excludeUnreturned: false,
+			}),
+			label: t(seasonal ? "spirits.friendship-tree-current" : "spirits.friendship-tree-seasonal", {
+				lng: locale,
+				ns: "features",
+			}),
+			style: ButtonStyle.Secondary,
+		});
+	}
+
+	if (type === SpiritsHistoryOrderType.Rarity) {
+		navigationComponents.push({
+			type: ComponentType.Button,
+			custom_id: generateSpiritsHistoryCustomId({
+				prefix: CustomId.SpiritsHistoryToggle,
+				type,
+				page: 1,
+				seasonal: false,
+				excludeUnreturned: !excludeUnreturned,
+			}),
+			label: t(excludeUnreturned ? "spirits.include-unreturned" : "spirits.exclude-unreturned", {
+				lng: locale,
+				ns: "features",
+			}),
+			style: ButtonStyle.Secondary,
+		});
+	}
 
 	container.components.push(
 		{
@@ -233,33 +332,7 @@ export async function spiritsHistory(
 				},
 			],
 		},
-		{
-			type: ComponentType.ActionRow,
-			components: [
-				{
-					type: ComponentType.Button,
-					custom_id: generateSpiritsHistoryCustomId({
-						prefix: CustomId.SpiritsHistoryBack,
-						type,
-						page: page === 1 ? maximumPage : page - 1,
-					}),
-					emoji: { name: "⬅️" },
-					label: t("navigation-back", { lng: locale, ns: "general" }),
-					style: ButtonStyle.Secondary,
-				},
-				{
-					type: ComponentType.Button,
-					custom_id: generateSpiritsHistoryCustomId({
-						prefix: CustomId.SpiritsHistoryNext,
-						type,
-						page: page === maximumPage ? 1 : page + 1,
-					}),
-					emoji: { name: "➡️" },
-					label: t("navigation-next", { lng: locale, ns: "general" }),
-					style: ButtonStyle.Secondary,
-				},
-			],
-		},
+		{ type: ComponentType.ActionRow, components: navigationComponents },
 	);
 
 	const response = {

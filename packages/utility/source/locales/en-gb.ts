@@ -3364,6 +3364,8 @@ export default {
 			"order-label": "Spirit history order",
 			"order-rarity": "Order by rarity",
 			"order-cost": "Order by cost",
+			"include-unreturned": "Include spirits yet to return",
+			"exclude-unreturned": "Exclude spirits yet to return",
 		},
 		thatskylink: {
 			description: "A link redirector for Sky: Children of the Light.",
