@@ -44,7 +44,7 @@ import {
 import { ShardEruptionTimestamp } from "~/components/ShardEruptionTimestamp.js";
 import { ShardRewardIcon } from "~/components/ShardRewardIcon.js";
 import { SkeletonText } from "~/components/SkeletonText.js";
-import { Tooltip } from "~/components/Tooltip.js";
+import { Toggletip } from "~/components/Toggletip.js";
 import { useCDNURL } from "~/hooks/use-cdn-url.js";
 import { cdnAssetURL } from "~/utility/cdn.js";
 import {
@@ -760,9 +760,9 @@ export function DailyGuidesCard({
 									/>
 								) : null}
 								{countdownTarget ? (
-									<Tooltip content={fullDateTimeFormat.format(countdownTarget.epochMilliseconds)}>
+									<Toggletip content={fullDateTimeFormat.format(countdownTarget.epochMilliseconds)}>
 										<p className={NOTE_CLASS}>{content}</p>
-									</Tooltip>
+									</Toggletip>
 								) : (
 									<p className={NOTE_CLASS}>{content}</p>
 								)}
