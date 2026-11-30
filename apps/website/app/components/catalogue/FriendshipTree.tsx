@@ -1,4 +1,3 @@
-/* oxlint-disable jsx-a11y/no-noninteractive-tabindex -- Read-only tooltip triggers must remain keyboard-focusable without becoming controls. */
 import { clsx } from "clsx";
 import { CheckCircle } from "lucide-react";
 import { type CSSProperties, useEffect, useMemo, useState } from "react";
@@ -35,6 +34,7 @@ import { EmojiIcon } from "~/components/EmojiIcon.js";
 import { useItemOwnership } from "~/hooks/use-item-ownership.js";
 import { parseCosmetics } from "~/utility/catalogue.js";
 import { EMOJIS, itemEmoji, SeasonIdToSeasonalEmoji } from "~/utility/emojis.js";
+import { Toggletip } from "../Toggletip";
 import { Tooltip } from "../Tooltip";
 import { COST_ENTRY_NAME_KEYS, CostList } from "./CostList";
 
@@ -154,8 +154,8 @@ function TreeNode({
 
 	return (
 		<>
-			<Tooltip content={name}>
-				{interaction ? (
+			{interaction ? (
+				<Tooltip content={name}>
 					<button
 						aria-label={accessibleName}
 						aria-pressed={owned}
@@ -180,13 +180,13 @@ function TreeNode({
 							</span>
 						)}
 					</button>
-				) : (
+				</Tooltip>
+			) : (
+				<Toggletip content={name}>
 					<div
 						aria-label={accessibleName}
 						className="absolute flex items-center justify-center rounded-lg focus-visible:bg-white/10 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
-						role="img"
 						style={boxStyle(node.x, node.y, IMAGE_SIZE, IMAGE_SIZE, height)}
-						tabIndex={0}
 					>
 						{emoji ? (
 							<EmojiIcon className="h-full w-full" emoji={emoji} />
@@ -196,8 +196,8 @@ function TreeNode({
 							</span>
 						)}
 					</div>
-				)}
-			</Tooltip>
+				</Toggletip>
+			)}
 
 			{node.seasonEmoji && seasonEmoji ? (
 				<div

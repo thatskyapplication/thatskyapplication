@@ -20,7 +20,7 @@ export function Toggletip({ children, content }: ToggletipProps) {
 				}
 			}}
 		>
-			<Popover.Trigger nativeButton={false} render={children} />
+			<Popover.Trigger nativeButton={children.type === "button"} render={children} />
 			<Popover.Portal>
 				<Popover.Positioner className="z-50" collisionPadding={8} side="top" sideOffset={6}>
 					<Popover.Popup

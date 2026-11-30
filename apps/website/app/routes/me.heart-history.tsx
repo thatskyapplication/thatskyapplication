@@ -16,7 +16,7 @@ import {
 import { SitePage } from "~/components/PageLayout";
 import Pagination from "~/components/Pagination";
 import { SkeletonText } from "~/components/SkeletonText.js";
-import { Tooltip } from "~/components/Tooltip";
+import { Toggletip } from "~/components/Toggletip";
 import database from "~/database.server";
 import { getInstance, getLocale } from "~/middleware/i18next.js";
 import { MISCELLANEOUS_EMOJIS } from "~/utility/emojis.js";
@@ -117,19 +117,19 @@ function ProfileName({
 
 function NoProfileUserId({ userId }: { userId: Snowflake }) {
 	const { t } = useTranslation();
-	const tooltip = t("sky-profile.no-sky-profile-sky-kid", {
+	const toggletip = t("sky-profile.no-sky-profile-sky-kid", {
 		ns: "features",
 	});
 
 	return (
-		<Tooltip content={tooltip}>
+		<Toggletip content={toggletip}>
 			<button
-				className="block max-w-full cursor-help truncate border-0 bg-transparent p-0 text-left font-medium text-gray-900 dark:text-gray-100"
+				className="block max-w-full truncate border-0 bg-transparent p-0 text-left font-medium text-gray-900 dark:text-gray-100"
 				type="button"
 			>
 				{userId}
 			</button>
-		</Tooltip>
+		</Toggletip>
 	);
 }
 

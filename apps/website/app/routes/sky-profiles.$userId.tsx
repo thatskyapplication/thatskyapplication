@@ -46,6 +46,7 @@ import { SeasonEmojiBadges } from "~/components/SeasonEmojiBadges.js";
 import { ShareButton } from "~/components/ShareButton.js";
 import { SkyProfileReportDialogue } from "~/components/sky-profile/SkyProfileReportDialogue.js";
 import SkyProfileHeaderCard from "~/components/SkyProfileHeaderCard";
+import { Toggletip } from "~/components/Toggletip";
 import { Tooltip } from "~/components/Tooltip";
 import { CDN_URL } from "~/config.server";
 import database from "~/database.server";
@@ -351,26 +352,26 @@ function RecognitionBadge({ badge }: { badge: RecognitionBadgeData }) {
 		</>
 	);
 
-	return (
+	return badge.href ? (
 		<Tooltip content={badge.description}>
-			{badge.href ? (
-				<a
-					className={clsx(
-						BADGES_CLASS_NAME,
-						"cursor-pointer transition-colors hover:from-purple-200 hover:to-blue-200 dark:hover:from-purple-800/40 dark:hover:to-blue-800/40",
-					)}
-					href={badge.href}
-					rel="noopener noreferrer"
-					target="_blank"
-				>
-					{content}
-				</a>
-			) : (
-				<button className={clsx(BADGES_CLASS_NAME, "cursor-help")} type="button">
-					{content}
-				</button>
-			)}
+			<a
+				className={clsx(
+					BADGES_CLASS_NAME,
+					"cursor-pointer transition-colors hover:from-purple-200 hover:to-blue-200 dark:hover:from-purple-800/40 dark:hover:to-blue-800/40",
+				)}
+				href={badge.href}
+				rel="noopener noreferrer"
+				target="_blank"
+			>
+				{content}
+			</a>
 		</Tooltip>
+	) : (
+		<Toggletip content={badge.description}>
+			<button className={BADGES_CLASS_NAME} type="button">
+				{content}
+			</button>
+		</Toggletip>
 	);
 }
 
