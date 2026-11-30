@@ -627,7 +627,8 @@
 			"93": "",
 			"94": "",
 			"95": "",
-			"96": ""
+			"96": "",
+			"97": ""
 		},
 		"sky-profile-winged-light-types": {
 			"0": "カタログから推測する",
@@ -2288,6 +2289,9 @@
 			"lightmending-message-incomplete": "",
 			"lightmending-message-complete": "",
 			"lightmending-wiki-button-url": "",
+			"aviary-village-cafe-bun": "",
+			"aviary-village-cafe-bun-message-incomplete": "",
+			"aviary-village-cafe-bun-message-complete": "",
 			"nothing-to-do": ""
 		},
 		"cosmetics": {
@@ -2360,6 +2364,18 @@
 			"delete-my-data": "",
 			"delete-error": "",
 			"delete-success": ""
+		},
+		"email": {
+			"notifications": "",
+			"notifications-description": "",
+			"notifications-email": "",
+			"notifications-unverified": "",
+			"notifications-prompt": "",
+			"unsubscribe-description": "",
+			"unsubscribe": "",
+			"unsubscribed": "",
+			"footer": "",
+			"spirits-until_other": ""
 		},
 		"friendship-actions": {
 			"hug-self": "そんな日もありますよね、わたしがあなたを抱きしめます！さあ、他の人にもたくさんハグをしましょう！",
@@ -2871,7 +2887,9 @@
 			"order-natural": "再訪順",
 			"order-label": "",
 			"order-rarity": "レア度順",
-			"order-cost": ""
+			"order-cost": "",
+			"include-unreturned": "",
+			"exclude-unreturned": ""
 		},
 		"thatskylink": {
 			"description": "",
