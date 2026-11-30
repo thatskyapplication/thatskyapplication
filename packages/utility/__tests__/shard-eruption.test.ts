@@ -143,8 +143,8 @@ const EXPECTED_SHARD_ERUPTIONS = [
 					end: skyDate(2029, 3, 11, 18, 30),
 				},
 				{
-					start: skyDate(2029, 3, 11, 20, 38, 40).add({ milliseconds: 800 }),
-					end: skyDate(2029, 3, 11, 23, 30),
+					start: skyDate(2029, 3, 11, 19, 38, 40).add({ milliseconds: 800 }),
+					end: skyDate(2029, 3, 11, 22, 30),
 				},
 			],
 		},
@@ -426,7 +426,7 @@ test("From 27 November 2026, the 3rd, 9th, 15th, 21st and 27th gained a shard er
 	);
 });
 
-test("From 29 November 2026, the 5th, 11th, 17th, 23rd and 29th gained a shard eruption 5 hours after the last and each has a 3-hour window.", () => {
+test("From 29 November 2026, the 5th, 11th, 17th, 23rd and 29th gained a shard eruption 4 hours after the last and each has a 3-hour window.", () => {
 	deepEqual(
 		shardEruption(skyDate(2026, 11, 29))?.timestamps.map(({ start, end }) => ({
 			start: start.toString(),
@@ -446,8 +446,8 @@ test("From 29 November 2026, the 5th, 11th, 17th, 23rd and 29th gained a shard e
 				end: skyDate(2026, 11, 29, 18, 30).toString(),
 			},
 			{
-				start: skyDate(2026, 11, 29, 20, 38, 40).add({ milliseconds: 800 }).toString(),
-				end: skyDate(2026, 11, 29, 23, 30).toString(),
+				start: skyDate(2026, 11, 29, 19, 38, 40).add({ milliseconds: 800 }).toString(),
+				end: skyDate(2026, 11, 29, 22, 30).toString(),
 			},
 		],
 	);

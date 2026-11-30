@@ -409,7 +409,8 @@ export function shardEruption(input: Temporal.ZonedDateTime): ShardEruptionData 
 	let lastShardPointerHoursEarlier = 0;
 
 	// From 25 November 2026, dangerous shard eruptions gained a fourth eruption and each lasts 3 hours.
-	// The 1st, 7th, 13th, 19th, 25th and 31st gained theirs 6 hours before the first and the rest 5 hours after the last.
+	// The 1st, 7th, 13th, 19th, 25th and 31st gained theirs 6 hours before the first.
+	// The 3rd, 9th, 15th, 21st and 27th gained theirs 5 hours after the last and the 5th, 11th, 17th, 23rd and 29th 4 hours after the last.
 	// https://discord.com/channels/575762611111592007/585339436322259003/1575088057755901952
 	// https://discord.com/channels/575762611111592007/591777850726547477/1575131262564307056
 	// https://discord.com/channels/575762611111592007/575827782144098304/1575220878289928345
@@ -417,7 +418,7 @@ export function shardEruption(input: Temporal.ZonedDateTime): ShardEruptionData 
 		if (infoIndex === 2) {
 			firstShardPointer = firstShardPointer.subtract({ hours: 6 });
 		} else {
-			lastShardPointerHoursEarlier = 1;
+			lastShardPointerHoursEarlier = infoIndex - 2;
 		}
 
 		timestampCount = 4;
