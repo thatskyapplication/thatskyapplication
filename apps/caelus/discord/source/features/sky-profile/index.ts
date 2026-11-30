@@ -2321,37 +2321,35 @@ async function skyProfileComponents(
 	const suffix = guildId === SUPPORT_SERVER_GUILD_ID ? "support-server" : "other-server";
 
 	if (translator) {
-		userDataContent.push(
-			t(`sky-profile.crowdin-${suffix}`, {
-				lng: locale,
-				ns: "features",
-				emoji: formatEmoji(MISCELLANEOUS_EMOJIS.Crowdin),
-				role: `<@&${TRANSLATOR_ROLE_ID}>`,
-				url: CROWDIN_URL,
-			}),
-		);
+		const text = t(`sky-profile.crowdin-${suffix}`, {
+			lng: locale,
+			ns: "features",
+			role: `<@&${TRANSLATOR_ROLE_ID}>`,
+			crowdin: `[Crowdin](${CROWDIN_URL})`,
+		});
+
+		userDataContent.push(`${formatEmoji(MISCELLANEOUS_EMOJIS.Crowdin)} ${text}`);
 	}
 
 	if (artist) {
-		userDataContent.push(
-			t(`sky-profile.artist-${suffix}`, {
-				lng: locale,
-				ns: "features",
-				emoji: formatEmoji(MISCELLANEOUS_EMOJIS.Dye),
-				role: `<@&${ARTIST_ROLE_ID}>`,
-			}),
-		);
+		const text = t(`sky-profile.artist-${suffix}`, {
+			lng: locale,
+			ns: "features",
+			role: `<@&${ARTIST_ROLE_ID}>`,
+		});
+
+		userDataContent.push(`${formatEmoji(MISCELLANEOUS_EMOJIS.Dye)} ${text}`);
 	}
 
 	if (supporter) {
+		const text = t(`sky-profile.supporter-${suffix}`, {
+			lng: locale,
+			ns: "features",
+			role: `<@&${SUPPORTER_ROLE_ID}>`,
+		});
+
 		userDataContent.push(
-			t(`sky-profile.supporter-${suffix}`, {
-				lng: locale,
-				ns: "features",
-				emoji1: formatEmoji(MISCELLANEOUS_EMOJIS.Heart),
-				role: `<@&${SUPPORTER_ROLE_ID}>`,
-				emoji2: formatEmoji(EMOTE_EMOJIS.Bow),
-			}),
+			`${formatEmoji(MISCELLANEOUS_EMOJIS.Heart)} ${text} ${formatEmoji(EMOTE_EMOJIS.Bow)}`,
 		);
 	}
 

@@ -3301,17 +3301,14 @@ export default {
 			"guess-rank-spirits-hard": "Guess rank spirits (hard):",
 			"guess-rank-events": "Guess rank events:",
 			"guess-rank-unranked": "Unranked",
-			"crowdin-support-server":
-				"{{emoji}} This Sky kid is a {{role}}! You can help out on [Crowdin]({{url}}) too!",
+			"crowdin-support-server": "This Sky kid is a {{role}}! You can help out on {{crowdin}} too!",
 			"crowdin-other-server":
-				"{{emoji}} This Sky kid helps translate what you see! You can help out on [Crowdin]({{url}}) too!",
-			"artist-support-server": "{{emoji}} This Sky kid is an {{role}}! They have amazing styles!",
-			"artist-other-server":
-				"{{emoji}} This Sky kid contributes artwork! They have amazing styles!",
+				"This Sky kid helps translate what you see! You can help out on {{crowdin}} too!",
+			"artist-support-server": "This Sky kid is an {{role}}! They have amazing styles!",
+			"artist-other-server": "This Sky kid contributes artwork! They have amazing styles!",
 			"supporter-support-server":
-				"{{emoji1}} This Sky kid is a {{role}}! How nice of them to support development! {{emoji2}}",
-			"supporter-other-server":
-				"{{emoji1}} This Sky kid is supporting development! How nice of them! {{emoji2}}",
+				"This Sky kid is a {{role}}! How nice of them to support development!",
+			"supporter-other-server": "This Sky kid is supporting development! How nice of them!",
 			"missing-name": "Set your name!",
 			"missing-description": "Set a description!",
 			"missing-icon": "Set an icon!",

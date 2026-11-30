@@ -361,6 +361,7 @@ function RecognitionBadge({ badge }: { badge: RecognitionBadgeData }) {
 }
 
 function RecognitionBadges({ data }: { data: SkyProfileData }) {
+	const { t } = useTranslation();
 	const badges: RecognitionBadgeData[] = [];
 
 	if (data.translator) {
@@ -368,10 +369,14 @@ function RecognitionBadges({ data }: { data: SkyProfileData }) {
 			label: "Translator",
 			icon: <Globe className="h-4 w-4" />,
 			description: (
-				<>
-					This Sky kid helps translate what you see! You can help out on{" "}
-					<ExternalLink href={CROWDIN_URL}>Crowdin</ExternalLink>!
-				</>
+				<ExternalLink
+					className="regular-link"
+					href={CROWDIN_URL}
+					icon
+					iconClassName="ml-1 inline h-3.5 w-3.5"
+				>
+					{t("sky-profile.crowdin-other-server", { ns: "features", crowdin: "Crowdin" })}
+				</ExternalLink>
 			),
 		});
 	}
@@ -380,7 +385,7 @@ function RecognitionBadges({ data }: { data: SkyProfileData }) {
 		badges.push({
 			label: "Artist",
 			icon: "🎨",
-			description: "This Sky kid contributes artwork! They have amazing styles!",
+			description: t("sky-profile.artist-other-server", { ns: "features" }),
 		});
 	}
 
@@ -388,7 +393,7 @@ function RecognitionBadges({ data }: { data: SkyProfileData }) {
 		badges.push({
 			label: "Supporter",
 			icon: "🩵",
-			description: "This Sky kid is supporting development! How nice of them!",
+			description: t("sky-profile.supporter-other-server", { ns: "features" }),
 		});
 	}
 
