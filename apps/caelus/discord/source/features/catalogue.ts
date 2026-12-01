@@ -322,26 +322,36 @@ function offerData({
 		}
 	}
 
-	const itemsOfferProgressText =
+	let itemsOfferProgressText =
 		itemsOfferProgress.length > 0
 			? `### ${t("catalogue.items", { lng: locale, ns: "features" })}\n\n${itemsOfferProgress.join("\n")}`
 			: null;
 
-	const computedLimit = remainingCurrency
-		? limit - remainingCurrency.length - (itemsOfferProgressText?.length ?? 0)
-		: limit;
-
 	// If the text exceeds the limit, replace some emojis.
-	// Only handles spirits and events for now.
-	if (offerProgressTotalCharacters(offerProgress) > computedLimit) {
+	// Only handles spirits, events, and items.
+	if (offerDataTotalCharacters(offerProgress, remainingCurrency, itemsOfferProgressText) > limit) {
 		outer: for (const { from, to } of CUSTOM_EMOJI_REPLACEMENTS) {
 			for (const collection of [offerProgress.spirits, offerProgress.events]) {
 				for (const [id, text] of collection) {
 					collection.set(id, text.replaceAll(from, to));
 
-					if (offerProgressTotalCharacters(offerProgress) <= computedLimit) {
+					if (
+						offerDataTotalCharacters(offerProgress, remainingCurrency, itemsOfferProgressText) <=
+						limit
+					) {
 						break outer;
 					}
+				}
+			}
+
+			if (itemsOfferProgressText) {
+				itemsOfferProgressText = itemsOfferProgressText.replaceAll(from, to);
+
+				if (
+					offerDataTotalCharacters(offerProgress, remainingCurrency, itemsOfferProgressText) <=
+					limit
+				) {
+					break outer;
 				}
 			}
 		}
@@ -355,13 +365,19 @@ function offerData({
 	};
 }
 
-function offerProgressTotalCharacters(offerProgress: {
-	spirits: ReadonlyCollection<SpiritIds, string>;
-	events: ReadonlyCollection<EventIds, string>;
-}) {
+function offerDataTotalCharacters(
+	offerProgress: {
+		spirits: ReadonlyCollection<SpiritIds, string>;
+		events: ReadonlyCollection<EventIds, string>;
+	},
+	remainingCurrency: string | null,
+	itemsOfferProgress: string | null,
+) {
 	return (
 		offerProgress.spirits.reduce((total, text) => total + text.length, 0) +
-		offerProgress.events.reduce((total, text) => total + text.length, 0)
+		offerProgress.events.reduce((total, text) => total + text.length, 0) +
+		(remainingCurrency?.length ?? 0) +
+		(itemsOfferProgress?.length ?? 0)
 	);
 }
 
