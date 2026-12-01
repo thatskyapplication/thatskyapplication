@@ -56,6 +56,11 @@ const TREASURE_CANDLES_REALM_ANCHORS = [
 		start: skyDate(2026, 11, 2).toPlainDate(),
 		realm: RealmName.VaultOfKnowledge,
 	},
+	{
+		// Golden Wasteland was skipped between 30 November 2026 and 1 December 2026.
+		start: skyDate(2026, 12, 1).toPlainDate(),
+		realm: RealmName.VaultOfKnowledge,
+	},
 ] as const;
 
 interface TreasureCandlesConfiguration {
@@ -280,6 +285,11 @@ export const TREASURE_CANDLES_DOUBLE_CONFIGURATIONS = [
 	{
 		start: skyDate(2026, 10, 1),
 		end: skyDate(2026, 10, 3),
+		rotation: TREASURE_CANDLES_DOUBLE_ROTATION,
+	},
+	{
+		start: skyDate(2026, 12, 1),
+		end: skyDate(2026, 12, 2),
 		rotation: TREASURE_CANDLES_DOUBLE_ROTATION,
 	},
 ] as const satisfies readonly TreasureCandlesConfiguration[];
