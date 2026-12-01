@@ -555,6 +555,32 @@ export async function dailyGuidesSetupType(
 		throw new Error("Received an unknown distribution type whilst setting up daily guides.");
 	}
 
+	const dailyGuidesDistributionPacket = await database
+		.selectFrom("daily_guides_distribution")
+		.select("channel_id")
+		.where("guild_id", "=", interaction.guild_id)
+		.executeTakeFirst();
+
+	const channelId = dailyGuidesDistributionPacket?.channel_id;
+
+	if (channelId) {
+		const channel = guild.channels.get(channelId) ?? guild.threads.get(channelId);
+
+		const dailyGuidesDistributable =
+			channel && isDailyGuidesDistributionChannel(channel)
+				? isDailyGuidesDistributable({ guild, channel, me: await guild.fetchMe(), locale })
+				: [t("common.no-channel-detected", { lng: locale, ns: "features" })];
+
+		if (dailyGuidesDistributable.length > 0) {
+			await client.api.interactions.reply(interaction.id, interaction.token, {
+				content: formatArrayErrors(dailyGuidesDistributable),
+				flags: MessageFlags.Ephemeral,
+			});
+
+			return;
+		}
+	}
+
 	await setup({ guildId: interaction.guild_id, type: type ?? DailyGuidesDistributionType.Compact });
 
 	await client.api.interactions.updateMessage(
