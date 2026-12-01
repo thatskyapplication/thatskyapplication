@@ -2380,7 +2380,7 @@
 			"update-upcoming_other": "A {{update}} será lançada em {{count}} dias."
 		},
 		"data": {
-			"delete-message": "Tem certeza que quer apagar seus dados? Isso vai:\n- Apagar seu perfil Sky\n- Apagar seu catálogo\n- Apagar seus corações\n  - Seu id de usuário no histórico de corações se tornará anônimo para os outros\n- Apagar sua maior sequência no quiz\n- Apagar seus dados de checklist\n- Apagar dados do sorteio\n- Apagar sua função de tradutor, se você tiver uma",
+			"delete-message": "",
 			"delete-my-data": "Excluir meus dados",
 			"delete-error": "Houve um problema ao excluir seus dados de usuário. Não se preocupe, este incidente está sendo acompanhado e foi convertido em uma solicitação manual de exclusão de dados (em vez de uma automática). Seus dados serão excluídos dentro de 30 dias.\n\nSe quiser, você pode entrar no [servidor de suporte]({{url}}) e pedir para verificar o status da sua solicitação de exclusão de dados.",
 			"delete-success": "Seus dados foram excluídos. Você é uma mariposa agora."
