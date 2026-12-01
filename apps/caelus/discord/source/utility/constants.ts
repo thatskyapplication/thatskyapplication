@@ -86,7 +86,7 @@ export const LOCALES = [
 
 // Catalogue.
 export const CATALOGUE_MAXIMUM_SEASONS_DISPLAY_LIMIT = 8 as const;
-export const CATALOGUE_MAXIMUM_EVENTS_DISPLAY_LIMIT = 7 as const;
+export const CATALOGUE_MAXIMUM_EVENTS_DISPLAY_LIMIT = 6 as const;
 
 // Daily guides.
 export const LOCALE_OPTIONS = LOCALES.map((locale) => ({
