@@ -20,9 +20,12 @@ import { reportMissingTranslation } from "~/utility/missing-translation.js";
 const BROWSER_TRANSLATION_CLASSES = ["translated-ltr", "translated-rtl"] as const;
 const BROWSER_TRANSLATION_ELEMENT_ID = "goog-gt-tt" as const;
 const HYDRATION_BREADCRUMB_CATEGORY = "replay.hydrate-error" as const;
+const ROUTE_MISMATCH_ERROR_PREFIX = "No result found for routeId" as const;
+const ROUTE_MISMATCH_RELOAD_KEY = "route-mismatch-reload" as const;
 
 const dsn = import.meta.env.VITE_SENTRY_DATA_SOURCE_NAME;
 let browserTranslationObserved = false;
+let reloadingForRouteMismatch = false;
 
 if (dsn) {
 	init({
@@ -84,6 +87,30 @@ function watchForBrowserTranslation() {
 	observer.observe(document.body, { childList: true });
 }
 
+function reloadForRouteMismatch(error: unknown) {
+	if (!(error instanceof Error && error.message.startsWith(ROUTE_MISMATCH_ERROR_PREFIX))) {
+		return false;
+	}
+
+	if (reloadingForRouteMismatch) {
+		return true;
+	}
+
+	try {
+		if (sessionStorage.getItem(ROUTE_MISMATCH_RELOAD_KEY) !== null) {
+			return false;
+		}
+
+		sessionStorage.setItem(ROUTE_MISMATCH_RELOAD_KEY, "true");
+	} catch {
+		return false;
+	}
+
+	reloadingForRouteMismatch = true;
+	location.reload();
+	return true;
+}
+
 function isResource(value: unknown): value is Resource {
 	return typeof value === "object" && value !== null && !Array.isArray(value);
 }
@@ -128,7 +155,7 @@ async function main() {
 				<StrictMode>
 					<HydratedRouter
 						onError={(error, info) => {
-							if (!isRouteErrorResponse(error)) {
+							if (!(isRouteErrorResponse(error) || reloadForRouteMismatch(error))) {
 								sentryOnError(error, info);
 							}
 						}}
