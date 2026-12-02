@@ -49,6 +49,25 @@ function DailyGuidesTravellingRockFields({
 		[],
 	);
 
+	useEffect(() => {
+		const onPaste = (event: ClipboardEvent) => {
+			const imageInput = imageInputRef.current;
+			const file = event.clipboardData?.files[0];
+
+			if (!file || !imageInput || imageInput.disabled || !imageInput.checkVisibility()) {
+				return;
+			}
+
+			const dataTransfer = new DataTransfer();
+			dataTransfer.items.add(file);
+			imageInput.files = dataTransfer.files;
+			imageInput.dispatchEvent(new Event("change", { bubbles: true }));
+		};
+
+		document.addEventListener("paste", onPaste);
+		return () => document.removeEventListener("paste", onPaste);
+	}, []);
+
 	function showPreview(file: File | null) {
 		if (previewURLRef.current) {
 			URL.revokeObjectURL(previewURLRef.current);
@@ -62,7 +81,7 @@ function DailyGuidesTravellingRockFields({
 	return (
 		<>
 			<label className="text-sm text-gray-600 dark:text-gray-400" htmlFor="travelling-rock">
-				Upload a GIF, JPEG, PNG or WebP image of up to 10 MB.
+				Upload or paste a GIF, JPEG, PNG or WebP image of up to 10 MB.
 			</label>
 			<input
 				accept={ALLOWED_IMAGE_MEDIA_TYPES.join(",")}
@@ -115,7 +134,7 @@ function DailyGuidesTravellingRockFields({
 					<>
 						<Upload className="h-8 w-8 shrink-0 text-gray-500 dark:text-gray-400" />
 						<span className={clsx(SUBSECTION_HEADING_CLASS, "px-6")}>
-							{notSpawned ? "Not spawned" : "Choose an image"}
+							{notSpawned ? "Not spawned" : "Choose or paste an image"}
 						</span>
 					</>
 				)}
