@@ -100,7 +100,7 @@ export async function postFlairsUpdate(subredditName: string) {
 		const json = (await response.json()) as RESTPostAPIWebhookWithTokenWaitResult;
 
 		if (!response.ok) {
-			throw json;
+			throw Object.assign(new Error("Failed to update the post flairs message."), json);
 		}
 
 		await redis.set(REDIS_POST_FLAIRS_MESSAGE_ID_KEY, json.id);

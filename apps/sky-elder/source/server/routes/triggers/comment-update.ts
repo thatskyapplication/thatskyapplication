@@ -6,7 +6,7 @@ import {
 	MessageFlags,
 	SeparatorSpacingSize,
 } from "discord-api-types/v10";
-import type { Request } from "express";
+import type { HonoRequest } from "hono";
 import { userFlairsCheckFlair } from "../../features/user-flairs.js";
 import {
 	COMMENT_UPDATE_COLOUR,
@@ -15,8 +15,9 @@ import {
 	SUBREDDIT_SKY_CHILDREN_OF_LIGHT,
 } from "../../utility/constants.js";
 
-export async function postTriggersCommentUpdate(req: Request) {
-	const { comment, author, post, previousBody, subreddit } = req.body as OnCommentUpdateRequest;
+export async function postTriggersCommentUpdate(req: HonoRequest) {
+	const { comment, author, post, previousBody, subreddit } =
+		await req.json<OnCommentUpdateRequest>();
 
 	if (!(comment && author && post && subreddit)) {
 		throw new Error("Comment, author, post, or subreddit is missing from the request body.");

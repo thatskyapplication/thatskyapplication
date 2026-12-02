@@ -7,7 +7,7 @@ import {
 	MessageFlags,
 	SeparatorSpacingSize,
 } from "discord-api-types/v10";
-import type { Request } from "express";
+import type { HonoRequest } from "hono";
 import { duplicateCheck } from "../../features/duplicate-check.js";
 import { userFlairsCheckFlair } from "../../features/user-flairs.js";
 import {
@@ -18,8 +18,8 @@ import {
 	SUBREDDIT_SKY_CHILDREN_OF_LIGHT,
 } from "../../utility/constants.js";
 
-export async function postTriggersPostCreate(req: Request) {
-	const { subreddit, post, author } = req.body as OnPostCreateRequest;
+export async function postTriggersPostCreate(req: HonoRequest) {
+	const { subreddit, post, author } = await req.json<OnPostCreateRequest>();
 
 	if (!(subreddit && post && author)) {
 		throw new Error("Subreddit, post, or author is missing from the request body.");

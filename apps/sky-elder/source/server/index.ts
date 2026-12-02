@@ -1,5 +1,7 @@
-import { createServer, getServerPort } from "@devvit/web/server";
-import express, { type ErrorRequestHandler } from "express";
+import { createServer, getServerPort, type TaskResponse } from "@devvit/web/server";
+import type { TriggerResponse } from "@devvit/web/shared";
+import { serve } from "@hono/node-server";
+import { type Context, Hono } from "hono";
 import { postMenuMegathreadFriendCodes } from "./routes/menu/friend-codes.js";
 import { postSchedulerMegathreadFriendCodes } from "./routes/scheduler/megathread-friend-codes.js";
 import { postSettingsDiscordWebhookCommentsURL } from "./routes/settings/discord-webhook-comments-url.js";
@@ -19,9 +21,21 @@ import { postTriggersPostFlairUpdate } from "./routes/triggers/post-flair-update
 import { postTriggersPostSubmit } from "./routes/triggers/post-submit.js";
 import { postTriggersPostUpdate } from "./routes/triggers/post-update.js";
 
-const app = express().use(express.json());
+const app = new Hono();
+
+function acknowledge(handler: (req: Context["req"]) => Promise<void>) {
+	return async (c: Context) => {
+		await handler(c.req);
+		return c.json({} satisfies TaskResponse & TriggerResponse);
+	};
+}
+
 app.post("/internal/menu/megathread-friend-codes", postMenuMegathreadFriendCodes);
-app.post("/internal/scheduler/megathread-friend-codes", postSchedulerMegathreadFriendCodes);
+
+app.post(
+	"/internal/scheduler/megathread-friend-codes",
+	acknowledge(postSchedulerMegathreadFriendCodes),
+);
 
 app.post("/internal/settings/discord-webhook-comments-url", postSettingsDiscordWebhookCommentsURL);
 
@@ -51,35 +65,19 @@ app.post(
 	postSettingsMegathreadFriendCodesTitle,
 );
 
-app.post("/internal/triggers/on-comment-delete", postTriggersCommentDelete);
-app.post("/internal/triggers/on-comment-submit", postTriggersCommentSubmit);
-app.post("/internal/triggers/on-comment-update", postTriggersCommentUpdate);
-app.post("/internal/triggers/on-post-create", postTriggersPostCreate);
-app.post("/internal/triggers/on-post-delete", postTriggersPostDelete);
-app.post("/internal/triggers/on-post-flair-update", postTriggersPostFlairUpdate);
-app.post("/internal/triggers/on-post-submit", postTriggersPostSubmit);
-app.post("/internal/triggers/on-post-update", postTriggersPostUpdate);
+app.post("/internal/triggers/on-comment-delete", acknowledge(postTriggersCommentDelete));
+app.post("/internal/triggers/on-comment-submit", acknowledge(postTriggersCommentSubmit));
+app.post("/internal/triggers/on-comment-update", acknowledge(postTriggersCommentUpdate));
+app.post("/internal/triggers/on-post-create", acknowledge(postTriggersPostCreate));
+app.post("/internal/triggers/on-post-delete", acknowledge(postTriggersPostDelete));
+app.post("/internal/triggers/on-post-flair-update", acknowledge(postTriggersPostFlairUpdate));
+app.post("/internal/triggers/on-post-submit", acknowledge(postTriggersPostSubmit));
+app.post("/internal/triggers/on-post-update", acknowledge(postTriggersPostUpdate));
 
-const errorRequestHandler: ErrorRequestHandler = (error: unknown, _req, res, _next) => {
+app.onError((error, c) => {
 	console.error(error);
+	return c.json({ message: error.message }, 500);
+});
 
-	let status = 500;
-	let message = "Internal server error.";
-
-	if (typeof error === "object" && error !== null) {
-		if ("status" in error && typeof error.status === "number") {
-			status = error.status;
-		}
-
-		if ("message" in error && typeof error.message === "string") {
-			message = error.message;
-		}
-	}
-
-	res.status(status).json({ message });
-};
-
-app.use(errorRequestHandler);
-const server = createServer(app);
+const server = serve({ fetch: app.fetch, createServer, port: getServerPort() });
 server.on("error", (error) => console.error(error));
-server.listen(getServerPort());

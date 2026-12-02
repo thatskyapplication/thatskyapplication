@@ -6,7 +6,7 @@ import {
 	MessageFlags,
 	SeparatorSpacingSize,
 } from "discord-api-types/v10";
-import type { Request } from "express";
+import type { HonoRequest } from "hono";
 import { userFlairsCheckFlair } from "../../features/user-flairs.js";
 import {
 	COMMENT_DELETE_COLOUR,
@@ -15,8 +15,9 @@ import {
 	SUBREDDIT_SKY_CHILDREN_OF_LIGHT,
 } from "../../utility/constants.js";
 
-export async function postTriggersCommentDelete(req: Request) {
-	const { commentId, subreddit, author, postId, deletedAt } = req.body as OnCommentDeleteRequest;
+export async function postTriggersCommentDelete(req: HonoRequest) {
+	const { commentId, subreddit, author, postId, deletedAt } =
+		await req.json<OnCommentDeleteRequest>();
 
 	if (!(subreddit && author)) {
 		throw new Error("Subreddit or author is missing from the request body.");

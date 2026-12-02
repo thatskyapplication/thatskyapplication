@@ -1,6 +1,6 @@
 import { redis } from "@devvit/web/server";
 import type { OnPostSubmitRequest } from "@devvit/web/shared";
-import type { Request } from "express";
+import type { HonoRequest } from "hono";
 import { postFlairsUpdate } from "../../features/post-flairs.js";
 import { userFlairsCheckFlair } from "../../features/user-flairs.js";
 import {
@@ -9,8 +9,8 @@ import {
 	SUBREDDIT_SKY_CHILDREN_OF_LIGHT,
 } from "../../utility/constants.js";
 
-export async function postTriggersPostSubmit(req: Request) {
-	const { subreddit, post, author } = req.body as OnPostSubmitRequest;
+export async function postTriggersPostSubmit(req: HonoRequest) {
+	const { subreddit, post, author } = await req.json<OnPostSubmitRequest>();
 
 	if (!(subreddit && post)) {
 		throw new Error("Subreddit or post is missing from the request body.");
