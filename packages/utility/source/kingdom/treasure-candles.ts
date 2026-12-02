@@ -61,6 +61,11 @@ const TREASURE_CANDLES_REALM_ANCHORS = [
 		start: skyDate(2026, 12, 1).toPlainDate(),
 		realm: RealmName.VaultOfKnowledge,
 	},
+	{
+		// Vault of Knowledge appeared on both 1 December 2026 and 2 December 2026.
+		start: skyDate(2026, 12, 2).toPlainDate(),
+		realm: RealmName.VaultOfKnowledge,
+	},
 ] as const;
 
 interface TreasureCandlesConfiguration {
