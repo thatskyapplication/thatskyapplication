@@ -1,8 +1,6 @@
 import { useEffect } from "react";
 import { isRouteErrorResponse, useRevalidator } from "react-router";
 
-const FAILURE_RECOVERY_INTERVAL = 5_000 as const;
-
 const NETWORK_FAILURE_MESSAGES = new Set([
 	"Failed to fetch",
 	"Load failed",
@@ -17,25 +15,10 @@ function isTransientFailure(error: unknown) {
 
 export function useFailureRecovery(error: unknown) {
 	const { revalidate } = useRevalidator();
-	const isTransient = isTransientFailure(error);
 
 	useEffect(() => {
-		if (!isTransient) {
-			return;
+		if (isTransientFailure(error)) {
+			void revalidate();
 		}
-
-		const retry = () => {
-			if (navigator.onLine && document.visibilityState === "visible") {
-				void revalidate();
-			}
-		};
-
-		const interval = setInterval(retry, FAILURE_RECOVERY_INTERVAL);
-		window.addEventListener("online", retry);
-
-		return () => {
-			clearInterval(interval);
-			window.removeEventListener("online", retry);
-		};
-	}, [isTransient, revalidate]);
+	}, [error, revalidate]);
 }

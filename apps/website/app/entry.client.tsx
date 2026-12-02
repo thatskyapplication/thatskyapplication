@@ -16,6 +16,7 @@ import { HydratedRouter } from "react-router/dom";
 import { LOCALE_RESOURCES_ELEMENT_ID } from "~/utility/constants";
 import { isLocale } from "~/utility/locale.js";
 import { reportMissingTranslation } from "~/utility/missing-translation.js";
+import { routerFetch } from "~/utility/router-fetch.js";
 
 const BROWSER_TRANSLATION_CLASSES = ["translated-ltr", "translated-rtl"] as const;
 const BROWSER_TRANSLATION_ELEMENT_ID = "goog-gt-tt" as const;
@@ -33,6 +34,7 @@ if (dsn) {
 		// Meta's in-app browser performance logger; no application code appears in its frames.
 		denyUrls: [/^iabjs:\/\//],
 		dsn,
+		enhanceFetchErrorMessages: "report-only",
 		ignoreErrors: [
 			// Facebook's iOS in-app browser, where the WKWebView bridge is absent.
 			"undefined is not an object (evaluating 'window.webkit.messageHandlers')",
@@ -159,6 +161,7 @@ async function main() {
 								sentryOnError(error, info);
 							}
 						}}
+						unstable_fetch={routerFetch}
 					/>
 				</StrictMode>
 			</I18nextProvider>,

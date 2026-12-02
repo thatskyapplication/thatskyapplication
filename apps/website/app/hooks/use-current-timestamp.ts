@@ -35,7 +35,6 @@ export function useCurrentTimestamp(initialTimestamp: number) {
 
 		scheduleNextUpdate();
 		window.addEventListener("focus", updateTimestamp);
-		window.addEventListener("online", updateTimestamp);
 		document.addEventListener("visibilitychange", handleVisibilityChange);
 
 		return () => {
@@ -44,7 +43,6 @@ export function useCurrentTimestamp(initialTimestamp: number) {
 			}
 
 			window.removeEventListener("focus", updateTimestamp);
-			window.removeEventListener("online", updateTimestamp);
 			document.removeEventListener("visibilitychange", handleVisibilityChange);
 		};
 	}, []);
@@ -66,12 +64,7 @@ export function useDailyRevalidator(
 			return;
 		}
 
-		const timeout = setTimeout(() => {
-			if (navigator.onLine) {
-				void revalidate();
-			}
-		}, DAILY_REVALIDATION_DELAY);
-
+		const timeout = setTimeout(() => void revalidate(), DAILY_REVALIDATION_DELAY);
 		return () => clearTimeout(timeout);
 	}, [currentTimestamp, isStale, revalidate]);
 }
