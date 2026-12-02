@@ -68,6 +68,7 @@ f:daily-guides:
           - apps/caelus/discord/source/commands/chat-inputs/daily-guides.ts
           - apps/caelus/discord/source/commands/chat-inputs/quest.ts
           - apps/caelus/discord/source/features/daily-guides.ts
+          - apps/website/app/components/daily-guides/**/*
           - apps/website/app/routes/caelus.guides.daily-guides.ts
           - apps/website/app/routes/daily-guides.tsx
           - packages/utility/source/daily-guides.ts
