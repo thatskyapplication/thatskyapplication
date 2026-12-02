@@ -32,9 +32,11 @@ f:calendar:
   - changed-files:
       - any-glob-to-any-file:
           - apps/website/app/components/calendar/**/*
+          - apps/website/app/hooks/use-calendar-keyboard-navigation.ts
           - apps/website/app/routes/calendar.tsx
-          - apps/website/app/utility/calendar-day.server.ts
-          - apps/website/app/utility/calendar-entries.server.ts
+          - apps/website/app/utility/calendar-data.ts
+          - apps/website/app/utility/calendar-day.ts
+          - apps/website/app/utility/calendar-entries.ts
           - apps/website/app/utility/calendar.ts
           - packages/sky-links/source/patch-notes.ts
 f:catalogue:
@@ -53,6 +55,8 @@ f:checklist:
       - any-glob-to-any-file:
           - apps/caelus/discord/source/commands/chat-inputs/checklist.ts
           - apps/caelus/discord/source/features/checklist.ts
+          - apps/website/app/components/whats-happening-in-sky/ChecklistToggle.tsx
+          - apps/website/app/hooks/use-checklist-toggle.ts
           - apps/website/app/routes/checklist.ts
           - apps/website/app/routes/me.checklist.tsx
           - packages/utility/__tests__/checklist.test.ts
@@ -60,8 +64,11 @@ f:checklist:
 f:cosmetics:
   - changed-files:
       - any-glob-to-any-file:
+          - apps/website/app/components/cosmetics/**/*
+          - apps/website/app/hooks/use-cosmetic-selection.ts
           - apps/website/app/routes/cosmetics.tsx
           - apps/website/app/utility/cosmetics.ts
+          - packages/utility/__tests__/cosmetic-names.test.ts
 f:daily-guides:
   - changed-files:
       - any-glob-to-any-file:
@@ -69,17 +76,24 @@ f:daily-guides:
           - apps/caelus/discord/source/commands/chat-inputs/quest.ts
           - apps/caelus/discord/source/features/daily-guides.ts
           - apps/website/app/components/daily-guides/**/*
+          - apps/website/app/routes/admin.daily-guides.tsx
           - apps/website/app/routes/caelus.guides.daily-guides.ts
           - apps/website/app/routes/daily-guides.tsx
+          - apps/website/app/utility/daily-guides.server.ts
+          - apps/website/app/utility/travelling-rock.server.ts
+          - packages/utility/__tests__/daily-guides.test.ts
+          - packages/utility/source/daily-guides-distribution.ts
           - packages/utility/source/daily-guides.ts
 f:friendship-actions:
   - changed-files:
       - any-glob-to-any-file:
-          - apps/caelus/discord/source/commands/chat-inputs/{hair-tousle,high-five,hug,krill,play-fight}.ts
+          - apps/caelus/discord/source/commands/chat-inputs/friendship-action.ts
           - apps/caelus/discord/source/caches/friendship-actions.ts
           - apps/caelus/discord/source/features/friendship-actions.ts
+          - apps/website/app/components/friendship-actions/**/*
           - apps/website/app/routes/admin.friendship-actions.tsx
           - apps/website/app/routes/caelus.guides.friendship-actions.ts
+          - apps/website/app/utility/friendship-actions.ts
           - packages/utility/source/friendship-actions.ts
 f:guess:
   - changed-files:
@@ -116,8 +130,11 @@ f:shard-eruption:
           - apps/caelus/discord/source/features/shard-eruption.ts
           - apps/caelus/discord/source/utility/shard-eruption.ts
           - apps/caelus/fluxer/source/commands/shard-eruption.ts
+          - apps/website/app/components/ShardEruptionScheduleChangeBanner.tsx
           - apps/website/app/components/ShardEruptionTimestamp.tsx
           - apps/website/app/routes/shard-eruption.tsx
+          - apps/website/app/utility/shard-eruption-schedule-change.server.ts
+          - apps/website/app/utility/shard-eruption-schedule-change.ts
           - packages/utility/__tests__/shard-eruption.test.ts
           - packages/utility/source/shard-eruption.ts
 f:sky-profile:
@@ -125,12 +142,18 @@ f:sky-profile:
       - any-glob-to-any-file:
           - apps/caelus/discord/source/commands/chat-inputs/sky-profile.ts
           - apps/caelus/discord/source/commands/user-context-menus/sky-profile.ts
-          - apps/caelus/discord/source/features/sky-profile.ts
+          - apps/caelus/discord/source/features/sky-profile/**/*
           - apps/website/app/components/SkyProfileHeaderCard.tsx
+          - apps/website/app/components/sky-profile-reports/**/*
+          - apps/website/app/components/sky-profile/**/*
           - apps/website/app/features/sky-profile/**/*
+          - apps/website/app/routes/admin.sky-profile-reports*.{ts,tsx}
           - apps/website/app/routes/me.sky-profile.tsx
           - apps/website/app/routes/sky-profiles.*.{ts,tsx}
           - apps/website/app/utility/sky-profile-assets.server.ts
+          - apps/website/app/utility/sky-profile-reports.server.ts
+          - apps/website/app/utility/sky-profile-reports.ts
+          - packages/utility/source/sky-profile-container.ts
           - packages/utility/source/sky-profile.ts
 f:welcome:
   - changed-files:
