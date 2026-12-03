@@ -80,20 +80,15 @@ export default new SeasonalSpirit({
 						cost: { candles: 5 },
 					},
 					{
-						cosmetic: Cosmetic.FriendActionDoubleFive2,
-						cost: { hearts: 7 },
-						level: 2,
-					},
-					{
-						cosmetic: Cosmetic.DoublefiveLightCatcherFlute,
-						cost: { candles: 55 },
+						translation: CosmeticCommon.Hair,
+						cosmetic: Cosmetic.DoublefiveLightCatcherHair,
+						cost: { candles: 34 },
 					},
 				],
 				[
 					{
-						translation: CosmeticCommon.Hair,
-						cosmetic: Cosmetic.DoublefiveLightCatcherHair,
-						cost: { candles: 34 },
+						cosmetic: Cosmetic.DoublefiveLightCatcherFlute,
+						cost: { candles: 55 },
 					},
 				],
 			],
