@@ -20,6 +20,7 @@ export default defineConfig((config) => ({
 			babelConfig: {
 				plugins: [["babel-plugin-react-compiler", { panicThreshold: "all_errors" }]],
 				presets: ["@babel/preset-typescript"],
+				sourceMaps: true,
 			},
 			include: /app\/.*\.tsx?$/,
 		}),
