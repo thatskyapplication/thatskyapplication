@@ -333,6 +333,8 @@ async function setup({ guildId, channelId, type }: DailyGuidesSetupOptions) {
 	}
 
 	if (targetChannelId && (channelChanged || typeChanged)) {
+		const date = skyNow().toPlainDate();
+
 		await send({
 			guildId,
 			type:
@@ -342,6 +344,8 @@ async function setup({ guildId, channelId, type }: DailyGuidesSetupOptions) {
 			channelId: targetChannelId,
 			messageId,
 			enforceNonce: false,
+			date,
+			packets: await fetchDailyGuidesPackets(date),
 		});
 	}
 }
@@ -600,9 +604,19 @@ interface DailyGuidesSendOptions {
 	channelId: Snowflake;
 	messageId: Snowflake | null;
 	enforceNonce: boolean;
+	date: Temporal.PlainDate;
+	packets: DailyGuidesPackets;
 }
 
-async function send({ guildId, type, channelId, messageId, enforceNonce }: DailyGuidesSendOptions) {
+async function send({
+	guildId,
+	type,
+	channelId,
+	messageId,
+	enforceNonce,
+	date,
+	packets,
+}: DailyGuidesSendOptions) {
 	const guild = GUILD_CACHE.get(guildId);
 
 	if (!guild) {
@@ -635,7 +649,12 @@ async function send({ guildId, type, channelId, messageId, enforceNonce }: Daily
 	}
 
 	// Retrieve our data.
-	const { components } = await distributionData({ locale: guild.preferredLocale, type });
+	const { components } = await distributionData({
+		locale: guild.preferredLocale,
+		type,
+		date,
+		packets,
+	});
 
 	// Update the embed if a message exists.
 	if (messageId) {
@@ -675,11 +694,26 @@ interface DailyGuidesDistributionDataResponse {
 	missingNestingWorkshop: boolean;
 }
 
+interface DailyGuidesPackets {
+	dailyGuides: Awaited<ReturnType<typeof fetchDailyGuides>>;
+	nestingWorkshopPacket: Awaited<ReturnType<typeof fetchNestingWorkshop>>;
+}
+
+async function fetchDailyGuidesPackets(date: Temporal.PlainDate): Promise<DailyGuidesPackets> {
+	const [dailyGuides, nestingWorkshopPacket] = await Promise.all([
+		fetchDailyGuides(database, date),
+		fetchNestingWorkshop(database, date),
+	]);
+
+	return { dailyGuides, nestingWorkshopPacket };
+}
+
 interface DailyGuidesDistributionDataOptions {
 	locale: Locale;
 	type?: DailyGuidesDistributionTypes;
 	showShardTimestampStatus?: boolean;
 	date?: Temporal.PlainDate;
+	packets?: DailyGuidesPackets;
 }
 
 async function distributionData({
@@ -687,11 +721,11 @@ async function distributionData({
 	type = DailyGuidesDistributionType.Compact,
 	showShardTimestampStatus = false,
 	date,
+	packets,
 }: DailyGuidesDistributionDataOptions): Promise<DailyGuidesDistributionDataResponse> {
 	const currentTime = skyNow();
 	const day = date ?? currentTime.toPlainDate();
-	const dailyGuides = await fetchDailyGuides(database, day);
-	const nestingWorkshopPacket = await fetchNestingWorkshop(database, day);
+	const { dailyGuides, nestingWorkshopPacket } = packets ?? (await fetchDailyGuidesPackets(day));
 	const upcomingUpdate = upcomingPatchNote(day.toString());
 
 	const { container, isToday, missingDailyQuests, missingTravellingRock } = dailyGuidesContainer(
@@ -741,8 +775,9 @@ async function distributeLogic({
 	lastUpdatedAt,
 }: DailyGuidesDistributionOptions) {
 	await logModification({ user, content: "distributed daily guides." });
+	const date = skyNow().toPlainDate();
 
-	await updateDailyGuides(database, skyNow().toPlainDate(), {
+	await updateDailyGuides(database, date, {
 		last_updated_user_id: lastUpdatedUserId,
 		last_updated_at: lastUpdatedAt,
 	});
@@ -754,6 +789,8 @@ async function distributeLogic({
 		.$narrowType<{ channel_id: string }>()
 		.execute();
 
+	const packets = await fetchDailyGuidesPackets(date);
+
 	const settled = await Promise.allSettled(
 		dailyGuidesDistributionPackets.map((dailyGuidesDistributionPacket) =>
 			distributeQueue.add(async () =>
@@ -763,6 +800,8 @@ async function distributeLogic({
 					channelId: dailyGuidesDistributionPacket.channel_id,
 					messageId: dailyGuidesDistributionPacket.message_id,
 					enforceNonce: true,
+					date,
+					packets,
 				}),
 			),
 		),
