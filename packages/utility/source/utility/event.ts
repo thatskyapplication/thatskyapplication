@@ -111,7 +111,8 @@ export const EventId = {
 	DaysOfMoonlight2026: 94,
 	DaysOfMischief2026: 95,
 	DaysOfStyle2026: 96,
-	DaysOfFeast2026: 97,
+	DaysOfGiving2026: 97,
+	DaysOfFeast2026: 98,
 } as const satisfies Readonly<Record<string, number>>;
 
 const EVENT_ID_VALUES = Object.values(EventId);

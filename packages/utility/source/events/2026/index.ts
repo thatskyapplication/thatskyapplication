@@ -2,6 +2,7 @@ import daysOfBloom from "./days-of-bloom.js";
 import daysOfColour from "./days-of-colour.js";
 import daysOfFeast from "./days-of-feast.js";
 import daysOfFortune from "./days-of-fortune.js";
+import daysOfGiving from "./days-of-giving.js";
 import daysOfLove from "./days-of-love.js";
 import daysOfMischief from "./days-of-mischief.js";
 import daysOfMoonlight from "./days-of-moonlight.js";
@@ -29,5 +30,6 @@ export default [
 	daysOfMoonlight,
 	daysOfMischief,
 	daysOfStyle,
+	daysOfGiving,
 	daysOfFeast,
 ] as const;

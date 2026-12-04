@@ -297,6 +297,11 @@ export const TREASURE_CANDLES_DOUBLE_CONFIGURATIONS = [
 		end: skyDate(2026, 12, 2),
 		rotation: TREASURE_CANDLES_DOUBLE_ROTATION,
 	},
+	{
+		start: skyDate(2026, 12, 4),
+		end: skyDate(2026, 12, 18),
+		rotation: TREASURE_CANDLES_DOUBLE_ROTATION,
+	},
 ] as const satisfies readonly TreasureCandlesConfiguration[];
 
 function treasureCandleURL(realmName: ValidRealmName, index: number) {

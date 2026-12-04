@@ -33,4 +33,8 @@ export default new Season({
 			cost: { money: 14.99 },
 		},
 	],
+	doubleSeasonalLight: {
+		identifier: "1+2",
+		dates: [{ start: skyDate(2026, 12, 4), end: skyDate(2026, 12, 18) }],
+	},
 });

@@ -72,6 +72,11 @@ export const RADIANCE_EVENTS = [
 		end: skyDate(2026, 10, 16),
 		dyes: [DyeType.Black, DyeType.Red],
 	},
+	{
+		start: skyDate(2026, 12, 4),
+		end: skyDate(2026, 12, 18),
+		dyes: [DyeType.White, DyeType.Green],
+	},
 ] as const satisfies readonly RadianceEvent[];
 
 export const DOUBLE_HEART_EVENTS = [
@@ -142,6 +147,10 @@ export const DOUBLE_HEART_EVENTS = [
 	{
 		start: skyDate(2026, 11, 13),
 		end: skyDate(2026, 11, 27),
+	},
+	{
+		start: skyDate(2026, 12, 4),
+		end: skyDate(2026, 12, 18),
 	},
 ] as const satisfies readonly DoubleHeartEvent[];
 
