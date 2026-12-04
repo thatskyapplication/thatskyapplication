@@ -32,6 +32,8 @@ import S3Client from "~/s3-client.server.js";
 import { FriendshipActionTypeToLabel } from "~/utility/friendship-actions.js";
 import { requireAdminAccess } from "~/utility/functions.server.js";
 import { SECTION_HEADING_CLASS, WARNING_BANNER_CLASS } from "~/utility/styles.js";
+import { dateTimeFormatter } from "~/utility/time.js";
+import { getTimePreferences } from "~/utility/time.server.js";
 import { resolveUserChips, resolveUsers } from "~/utility/users.server.js";
 import type { Route } from "./+types/admin.friendship-actions.js";
 
@@ -130,21 +132,25 @@ async function validateAsset(file: File) {
 
 export const loader = async ({ context, request, url }: Route.LoaderArgs) => {
 	await requireAdminAccess({ context, request, url });
+	const { locale, timeZone, timeZoneEstimated, hour12 } = getTimePreferences(request, context);
 
 	const packets = await database
 		.selectFrom("friendship_actions")
 		.selectAll()
 		.$narrowType<{ type: FriendshipActionTypes }>()
 		.orderBy("type", "asc")
+		.orderBy("created_at", (orderBy) => orderBy.asc().nullsFirst())
 		.orderBy("asset", "asc")
 		.execute();
 
 	const userIds = [...new Set(packets.flatMap((packet) => packet.users))];
 	const userChips = await resolveUserChips(userIds);
+	const dateTimeFormat = dateTimeFormatter({ locale, timeZone, hour12 });
 
 	const friendshipActions: FriendshipAction[] = packets.map((packet) => ({
 		asset: packet.asset,
 		assetURL: cdn.FriendshipActionTypeToURL[packet.type](packet.asset),
+		createdLabel: packet.created_at === null ? null : dateTimeFormat.format(packet.created_at),
 		reference: packet.reference,
 		skip: packet.skip,
 		square: packet.square,
@@ -166,7 +172,7 @@ export const loader = async ({ context, request, url }: Route.LoaderArgs) => {
 		};
 	});
 
-	return { groups, total: friendshipActions.length };
+	return { groups, timeZoneEstimated, total: friendshipActions.length };
 };
 
 export const action = async ({ context, request, url }: Route.ActionArgs) => {
@@ -364,7 +370,7 @@ export const action = async ({ context, request, url }: Route.ActionArgs) => {
 };
 
 export default function AdminFriendshipActions({ actionData, loaderData }: Route.ComponentProps) {
-	const { groups, total } = loaderData;
+	const { groups, timeZoneEstimated, total } = loaderData;
 	const [hiddenTypes, setHiddenTypes] = useState<ReadonlySet<FriendshipActionTypes>>(new Set());
 	const uploadResult = actionData?.intent === "upload" ? actionData : null;
 
@@ -466,7 +472,10 @@ export default function AdminFriendshipActions({ actionData, loaderData }: Route
 								<ul className="m-0 grid list-none grid-cols-1 gap-3 p-0 lg:grid-cols-2">
 									{group.friendshipActions.map((friendshipAction) => (
 										<li key={friendshipAction.asset}>
-											<FriendshipActionCard friendshipAction={friendshipAction} />
+											<FriendshipActionCard
+												friendshipAction={friendshipAction}
+												timeZoneEstimated={timeZoneEstimated}
+											/>
 										</li>
 									))}
 								</ul>

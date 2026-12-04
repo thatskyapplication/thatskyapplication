@@ -1,13 +1,14 @@
 import { Field } from "@base-ui/react/field";
 import { Switch } from "@base-ui/react/switch";
 import { clsx } from "clsx";
-import { Square } from "lucide-react";
+import { AlarmClockOff, Square } from "lucide-react";
 import { useEffect, useState } from "react";
 import { useFetcher } from "react-router";
 import type { FriendshipActionTypes } from "@thatskyapplication/utility";
 import { ExternalLink } from "~/components/ExternalLink.js";
 import { FriendshipActionDeleteButton } from "~/components/friendship-actions/FriendshipActionDeleteButton.js";
 import { InfographicPreview } from "~/components/InfographicPreview.js";
+import { SkeletonText } from "~/components/SkeletonText.js";
 import { Tooltip } from "~/components/Tooltip.js";
 import { UserChip, type UserChipUser } from "~/components/UserChip.js";
 import type { action } from "~/routes/admin.friendship-actions.js";
@@ -22,6 +23,7 @@ import {
 export interface FriendshipAction {
 	asset: string;
 	assetURL: string;
+	createdLabel: string | null;
 	reference: string | null;
 	skip: boolean;
 	square: boolean;
@@ -30,8 +32,15 @@ export interface FriendshipAction {
 	users: readonly UserChipUser[];
 }
 
-export function FriendshipActionCard({ friendshipAction }: { friendshipAction: FriendshipAction }) {
-	const { asset, assetURL, reference, skip, square, type, typeLabel, users } = friendshipAction;
+export function FriendshipActionCard({
+	friendshipAction,
+	timeZoneEstimated,
+}: {
+	friendshipAction: FriendshipAction;
+	timeZoneEstimated: boolean;
+}) {
+	const { asset, assetURL, createdLabel, reference, skip, square, type, typeLabel, users } =
+		friendshipAction;
 	const fetcher = useFetcher<typeof action>();
 	const [assetLoaded, setAssetLoaded] = useState(false);
 	const [previewing, setPreviewing] = useState(false);
@@ -103,7 +112,18 @@ export function FriendshipActionCard({ friendshipAction }: { friendshipAction: F
 				</div>
 
 				<div className="mt-auto flex flex-wrap items-center justify-between gap-x-3 gap-y-2 pt-1">
-					<div className="text-xs text-gray-600 dark:text-gray-400">
+					<div className="flex flex-wrap items-center gap-x-2 gap-y-1 text-xs text-gray-600 dark:text-gray-400">
+						{createdLabel === null ? (
+							<AlarmClockOff
+								aria-hidden="true"
+								className="h-3.5 w-3.5 text-red-600 dark:text-red-400"
+							/>
+						) : (
+							<span>
+								{timeZoneEstimated ? <SkeletonText>{createdLabel}</SkeletonText> : createdLabel}
+							</span>
+						)}
+						<span aria-hidden="true" className="h-3 w-px bg-current/40" />
 						{reference === null ? (
 							<span>No reference.</span>
 						) : (
