@@ -84,7 +84,7 @@ export function SkyProfileReportCard({
 					</span>
 					{actionedLabel !== null && (
 						<>
-							<span aria-hidden="true">&middot;</span>
+							<span aria-hidden="true" className="h-3 w-px bg-current/40" />
 							<span className="flex items-center gap-1">
 								Actioned{" "}
 								{timeZoneEstimated ? <SkeletonText>{actionedLabel}</SkeletonText> : actionedLabel}

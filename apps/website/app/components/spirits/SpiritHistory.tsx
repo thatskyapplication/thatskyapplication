@@ -94,9 +94,7 @@ function SpiritHistoryEntry({
 									dateTimeLabels[timestamp]
 								)}
 							</time>
-							<span aria-hidden="true" className="md:hidden">
-								·
-							</span>
+							<span aria-hidden="true" className="h-3 w-px bg-current/40 md:hidden" />
 							<span>{formatRelativeTime(timestamp, now, locale, timeZone)}</span>
 						</>
 					) : (
