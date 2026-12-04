@@ -96,6 +96,7 @@ export interface FeedbackUpsell {
 
 export interface FriendshipActions {
   asset: string;
+  created_at: Generated<Timestamp | null>;
   id: number | null;
   reference: string | null;
   skip: boolean;
