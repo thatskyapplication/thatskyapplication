@@ -8,6 +8,7 @@ const pool = new Pool({
 	connectionString: DATABASE_URL,
 	connectionTimeoutMillis: 5000,
 	idle_in_transaction_session_timeout: 30000,
+	min: 2,
 });
 
 pool.on("error", (error) => pino.error(error, "Database pool error."));
