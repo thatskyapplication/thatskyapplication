@@ -98,6 +98,7 @@ export interface FriendshipActions {
   asset: string;
   created_at: Generated<Timestamp | null>;
   id: number | null;
+  pending_users: Generated<string[]>;
   reference: string | null;
   skip: boolean;
   square: boolean;

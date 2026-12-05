@@ -326,6 +326,7 @@ export const action = async ({ context, request, url }: Route.ActionArgs) => {
 				asset,
 				type: friendshipActionType,
 				users: [...validatedUserIds],
+				pending_users: [...validatedUserIds],
 				square: validatedUpload.square,
 				skip: false,
 				reference,
