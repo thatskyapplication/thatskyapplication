@@ -95,6 +95,7 @@ function emojisToSkip({
 		MISCELLANEOUS_EMOJIS.SpellSharedMemory.id,
 		MISCELLANEOUS_EMOJIS.SpellSharedSpace.id,
 		MISCELLANEOUS_EMOJIS.WingBuff.id,
+		MISCELLANEOUS_EMOJIS.WingBuffLegacy.id,
 		MISCELLANEOUS_EMOJIS.DyeRed.id,
 		MISCELLANEOUS_EMOJIS.DyeYellow.id,
 		MISCELLANEOUS_EMOJIS.DyeGreen.id,
