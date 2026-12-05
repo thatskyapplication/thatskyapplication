@@ -633,7 +633,8 @@
 			"94": "",
 			"95": "",
 			"96": "",
-			"97": ""
+			"97": "",
+			"98": ""
 		},
 		"sky-profile-winged-light-types": {
 			"0": "",
@@ -2696,6 +2697,8 @@
 			"detailed-breakdown-aviarys-firework-festival-message": "",
 			"detailed-breakdown-meteor-shower-message": "",
 			"detailed-breakdown-meteor-shower-message-unavailable": "",
+			"detailed-breakdown-new-year-fireworks-message": "",
+			"detailed-breakdown-new-year-fireworks-message-unavailable": "",
 			"detailed-breakdown-nine-coloured-deer-time-0": "",
 			"detailed-breakdown-nine-coloured-deer-time-120": "",
 			"detailed-breakdown-nine-coloured-deer-time-600": "",

@@ -633,7 +633,8 @@
 			"94": "https://sky-filhos-da-luz.fandom.com/pt-br/wiki/Dias_de_Luar/2026",
 			"95": "https://sky-filhos-da-luz.fandom.com/pt-br/wiki/Dias_de_Travessuras/2026",
 			"96": "",
-			"97": ""
+			"97": "",
+			"98": ""
 		},
 		"sky-profile-winged-light-types": {
 			"0": "Inferir do catálogo",
@@ -2706,6 +2707,8 @@
 			"detailed-breakdown-aviarys-firework-festival-message": "Disponível a cada 4 horas a partir de {{timestamp}}, com duração de 10 minutos, somente no primeiro dia do mês. Veja abaixo a lista de datas:\n{{timestamps}}\n\n{{status}}",
 			"detailed-breakdown-meteor-shower-message": "Dispovível durante os Dias de Amor a cada hora, de {{timestamp1}} a {{timestamp2}}, com duração de 10 minutos.\n\n{{timestamps}}\n\n{{status}}",
 			"detailed-breakdown-meteor-shower-message-unavailable": "Este evento estará ativo somente durante os Dias de Amor.",
+			"detailed-breakdown-new-year-fireworks-message": "",
+			"detailed-breakdown-new-year-fireworks-message-unavailable": "",
 			"detailed-breakdown-nine-coloured-deer-time-0": "{{timestamp}} (Aparece)",
 			"detailed-breakdown-nine-coloured-deer-time-120": "{{timestamp}} (Caminha)",
 			"detailed-breakdown-nine-coloured-deer-time-600": "{{timestamp}} (Arraias e águas-vivas aparecem)",

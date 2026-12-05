@@ -633,7 +633,8 @@
 			"94": "",
 			"95": "",
 			"96": "",
-			"97": ""
+			"97": "",
+			"98": ""
 		},
 		"sky-profile-winged-light-types": {
 			"0": "Déduire depuis le catalogue",
@@ -2706,6 +2707,8 @@
 			"detailed-breakdown-aviarys-firework-festival-message": "Disponible toutes les 4 heures à partir du {{timestamp}} et dure 10 minutes, uniquement le 1er du mois. Voir ci-dessous une liste des dates :\n{{timestamps}}\n\n{{status}}",
 			"detailed-breakdown-meteor-shower-message": "",
 			"detailed-breakdown-meteor-shower-message-unavailable": "",
+			"detailed-breakdown-new-year-fireworks-message": "",
+			"detailed-breakdown-new-year-fireworks-message-unavailable": "",
 			"detailed-breakdown-nine-coloured-deer-time-0": "{{timestamp}} (Apparaît)",
 			"detailed-breakdown-nine-coloured-deer-time-120": "{{timestamp}} (Marche)",
 			"detailed-breakdown-nine-coloured-deer-time-600": "{{timestamp}} (Raies mantas et méduse apparaissent)",
