@@ -90,6 +90,7 @@ function emojisToSkip({
 		MISCELLANEOUS_EMOJIS.Blessing2.id,
 		MISCELLANEOUS_EMOJIS.Blessing3.id,
 		MISCELLANEOUS_EMOJIS.Heart.id,
+		MISCELLANEOUS_EMOJIS.Trust.id,
 		MISCELLANEOUS_EMOJIS.Quest.id,
 		MISCELLANEOUS_EMOJIS.SpellColourTrail.id,
 		MISCELLANEOUS_EMOJIS.SpellSharedMemory.id,
@@ -107,6 +108,8 @@ function emojisToSkip({
 		MISCELLANEOUS_EMOJIS.Dye.id,
 		FRIEND_ACTION_EMOJIS.HighFive.id,
 		FRIEND_ACTION_EMOJIS.Hug.id,
+		FRIEND_ACTION_EMOJIS.DoubleFive.id,
+		FRIEND_ACTION_EMOJIS.DuetDance.id,
 	]);
 
 	for (const { id } of Object.values(MUSIC_SHEET_EMOJIS)) {
