@@ -51,7 +51,7 @@ import { FRIEND_ACTION_EMOJIS, MISCELLANEOUS_EMOJIS } from "../utility/emojis.js
 import { isValidImageAttachment, notInCachedGuildResponse } from "../utility/functions.js";
 import { ModalResolver } from "../utility/modal-resolver.js";
 import { can } from "../utility/permissions.js";
-import { friendshipActionComponents } from "./friendship-actions.js";
+import { claimFriendshipActionAsset, friendshipActionComponents } from "./friendship-actions.js";
 
 const WELCOME_MESSAGE_MAXIMUM_LENGTH = 1000 as const;
 const hexadecimalRegularExpression = /^[0-9A-Fa-f]+$/;
@@ -703,11 +703,16 @@ export async function welcomeHandleHugButton(
 
 		await client.api.channels.createMessage(channel.id, {
 			allowed_mentions: { users: [user.id] },
-			components: await friendshipActionComponents({
+			components: friendshipActionComponents({
 				invoker: interaction.member.user,
 				user,
 				type: FriendshipActionType.Hug,
 				locale: interaction.guild_locale ?? Locale.EnglishGB,
+				asset: await claimFriendshipActionAsset({
+					type: FriendshipActionType.Hug,
+					invokerId: interaction.member.user.id,
+					userId: user.id,
+				}),
 			}),
 			flags: MessageFlags.IsComponentsV2,
 			message_reference: {

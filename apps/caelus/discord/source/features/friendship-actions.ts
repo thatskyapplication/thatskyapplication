@@ -14,6 +14,7 @@ import {
 	Locale,
 	MessageFlags,
 	PermissionFlagsBits,
+	type Snowflake,
 } from "@discordjs/core";
 import { t } from "i18next";
 import { sql } from "kysely";
@@ -126,15 +127,82 @@ export async function friendshipAction({
 
 	await client.api.interactions.reply(interaction.id, interaction.token, {
 		allowed_mentions: { users: [user.id] },
-		components: await friendshipActionComponents({
+		components: friendshipActionComponents({
 			invoker,
 			user,
 			type,
 			locale: interaction.guild_locale ?? Locale.EnglishGB,
 			showHugBack: type === FriendshipActionType.Hug && interaction.channel.type === ChannelType.DM,
+			asset: await claimFriendshipActionAsset({ type, invokerId: invoker.id, userId: user.id }),
 		}),
 		flags: MessageFlags.IsComponentsV2,
 	});
+}
+
+interface FriendshipActionAssetOptions {
+	type: FriendshipActionTypes;
+	excludedAsset?: string | undefined;
+}
+
+async function randomFriendshipActionAsset({ type, excludedAsset }: FriendshipActionAssetOptions) {
+	const friendshipActionsPacket = await database
+		.selectFrom("friendship_actions")
+		.select("asset")
+		.where("type", "=", type)
+		.where("skip", "=", false)
+		.$if(excludedAsset !== undefined, (builder) => builder.where("asset", "!=", excludedAsset!))
+		.orderBy(sql`random()`)
+		.limit(1)
+		.executeTakeFirst();
+
+	if (!friendshipActionsPacket?.asset) {
+		throw new Error("Unknown friendship actions asset.");
+	}
+
+	return friendshipActionsPacket.asset;
+}
+
+interface ClaimFriendshipActionAssetOptions extends FriendshipActionAssetOptions {
+	invokerId: Snowflake;
+	userId: Snowflake;
+}
+
+export async function claimFriendshipActionAsset({
+	type,
+	invokerId,
+	userId,
+	excludedAsset,
+}: ClaimFriendshipActionAssetOptions) {
+	const pendingFriendshipActionsPacket = await database
+		.selectFrom("friendship_actions")
+		.select("asset")
+		.where("type", "=", type)
+		.where("skip", "=", false)
+		.where((eb) => eb(eb.val(invokerId), "=", eb.fn.any("pending_users")))
+		.$if(excludedAsset !== undefined, (builder) => builder.where("asset", "!=", excludedAsset!))
+		.orderBy("created_at", "asc")
+		.orderBy("asset", "asc")
+		.limit(1)
+		.executeTakeFirst();
+
+	const asset =
+		pendingFriendshipActionsPacket?.asset ??
+		(await randomFriendshipActionAsset({ type, excludedAsset }));
+
+	await database
+		.updateTable("friendship_actions")
+		.set((eb) => ({
+			pending_users: eb.fn<string[]>("array_remove", [
+				eb.fn<string[]>("array_remove", ["pending_users", eb.val(invokerId)]),
+				eb.val(userId),
+			]),
+		}))
+		.where("type", "=", type)
+		.where("asset", "=", asset)
+		.where((eb) => eb("pending_users", "&&", eb.val([invokerId, userId])))
+		.execute();
+
+	return asset;
 }
 
 interface FriendshipActionComponentOptions {
@@ -143,36 +211,17 @@ interface FriendshipActionComponentOptions {
 	type: FriendshipActionTypes;
 	locale: Locale;
 	showHugBack?: boolean;
-	asset?: string | undefined;
+	asset: string;
 }
 
-export async function friendshipActionComponents({
+export function friendshipActionComponents({
 	invoker,
 	user,
 	type,
 	locale,
 	showHugBack = false,
 	asset,
-}: FriendshipActionComponentOptions): Promise<[APIMessageTopLevelComponent]> {
-	let resolvedAsset = asset;
-
-	if (!resolvedAsset) {
-		const friendshipActionsPacket = await database
-			.selectFrom("friendship_actions")
-			.select("asset")
-			.where("type", "=", type)
-			.where("skip", "=", false)
-			.orderBy(sql`random()`)
-			.limit(1)
-			.executeTakeFirst();
-
-		if (!friendshipActionsPacket?.asset) {
-			throw new Error("Unknown friendship actions asset.");
-		}
-
-		resolvedAsset = friendshipActionsPacket.asset;
-	}
-
+}: FriendshipActionComponentOptions): [APIMessageTopLevelComponent] {
 	const containerComponents: APIComponentInContainer[] = [
 		{
 			type: ComponentType.TextDisplay,
@@ -185,7 +234,7 @@ export async function friendshipActionComponents({
 		},
 		{
 			type: ComponentType.MediaGallery,
-			items: [{ media: { url: cdn.FriendshipActionTypeToURL[type](resolvedAsset) } }],
+			items: [{ media: { url: cdn.FriendshipActionTypeToURL[type](asset) } }],
 		},
 	];
 
@@ -196,7 +245,7 @@ export async function friendshipActionComponents({
 				{
 					type: ComponentType.Button,
 					style: ButtonStyle.Primary,
-					custom_id: `${CustomId.FriendshipActionsHugBack}§${resolvedAsset}`,
+					custom_id: `${CustomId.FriendshipActionsHugBack}§${asset}`,
 					emoji: FRIEND_ACTION_EMOJIS.Hug,
 					label: t("friendship-actions.hug-back-button-label", {
 						lng: locale,
@@ -231,25 +280,34 @@ export async function friendshipActionsHugBack(
 		return;
 	}
 
+	const originalAsset =
+		asset ?? (await randomFriendshipActionAsset({ type: FriendshipActionType.Hug }));
+
 	await client.api.interactions.updateMessage(interaction.id, interaction.token, {
 		allowed_mentions: { users: [invoker.id] },
-		components: await friendshipActionComponents({
+		components: friendshipActionComponents({
 			invoker: originalInvoker,
 			user: invoker,
 			type: FriendshipActionType.Hug,
 			locale: Locale.EnglishGB,
 			showHugBack: false,
-			asset,
+			asset: originalAsset,
 		}),
 	});
 
 	await client.api.interactions.followUp(interaction.application_id, interaction.token, {
 		allowed_mentions: { users: [originalInvoker.id] },
-		components: await friendshipActionComponents({
+		components: friendshipActionComponents({
 			invoker,
 			user: originalInvoker,
 			type: FriendshipActionType.Hug,
 			locale: Locale.EnglishGB,
+			asset: await claimFriendshipActionAsset({
+				type: FriendshipActionType.Hug,
+				invokerId: invoker.id,
+				userId: originalInvoker.id,
+				excludedAsset: originalAsset,
+			}),
 		}),
 		flags: MessageFlags.IsComponentsV2,
 	});
