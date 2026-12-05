@@ -11,6 +11,7 @@ import {
 	grandmaSchedule,
 	internationalSpaceStationSchedule,
 	meteorShowerSchedule,
+	newYearFireworksSchedule,
 	nextDailyReset,
 	nextEyeOfEden,
 	nextNestingWorkshop,
@@ -89,6 +90,7 @@ const PERIOD_SCHEDULES = [
 		start: PROJECTOR_OF_MEMORIES_START_DATE,
 	},
 	{ type: ScheduleType.MeteorShower, schedule: meteorShowerSchedule, start: null },
+	{ type: ScheduleType.NewYearFireworks, schedule: newYearFireworksSchedule, start: null },
 ] as const satisfies readonly {
 	type: ScheduleTypes;
 	schedule: (date: Temporal.ZonedDateTime) => SchedulePeriod | null;

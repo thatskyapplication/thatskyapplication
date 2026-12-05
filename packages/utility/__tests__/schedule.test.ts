@@ -12,6 +12,8 @@ import {
 	internationalSpaceStationSchedule,
 	isInternationalSpaceStationDate,
 	meteorShowerSchedule,
+	NEW_YEAR_FIREWORKS_PERIODS,
+	newYearFireworksSchedule,
 	nextDailyReset,
 	nextEyeOfEden,
 	nextNestingWorkshop,
@@ -604,6 +606,54 @@ const SCHEDULES = [
 			},
 		],
 	},
+	{
+		name: "New Year fireworks",
+		schedule: newYearFireworksSchedule,
+		cases: [
+			{
+				label: "upcoming before the first show",
+				input: skyDate(2026, 12, 5),
+				start: "2026-12-31T02:00:00-08:00[America/Los_Angeles]",
+				end: "2026-12-31T02:04:00-08:00[America/Los_Angeles]",
+				active: false,
+			},
+			{
+				label: "active during a show",
+				input: skyDate(2026, 12, 31, 2, 3),
+				start: "2026-12-31T02:00:00-08:00[America/Los_Angeles]",
+				end: "2026-12-31T02:04:00-08:00[America/Los_Angeles]",
+				active: true,
+			},
+			{
+				label: "upcoming between shows",
+				input: skyDate(2026, 12, 31, 2, 4),
+				start: "2026-12-31T03:00:00-08:00[America/Los_Angeles]",
+				end: "2026-12-31T03:04:00-08:00[America/Los_Angeles]",
+				active: false,
+			},
+			{
+				label: "active during the last show",
+				input: skyDate(2027, 1, 1, 3, 2),
+				start: "2027-01-01T03:00:00-08:00[America/Los_Angeles]",
+				end: "2027-01-01T03:04:00-08:00[America/Los_Angeles]",
+				active: true,
+			},
+			{
+				label: "skip the 04:00 show announced for Howland Island",
+				input: skyDate(2022, 1, 1, 3, 4),
+				start: "2022-12-31T02:00:00-08:00[America/Los_Angeles]",
+				end: "2022-12-31T02:04:00-08:00[America/Los_Angeles]",
+				active: false,
+			},
+			{
+				label: "start at 03:00 before Kiribati counted as the earliest new year",
+				input: skyDate(2021, 6, 1),
+				start: "2021-12-31T03:00:00-08:00[America/Los_Angeles]",
+				end: "2021-12-31T03:04:00-08:00[America/Los_Angeles]",
+				active: false,
+			},
+		],
+	},
 ] as const;
 
 for (const { name, schedule, cases } of SCHEDULES) {
@@ -884,6 +934,35 @@ test("Meteor shower upcoming during a Days of Love window.", () => {
 	const result = meteorShowerSchedule(skyDate(2026, 2, 14, 12, 30));
 	equal(result?.start.toString(), "2026-02-14T12:35:00-08:00[America/Los_Angeles]");
 	equal(result?.active, false);
+});
+
+test("New Year fireworks schedule is unavailable after the last show.", () => {
+	equal(newYearFireworksSchedule(NEW_YEAR_FIREWORKS_PERIODS.at(-1)!.end), null);
+});
+
+test("New Year fireworks run every hour from the first show to the end of the last.", () => {
+	for (const { start, end } of NEW_YEAR_FIREWORKS_PERIODS) {
+		const label = start.toPlainDate().toString();
+		let expectedStart = start;
+		let lastEnd = null;
+
+		for (
+			let show = newYearFireworksSchedule(start);
+			show && Temporal.ZonedDateTime.compare(show.start, end) < 0;
+			show = newYearFireworksSchedule(show.end)
+		) {
+			ok(show.start.equals(expectedStart), `Expected a show at ${expectedStart.toString()}.`);
+			expectedStart = expectedStart.add({ hours: 1 });
+			lastEnd = show.end;
+		}
+
+		ok(lastEnd?.equals(end), `Expected the last show of ${label} to end with its period.`);
+	}
+});
+
+test("New Year fireworks list 22 shows on 31 December and 4 on 1 January.", () => {
+	equal(occurrencesForDay(newYearFireworksSchedule, skyDate(2026, 12, 31)).length, 22);
+	equal(occurrencesForDay(newYearFireworksSchedule, skyDate(2027, 1, 1)).length, 4);
 });
 
 const SPRING_FORWARD = skyDate(2026, 3, 8);

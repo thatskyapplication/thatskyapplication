@@ -7,6 +7,7 @@ import {
 	nextNestingWorkshop,
 	KINGDOM,
 	MAINTENANCE_PERIODS,
+	NEW_YEAR_FIREWORKS_PERIODS,
 	RETURNING_DATES,
 	ScheduleType,
 	type SeasonIds,
@@ -319,6 +320,22 @@ export function calendarEntriesBetween({
 	addLimitedPeriods(DOUBLE_TREASURE_CANDLE_PERIODS, CalendarEntryKind.DoubleTreasureCandles);
 	addLimitedPeriods(DOUBLE_HEART_PERIODS, CalendarEntryKind.DoubleHearts);
 	addLimitedPeriods(RADIANCE_PERIODS, CalendarEntryKind.RadianceEvent);
+
+	for (const { start, end } of NEW_YEAR_FIREWORKS_PERIODS) {
+		if (!overlapsRange(start, end)) {
+			continue;
+		}
+
+		entries.push(
+			createCalendarEntry({
+				key: `new-year-fireworks-${start.epochMilliseconds}`,
+				kind: CalendarEntryKind.NewYearFireworks,
+				label: t(ScheduleTypeToLocaleKey[ScheduleType.NewYearFireworks]),
+				start,
+				end,
+			}),
+		);
+	}
 
 	for (const { name, start, marketingURL } of communityEventsBetween(rangeStart, rangeEnd)) {
 		entries.push(

@@ -3050,6 +3050,7 @@ export default {
 				[ScheduleType.VaultEldersBlessing]: "Vault Elder's blessing",
 				[ScheduleType.MeteorShower]: "Meteor shower",
 				[ScheduleType.Update]: "Update",
+				[ScheduleType.NewYearFireworks]: "New Year fireworks",
 			} satisfies Partial<Record<ScheduleTypes, string>>,
 			name: "Schedule",
 			"description-short": "View a schedule of events in Sky.",
@@ -3122,6 +3123,10 @@ export default {
 				"Available during Days of Love every hour from {{timestamp1}} and {{timestamp2}} lasting 10 minutes.\n\n{{timestamps}}\n\n{{status}}",
 			"detailed-breakdown-meteor-shower-message-unavailable":
 				"This event is only active during Days of Love.",
+			"detailed-breakdown-new-year-fireworks-message":
+				"Available every hour from {{timestamp1}} to {{timestamp2}} lasting 4 minutes.\n\n{{timestamps}}\n\n{{status}}",
+			"detailed-breakdown-new-year-fireworks-message-unavailable":
+				"This event is only active over New Year.",
 			"detailed-breakdown-nine-coloured-deer-time-0": "{{timestamp}} (Appears)",
 			"detailed-breakdown-nine-coloured-deer-time-120": "{{timestamp}} (Walks)",
 			"detailed-breakdown-nine-coloured-deer-time-600":

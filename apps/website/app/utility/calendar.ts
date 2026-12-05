@@ -36,6 +36,7 @@ export const CalendarEntryKind = {
 	AviarysFireworkFestival: 13,
 	Maintenance: 14,
 	Update: 15,
+	NewYearFireworks: 16,
 } as const satisfies Readonly<Record<string, number>>;
 
 export const CALENDAR_ENTRY_KIND_VALUES = Object.values(CalendarEntryKind);
@@ -127,6 +128,11 @@ export const CalendarEntryKindPresentations = {
 		labelKey: ScheduleTypeToLocaleKey[ScheduleType.Update],
 		bar: "bg-indigo-200 text-indigo-900 dark:bg-indigo-800 dark:text-indigo-50",
 		swatch: "bg-indigo-400 dark:bg-indigo-600",
+	},
+	[CalendarEntryKind.NewYearFireworks]: {
+		labelKey: ScheduleTypeToLocaleKey[ScheduleType.NewYearFireworks],
+		bar: "bg-green-200 text-green-900 dark:bg-green-800 dark:text-green-50",
+		swatch: "bg-green-400 dark:bg-green-600",
 	},
 } as const satisfies Readonly<Record<CalendarEntryKinds, CalendarEntryKindPresentation>>;
 

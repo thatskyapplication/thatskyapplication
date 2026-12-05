@@ -31,6 +31,8 @@ import {
 	KINGDOM,
 	MAINTENANCE_PERIODS,
 	meteorShowerSchedule,
+	NEW_YEAR_FIREWORKS_PERIODS,
+	newYearFireworksSchedule,
 	nestingWorkshopPropsTextDisplay,
 	nextDailyReset,
 	nextEyeOfEden,
@@ -863,6 +865,66 @@ function meteorShowerDetailedBreakdown(
 	];
 }
 
+function newYearFireworksDetailedBreakdown(
+	now: Temporal.ZonedDateTime,
+	locale: Locale,
+): APIComponentInContainer[] {
+	const period = NEW_YEAR_FIREWORKS_PERIODS.find(
+		({ end }) => Temporal.ZonedDateTime.compare(now, end) < 0,
+	);
+
+	const newYearFireworks = newYearFireworksSchedule(now);
+
+	if (!period || !newYearFireworks) {
+		return [
+			{
+				type: ComponentType.TextDisplay,
+				content: t("schedule.detailed-breakdown-new-year-fireworks-message-unavailable", {
+					lng: locale,
+					ns: "features",
+				}),
+			},
+		];
+	}
+
+	const timestamps = [];
+	let lastShow = period.start;
+
+	for (
+		let show = newYearFireworksSchedule(period.start);
+		show && Temporal.ZonedDateTime.compare(show.start, period.end) < 0;
+		show = newYearFireworksSchedule(show.end)
+	) {
+		const timestamp = `<t:${epochSeconds(show.start)}:t>`;
+
+		timestamps.push(
+			Temporal.ZonedDateTime.compare(now, show.end) >= 0 ? `~~${timestamp}~~` : timestamp,
+		);
+
+		lastShow = show.start;
+	}
+
+	return [
+		{
+			type: ComponentType.TextDisplay,
+			content: t("schedule.detailed-breakdown-new-year-fireworks-message", {
+				lng: locale,
+				ns: "features",
+				timestamp1: `<t:${epochSeconds(period.start)}:f>`,
+				timestamp2: `<t:${epochSeconds(lastShow)}:f>`,
+				timestamps: timestamps.join(" "),
+				status: newYearFireworks.active
+					? t("schedule.event-ongoing", { lng: locale, ns: "features" })
+					: t("schedule.event-will-occur", {
+							lng: locale,
+							ns: "features",
+							timestamp: `<t:${epochSeconds(newYearFireworks.start)}:R>`,
+						}),
+			}),
+		},
+	];
+}
+
 function nineColouredDeerDetailedBreakdown(
 	now: Temporal.ZonedDateTime,
 	locale: Locale,
@@ -1050,6 +1112,7 @@ export async function scheduleOverview(
 	const returningSpirits = returningSpiritsSchedule(now);
 	const shardEruption = shardEruptionOverview(now);
 	const meteorShower = meteorShowerOverview(now);
+	const newYearFireworks = newYearFireworksSchedule(now);
 	let flags = MessageFlags.IsComponentsV2;
 
 	if (ephemeral) {
@@ -1398,6 +1461,10 @@ export async function scheduleOverview(
 		});
 	}
 
+	if (newYearFireworks) {
+		secondContainerComponents.push(scheduleOverviewRow(ScheduleType.NewYearFireworks, now, locale));
+	}
+
 	secondContainerComponents.push(
 		scheduleOverviewRow(ScheduleType.VaultEldersBlessing, now, locale),
 		{
@@ -1498,6 +1565,13 @@ export async function scheduleOverview(
 			label: t(ScheduleTypeToLocaleKey[ScheduleType.MeteorShower], { lng: locale }),
 			value: ScheduleType.MeteorShower.toString(),
 			emoji: EVENT_EMOJIS.Love,
+		});
+	}
+
+	if (newYearFireworks) {
+		options.push({
+			label: t(ScheduleTypeToLocaleKey[ScheduleType.NewYearFireworks], { lng: locale }),
+			value: ScheduleType.NewYearFireworks.toString(),
 		});
 	}
 
@@ -1711,6 +1785,10 @@ export async function scheduleDetailedBreakdown(
 		}
 		case ScheduleType.MeteorShower: {
 			detailedBreakdown = meteorShowerDetailedBreakdown(now, locale);
+			break;
+		}
+		case ScheduleType.NewYearFireworks: {
+			detailedBreakdown = newYearFireworksDetailedBreakdown(now, locale);
 			break;
 		}
 		case ScheduleType.RadianceEvent: {

@@ -31,6 +31,7 @@ export const ScheduleType = {
 	Season: 21,
 	ReturningSpirits: 22,
 	Update: 23,
+	NewYearFireworks: 24,
 } as const satisfies Readonly<Record<string, number>>;
 
 export const SCHEDULE_TYPE_VALUES = Object.values(ScheduleType);
@@ -61,6 +62,7 @@ export const ScheduleTypeToLocaleKey = {
 	[ScheduleType.Season]: "general:season",
 	[ScheduleType.ReturningSpirits]: "general:returning-spirits",
 	[ScheduleType.Update]: `features:schedule.type.${ScheduleType.Update}`,
+	[ScheduleType.NewYearFireworks]: `features:schedule.type.${ScheduleType.NewYearFireworks}`,
 } as const satisfies Readonly<Record<ScheduleTypes, string>>;
 const INTERNATIONAL_SPACE_STATION_DATES = [6, 14, 22, 30] as const;
 const INTERNATIONAL_SPACE_STATION_PRIOR_DATES = [6, 13, 20, 27] as const;
@@ -149,6 +151,37 @@ export const VAULT_ELDERS_BLESSING_START_DATE = skyDate(2025, 8, 28, 12, 10);
  * @see {@link https://thatgamecompany.helpshift.com/hc/en/17-sky-children-of-the-light/faq/1411-hotfix---september-5-2025---0-30-6-343782-android-huawei-ios-playstation-steam}
  */
 export const PROJECTOR_OF_MEMORIES_START_DATE = skyDate(2025, 9, 6);
+const NEW_YEAR_FIREWORKS_SHOW_MINUTES = 4 as const;
+
+const NEW_YEAR_FIREWORKS = [
+	// Announced with a start only. A TGC employee said it ran every hour for a whole day.
+	// https://thatgamecompany.helpshift.com/hc/en/13-sky-beta/faq/591-patch-notes---december-5-2019---0-7-5-143839
+	// https://discord.com/channels/575762611111592007/575827782144098304/661867085873283083
+	{ start: skyDate(2019, 12, 31, 3), end: skyDate(2020, 1, 1, 3) },
+	// Every end is exclusive: the 04:00 show announced for Howland Island never ran.
+	// https://thatgamecompany.helpshift.com/hc/en/17-sky-children-of-the-light/faq/745-patch-notes---december-15-2020---0-12-0-159154
+	// https://discord.com/channels/575762611111592007/585339436322259003/794537358150205480
+	{ start: skyDate(2020, 12, 31, 3), end: skyDate(2021, 1, 1, 4) },
+	// https://thatgamecompany.helpshift.com/hc/en/17-sky-children-of-the-light/faq/857-patch-notes---november-18-2021---0-15-5-179535-ios-179644-android-179482-switch-1637266164
+	// https://discord.com/channels/575762611111592007/585339436322259003/926808368419581962
+	{ start: skyDate(2021, 12, 31, 3), end: skyDate(2022, 1, 1, 4) },
+	// https://thatgamecompany.helpshift.com/hc/en/17-sky-children-of-the-light/faq/968-patch-notes---november-28-2022---0-19-5-206971-android-huawei-ios-206872-switch
+	{ start: skyDate(2022, 12, 31, 2), end: skyDate(2023, 1, 1, 4) },
+	// https://thatgamecompany.helpshift.com/hc/en/17-sky-children-of-the-light/faq/1259-patch-notes---december-11-2023---0-23-5-238437-android-huawei-ios-switch-238018-playstation
+	// https://thatgamecompany.helpshift.com/hc/en/17-sky-children-of-the-light/faq/1260-hotfix---december-15-2023---0-23-6-240400-android-huawei-ios-playstation
+	{ start: skyDate(2023, 12, 31, 2), end: skyDate(2024, 1, 1, 4) },
+	// https://thatgamecompany.helpshift.com/hc/en/17-sky-children-of-the-light/faq/1362-patch-notes---november-21-2024---0-27-5-302936-android-huawei-ios-playstation-304181-steam-303477-switch
+	{ start: skyDate(2024, 12, 31, 2), end: skyDate(2025, 1, 1, 4) },
+	// https://www.thatskygame.com/news/this-month-in-sky-december-2025-edition/
+	{ start: skyDate(2025, 12, 31, 2), end: skyDate(2026, 1, 1, 4) },
+	// https://www.thatskygame.com/news/this-month-in-sky-december-2026-edition/
+	{ start: skyDate(2026, 12, 31, 2), end: skyDate(2027, 1, 1, 4) },
+] as const;
+
+export const NEW_YEAR_FIREWORKS_PERIODS = NEW_YEAR_FIREWORKS.map(({ start, end }) => ({
+	start,
+	end: end.subtract({ hours: 1 }).add({ minutes: NEW_YEAR_FIREWORKS_SHOW_MINUTES }),
+}));
 
 export function internationalSpaceStationDates(
 	date: Temporal.ZonedDateTime,
@@ -465,6 +498,31 @@ export function meteorShowerSchedule(date: Temporal.ZonedDateTime) {
 	return { start, end, active: isActive(start, end, date) };
 }
 
+export function newYearFireworksSchedule(date: Temporal.ZonedDateTime) {
+	const period = NEW_YEAR_FIREWORKS_PERIODS.find(
+		({ end }) => Temporal.ZonedDateTime.compare(date, end) < 0,
+	);
+
+	if (!period) {
+		return null;
+	}
+
+	const currentShow = startOfHour(date);
+
+	const start =
+		Temporal.ZonedDateTime.compare(date, period.start) < 0
+			? period.start
+			: Temporal.ZonedDateTime.compare(
+						date,
+						currentShow.add({ minutes: NEW_YEAR_FIREWORKS_SHOW_MINUTES }),
+				  ) < 0
+				? currentShow
+				: currentShow.add({ hours: 1 });
+
+	const end = start.add({ minutes: NEW_YEAR_FIREWORKS_SHOW_MINUTES });
+	return { start, end, active: isActive(start, end, date) };
+}
+
 export function nineColouredDeerSchedule(date: Temporal.ZonedDateTime) {
 	if (Temporal.ZonedDateTime.compare(date, NINE_COLOURED_DEER_START_DATE) < 0) {
 		return null;
@@ -630,6 +688,7 @@ export const SCHEDULES: readonly ScheduleDefinition[] = [
 	{ type: ScheduleType.AviarysFireworkFestival, resolve: aviarysFireworkFestivalSchedule },
 	{ type: ScheduleType.NineColouredDeer, resolve: nineColouredDeerSchedule },
 	{ type: ScheduleType.MeteorShower, resolve: meteorShowerSchedule },
+	{ type: ScheduleType.NewYearFireworks, resolve: newYearFireworksSchedule },
 	{
 		type: ScheduleType.NestingWorkshop,
 		resolve: (now) => {

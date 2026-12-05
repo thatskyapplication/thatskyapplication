@@ -294,6 +294,8 @@ export {
 	internationalSpaceStationSchedule,
 	isInternationalSpaceStationDate,
 	meteorShowerSchedule,
+	NEW_YEAR_FIREWORKS_PERIODS,
+	newYearFireworksSchedule,
 	nextDailyReset,
 	nextEyeOfEden,
 	NESTING_WORKSHOP_START_DATE,
