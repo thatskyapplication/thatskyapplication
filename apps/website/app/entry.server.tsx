@@ -12,7 +12,9 @@ import { renderToPipeableStream } from "react-dom/server";
 import { I18nextProvider } from "react-i18next";
 import type { EntryContext, RouterContextProvider } from "react-router";
 import { ServerRouter } from "react-router";
+import { SENTRY_RELEASE } from "./config.server";
 import { getInstance } from "./middleware/i18next";
+import { RELEASE_HEADER } from "./utility/constants";
 
 export const streamTimeout = 5_000;
 
@@ -74,6 +76,14 @@ export default wrapSentryHandleRequest(
 		});
 	},
 );
+
+export function handleDataRequest(response: Response) {
+	if (SENTRY_RELEASE) {
+		response.headers.set(RELEASE_HEADER, SENTRY_RELEASE);
+	}
+
+	return response;
+}
 
 export const handleError = createSentryHandleError({
 	logErrors: false,

@@ -25,6 +25,7 @@ RUN --mount=type=secret,id=sentry_auth_token,env=SENTRY_AUTH_TOKEN \
 	export SENTRY_RELEASE=$SENTRY_RELEASE && \
 	export VITE_CDN_URL=$CDN_URL && \
 	export VITE_SENTRY_DATA_SOURCE_NAME=$SENTRY_DATA_SOURCE_NAME && \
+	export VITE_SENTRY_RELEASE=$SENTRY_RELEASE && \
 	pnpm --filter @thatskyapplication/website... run build
 
 RUN --mount=type=cache,id=pnpm-store,target=/pnpm/store \
