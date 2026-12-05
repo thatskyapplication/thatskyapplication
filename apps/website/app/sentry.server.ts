@@ -2,6 +2,7 @@ import { nodeProfilingIntegration } from "@sentry/profiling-node";
 import {
 	dedupeIntegration,
 	extraErrorDataIntegration,
+	httpIntegration,
 	init,
 	nodeRuntimeMetricsIntegration,
 	pinoIntegration,
@@ -16,6 +17,7 @@ if (
 		dataCollection: {},
 		dsn: process.env.SENTRY_DATA_SOURCE_NAME,
 		integrations: [
+			httpIntegration({ ignoreIncomingRequests: (urlPath) => urlPath === "/health" }),
 			pinoIntegration({ error: { levels: ["error", "fatal"] } }),
 			nodeRuntimeMetricsIntegration(),
 			extraErrorDataIntegration(),

@@ -11,6 +11,8 @@ const MAXIMUM_REQUEST_BODY_SIZE = MAXIMUM_ASSET_SIZE * 2 + 2_000_000;
 
 export default await createHonoServer({
 	configure(server) {
+		server.get("/health", (c) => c.text("OK"));
+
 		server.use(
 			"*",
 			secureHeaders({
