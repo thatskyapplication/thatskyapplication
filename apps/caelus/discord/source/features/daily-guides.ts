@@ -659,7 +659,10 @@ async function send({
 	// Update the embed if a message exists.
 	if (messageId) {
 		try {
-			return await client.api.channels.editMessage(channelId, messageId, { components });
+			return await client.api.channels.editMessage(channelId, messageId, {
+				allowed_mentions: {},
+				components,
+			});
 		} catch (error) {
 			// It is likely that the message was deleted prior to editing.
 			if (!(error instanceof DiscordAPIError && error.code === RESTJSONErrorCodes.UnknownMessage)) {
@@ -670,6 +673,7 @@ async function send({
 
 	// There is no existing message. Send one.
 	const { id } = await client.api.channels.createMessage(channelId, {
+		allowed_mentions: {},
 		components,
 		enforce_nonce: enforceNonce,
 		flags: MessageFlags.IsComponentsV2,
