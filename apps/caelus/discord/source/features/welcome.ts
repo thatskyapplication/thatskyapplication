@@ -519,11 +519,36 @@ export async function welcomeHandleEditModal(interaction: APIModalSubmitGuildInt
 		}
 	}
 
+	const welcomePacket = await database
+		.selectFrom("welcome")
+		.select("asset")
+		.where("guild_id", "=", interaction.guild_id)
+		.executeTakeFirst();
+
 	await database
 		.insertInto("welcome")
 		.values(data)
 		.onConflict((oc) => oc.column("guild_id").doUpdateSet(data))
-		.execute();
+		.execute()
+		.catch(async (error: unknown) => {
+			if (data.asset && data.asset !== welcomePacket?.asset) {
+				await welcomeDeleteAsset(
+					interaction.guild_id,
+					data.asset,
+					"Could not delete an unsaved welcome asset.",
+				);
+			}
+
+			throw error;
+		});
+
+	if (data.asset && welcomePacket?.asset && data.asset !== welcomePacket.asset) {
+		await welcomeDeleteAsset(
+			interaction.guild_id,
+			welcomePacket.asset,
+			"Could not delete a replaced welcome asset.",
+		);
+	}
 
 	await welcomeSetup({
 		interaction,
@@ -759,15 +784,6 @@ export async function welcomeHandleAssetSettingDeleteButton(
 		.where("guild_id", "=", interaction.guild_id)
 		.executeTakeFirst();
 
-	if (welcomePacket?.asset) {
-		await S3Client.send(
-			new DeleteObjectCommand({
-				Bucket: R2_BUCKET_CDN,
-				Key: welcomeAssetRoute(interaction.guild_id, welcomePacket.asset),
-			}),
-		);
-	}
-
 	await database
 		.insertInto("welcome")
 		.values({ guild_id: interaction.guild_id, asset: null })
@@ -776,6 +792,14 @@ export async function welcomeHandleAssetSettingDeleteButton(
 		)
 		.execute();
 
+	if (welcomePacket?.asset) {
+		await welcomeDeleteAsset(
+			interaction.guild_id,
+			welcomePacket.asset,
+			"Could not delete a removed welcome asset.",
+		);
+	}
+
 	await welcomeSetup({ interaction, guild, locale: guild.preferredLocale });
 }
 
@@ -783,22 +807,6 @@ async function welcomeSetAsset(
 	interaction: APIModalSubmitGuildInteraction,
 	attachment: APIAttachment,
 ) {
-	const welcomePacket = await database
-		.selectFrom("welcome")
-		.selectAll()
-		.where("guild_id", "=", interaction.guild_id)
-		.executeTakeFirst();
-
-	// Delete the old asset if it exists.
-	if (welcomePacket?.asset) {
-		await S3Client.send(
-			new DeleteObjectCommand({
-				Bucket: R2_BUCKET_CDN,
-				Key: welcomeAssetRoute(interaction.guild_id, welcomePacket.asset),
-			}),
-		);
-	}
-
 	const gif = attachment.content_type === "image/gif";
 
 	const buffer = await processUploadedImage(await (await fetch(attachment.url)).arrayBuffer(), {
@@ -824,6 +832,19 @@ async function welcomeSetAsset(
 	);
 
 	return hashedBuffer;
+}
+
+async function welcomeDeleteAsset(guildId: Snowflake, asset: string, errorMessage: string) {
+	try {
+		await S3Client.send(
+			new DeleteObjectCommand({
+				Bucket: R2_BUCKET_CDN,
+				Key: welcomeAssetRoute(guildId, asset),
+			}),
+		);
+	} catch (error) {
+		pino.error(error, errorMessage);
+	}
 }
 
 function welcomeAssetRoute<GuildId extends Snowflake, Hash extends string>(

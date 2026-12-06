@@ -13,14 +13,13 @@ import {
 } from "@thatskyapplication/utility";
 import { client } from "../../discord.js";
 import {
-	AssetType,
 	type SkyProfileSetData,
 	skyProfileCountryAutocomplete,
 	skyProfileExplore,
 	skyProfileExploreAutocomplete,
 	skyProfileExploreProfile,
 	skyProfileSet,
-	skyProfileSetAsset,
+	skyProfileSetAssets,
 	skyProfileShow,
 	skyProfileShowEdit,
 } from "../../features/sky-profile/index.js";
@@ -96,7 +95,6 @@ export default {
 		const catalogueProgression = options.getBoolean("catalogue-progression");
 		const guessRank = options.getBoolean("guess-rank");
 		const data: SkyProfileSetData = { user_id: interactionInvoker(interaction).id };
-		const promises = [];
 
 		if (options.size > 0) {
 			await client.api.interactions.defer(interaction.id, interaction.token, {
@@ -133,26 +131,12 @@ export default {
 				data.hangout = hangout;
 			}
 
-			if (banner) {
-				if (!(await validateImageAttachment(interaction, banner))) {
-					return;
-				}
-
-				promises.push({
-					type: AssetType.Banner,
-					promise: skyProfileSetAsset(interaction, banner, AssetType.Banner),
-				});
+			if (banner && !(await validateImageAttachment(interaction, banner))) {
+				return;
 			}
 
-			if (icon) {
-				if (!(await validateImageAttachment(interaction, icon))) {
-					return;
-				}
-
-				promises.push({
-					type: AssetType.Icon,
-					promise: skyProfileSetAsset(interaction, icon, AssetType.Icon),
-				});
+			if (icon && !(await validateImageAttachment(interaction, icon))) {
+				return;
 			}
 
 			if (wingedLight !== null) {
@@ -196,16 +180,17 @@ export default {
 				data.guess_rank = guessRank;
 			}
 
-			const resolvedPromises = await Promise.all(promises.map(({ promise }) => promise));
+			const { banner: uploadedBanner, icon: uploadedIcon } = await skyProfileSetAssets(
+				interaction,
+				{ banner, icon },
+			);
 
-			for (let index = 0; index < promises.length; index++) {
-				if (promises[index]!.type === AssetType.Icon) {
-					data.icon = resolvedPromises[index]!;
-				}
+			if (uploadedBanner) {
+				data.banner = uploadedBanner;
+			}
 
-				if (promises[index]!.type === AssetType.Banner) {
-					data.banner = resolvedPromises[index]!;
-				}
+			if (uploadedIcon) {
+				data.icon = uploadedIcon;
 			}
 
 			await skyProfileSet(interaction, data, { editReply: true });

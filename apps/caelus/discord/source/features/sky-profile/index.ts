@@ -1,10 +1,5 @@
 import { createHash } from "node:crypto";
-import {
-	CopyObjectCommand,
-	DeleteObjectCommand,
-	DeleteObjectsCommand,
-	PutObjectCommand,
-} from "@aws-sdk/client-s3";
+import { CopyObjectCommand, DeleteObjectsCommand, PutObjectCommand } from "@aws-sdk/client-s3";
 import {
 	type APIApplicationCommandAutocompleteInteraction,
 	type APIApplicationCommandInteractionDataStringOption,
@@ -159,7 +154,7 @@ const SKY_PROFILE_EDIT_TYPE_WITHOUT_AUTOCOMPLETE_VALUES: readonly Exclude<
 	(value) => value !== SkyProfileEditType.Country && value !== SkyProfileEditType.Spirit,
 );
 
-export const enum AssetType {
+const enum AssetType {
 	Icon = 0,
 	Banner = 1,
 }
@@ -238,31 +233,6 @@ export async function skyProfileSet(
 		.where("user_id", "=", data.user_id)
 		.executeTakeFirst();
 
-	if (skyProfilePacket) {
-		const skyProfileDeleteData = [];
-
-		if (data.icon === null && skyProfilePacket.icon) {
-			skyProfileDeleteData.push({
-				Key: cdn.skyProfileIconRoute(data.user_id, skyProfilePacket.icon),
-			});
-		}
-
-		if (data.banner === null && skyProfilePacket.banner) {
-			skyProfileDeleteData.push({
-				Key: cdn.skyProfileBannerRoute(data.user_id, skyProfilePacket.banner),
-			});
-		}
-
-		if (skyProfileDeleteData.length > 0) {
-			await S3Client.send(
-				new DeleteObjectsCommand({
-					Bucket: R2_BUCKET_CDN,
-					Delete: { Objects: skyProfileDeleteData },
-				}),
-			);
-		}
-	}
-
 	const values = {
 		...data,
 		last_updated_at: snowflakeDate(interaction.id),
@@ -273,7 +243,36 @@ export async function skyProfileSet(
 		.values(values)
 		.onConflict((oc) => oc.column("user_id").doUpdateSet(values))
 		.returningAll()
-		.executeTakeFirstOrThrow();
+		.executeTakeFirstOrThrow()
+		.catch(async (error: unknown) => {
+			await skyProfileDeleteUnsavedAssets(data.user_id, data, skyProfilePacket);
+			throw error;
+		});
+
+	if (skyProfilePacket) {
+		const skyProfileDeleteData = [];
+
+		if (data.icon !== undefined && skyProfilePacket.icon && data.icon !== skyProfilePacket.icon) {
+			skyProfileDeleteData.push({
+				Key: cdn.skyProfileIconRoute(data.user_id, skyProfilePacket.icon),
+			});
+		}
+
+		if (
+			data.banner !== undefined &&
+			skyProfilePacket.banner &&
+			data.banner !== skyProfilePacket.banner
+		) {
+			skyProfileDeleteData.push({
+				Key: cdn.skyProfileBannerRoute(data.user_id, skyProfilePacket.banner),
+			});
+		}
+
+		await skyProfileDeleteAssets(
+			skyProfileDeleteData,
+			"Could not delete replaced Sky profile assets.",
+		);
+	}
 
 	if (!options.hideEditResponse) {
 		await skyProfileShowEdit(interaction, options);
@@ -282,40 +281,93 @@ export async function skyProfileSet(
 	return result;
 }
 
-export async function skyProfileSetAsset(
+async function skyProfileDeleteAssets(
+	skyProfileDeleteData: { Key: string }[],
+	errorMessage: string,
+) {
+	if (skyProfileDeleteData.length === 0) {
+		return;
+	}
+
+	try {
+		await S3Client.send(
+			new DeleteObjectsCommand({
+				Bucket: R2_BUCKET_CDN,
+				Delete: { Objects: skyProfileDeleteData },
+			}),
+		);
+	} catch (error) {
+		pino.error(error, errorMessage);
+	}
+}
+
+async function skyProfileDeleteUnsavedAssets(
+	userId: Snowflake,
+	{ icon, banner }: Pick<SkyProfileSetData, "icon" | "banner">,
+	skyProfilePacket: Pick<Packet<"sky_profiles">, "icon" | "banner"> | undefined,
+) {
+	const skyProfileDeleteData = [];
+
+	if (icon && icon !== skyProfilePacket?.icon) {
+		skyProfileDeleteData.push({ Key: cdn.skyProfileIconRoute(userId, icon) });
+	}
+
+	if (banner && banner !== skyProfilePacket?.banner) {
+		skyProfileDeleteData.push({ Key: cdn.skyProfileBannerRoute(userId, banner) });
+	}
+
+	await skyProfileDeleteAssets(
+		skyProfileDeleteData,
+		"Could not delete unsaved Sky profile assets.",
+	);
+}
+
+export async function skyProfileSetAssets(
+	interaction: APIChatInputApplicationCommandInteraction,
+	{ banner, icon }: { banner: APIAttachment | null; icon: APIAttachment | null },
+) {
+	const [bannerUpload, iconUpload] = await Promise.allSettled([
+		banner ? skyProfileSetAsset(interaction, banner, AssetType.Banner) : null,
+		icon ? skyProfileSetAsset(interaction, icon, AssetType.Icon) : null,
+	]);
+
+	if (bannerUpload.status === "rejected" || iconUpload.status === "rejected") {
+		const invoker = interactionInvoker(interaction);
+		const uploadedBanner = bannerUpload.status === "fulfilled" ? bannerUpload.value : null;
+		const uploadedIcon = iconUpload.status === "fulfilled" ? iconUpload.value : null;
+
+		if (uploadedBanner || uploadedIcon) {
+			const skyProfilePacket = await database
+				.selectFrom("sky_profiles")
+				.select(["icon", "banner"])
+				.where("user_id", "=", invoker.id)
+				.executeTakeFirst();
+
+			await skyProfileDeleteUnsavedAssets(
+				invoker.id,
+				{ icon: uploadedIcon, banner: uploadedBanner },
+				skyProfilePacket,
+			);
+		}
+	}
+
+	if (bannerUpload.status === "rejected") {
+		throw bannerUpload.reason;
+	}
+
+	if (iconUpload.status === "rejected") {
+		throw iconUpload.reason;
+	}
+
+	return { banner: bannerUpload.value, icon: iconUpload.value };
+}
+
+async function skyProfileSetAsset(
 	interaction: APIChatInputApplicationCommandInteraction | APIModalSubmitInteraction,
 	attachment: APIAttachment,
 	type: AssetType,
 ) {
 	const invoker = interactionInvoker(interaction);
-
-	const skyProfilePacket = await database
-		.selectFrom("sky_profiles")
-		.selectAll()
-		.where("user_id", "=", invoker.id)
-		.executeTakeFirst();
-
-	// Delete the old asset if it exists.
-	if (skyProfilePacket) {
-		if (skyProfilePacket.icon && type === AssetType.Icon) {
-			await S3Client.send(
-				new DeleteObjectCommand({
-					Bucket: R2_BUCKET_CDN,
-					Key: cdn.skyProfileIconRoute(invoker.id, skyProfilePacket.icon),
-				}),
-			);
-		}
-
-		if (skyProfilePacket.banner && type === AssetType.Banner) {
-			await S3Client.send(
-				new DeleteObjectCommand({
-					Bucket: R2_BUCKET_CDN,
-					Key: cdn.skyProfileBannerRoute(invoker.id, skyProfilePacket.banner),
-				}),
-			);
-		}
-	}
-
 	const gif = attachment.content_type === "image/gif";
 
 	const buffer = await processUploadedImage(await (await fetch(attachment.url)).arrayBuffer(), {
