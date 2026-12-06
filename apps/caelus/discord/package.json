@@ -36,7 +36,7 @@
 		"hono": "catalog:",
 		"i18next": "catalog:",
 		"kysely": "catalog:",
-		"p-queue": "^10.0.0",
+		"p-queue": "catalog:",
 		"pg": "catalog:",
 		"pino": "catalog:",
 		"sharp": "catalog:",

@@ -6,6 +6,7 @@ import {
 	loadImage,
 	type SKRSContext2D,
 } from "@napi-rs/canvas";
+import pQueue from "p-queue";
 import {
 	ASSET_SIZE,
 	BACKGROUND_PADDING,
@@ -100,6 +101,7 @@ for (const { file, family, weight } of FONTS) {
 
 const measuringContext = createCanvas(1, 1).getContext("2d");
 const emojiImages = new Map<Snowflake, Promise<Image>>();
+const renderQueue = new pQueue({ concurrency: 2 });
 
 function emojiImage(id: Snowflake) {
 	const cached = emojiImages.get(id);
@@ -298,37 +300,41 @@ async function drawFriendshipTree(
 	background: FriendshipTreeRenderOptions["background"],
 	treeText: FriendshipTreeText,
 ) {
-	const [images, photo] = await Promise.all([
+	const [images, backgroundBytes] = await Promise.all([
 		emojiImagesFor(layout, seasonId),
-		Promise.resolve(background).then((bytes) => (bytes ? loadImage(bytes) : null)),
+		background,
 	]);
 
-	if (!photo) {
-		const canvas = createCanvas(layout.width, layout.height);
-		drawPanel(canvas.getContext("2d"), layout, images, seasonId, treeText);
-		return canvas.encode("webp");
-	}
+	return renderQueue.add(async () => {
+		const photo = backgroundBytes ? await loadImage(backgroundBytes) : null;
 
-	if (photo.width !== photo.height) {
-		throw new Error(
-			`Friendship tree backgrounds must be square, but this one is ${photo.width}x${photo.height}.`,
+		if (!photo) {
+			const canvas = createCanvas(layout.width, layout.height);
+			drawPanel(canvas.getContext("2d"), layout, images, seasonId, treeText);
+			return canvas.encode("webp");
+		}
+
+		if (photo.width !== photo.height) {
+			throw new Error(
+				`Friendship tree backgrounds must be square, but this one is ${photo.width}x${photo.height}.`,
+			);
+		}
+
+		const canvas = createCanvas(IMAGE_DIMENSION, IMAGE_DIMENSION);
+		const context = canvas.getContext("2d");
+		context.drawImage(photo, 0, 0, IMAGE_DIMENSION, IMAGE_DIMENSION);
+
+		const scale = Math.min(1, IMAGE_DIMENSION / layout.height);
+
+		context.translate(
+			IMAGE_DIMENSION - layout.width * scale,
+			(IMAGE_DIMENSION - layout.height * scale) / 2,
 		);
-	}
 
-	const canvas = createCanvas(IMAGE_DIMENSION, IMAGE_DIMENSION);
-	const context = canvas.getContext("2d");
-	context.drawImage(photo, 0, 0, IMAGE_DIMENSION, IMAGE_DIMENSION);
-
-	const scale = Math.min(1, IMAGE_DIMENSION / layout.height);
-
-	context.translate(
-		IMAGE_DIMENSION - layout.width * scale,
-		(IMAGE_DIMENSION - layout.height * scale) / 2,
-	);
-
-	context.scale(scale, scale);
-	drawPanel(context, layout, images, seasonId, treeText);
-	return canvas.encode("webp");
+		context.scale(scale, scale);
+		drawPanel(context, layout, images, seasonId, treeText);
+		return canvas.encode("webp");
+	});
 }
 
 export async function renderFriendshipTree({
@@ -346,6 +352,10 @@ export async function renderFriendshipTree({
 
 const friendshipTreeImages = new Map<string, Promise<Buffer>>();
 const cachedFriendshipTreeImages = new Set<string>();
+const friendshipTreeBackgrounds = new Map<
+	SpiritIds,
+	ReturnType<typeof fetchFriendshipTreeBackground>
+>();
 
 function friendshipTreeDrawing(
 	spirit: Spirit,
@@ -372,7 +382,7 @@ function friendshipTreeDrawing(
 	return { key, layout, seasonId, treeText };
 }
 
-async function friendshipTreeBackground(
+async function fetchFriendshipTreeBackground(
 	spiritId: SpiritIds,
 	{ cdnURL, logger }: FriendshipTreeImageOptions,
 ) {
@@ -398,6 +408,25 @@ async function friendshipTreeBackground(
 	}
 
 	return { background: undefined, cacheable: false };
+}
+
+function friendshipTreeBackground(spiritId: SpiritIds, options: FriendshipTreeImageOptions) {
+	const cached = friendshipTreeBackgrounds.get(spiritId);
+
+	if (cached) {
+		return cached;
+	}
+
+	const background = fetchFriendshipTreeBackground(spiritId, options).then((result) => {
+		if (!result.cacheable) {
+			friendshipTreeBackgrounds.delete(spiritId);
+		}
+
+		return result;
+	});
+
+	friendshipTreeBackgrounds.set(spiritId, background);
+	return background;
 }
 
 export function isFriendshipTreeImageCached(

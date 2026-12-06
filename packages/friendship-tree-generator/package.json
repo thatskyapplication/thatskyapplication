@@ -17,7 +17,8 @@
 	},
 	"dependencies": {
 		"@napi-rs/canvas": "^1.2.1",
-		"@thatskyapplication/utility": "workspace:^"
+		"@thatskyapplication/utility": "workspace:^",
+		"p-queue": "catalog:"
 	},
 	"devDependencies": {
 		"@types/node": "catalog:",
