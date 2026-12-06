@@ -6,12 +6,15 @@ import {
 	auroraSchedule,
 	aviarysFireworkFestivalSchedule,
 	currentNestingWorkshop,
+	dailyResetSchedule,
 	dreamsSkaterSchedule,
+	eyeOfEdenSchedule,
 	grandmaSchedule,
 	internationalSpaceStationDates,
 	internationalSpaceStationSchedule,
 	isInternationalSpaceStationDate,
 	meteorShowerSchedule,
+	nestingWorkshopSchedule,
 	NEW_YEAR_FIREWORKS_PERIODS,
 	newYearFireworksSchedule,
 	nextDailyReset,
@@ -20,9 +23,11 @@ import {
 	nextPassage,
 	nineColouredDeerSchedule,
 	occurrencesForDay,
+	passageSchedule,
 	pollutedGeyserSchedule,
 	projectorOfMemoriesSchedule,
 	returningSpiritsSchedule,
+	SCHEDULES as SCHEDULE_DEFINITIONS,
 	shardEruptionSchedule,
 	turtleSchedule,
 	vaultEldersBlessingSchedule,
@@ -857,6 +862,11 @@ test("Next passage is unavailable before the Season of Passage's second quest.",
 	equal(nextPassage(skyDate(2023, 4, 30, 23, 44)), null);
 });
 
+test("Passage schedule is unavailable before the Season of Passage's second quest.", () => {
+	equal(passageSchedule(skyDate(2017, 12, 19)), null);
+	equal(passageSchedule(skyDate(2023, 4, 30, 23, 44)), null);
+});
+
 const EXPECTED_NEXT_NESTING_WORKSHOPS = [
 	{ date: skyDate(2024, 4, 14), expected: skyDate(2024, 4, 15) },
 	{ date: skyDate(2024, 4, 15), expected: skyDate(2024, 4, 22) },
@@ -1133,5 +1143,71 @@ test("Projector of memories repeats the ambiguous hour and realigns the next day
 		equal(occurrences.length, 18, "An ordinary day must hold eighteen shows.");
 		equal(occurrences[0]!.start.hour, 0, "An ordinary day must begin at midnight.");
 		equal(occurrences[0]!.start.minute, 0, "An ordinary day must begin at midnight.");
+	}
+});
+
+const SCHEDULE_BOUNDARY_DAYS = [
+	SPRING_FORWARD,
+	FALL_BACK,
+	REGULAR_DAY,
+	skyDate(2026, 2, 14),
+	skyDate(2026, 3, 2),
+	skyDate(2026, 3, 6),
+] as const;
+
+test("Every schedule resolves an occurrence at the moment it starts.", () => {
+	for (const day of SCHEDULE_BOUNDARY_DAYS) {
+		for (
+			let date = day;
+			Temporal.ZonedDateTime.compare(date, day.add({ days: 1 })) < 0;
+			date = date.add({ minutes: 15 })
+		) {
+			for (const { type, resolve } of SCHEDULE_DEFINITIONS) {
+				const occurrence = resolve(date);
+
+				if (occurrence) {
+					ok(
+						resolve(occurrence.start)?.start.equals(occurrence.start),
+						`Schedule type ${type} must resolve the occurrence starting at ${occurrence.start.toString()} at that moment.`,
+					);
+				}
+			}
+		}
+	}
+});
+
+const INSTANT_SCHEDULES = [
+	["Daily reset", dailyResetSchedule, nextDailyReset],
+	["Eye of Eden", eyeOfEdenSchedule, nextEyeOfEden],
+	["Passage", passageSchedule, nextPassage],
+	["Nesting workshop", nestingWorkshopSchedule, nextNestingWorkshop],
+] as const;
+
+test("Every instant schedule resolves the occurrence starting at that moment or else the next one.", () => {
+	for (const [scheduleLabel, resolve, next] of INSTANT_SCHEDULES) {
+		for (const day of SCHEDULE_BOUNDARY_DAYS) {
+			const tomorrow = day.add({ days: 1 });
+			const starts = new Set<string>();
+
+			for (
+				let start = next(day.subtract({ weeks: 1 }));
+				start && Temporal.ZonedDateTime.compare(start, tomorrow) < 0;
+				start = next(start)
+			) {
+				starts.add(start.toString());
+			}
+
+			for (
+				let date = day;
+				Temporal.ZonedDateTime.compare(date, tomorrow) < 0;
+				date = date.add({ minutes: 1 })
+			) {
+				equal(
+					resolve(date)?.start.toString(),
+					(starts.has(date.toString()) ? date : next(date))?.toString(),
+					`${scheduleLabel} must resolve the occurrence starting at ${date.toString()} or else the next one.`,
+				);
+			}
+		}
 	}
 });

@@ -249,8 +249,17 @@ export function nextDailyReset(date: Temporal.ZonedDateTime) {
 	return date.add({ days: 1 }).startOfDay();
 }
 
+export function dailyResetSchedule(date: Temporal.ZonedDateTime) {
+	return { start: date.round({ smallestUnit: "day", roundingMode: "ceil" }) };
+}
+
 export function nextEyeOfEden(date: Temporal.ZonedDateTime) {
 	return date.add({ days: 7 - (date.dayOfWeek % 7) }).startOfDay();
+}
+
+export function eyeOfEdenSchedule(date: Temporal.ZonedDateTime) {
+	const dailyReset = dailyResetSchedule(date).start;
+	return { start: dailyReset.add({ days: (7 - dailyReset.dayOfWeek) % 7 }) };
 }
 
 export function internationalSpaceStationSchedule(date: Temporal.ZonedDateTime) {
@@ -436,6 +445,15 @@ export function nextPassage(date: Temporal.ZonedDateTime) {
 	return Temporal.ZonedDateTime.compare(start, PASSAGE_SCHEDULE_START_DATE) < 0 ? null : start;
 }
 
+export function passageSchedule(date: Temporal.ZonedDateTime) {
+	const start = date
+		.toInstant()
+		.round({ smallestUnit: "minute", roundingIncrement: 15, roundingMode: "ceil" })
+		.toZonedDateTimeISO(date.timeZoneId);
+
+	return Temporal.ZonedDateTime.compare(start, PASSAGE_SCHEDULE_START_DATE) < 0 ? null : { start };
+}
+
 export function aviarysFireworkFestivalSchedule(date: Temporal.ZonedDateTime) {
 	if (Temporal.ZonedDateTime.compare(date, AVIARYS_FIREWORK_FESTIVAL_START_DATE) < 0) {
 		return null;
@@ -556,6 +574,11 @@ export function currentNestingWorkshop(date: Temporal.ZonedDateTime) {
 	return Temporal.ZonedDateTime.compare(start, NESTING_WORKSHOP_START_DATE) < 0 ? null : start;
 }
 
+export function nestingWorkshopSchedule(date: Temporal.ZonedDateTime) {
+	const start = currentNestingWorkshop(date)?.equals(date) ? date : nextNestingWorkshop(date);
+	return start && { start };
+}
+
 export function vaultEldersBlessingSchedule(date: Temporal.ZonedDateTime) {
 	if (Temporal.ZonedDateTime.compare(date, VAULT_ELDERS_BLESSING_START_DATE) < 0) {
 		return null;
@@ -662,8 +685,8 @@ export interface ScheduleDefinition {
 }
 
 export const SCHEDULES: readonly ScheduleDefinition[] = [
-	{ type: ScheduleType.DailyReset, resolve: (now) => ({ start: nextDailyReset(now) }) },
-	{ type: ScheduleType.EyeOfEden, resolve: (now) => ({ start: nextEyeOfEden(now) }) },
+	{ type: ScheduleType.DailyReset, resolve: dailyResetSchedule },
+	{ type: ScheduleType.EyeOfEden, resolve: eyeOfEdenSchedule },
 	{ type: ScheduleType.InternationalSpaceStation, resolve: internationalSpaceStationSchedule },
 	{
 		type: ScheduleType.TravellingSpirit,
@@ -678,24 +701,12 @@ export const SCHEDULES: readonly ScheduleDefinition[] = [
 	{ type: ScheduleType.ShardEruption, resolve: shardEruptionSchedule },
 	{ type: ScheduleType.DreamsSkater, resolve: dreamsSkaterSchedule },
 	{ type: ScheduleType.AURORA, resolve: auroraSchedule },
-	{
-		type: ScheduleType.Passage,
-		resolve: (now) => {
-			const start = nextPassage(now);
-			return start && { start };
-		},
-	},
+	{ type: ScheduleType.Passage, resolve: passageSchedule },
 	{ type: ScheduleType.AviarysFireworkFestival, resolve: aviarysFireworkFestivalSchedule },
 	{ type: ScheduleType.NineColouredDeer, resolve: nineColouredDeerSchedule },
 	{ type: ScheduleType.MeteorShower, resolve: meteorShowerSchedule },
 	{ type: ScheduleType.NewYearFireworks, resolve: newYearFireworksSchedule },
-	{
-		type: ScheduleType.NestingWorkshop,
-		resolve: (now) => {
-			const start = nextNestingWorkshop(now);
-			return start && { start };
-		},
-	},
+	{ type: ScheduleType.NestingWorkshop, resolve: nestingWorkshopSchedule },
 	{ type: ScheduleType.VaultEldersBlessing, resolve: vaultEldersBlessingSchedule },
 	{ type: ScheduleType.ProjectorOfMemories, resolve: projectorOfMemoriesSchedule },
 ];
