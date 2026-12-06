@@ -6435,6 +6435,31 @@ const EXPECTED_ROTATIONS = [
 		date: skyDate(2026, 12, 2),
 		expected: [String(new URL("daily_guides/treasure_candles/vault_of_knowledge/1.webp", CDN_URL))],
 	},
+	{
+		date: skyDate(2026, 12, 3),
+		expected: [String(new URL("daily_guides/treasure_candles/daylight_prairie/1.webp", CDN_URL))],
+	},
+	{
+		date: skyDate(2026, 12, 4),
+		expected: [
+			String(new URL("daily_guides/treasure_candles/hidden_forest/2.webp", CDN_URL)),
+			String(new URL("daily_guides/treasure_candles/hidden_forest/1.webp", CDN_URL)),
+		],
+	},
+	{
+		date: skyDate(2026, 12, 5),
+		expected: [
+			String(new URL("daily_guides/treasure_candles/valley_of_triumph/2.webp", CDN_URL)),
+			String(new URL("daily_guides/treasure_candles/valley_of_triumph/1.webp", CDN_URL)),
+		],
+	},
+	{
+		date: skyDate(2026, 12, 6),
+		expected: [
+			String(new URL("daily_guides/treasure_candles/golden_wasteland/1.webp", CDN_URL)),
+			String(new URL("daily_guides/treasure_candles/golden_wasteland/2.webp", CDN_URL)),
+		],
+	},
 ] as const;
 
 function scheduleTestDates(reset: Temporal.ZonedDateTime) {
