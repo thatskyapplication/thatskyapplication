@@ -1623,7 +1623,7 @@ export default {
 			[Cosmetic.SwitchBlueCape]: "Blue Cape",
 			[Cosmetic.SwitchRedCape]: "Red Cape",
 			[Cosmetic.VesselFlute]: "Vessel Flute",
-			[Cosmetic.ElvishHairstyle]: "Nintendo Pack",
+			[Cosmetic.ElvishHairstyle]: "Elf Hair",
 			[Cosmetic.LittlePrinceScarf]: "Little Prince Scarf",
 			[Cosmetic.LittlePrinceFox]: "Little Prince Fox",
 			[Cosmetic.TheRoseRose]: "Rose",
