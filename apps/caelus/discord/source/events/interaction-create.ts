@@ -17,6 +17,7 @@ import { t } from "i18next";
 import {
 	isRealm,
 	isSeasonId,
+	parsePlainDate,
 	type ScheduleTypes,
 	type SpiritIds,
 	SpiritsHistoryOrderType,
@@ -94,7 +95,7 @@ import {
 	setupResponse,
 } from "../features/notifications.js";
 import { scheduleDetailedBreakdown, scheduleOverview } from "../features/schedule.js";
-import { browse, browseOffset, today } from "../features/shard-eruption.js";
+import { browse, resolveShardEruptionDate, today } from "../features/shard-eruption.js";
 import { shopSuggestionModal, shopSuggestionSubmission } from "../features/shop.js";
 import {
 	isSkyProfileMissingNameSource,
@@ -594,7 +595,7 @@ export default {
 
 				if (id === CustomId.DailyGuidesShardEruptionsMore) {
 					await browse(data, {
-						offset: browseOffset(parts[0]),
+						date: parsePlainDate(parts[0]),
 						newMessage: true,
 						ephemeral: true,
 					});
@@ -745,7 +746,7 @@ export default {
 						return;
 					}
 
-					await today(data, { offset: Number(parts[0]) });
+					await today(data, { date: resolveShardEruptionDate(parts[0]) });
 					return;
 				}
 
@@ -767,7 +768,7 @@ export default {
 						return;
 					}
 
-					await browse(data, { offset: Number(parts[0]) });
+					await browse(data, { date: resolveShardEruptionDate(parts[0]) });
 					return;
 				}
 
@@ -1045,7 +1046,7 @@ export default {
 						return;
 					}
 
-					await today(data, { offset: Number(value0) });
+					await today(data, { date: resolveShardEruptionDate(value0) });
 					return;
 				}
 

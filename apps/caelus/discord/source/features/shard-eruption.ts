@@ -32,7 +32,6 @@ import { MAXIMUM_OPTION_NUMBER, resolveShardEruptionEmoji } from "../utility/sha
 function generateShardEruptionSelectMenuOptions(
 	date: Temporal.ZonedDateTime,
 	indexStart: number,
-	offset: number,
 	locale: Locale,
 ) {
 	const options = [];
@@ -52,7 +51,7 @@ function generateShardEruptionSelectMenuOptions(
 
 		const stringSelectMenuOption: APISelectMenuOption = {
 			label: dateString,
-			value: String(index + offset),
+			value: optionDate.toPlainDate().toString(),
 		};
 
 		if (shard) {
@@ -71,7 +70,7 @@ function generateShardEruptionSelectMenuOptions(
 }
 
 interface ShardEruptionOptions {
-	offset?: number;
+	date?: Temporal.PlainDate | null;
 	ephemeral?: boolean | undefined;
 	newMessage?: boolean;
 }
@@ -81,9 +80,9 @@ export async function today(
 		| APIChatInputApplicationCommandInteraction
 		| APIMessageComponentButtonInteraction
 		| APIMessageComponentSelectMenuInteraction,
-	{ offset = 0, ephemeral, newMessage }: ShardEruptionOptions = {},
+	{ date = null, ephemeral, newMessage }: ShardEruptionOptions = {},
 ) {
-	const components = todayData(interaction.locale, offset);
+	const components = todayData(interaction.locale, date);
 	let flags = MessageFlags.IsComponentsV2;
 
 	if (ephemeral) {
@@ -97,9 +96,14 @@ export async function today(
 	}
 }
 
-function todayData(locale: Locale, offset = 0, navigation = true): [APIMessageTopLevelComponent] {
+function todayData(
+	locale: Locale,
+	requestedDate: Temporal.PlainDate | null = null,
+	navigation = true,
+): [APIMessageTopLevelComponent] {
 	const now = skyNow();
 	const minimumOffset = SHARD_ERUPTION_START_DATE.toPlainDate().since(now.toPlainDate()).days;
+	const offset = requestedDate?.since(now.toPlainDate()).days ?? 0;
 	const effectiveOffset = Math.max(offset, minimumOffset);
 	const date = now.add({ days: effectiveOffset });
 	const shardYesterday =
@@ -109,7 +113,10 @@ function todayData(locale: Locale, offset = 0, navigation = true): [APIMessageTo
 
 	const buttonYesterday: APIButtonComponentWithCustomId = {
 		type: ComponentType.Button,
-		custom_id: `${CustomId.ShardEruptionTodayBack}§${Math.max(effectiveOffset - 1, minimumOffset)}`,
+		custom_id: `${CustomId.ShardEruptionTodayBack}§${now
+			.add({ days: Math.max(effectiveOffset - 1, minimumOffset) })
+			.toPlainDate()
+			.toString()}`,
 		disabled: effectiveOffset === minimumOffset,
 		label: t("navigation-back", { lng: locale, ns: "general" }),
 		style: ButtonStyle.Secondary,
@@ -124,7 +131,7 @@ function todayData(locale: Locale, offset = 0, navigation = true): [APIMessageTo
 
 	const buttonTomorrow: APIButtonComponentWithCustomId = {
 		type: ComponentType.Button,
-		custom_id: `${CustomId.ShardEruptionTodayNext}§${effectiveOffset + 1}`,
+		custom_id: `${CustomId.ShardEruptionTodayNext}§${date.add({ days: 1 }).toPlainDate().toString()}`,
 		label: t("navigation-next", { lng: locale, ns: "general" }),
 		style: ButtonStyle.Secondary,
 	};
@@ -165,7 +172,7 @@ function todayData(locale: Locale, offset = 0, navigation = true): [APIMessageTo
 					buttonTomorrow,
 					{
 						type: ComponentType.Button,
-						custom_id: `${CustomId.ShardEruptionBrowse}§${effectiveOffset}`,
+						custom_id: `${CustomId.ShardEruptionBrowse}§${date.toPlainDate().toString()}`,
 						emoji: { name: "🌐" },
 						label: t("shard-eruption.browse", { lng: locale, ns: "features" }),
 						style: ButtonStyle.Secondary,
@@ -178,16 +185,17 @@ function todayData(locale: Locale, offset = 0, navigation = true): [APIMessageTo
 	return [container];
 }
 
-export function browseOffset(date: string | undefined) {
-	return parsePlainDate(date)?.since(skyToday().toPlainDate()).days ?? 0;
+export function resolveShardEruptionDate(value: string | undefined) {
+	const todayDate = skyToday().toPlainDate();
+	return parsePlainDate(value) ?? todayDate.add({ days: Number(value) });
 }
 
 export async function browse(
 	interaction: APIChatInputApplicationCommandInteraction | APIMessageComponentButtonInteraction,
-	{ offset = 0, ephemeral, newMessage }: ShardEruptionOptions = {},
+	{ date = null, ephemeral, newMessage }: ShardEruptionOptions = {},
 ) {
 	const { locale } = interaction;
-	const components = browseData(locale, offset);
+	const components = browseData(locale, date);
 	let flags = MessageFlags.IsComponentsV2;
 
 	if (ephemeral) {
@@ -204,9 +212,13 @@ export async function browse(
 	}
 }
 
-function browseData(locale: Locale, offset = 0): [APIMessageTopLevelComponent] {
+function browseData(
+	locale: Locale,
+	requestedDate: Temporal.PlainDate | null = null,
+): [APIMessageTopLevelComponent] {
 	const today = skyToday();
 	const minimumOffset = SHARD_ERUPTION_START_DATE.toPlainDate().since(today.toPlainDate()).days;
+	const offset = requestedDate?.since(today.toPlainDate()).days ?? 0;
 	const effectiveOffset = Math.max(offset, minimumOffset);
 	const shardToday = today.add({ days: effectiveOffset });
 	const browseInterval = MAXIMUM_OPTION_NUMBER * SHARD_ERUPTION_DATES.length;
@@ -252,12 +264,7 @@ function browseData(locale: Locale, offset = 0): [APIMessageTopLevelComponent] {
 									custom_id: customId,
 									max_values: 1,
 									min_values: 1,
-									options: generateShardEruptionSelectMenuOptions(
-										shardToday,
-										currentIndex,
-										effectiveOffset,
-										locale,
-									),
+									options: generateShardEruptionSelectMenuOptions(shardToday, currentIndex, locale),
 									placeholder: t("time-range", {
 										lng: locale,
 										ns: "general",
@@ -279,10 +286,10 @@ function browseData(locale: Locale, offset = 0): [APIMessageTopLevelComponent] {
 					components: [
 						{
 							type: ComponentType.Button,
-							custom_id: `${CustomId.ShardEruptionBrowseBack}§${Math.max(
-								effectiveOffset - browseInterval,
-								minimumOffset,
-							)}`,
+							custom_id: `${CustomId.ShardEruptionBrowseBack}§${today
+								.add({ days: Math.max(effectiveOffset - browseInterval, minimumOffset) })
+								.toPlainDate()
+								.toString()}`,
 							disabled: effectiveOffset === minimumOffset,
 							label: t("navigation-back", { lng: locale, ns: "general" }),
 							style: ButtonStyle.Secondary,
@@ -295,7 +302,10 @@ function browseData(locale: Locale, offset = 0): [APIMessageTopLevelComponent] {
 						},
 						{
 							type: ComponentType.Button,
-							custom_id: `${CustomId.ShardEruptionBrowseNext}§${effectiveOffset + browseInterval}`,
+							custom_id: `${CustomId.ShardEruptionBrowseNext}§${shardToday
+								.add({ days: browseInterval })
+								.toPlainDate()
+								.toString()}`,
 							label: t("navigation-next", { lng: locale, ns: "general" }),
 							style: ButtonStyle.Secondary,
 						},
