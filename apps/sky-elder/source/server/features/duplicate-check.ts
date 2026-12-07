@@ -1,4 +1,4 @@
-import { reddit, settings } from "@devvit/web/server";
+import { type Post, reddit, settings } from "@devvit/web/server";
 import { type PostV2, T3 } from "@devvit/web/shared";
 import { SETTINGS_DUPLICATE_REMOVAL_REASON_ID } from "../utility/constants.js";
 import { postIdWithoutPrefix } from "../utility/functions.js";
@@ -7,6 +7,14 @@ const MINIMUM_ORIGINAL_POST_SCORE = 50 as const;
 const MINIMUM_ORIGINAL_POST_AGE_IN_DAYS = 7 as const;
 const MAXIMUM_MATCHED_POSTS = 50 as const;
 const MINIMUM_TITLE_WORD_COUNT = 2 as const;
+
+function isTextPost(post: Post) {
+	return post.url.endsWith(post.permalink);
+}
+
+function galleryDimensions(post: Post) {
+	return post.gallery.map(({ width, height }) => `${width}x${height}`).join();
+}
 
 export async function duplicateCheck(post: PostV2) {
 	if (post.title.trim().split(/\s+/).length < MINIMUM_TITLE_WORD_COUNT) {
@@ -39,6 +47,8 @@ export async function duplicateCheck(post: PostV2) {
 		fetchedPost.createdAt.getTime() - MINIMUM_ORIGINAL_POST_AGE_IN_DAYS * 86_400_000;
 
 	const fetchedPostBody = fetchedPost.body?.trim();
+	const fetchedPostIsTextPost = isTextPost(fetchedPost);
+	const fetchedPostGalleryDimensions = galleryDimensions(fetchedPost);
 
 	const originalPost = matchedPosts
 		.filter((matchedPost) => {
@@ -47,6 +57,8 @@ export async function duplicateCheck(post: PostV2) {
 			return (
 				matchedPost.score >= MINIMUM_ORIGINAL_POST_SCORE &&
 				matchedPost.createdAt.getTime() <= latestOriginalPostCreatedAt &&
+				isTextPost(matchedPost) === fetchedPostIsTextPost &&
+				galleryDimensions(matchedPost) === fetchedPostGalleryDimensions &&
 				(!fetchedPostBody || !matchedPostBody || fetchedPostBody === matchedPostBody)
 			);
 		})
