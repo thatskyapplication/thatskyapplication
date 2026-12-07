@@ -1,5 +1,15 @@
 # Sky Elder
 
-Guarding [r/SkyChildrenOfLight](https://reddit.com/r/SkyChildrenOfLight). Sometimes distracted by a butterfly.
+Sky Elder helps the moderators of [r/SkyChildrenOfLight](https://reddit.com/r/SkyChildrenOfLight), the community for the game Sky: Children of the Light. It contains various moderation-related features as well as subreddit-specific behaviour.
 
-Also looking after [r/SkyChildrenOfTheLight](https://reddit.com/r/SkyChildrenOfTheLight).
+## Setup
+
+Sky Elder is unlisted and installed by its developer. Moderators may configure its settings in <https://developers.reddit.com/r/SkyChildrenOfLight/apps/sky-elder>.
+
+## Fetch Domains
+
+Sky Elder uses discord.com for executing webhooks for moderation purposes.
+
+## Support
+
+To report a problem or ask about your data, [message the r/SkyChildrenOfLight moderators](https://reddit.com/message/compose?to=r/SkyChildrenOfLight). See also the [terms and privacy policy](https://thatskyapplication.com/sky-elder/terms-privacy).
