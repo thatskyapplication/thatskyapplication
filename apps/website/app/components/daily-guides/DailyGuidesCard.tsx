@@ -555,7 +555,7 @@ export function DailyGuidesCard({
 										</sup>
 									)}
 									{index < treasureCandleLinks.length - 1 && (
-										<span className="mx-1 text-gray-600 dark:text-gray-300">|</span>
+										<span className="ml-1 text-gray-600 dark:text-gray-300">|</span>
 									)}
 								</span>
 							))}
