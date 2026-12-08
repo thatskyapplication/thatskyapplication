@@ -47,6 +47,7 @@ export default {
 		"sign-in-with-discord": "Sign in with Discord",
 		infographic: "Infographic",
 		"infographic-by": "Infographic by {{acknowledgement}}.",
+		"infographics-by": "Infographics by {{acknowledgement}}.",
 		"daily-quests": "Daily quests",
 		"travelling-spirit": "Travelling spirit",
 		"returning-spirits": "Returning spirits",

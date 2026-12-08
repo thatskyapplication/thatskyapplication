@@ -272,18 +272,33 @@ export function dailyGuidesContainer(
 			}
 
 			if (questsWithMedia.length > 0) {
+				const acknowledgements = new Set(
+					questsWithMedia.map(({ acknowledgement }) => acknowledgement),
+				);
+
+				const [firstAcknowledgement] = acknowledgements;
 				const acknowledgementContent: string[] = [];
 
-				for (const { acknowledgement, index } of questsWithMedia) {
-					if (acknowledgement) {
-						acknowledgementContent.push(
-							t("daily-guides.infographic-acknowledgement-item", {
-								lng: locale,
-								ns: "features",
-								infographic: index,
-								acknowledgement,
-							}),
-						);
+				if (acknowledgements.size === 1 && firstAcknowledgement) {
+					acknowledgementContent.push(
+						t(questsWithMedia.length === 1 ? "infographic-by" : "infographics-by", {
+							lng: locale,
+							ns: "general",
+							acknowledgement: firstAcknowledgement,
+						}),
+					);
+				} else {
+					for (const { acknowledgement, index } of questsWithMedia) {
+						if (acknowledgement) {
+							acknowledgementContent.push(
+								t("daily-guides.infographic-acknowledgement-item", {
+									lng: locale,
+									ns: "features",
+									infographic: index,
+									acknowledgement,
+								}),
+							);
+						}
 					}
 				}
 
