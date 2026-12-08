@@ -300,7 +300,11 @@ export const TREASURE_CANDLES_DOUBLE_CONFIGURATIONS = [
 	{
 		start: skyDate(2026, 12, 4),
 		end: skyDate(2026, 12, 18),
-		rotation: { ...TREASURE_CANDLES_DOUBLE_ROTATION, [RealmName.GoldenWasteland]: [3, 2, 1] },
+		rotation: {
+			...TREASURE_CANDLES_DOUBLE_ROTATION,
+			[RealmName.DaylightPrairie]: [2, 1, 3],
+			[RealmName.GoldenWasteland]: [3, 2, 1],
+		},
 	},
 ] as const satisfies readonly TreasureCandlesConfiguration[];
 
