@@ -46,7 +46,7 @@ export default new Event({
 			// It was made available in the box that provides free blessings.
 			{
 				amount: 10,
-				start: skyDate(2026, 1, 11),
+				start: skyDate(2026, 2, 11),
 				end: skyDate(2026, 2, 12),
 			},
 		],
