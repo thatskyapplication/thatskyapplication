@@ -64,7 +64,7 @@ const MISCELLANEOUS_EMOJIS = {
 	Protector: { id: "1466368102760579218", name: "protector" },
 	Provider: { id: "1466368104752873658", name: "provider" },
 	QuestionMark: { id: "1489893234116399114", name: "question_mark" },
-	TreasureCandle: { id: "1512540307886047303", name: "treasure_candle" },
+	TreasureCandle: { id: "1580685548341698781", name: "treasure_candle" },
 	MomentsCameraUpgrade: { id: "1561009722398605363", name: "moments_camera_upgrade" },
 	Loyalty: { id: "1559958227045711872", name: "loyalty" },
 	CapeCategory: { id: "1559365009908432966", name: "cape_category" },
