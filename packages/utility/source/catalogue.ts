@@ -98,7 +98,7 @@ export const CLOTHING_SHOP = {
 } as const;
 
 const nestingWorkshopItems = resolveOfferFromItems([
-	{ cosmetic: Cosmetic.StoneSingleBench, cost: { candles: 32 } },
+	{ cosmetic: Cosmetic.StoneSingleBench, cost: { candles: 8 } },
 	{ cosmetic: Cosmetic.StoneWoodFiredOven, cost: { ascendedCandles: 35 } },
 	{ cosmetic: Cosmetic.StoneTallCube, cost: { candles: 11 } },
 	{ cosmetic: Cosmetic.StoneSingleBed, cost: { hearts: 24 } },
@@ -121,7 +121,7 @@ const nestingWorkshopItems = resolveOfferFromItems([
 	{ cosmetic: Cosmetic.StoneSofaCorner, cost: { candles: 25 } },
 	{ cosmetic: Cosmetic.StoneSquareDiningTable, cost: { hearts: 23 } },
 	{ cosmetic: Cosmetic.StoneWallSconce, cost: { ascendedCandles: 8 } },
-	{ cosmetic: Cosmetic.SmallHalfCircleRug, cost: { candles: 45 } },
+	{ cosmetic: Cosmetic.SmallHalfCircleRug, cost: { candles: 23 } },
 	{ cosmetic: Cosmetic.StoneSofaSide, cost: { candles: 20 } },
 	{ cosmetic: Cosmetic.StoneLongDiningTable, cost: { hearts: 33 } },
 	{ cosmetic: Cosmetic.StoneSmallBathtub, cost: { hearts: 25 } },
@@ -144,10 +144,10 @@ const nestingWorkshopItems = resolveOfferFromItems([
 	{ cosmetic: Cosmetic.StoneWallTowelRack, cost: { candles: 30 } },
 	{ cosmetic: Cosmetic.MediumCircleRug, cost: { candles: 70 } },
 	{ cosmetic: Cosmetic.StoneKitchenCabinet, cost: { candles: 40 } },
-	{ cosmetic: Cosmetic.StoneWallShelf, cost: { candles: 30 } },
+	{ cosmetic: Cosmetic.StoneWallShelf, cost: { candles: 10 } },
 	{ cosmetic: Cosmetic.LargeSolidRug, cost: { candles: 80 } },
 	{ cosmetic: Cosmetic.StoneKitchenStove, cost: { ascendedCandles: 25 } },
-	{ cosmetic: Cosmetic.StoneWideCube, cost: { candles: 80 } },
+	{ cosmetic: Cosmetic.StoneWideCube, cost: { candles: 10 } },
 	{ cosmetic: Cosmetic.LargeBathtub, cost: { hearts: 45 } },
 	{ cosmetic: Cosmetic.LargeCircleRug, cost: { candles: 90 } },
 	{ cosmetic: Cosmetic.HangingMask, cost: { ascendedCandles: 33 } },
