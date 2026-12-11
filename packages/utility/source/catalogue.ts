@@ -110,7 +110,7 @@ const nestingWorkshopItems = resolveOfferFromItems([
 	{ cosmetic: Cosmetic.StoneDesk, cost: { candles: 50 } },
 	{ cosmetic: Cosmetic.DecorPillowTwoColour, cost: { candles: 12 } },
 	{ cosmetic: Cosmetic.SmallSolidRug, cost: { candles: 13 } },
-	{ cosmetic: Cosmetic.StoneArmchair, cost: { hearts: 20 } },
+	{ cosmetic: Cosmetic.StoneArmchair, cost: { hearts: 10 } },
 	{ cosmetic: Cosmetic.StoneConsoleTable, cost: { candles: 45 } },
 	{ cosmetic: Cosmetic.DecorFoldedCloth, cost: { candles: 10 } },
 	{ cosmetic: Cosmetic.SmallStripesRug, cost: { candles: 18 } },
@@ -221,6 +221,7 @@ export const NestingWorkshopRotationCategoryToCosmetics = {
 	],
 	[NestingWorkshopRotationCategory.ChairsAndBeds]: [
 		Cosmetic.StoneChair,
+		Cosmetic.StoneArmchair,
 		Cosmetic.StoneBench,
 		Cosmetic.StoneLoveseat,
 		Cosmetic.StoneSofaSide,
