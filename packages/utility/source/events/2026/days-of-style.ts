@@ -1,13 +1,8 @@
 import { Cosmetic, CosmeticCommon } from "../../cosmetics.js";
 import { skyDate } from "../../dates.js";
-import {
-	Event,
-	type EventTicketsAmountData,
-	type EventTicketsPoolData,
-} from "../../models/event.js";
+import { Event, type EventTicketsPoolData } from "../../models/event.js";
 import { EventFamilyId, EventId } from "../../utility/event.js";
 
-const eventTicketAmount: EventTicketsAmountData[] = [];
 const eventTicketPool: EventTicketsPoolData[] = [];
 
 for (
@@ -15,11 +10,6 @@ for (
 	Temporal.ZonedDateTime.compare(start, end) < 0;
 	start = start.add({ days: 1 })
 ) {
-	eventTicketAmount.push({
-		date: start,
-		amount: 5,
-	});
-
 	// 1 bonus event ticket seen in Bird Nest.
 	// 1 bonus event ticket seen in Forest Cavern.
 	// Assuming 1 each day until the last day, where it will be 2, totalling 15.
@@ -37,7 +27,7 @@ export default new Event({
 	start: skyDate(2026, 11, 27),
 	end: skyDate(2026, 12, 11),
 	eventTickets: {
-		amount: eventTicketAmount,
+		amount: 5,
 		pool: eventTicketPool,
 	},
 	offer: [

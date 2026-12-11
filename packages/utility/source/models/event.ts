@@ -50,9 +50,8 @@ interface EventData {
 }
 
 interface EventTicketsData {
-	amount?: readonly EventTicketsAmountData[];
+	amount?: number | readonly EventTicketsAmountData[];
 	pool?: readonly EventTicketsPoolData[];
-	end?: Temporal.ZonedDateTime;
 }
 
 export interface EventTicketsAmountData {
@@ -85,6 +84,65 @@ interface EventTicketsPool {
 	amount: number;
 }
 
+function resolveEventTicketsAmount(
+	amount: number | readonly EventTicketsAmountData[] | undefined,
+	start: Temporal.ZonedDateTime,
+	end: Temporal.ZonedDateTime,
+): EventTicketsAmount[] {
+	if (typeof amount === "number") {
+		const eventTicketsAmount: EventTicketsAmount[] = [];
+
+		for (
+			let date = start;
+			Temporal.ZonedDateTime.compare(date, end) < 0;
+			date = date.add({ days: 1 })
+		) {
+			eventTicketsAmount.push({ date, amount, infographicURL: null });
+		}
+
+		return eventTicketsAmount;
+	}
+
+	return (
+		amount?.map((amountData) => ({
+			...amountData,
+			infographicURL: amountData.infographicURL ?? null,
+		})) ?? []
+	);
+}
+
+function resolveEventTickets(
+	eventTickets: EventTicketsData,
+	start: Temporal.ZonedDateTime,
+	end: Temporal.ZonedDateTime,
+): EventTickets {
+	const amount = resolveEventTicketsAmount(eventTickets.amount, start, end);
+	let lastDay: Temporal.ZonedDateTime | null = null;
+
+	for (const { date } of amount) {
+		if (lastDay === null || Temporal.ZonedDateTime.compare(date, lastDay) > 0) {
+			lastDay = date;
+		}
+	}
+
+	for (const pool of eventTickets.pool ?? []) {
+		if (lastDay === null || Temporal.ZonedDateTime.compare(pool.end, lastDay) > 0) {
+			lastDay = pool.end;
+		}
+	}
+
+	const dayAfterLastDay = lastDay?.startOfDay().add({ days: 1 });
+
+	return {
+		...eventTickets,
+		amount,
+		end:
+			dayAfterLastDay && Temporal.ZonedDateTime.compare(dayAfterLastDay, end) < 0
+				? dayAfterLastDay
+				: end,
+	};
+}
+
 export class Event {
 	public readonly id: EventIds;
 
@@ -115,15 +173,7 @@ export class Event {
 		this.endUnconfirmed = data.endUnconfirmed ?? false;
 
 		this.eventTickets = data.eventTickets
-			? {
-					...data.eventTickets,
-					amount:
-						data.eventTickets.amount?.map((amount) => ({
-							...amount,
-							infographicURL: amount.infographicURL ?? null,
-						})) ?? [],
-					end: data.eventTickets.end ?? data.end,
-				}
+			? resolveEventTickets(data.eventTickets, data.start, data.end)
 			: null;
 
 		this.offer = data.offer ? resolveOfferFromItems(data.offer, { eventId: data.id }) : [];

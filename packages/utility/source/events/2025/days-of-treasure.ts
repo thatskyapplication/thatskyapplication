@@ -1,21 +1,7 @@
 import { Cosmetic, CosmeticPackName } from "../../cosmetics.js";
 import { skyDate } from "../../dates.js";
-import { Event, type EventTicketsAmountData } from "../../models/event.js";
+import { Event } from "../../models/event.js";
 import { EventFamilyId, EventId } from "../../utility/event.js";
-
-const eventTicketAmount: EventTicketsAmountData[] = [];
-
-for (
-	let start = skyDate(2_025, 3, 3), end = skyDate(2_025, 3, 17);
-	Temporal.ZonedDateTime.compare(start, end) < 0;
-	start = start.add({ days: 1 })
-) {
-	eventTicketAmount.push({
-		date: start,
-		// https://x.com/thatskygame/status/1897100136662360408
-		amount: 6,
-	});
-}
 
 export default new Event({
 	id: EventId.DaysOfTreasure2025,
@@ -24,7 +10,8 @@ export default new Event({
 	start: skyDate(2_025, 3, 3),
 	end: skyDate(2_025, 3, 17),
 	eventTickets: {
-		amount: eventTicketAmount,
+		// https://x.com/thatskygame/status/1897100136662360408
+		amount: 6,
 		pool: [
 			{
 				amount: 15,

@@ -6,6 +6,7 @@ import {
 	skyEventFamilies,
 	skyEvents,
 	skyEventsBetween,
+	skyUpcomingEvents,
 } from "../source/events/index.js";
 import { DOUBLE_HEART_EVENTS, RADIANCE_EVENTS } from "../source/events/miscellaneous.js";
 import { Event } from "../source/models/event.js";
@@ -150,6 +151,128 @@ test("Remaining event tickets count today onwards and the pools running today.",
 		dailyEventTicketsLeft: 0,
 		poolEventTicketsLeft: null,
 	});
+});
+
+test("A single event ticket amount repeats daily from the start until the event ends.", () => {
+	const data = {
+		id: EventId.DaysOfLove2026,
+		name: "days-of-love",
+		family: EventFamilyId.DaysOfLove,
+	};
+
+	const dailyEventTickets = ({ eventTickets }: Event) =>
+		eventTickets?.amount.map(({ date, amount, infographicURL }) => ({
+			date: date.toString(),
+			amount,
+			infographicURL,
+		}));
+
+	const everyDay = (amount: number, dates: readonly Temporal.ZonedDateTime[]) =>
+		dates.map((date) => ({ date: date.toString(), amount, infographicURL: null }));
+
+	deepEqual(
+		dailyEventTickets(
+			new Event({
+				...data,
+				start: skyDate(2024, 7, 12, 17),
+				end: skyDate(2024, 7, 15),
+				eventTickets: { amount: 4 },
+			}),
+		),
+		everyDay(4, [skyDate(2024, 7, 12, 17), skyDate(2024, 7, 13, 17), skyDate(2024, 7, 14, 17)]),
+	);
+
+	deepEqual(
+		dailyEventTickets(
+			new Event({
+				...data,
+				start: skyDate(2024, 11, 2),
+				end: skyDate(2024, 11, 5),
+				eventTickets: { amount: 5 },
+			}),
+		),
+		everyDay(5, [skyDate(2024, 11, 2), skyDate(2024, 11, 3), skyDate(2024, 11, 4)]),
+	);
+});
+
+test("Event tickets end the day after their last daily ticket or pool day.", () => {
+	const data = {
+		id: EventId.DaysOfLove2026,
+		name: "days-of-love",
+		family: EventFamilyId.DaysOfLove,
+		start: skyDate(2030, 1, 1, 17),
+		end: skyDate(2030, 1, 10),
+	};
+
+	const amount = [
+		{ date: skyDate(2030, 1, 1, 17), amount: 5 },
+		{ date: skyDate(2030, 1, 2, 17), amount: 5 },
+	];
+
+	equal(
+		new Event({ ...data, eventTickets: { amount } }).eventTickets?.end.toString(),
+		skyDate(2030, 1, 3).toString(),
+	);
+
+	equal(
+		new Event({
+			...data,
+			eventTickets: {
+				amount,
+				pool: [{ start: skyDate(2030, 1, 1, 17), end: skyDate(2030, 1, 4), amount: 15 }],
+			},
+		}).eventTickets?.end.toString(),
+		skyDate(2030, 1, 5).toString(),
+	);
+
+	equal(
+		new Event({ ...data, eventTickets: { amount: 5 } }).eventTickets?.end.toString(),
+		skyDate(2030, 1, 10).toString(),
+	);
+
+	equal(
+		new Event({
+			...data,
+			start: skyDate(2030, 1, 1),
+			end: skyDate(2030, 1, 10, 12),
+			eventTickets: { amount: 5 },
+		}).eventTickets?.end.toString(),
+		skyDate(2030, 1, 10, 12).toString(),
+	);
+});
+
+test("Event tickets neither start before their event nor last after it.", () => {
+	for (const { id, start, end, eventTickets } of skyUpcomingEvents(skyDate(2019, 1, 1)).values()) {
+		if (!eventTickets) {
+			continue;
+		}
+
+		for (const { date } of eventTickets.amount) {
+			ok(
+				Temporal.ZonedDateTime.compare(date, start) >= 0,
+				`Expected the daily event tickets of event ${id} on ${date.toPlainDate().toString()} not to start before the event.`,
+			);
+
+			ok(
+				Temporal.ZonedDateTime.compare(date, end) < 0,
+				`Expected the daily event tickets of event ${id} on ${date.toPlainDate().toString()} not to last after the event.`,
+			);
+		}
+
+		for (const pool of eventTickets.pool ?? []) {
+			const range = `${pool.start.toPlainDate().toString()} to ${pool.end.toPlainDate().toString()}`;
+
+			ok(
+				Temporal.ZonedDateTime.compare(pool.start, start) >= 0,
+				`Expected the event ticket pool of event ${id} from ${range} not to start before the event.`,
+			);
+
+			ok(
+				Temporal.ZonedDateTime.compare(pool.end, end) < 0,
+				`Expected the event ticket pool of event ${id} from ${range} not to last after the event.`,
+			);
+		}
+	}
 });
 
 test("Double heart events are positive and chronological.", () => {

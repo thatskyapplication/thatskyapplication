@@ -1,20 +1,7 @@
 import { Cosmetic } from "../../cosmetics.js";
 import { skyDate } from "../../dates.js";
-import { Event, type EventTicketsAmountData } from "../../models/event.js";
+import { Event } from "../../models/event.js";
 import { EventFamilyId, EventId } from "../../utility/event.js";
-
-const eventTicketAmount: EventTicketsAmountData[] = [];
-
-for (
-	let start = skyDate(2_024, 8, 26), end = skyDate(2_024, 9, 13);
-	Temporal.ZonedDateTime.compare(start, end) < 0;
-	start = start.add({ days: 1 })
-) {
-	eventTicketAmount.push({
-		date: start,
-		amount: 6,
-	});
-}
 
 export default new Event({
 	id: EventId.DaysOfSunlight2024,
@@ -23,7 +10,7 @@ export default new Event({
 	start: skyDate(2_024, 8, 26),
 	end: skyDate(2_024, 9, 13),
 	eventTickets: {
-		amount: eventTicketAmount,
+		amount: 6,
 	},
 	offer: [
 		{

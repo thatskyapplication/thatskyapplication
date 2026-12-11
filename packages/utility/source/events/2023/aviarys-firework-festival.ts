@@ -28,7 +28,6 @@ export default new Event({
 	end: skyDate(2_023, 12, 18),
 	eventTickets: {
 		amount: eventTicketAmount,
-		end: skyDate(2_023, 12, 12),
 	},
 	offer: [
 		{

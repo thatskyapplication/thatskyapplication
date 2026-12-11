@@ -1,20 +1,7 @@
 import { Cosmetic, CosmeticPackName } from "../../cosmetics.js";
 import { skyDate } from "../../dates.js";
-import { Event, type EventTicketsAmountData } from "../../models/event.js";
+import { Event } from "../../models/event.js";
 import { EventFamilyId, EventId } from "../../utility/event.js";
-
-const eventTicketAmount: EventTicketsAmountData[] = [];
-
-for (
-	let start = skyDate(2024, 12, 23), end = skyDate(2025, 1, 13);
-	Temporal.ZonedDateTime.compare(start, end) < 0;
-	start = start.add({ days: 1 })
-) {
-	eventTicketAmount.push({
-		date: start,
-		amount: 5,
-	});
-}
 
 export default new Event({
 	id: EventId.SkyXAlicesWonderlandCafe2024,
@@ -23,7 +10,7 @@ export default new Event({
 	start: skyDate(2_024, 12, 23),
 	end: skyDate(2_025, 1, 13),
 	eventTickets: {
-		amount: eventTicketAmount,
+		amount: 5,
 		pool: [
 			{
 				amount: 15,
