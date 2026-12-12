@@ -38,7 +38,7 @@ import { TotalSpentView } from "~/components/catalogue/TotalSpentView";
 import { SitePage } from "~/components/PageLayout";
 import database from "~/database.server";
 import { useCurrentTimestamp, useSkyDailyResetRevalidator } from "~/hooks/use-current-timestamp.js";
-import { parseCosmetics, resolveScopeCosmetics } from "~/utility/catalogue.js";
+import { parseCosmetics } from "~/utility/catalogue.js";
 import { requireDiscordAuthentication } from "~/utility/functions.server.js";
 import { dateTimeLabels } from "~/utility/time.js";
 import { getTimePreferences } from "~/utility/time.server.js";
@@ -127,30 +127,18 @@ export const action = async ({ context, request, url }: Route.ActionArgs) => {
 		return;
 	}
 
-	let mutation: { cosmetics: ReadonlySet<number>; operation: "add" | "remove" };
-
-	if (intent === "set-items") {
-		const cosmetics = parseCosmetics(formData.get("cosmetics"));
-
-		if (!cosmetics) {
-			throw new Response("Could not parse items to set.", { status: 400 });
-		}
-
-		mutation = {
-			cosmetics: new Set(cosmetics),
-			operation: formData.get("owned") === "true" ? "add" : "remove",
-		};
-	} else if (intent === "everything") {
-		const scopeCosmetics = resolveScopeCosmetics(formData.get("scope"));
-
-		if (!scopeCosmetics) {
-			throw new Response("Unknown scope.", { status: 400 });
-		}
-
-		mutation = { cosmetics: scopeCosmetics, operation: "add" };
-	} else {
+	if (intent !== "set-items") {
 		throw new Response("Unknown intent.", { status: 400 });
 	}
+
+	const cosmetics = parseCosmetics(formData.get("cosmetics"));
+
+	if (!cosmetics) {
+		throw new Response("Could not parse items to set.", { status: 400 });
+	}
+
+	const submittedCosmetics = new Set(cosmetics);
+	const owned = formData.get("owned") === "true";
 
 	await database.transaction().execute(async (transaction) => {
 		await transaction
@@ -167,10 +155,9 @@ export const action = async ({ context, request, url }: Route.ActionArgs) => {
 			.executeTakeFirstOrThrow();
 
 		const existing: ReadonlySet<number> = new Set(cataloguePacket.data);
-		const data =
-			mutation.operation === "add"
-				? existing.union(mutation.cosmetics)
-				: existing.difference(mutation.cosmetics);
+		const data = owned
+			? existing.union(submittedCosmetics)
+			: existing.difference(submittedCosmetics);
 
 		await transaction
 			.updateTable("catalogue")
@@ -292,7 +279,6 @@ export default function Catalogue({ loaderData }: Route.ComponentProps) {
 					collection={STARTER_PACKS}
 					data={data}
 					locale={locale}
-					scope="starter-packs"
 					showEverythingButton={showEverythingButton}
 					title={t("catalogue.starter-packs", { ns: "features" })}
 				/>
@@ -304,7 +290,6 @@ export default function Catalogue({ loaderData }: Route.ComponentProps) {
 					collection={SECRET_AREA}
 					data={data}
 					locale={locale}
-					scope="secret-area"
 					showEverythingButton={showEverythingButton}
 					title={t("catalogue.secret-area", { ns: "features" })}
 				/>
@@ -316,7 +301,6 @@ export default function Catalogue({ loaderData }: Route.ComponentProps) {
 					collection={CLOTHING_SHOP}
 					data={data}
 					locale={locale}
-					scope="clothing-shop"
 					showEverythingButton={showEverythingButton}
 					title={t("catalogue.clothing-shop", { ns: "features" })}
 				/>
@@ -332,7 +316,6 @@ export default function Catalogue({ loaderData }: Route.ComponentProps) {
 						title: t("this-week", { ns: "general" }),
 					}}
 					locale={locale}
-					scope="nesting-workshop"
 					showEverythingButton={showEverythingButton}
 					title={t(CatalogueCollectionToLocaleKey[CatalogueCollection.NestingWorkshop])}
 				/>
@@ -345,7 +328,6 @@ export default function Catalogue({ loaderData }: Route.ComponentProps) {
 					data={data}
 					link={{ href: skyWebStoreURL(locale), label: t("web-store", { ns: "general" }) }}
 					locale={locale}
-					scope="loyalty"
 					showEverythingButton={showEverythingButton}
 					title={t("catalogue.loyalty", { ns: "features" })}
 				/>

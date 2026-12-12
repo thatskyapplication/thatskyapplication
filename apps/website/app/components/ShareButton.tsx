@@ -4,7 +4,7 @@ import { Check, Share2, TriangleAlert } from "lucide-react";
 import { useEffect, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { ActionButton } from "~/components/ActionButton.js";
-import { writeToClipboard } from "~/utility/functions.js";
+import { isAbortError, writeToClipboard } from "~/utility/functions.js";
 
 type ShareStatus = "copied" | "error" | "idle" | "pending";
 
@@ -16,12 +16,6 @@ interface ShareButtonProps {
 	href: string;
 	shareText?: string;
 	shareTitle: string;
-}
-
-function isAbortError(error: unknown) {
-	return (
-		typeof error === "object" && error !== null && "name" in error && error.name === "AbortError"
-	);
 }
 
 export function ShareButton(props: ShareButtonProps) {

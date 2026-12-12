@@ -101,9 +101,7 @@ export function EventOccurrence({
 				/>
 			) : null}
 
-			{showEverythingButton && (
-				<EverythingButton data={data} items={event.offer} scope={`event:${event.id}`} />
-			)}
+			{showEverythingButton && <EverythingButton data={data} items={event.offer} />}
 		</div>
 	);
 }

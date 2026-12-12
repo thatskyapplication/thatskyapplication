@@ -231,7 +231,7 @@ function ChecklistVisibilitySetting({
 				) : (
 					<EyeOff aria-hidden="true" className="h-4 w-4" />
 				)}
-				{t(optimisticHidden ? "show" : "hide", { ns: "general" })}
+				<span>{t(optimisticHidden ? "show" : "hide", { ns: "general" })}</span>
 			</button>
 		</fetcher.Form>
 	);

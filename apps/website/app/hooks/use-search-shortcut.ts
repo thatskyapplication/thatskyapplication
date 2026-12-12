@@ -25,7 +25,7 @@ export function useSearchShortcut(ref: RefObject<HTMLInputElement | null>) {
 
 			const input = ref.current;
 
-			if (!input) {
+			if (!input || input.closest("[aria-hidden='true']")) {
 				return;
 			}
 

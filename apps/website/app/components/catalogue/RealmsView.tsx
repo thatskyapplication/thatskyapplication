@@ -104,9 +104,7 @@ export function RealmsView({
 						))}
 					</FriendshipTreeCarousel>
 
-					{showEverythingButton && (
-						<EverythingButton data={data} items={items} scope={`realm:${realm.name}`} />
-					)}
+					{showEverythingButton && <EverythingButton data={data} items={items} />}
 				</Fragment>
 			))}
 			<BackButton to="/me/catalogue" />

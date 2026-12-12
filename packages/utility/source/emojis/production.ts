@@ -3633,7 +3633,7 @@ const CAPE_EMOJIS = {
 	/**
 	 * Vault Elder's Lantern (ultimate).
 	 */
-	Cape156: { id: "1396896124287320094", name: "156_cape" },
+	Cape156: { id: "1581480800573194340", name: "156_cape" },
 	/**
 	 * Scarred Sentry.
 	 */

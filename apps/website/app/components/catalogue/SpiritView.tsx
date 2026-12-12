@@ -129,9 +129,7 @@ export function SpiritView({
 				)}
 			</div>
 
-			{showEverythingButton && (
-				<EverythingButton data={data} items={items} scope={`spirit:${spirit.id}`} />
-			)}
+			{showEverythingButton && <EverythingButton data={data} items={items} />}
 
 			<BackButton to={trail.at(-1)!.to} />
 		</>

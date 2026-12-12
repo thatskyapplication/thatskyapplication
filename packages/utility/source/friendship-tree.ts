@@ -1,10 +1,12 @@
+import { costEntryEmoji } from "./catalogue.js";
 import type { Spirit } from "./models/spirits.js";
-import { SeasonId } from "./season.js";
-import type { MessageFormatting } from "./types/index.js";
+import { SeasonId, type SeasonIds } from "./season.js";
+import type { MessageFormatting, Snowflake } from "./types/index.js";
 import { sumCosts } from "./utility/functions.js";
 import {
 	type FriendshipTree,
 	type Item,
+	type ItemCost,
 	type LegacyFriendshipTree,
 	SpiritId,
 	type SpiritIds,
@@ -12,8 +14,13 @@ import {
 
 export const BACKGROUND_PADDING = 20 as const;
 export const LINE_WIDTH = 5 as const;
-export const TEXT_COLOUR = "#FFFFFF" as const;
-export const LINE_COLOUR = "#FFFFFF" as const;
+const TEXT_COLOUR = "#FFFFFF" as const;
+const LINE_COLOUR = "#FFFFFF" as const;
+const PANEL_COLOUR = "rgba(0, 0, 0, 0.6)" as const;
+export const PANEL_RADIUS = 50 as const;
+const DIMMED_NODE_OPACITY = 0.25 as const;
+const TEXT_OUTLINE_COLOUR = "rgba(0, 0, 0, 0.8)" as const;
+const TEXT_OUTLINE_WIDTH = 6 as const;
 export const IMAGE_SIZE = 100 as const;
 const WIDTH_MODIFIER = 200 as const;
 const PANEL_CONTENT_GAP = 60 as const;
@@ -99,6 +106,38 @@ export interface FriendshipTreeLayout {
 	height: number;
 	lines: FriendshipTreeLine[];
 	nodes: PlacedFriendshipTreeNode[];
+}
+
+export interface FriendshipTreeText {
+	badgeFont: string;
+	badges: ReadonlyMap<number, string>;
+	costFont: string;
+	outlineWidth: number;
+}
+
+interface FriendshipTreeFontFamilies {
+	badge: string;
+	cost: string;
+}
+
+export interface FriendshipTreeDrawingContext<Image> {
+	fillStyle: unknown;
+	font: string;
+	globalAlpha: number;
+	lineJoin: unknown;
+	lineWidth: number;
+	strokeStyle: unknown;
+	textAlign: unknown;
+	beginPath(): void;
+	drawImage(image: Image, x: number, y: number, width: number, height: number): void;
+	fill(): void;
+	fillText(text: string, x: number, y: number): void;
+	lineTo(x: number, y: number): void;
+	moveTo(x: number, y: number): void;
+	roundRect(x: number, y: number, width: number, height: number, radii: number): void;
+	stroke(): void;
+	strokeText(text: string, x: number, y: number): void;
+	translate(x: number, y: number): void;
 }
 
 function nodeCostAmount(item: Item): number | null {
@@ -587,4 +626,189 @@ export function measureFriendshipTreeText(
 		left: metrics.actualBoundingBoxLeft,
 		right: metrics.actualBoundingBoxRight,
 	};
+}
+
+export function friendshipTreeText(
+	layout: FriendshipTreeLayout,
+	{ locale, t }: Pick<MessageFormatting, "locale" | "t">,
+	context: TextMeasuringContext,
+	families: FriendshipTreeFontFamilies,
+): FriendshipTreeText {
+	const badges = new Map<number, string>();
+
+	for (const { level } of layout.nodes) {
+		if (level) {
+			badges.set(level.value, friendshipTreeLevelBadge(level.value, t, locale));
+		}
+	}
+
+	const scale = friendshipTreeTextScale(layout, {
+		cost: (amount, anchorRight) =>
+			measureFriendshipTreeText(
+				context,
+				`${FONT_SIZE}px ${families.cost}`,
+				String(amount),
+				anchorRight ? "right" : "left",
+			),
+		level: (value) =>
+			measureFriendshipTreeText(
+				context,
+				`300 ${LEVEL_BADGE_FONT_SIZE}px ${families.badge}`,
+				badges.get(value)!,
+				"right",
+			),
+	});
+
+	return {
+		badgeFont: `300 ${LEVEL_BADGE_FONT_SIZE * scale}px ${families.badge}`,
+		badges,
+		costFont: `${FONT_SIZE * scale}px ${families.cost}`,
+		outlineWidth: TEXT_OUTLINE_WIDTH * scale,
+	};
+}
+
+function seasonEmojiId(seasonId: SeasonIds | undefined, emojis: MessageFormatting["emojis"]) {
+	return seasonId === undefined ? undefined : emojis.SeasonIdToSeasonalEmoji[seasonId]?.id;
+}
+
+function itemEmojiId(item: Item, emojis: MessageFormatting["emojis"]) {
+	return (emojis.itemEmoji(item) ?? emojis.MISCELLANEOUS_EMOJIS.QuestionMark).id;
+}
+
+function costEmojiId(cost: ItemCost, emojis: MessageFormatting["emojis"]) {
+	const [entry] = sumCosts([cost]);
+	const emoji = entry && costEntryEmoji(entry, emojis);
+
+	if (!emoji) {
+		throw new Error("A cost was specified with no currency.");
+	}
+
+	return emoji.id;
+}
+
+export function friendshipTreeEmojiIds(
+	layout: FriendshipTreeLayout,
+	seasonId: SeasonIds | undefined,
+	emojis: MessageFormatting["emojis"],
+) {
+	const ids = new Set<Snowflake>();
+	const seasonalEmojiId = seasonEmojiId(seasonId, emojis);
+
+	for (const { item, cost, seasonEmoji } of layout.nodes) {
+		ids.add(itemEmojiId(item, emojis));
+
+		if (cost && item.cost) {
+			ids.add(costEmojiId(item.cost, emojis));
+		}
+
+		if (seasonEmoji && seasonalEmojiId) {
+			ids.add(seasonalEmojiId);
+		}
+	}
+
+	return ids;
+}
+
+function outlinedText(
+	context: Pick<FriendshipTreeDrawingContext<unknown>, "fillText" | "strokeText">,
+	text: string,
+	x: number,
+	y: number,
+) {
+	context.strokeText(text, x, y);
+	context.fillText(text, x, y);
+}
+
+export function drawFriendshipTreeContent<Image>(
+	context: FriendshipTreeDrawingContext<Image>,
+	layout: FriendshipTreeLayout,
+	images: ReadonlyMap<Snowflake, Image>,
+	seasonId: SeasonIds | undefined,
+	treeText: FriendshipTreeText,
+	emojis: MessageFormatting["emojis"],
+	dimmedNodes: ReadonlySet<PlacedFriendshipTreeNode> = new Set(),
+) {
+	const image = (id: Snowflake) => images.get(id)!;
+	const seasonalEmojiId = seasonEmojiId(seasonId, emojis);
+	const opacity = context.globalAlpha;
+	context.lineWidth = LINE_WIDTH;
+	context.strokeStyle = LINE_COLOUR;
+	context.fillStyle = TEXT_COLOUR;
+
+	for (const line of layout.lines) {
+		context.beginPath();
+		context.moveTo(line.x1, line.y1);
+		context.lineTo(line.x2, line.y2);
+		context.stroke();
+	}
+
+	context.lineJoin = "round";
+	context.lineWidth = treeText.outlineWidth;
+	context.strokeStyle = TEXT_OUTLINE_COLOUR;
+
+	for (const node of layout.nodes) {
+		const { item } = node;
+		context.globalAlpha = dimmedNodes.has(node) ? opacity * DIMMED_NODE_OPACITY : opacity;
+		context.drawImage(image(itemEmojiId(item, emojis)), node.x, node.y, IMAGE_SIZE, IMAGE_SIZE);
+		context.globalAlpha = opacity;
+
+		if (node.cost && item.cost) {
+			context.drawImage(
+				image(costEmojiId(item.cost, emojis)),
+				node.cost.iconX,
+				node.cost.iconY,
+				ASSET_SIZE,
+				ASSET_SIZE,
+			);
+
+			context.font = treeText.costFont;
+			context.textAlign = node.cost.leftNode ? "right" : "left";
+			outlinedText(context, String(node.cost.amount), node.cost.textX, node.cost.textBaselineY);
+		}
+
+		if (node.seasonEmoji && seasonalEmojiId) {
+			context.drawImage(
+				image(seasonalEmojiId),
+				node.seasonEmoji.x,
+				node.seasonEmoji.y,
+				ASSET_SIZE,
+				ASSET_SIZE,
+			);
+		}
+
+		if (node.level) {
+			context.font = treeText.badgeFont;
+			context.textAlign = "right";
+			outlinedText(
+				context,
+				treeText.badges.get(node.level.value)!,
+				node.level.rightX,
+				node.level.baselineY,
+			);
+		}
+	}
+}
+
+export function drawFriendshipTreePanel<Image>(
+	context: FriendshipTreeDrawingContext<Image>,
+	layout: FriendshipTreeLayout,
+	images: ReadonlyMap<Snowflake, Image>,
+	seasonId: SeasonIds | undefined,
+	treeText: FriendshipTreeText,
+	emojis: MessageFormatting["emojis"],
+) {
+	context.translate(0.5, 0.5);
+	context.fillStyle = PANEL_COLOUR;
+	context.beginPath();
+
+	context.roundRect(
+		BACKGROUND_PADDING,
+		BACKGROUND_PADDING,
+		layout.width - BACKGROUND_PADDING * 2,
+		layout.height - BACKGROUND_PADDING * 2,
+		PANEL_RADIUS,
+	);
+
+	context.fill();
+	drawFriendshipTreeContent(context, layout, images, seasonId, treeText, emojis);
 }

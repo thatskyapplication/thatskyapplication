@@ -41,7 +41,7 @@ export function EldersView({
 
 			<FriendshipTreeCarousel>{spiritTreeColumns}</FriendshipTreeCarousel>
 
-			{showEverythingButton && <EverythingButton data={data} items={items} scope="elders" />}
+			{showEverythingButton && <EverythingButton data={data} items={items} />}
 
 			<BackButton to="/me/catalogue" />
 		</>

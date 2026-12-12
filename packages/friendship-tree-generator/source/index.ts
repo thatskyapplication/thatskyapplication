@@ -1,41 +1,24 @@
 import { fileURLToPath } from "node:url";
-import {
-	createCanvas,
-	GlobalFonts,
-	type Image,
-	loadImage,
-	type SKRSContext2D,
-} from "@napi-rs/canvas";
+import { createCanvas, GlobalFonts, type Image, loadImage } from "@napi-rs/canvas";
 import pQueue from "p-queue";
 import {
-	ASSET_SIZE,
-	BACKGROUND_PADDING,
-	costEntryEmoji,
-	FONT_SIZE,
+	drawFriendshipTreePanel,
 	type FriendshipTree,
 	type FriendshipTreeLayout,
+	type FriendshipTreeText,
 	type FriendshipTreeVariant,
 	formatEmojiURL,
+	friendshipTreeEmojiIds,
 	friendshipTreeFor,
 	friendshipTreeLayout,
-	friendshipTreeLevelBadge,
-	friendshipTreeTextScale,
-	IMAGE_SIZE,
-	type Item,
-	type ItemCost,
+	friendshipTreeText,
 	type LegacyFriendshipTree,
-	LEVEL_BADGE_FONT_SIZE,
-	LINE_COLOUR,
-	LINE_WIDTH,
-	measureFriendshipTreeText,
 	type MessageFormatting,
 	productionEmojis,
 	type SeasonIds,
 	type Snowflake,
 	type Spirit,
 	type SpiritIds,
-	sumCosts,
-	TEXT_COLOUR,
 } from "@thatskyapplication/utility";
 
 const FONTS = [
@@ -60,12 +43,7 @@ const LEVEL_BADGE_FONT_FAMILIES: Readonly<
 const EMOJI_FETCH_TIMEOUT_MILLISECONDS = 10_000 as const;
 const BACKGROUND_FETCH_TIMEOUT_MILLISECONDS = 10_000 as const;
 const IMAGE_DIMENSION = 1750 as const;
-const PANEL_COLOUR = "rgba(0, 0, 0, 0.6)" as const;
-const PANEL_RADIUS = 50 as const;
-const TEXT_OUTLINE_COLOUR = "rgba(0, 0, 0, 0.8)" as const;
-const TEXT_OUTLINE_WIDTH = 6 as const;
 const EMOJIS = productionEmojis();
-const { itemEmoji, SeasonIdToSeasonalEmoji } = EMOJIS;
 
 type FriendshipTreeLocalisation = Pick<MessageFormatting, "locale" | "t">;
 
@@ -78,13 +56,6 @@ interface FriendshipTreeRenderOptions extends FriendshipTreeLocalisation {
 interface FriendshipTreeImageOptions extends FriendshipTreeLocalisation {
 	cdnURL: string;
 	logger?: { warn(object: unknown, message: string): void } | undefined;
-}
-
-interface FriendshipTreeText {
-	badgeFont: string;
-	badges: ReadonlyMap<number, string>;
-	costFont: string;
-	outlineWidth: number;
 }
 
 for (const { file, family, weight } of FONTS) {
@@ -125,173 +96,27 @@ function emojiImage(id: Snowflake) {
 	return image;
 }
 
-function seasonEmojiId(seasonId: SeasonIds | undefined) {
-	return seasonId === undefined ? undefined : SeasonIdToSeasonalEmoji[seasonId]?.id;
-}
-
-function itemEmojiId(item: Item) {
-	const id = itemEmoji(item)?.id;
-
-	if (!id) {
-		throw new Error(`No emoji found for cosmetic ${item.cosmeticDisplay}.`);
-	}
-
-	return id;
-}
-
-function resolveCostEmojiId(cost: ItemCost) {
-	const [entry] = sumCosts([cost]);
-	const emoji = entry && costEntryEmoji(entry, EMOJIS);
-
-	if (!emoji) {
-		throw new Error("A cost was specified with no currency.");
-	}
-
-	return emoji.id;
-}
-
 async function emojiImagesFor(layout: FriendshipTreeLayout, seasonId: SeasonIds | undefined) {
-	const ids = new Set<Snowflake>();
-	const seasonalEmojiId = seasonEmojiId(seasonId);
-
-	for (const { item, cost, seasonEmoji } of layout.nodes) {
-		ids.add(itemEmojiId(item));
-
-		if (cost && item.cost) {
-			ids.add(resolveCostEmojiId(item.cost));
-		}
-
-		if (seasonEmoji && seasonalEmojiId) {
-			ids.add(seasonalEmojiId);
-		}
-	}
-
 	return new Map(
-		await Promise.all(Array.from(ids, async (id) => [id, await emojiImage(id)] as const)),
+		await Promise.all(
+			Array.from(
+				friendshipTreeEmojiIds(layout, seasonId, EMOJIS),
+				async (id) => [id, await emojiImage(id)] as const,
+			),
+		),
 	);
 }
 
-function friendshipTreeText(
+function localisedFriendshipTreeText(
 	layout: FriendshipTreeLayout,
-	{ locale, t }: FriendshipTreeLocalisation,
-): FriendshipTreeText {
-	const badges = new Map<number, string>();
-
-	for (const { level } of layout.nodes) {
-		if (level) {
-			badges.set(level.value, friendshipTreeLevelBadge(level.value, t, locale));
-		}
-	}
-
-	const family = LEVEL_BADGE_FONT_FAMILIES[locale];
-	const badgeFamilies = family ? `${TEXT_FONT_FAMILY}, "${family}"` : TEXT_FONT_FAMILY;
-
-	const scale = friendshipTreeTextScale(layout, {
-		cost: (amount, anchorRight) =>
-			measureFriendshipTreeText(
-				measuringContext,
-				`${FONT_SIZE}px ${TEXT_FONT_FAMILY}`,
-				String(amount),
-				anchorRight ? "right" : "left",
-			),
-		level: (value) =>
-			measureFriendshipTreeText(
-				measuringContext,
-				`300 ${LEVEL_BADGE_FONT_SIZE}px ${badgeFamilies}`,
-				badges.get(value)!,
-				"right",
-			),
-	});
-
-	return {
-		badgeFont: `300 ${LEVEL_BADGE_FONT_SIZE * scale}px ${badgeFamilies}`,
-		badges,
-		costFont: `${FONT_SIZE * scale}px ${TEXT_FONT_FAMILY}`,
-		outlineWidth: TEXT_OUTLINE_WIDTH * scale,
-	};
-}
-
-function outlinedText(context: SKRSContext2D, text: string, x: number, y: number) {
-	context.strokeText(text, x, y);
-	context.fillText(text, x, y);
-}
-
-function drawPanel(
-	context: SKRSContext2D,
-	layout: FriendshipTreeLayout,
-	images: ReadonlyMap<Snowflake, Image>,
-	seasonId: SeasonIds | undefined,
-	treeText: FriendshipTreeText,
+	localisation: FriendshipTreeLocalisation,
 ) {
-	const image = (id: Snowflake) => images.get(id)!;
-	const seasonalEmojiId = seasonEmojiId(seasonId);
-	context.translate(0.5, 0.5);
-	context.fillStyle = PANEL_COLOUR;
-	context.beginPath();
+	const family = LEVEL_BADGE_FONT_FAMILIES[localisation.locale];
 
-	context.roundRect(
-		BACKGROUND_PADDING,
-		BACKGROUND_PADDING,
-		layout.width - BACKGROUND_PADDING * 2,
-		layout.height - BACKGROUND_PADDING * 2,
-		PANEL_RADIUS,
-	);
-
-	context.fill();
-	context.lineWidth = LINE_WIDTH;
-	context.strokeStyle = LINE_COLOUR;
-	context.fillStyle = TEXT_COLOUR;
-
-	for (const line of layout.lines) {
-		context.beginPath();
-		context.moveTo(line.x1, line.y1);
-		context.lineTo(line.x2, line.y2);
-		context.stroke();
-	}
-
-	context.lineJoin = "round";
-	context.lineWidth = treeText.outlineWidth;
-	context.strokeStyle = TEXT_OUTLINE_COLOUR;
-
-	for (const node of layout.nodes) {
-		const { item } = node;
-		context.drawImage(image(itemEmojiId(item)), node.x, node.y, IMAGE_SIZE, IMAGE_SIZE);
-
-		if (node.cost && item.cost) {
-			context.drawImage(
-				image(resolveCostEmojiId(item.cost)),
-				node.cost.iconX,
-				node.cost.iconY,
-				ASSET_SIZE,
-				ASSET_SIZE,
-			);
-
-			context.font = treeText.costFont;
-			context.textAlign = node.cost.leftNode ? "right" : "left";
-			outlinedText(context, String(node.cost.amount), node.cost.textX, node.cost.textBaselineY);
-		}
-
-		if (node.seasonEmoji && seasonalEmojiId) {
-			context.drawImage(
-				image(seasonalEmojiId),
-				node.seasonEmoji.x,
-				node.seasonEmoji.y,
-				ASSET_SIZE,
-				ASSET_SIZE,
-			);
-		}
-
-		if (node.level) {
-			context.font = treeText.badgeFont;
-			context.textAlign = "right";
-			outlinedText(
-				context,
-				treeText.badges.get(node.level.value)!,
-				node.level.rightX,
-				node.level.baselineY,
-			);
-		}
-	}
+	return friendshipTreeText(layout, localisation, measuringContext, {
+		badge: family ? `${TEXT_FONT_FAMILY}, "${family}"` : TEXT_FONT_FAMILY,
+		cost: TEXT_FONT_FAMILY,
+	});
 }
 
 async function drawFriendshipTree(
@@ -310,7 +135,9 @@ async function drawFriendshipTree(
 
 		if (!photo) {
 			const canvas = createCanvas(layout.width, layout.height);
-			drawPanel(canvas.getContext("2d"), layout, images, seasonId, treeText);
+
+			drawFriendshipTreePanel(canvas.getContext("2d"), layout, images, seasonId, treeText, EMOJIS);
+
 			return canvas.encode("webp");
 		}
 
@@ -332,7 +159,7 @@ async function drawFriendshipTree(
 		);
 
 		context.scale(scale, scale);
-		drawPanel(context, layout, images, seasonId, treeText);
+		drawFriendshipTreePanel(context, layout, images, seasonId, treeText, EMOJIS);
 		return canvas.encode("webp");
 	});
 }
@@ -347,7 +174,12 @@ export async function renderFriendshipTree({
 	const seasonId =
 		spirit.isSeasonalSpirit() || spirit.isGuideSpirit() ? spirit.seasonId : undefined;
 
-	return drawFriendshipTree(layout, seasonId, background, friendshipTreeText(layout, localisation));
+	return drawFriendshipTree(
+		layout,
+		seasonId,
+		background,
+		localisedFriendshipTreeText(layout, localisation),
+	);
 }
 
 const friendshipTreeImages = new Map<string, Promise<Buffer>>();
@@ -372,7 +204,7 @@ function friendshipTreeDrawing(
 		spirit.isSeasonalSpirit() || spirit.isGuideSpirit() ? spirit.seasonId : undefined;
 
 	const layout = friendshipTreeLayout(tree, spirit);
-	const treeText = friendshipTreeText(layout, localisation);
+	const treeText = localisedFriendshipTreeText(layout, localisation);
 
 	const key =
 		treeText.badges.size === 0

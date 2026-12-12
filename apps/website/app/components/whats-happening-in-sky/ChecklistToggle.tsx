@@ -28,7 +28,7 @@ export function ChecklistToggle({
 				) : (
 					<Circle className="h-5 w-5 shrink-0 text-gray-400 dark:text-gray-500" />
 				)}
-				{optimisticComplete ? completeLabel : incompleteLabel}
+				<span>{optimisticComplete ? completeLabel : incompleteLabel}</span>
 			</button>
 		</fetcher.Form>
 	);

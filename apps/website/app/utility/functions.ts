@@ -31,6 +31,12 @@ export async function writeToClipboard(text: string) {
 	await navigator.clipboard.writeText(text);
 }
 
+export function isAbortError(error: unknown) {
+	return (
+		typeof error === "object" && error !== null && "name" in error && error.name === "AbortError"
+	);
+}
+
 export function hexColour(colour: number) {
 	return `#${colour.toString(16).padStart(6, "0")}`;
 }

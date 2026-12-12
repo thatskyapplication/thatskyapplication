@@ -4,26 +4,14 @@ import {
 	CatalogueCollection,
 	type CatalogueSearchTarget,
 	CatalogueSearchType,
-	CLOTHING_SHOP,
 	Cosmetic,
-	collectSpiritCosmetics,
+	displayFriendshipTreeVariant,
 	type EventFamilyOccurrences,
 	type EventIds,
 	friendshipTreeFor,
 	friendshipTreeToItems,
-	isRealm,
-	KINGDOM,
-	LOYALTY,
-	NESTING_WORKSHOP,
 	type RealmName,
-	resolveAllCosmeticsFromItems,
-	SECRET_AREA,
-	type SeasonIds,
-	type SpiritIds,
-	STARTER_PACKS,
-	skyEvents,
-	skySeasons,
-	spirits,
+	type Season,
 } from "@thatskyapplication/utility";
 
 const VALID_COSMETICS = new Set(
@@ -47,6 +35,36 @@ export const LINK_CARD_CLASS = clsx(
 export const TREE_COLUMN_CLASS = "flex w-60 shrink-0 flex-col justify-end gap-2 sm:w-64" as const;
 export const TREE_COLUMN_LABEL_CLASS =
 	"line-clamp-2 min-h-10 text-sm font-medium text-gray-900 transition-colors hover:text-gray-600 dark:text-gray-100 dark:hover:text-gray-300" as const;
+
+export function seasonFriendshipTrees(season: Season, seasonal: boolean) {
+	return [...season.spiritsWithGuide.values()].flatMap((spirit) => {
+		const tree = friendshipTreeFor(
+			spirit,
+			seasonal ? "seasonal" : displayFriendshipTreeVariant(spirit),
+		);
+
+		return tree && tree.length > 0 ? [{ spirit, tree }] : [];
+	});
+}
+
+export function seasonItemsOutsideFriendshipTrees(
+	season: Season,
+	trees: ReturnType<typeof seasonFriendshipTrees>,
+) {
+	const treeCosmetics = new Set<Cosmetic>();
+
+	for (const { tree } of trees) {
+		for (const item of friendshipTreeToItems(tree)) {
+			for (const cosmetic of item.cosmetics) {
+				treeCosmetics.add(cosmetic);
+			}
+		}
+	}
+
+	return season.items.filter((item) =>
+		item.cosmetics.some((cosmetic) => !treeCosmetics.has(cosmetic)),
+	);
+}
 
 export function eventAnchor(eventId: EventIds) {
 	return `event-${eventId}`;
@@ -103,85 +121,4 @@ export function parseCosmetics(value: FormDataEntryValue | null) {
 	} catch {
 		return null;
 	}
-}
-
-export function resolveScopeCosmetics(
-	scope: FormDataEntryValue | null,
-): ReadonlySet<number> | null {
-	if (typeof scope !== "string") {
-		return null;
-	}
-
-	switch (scope) {
-		case "elders":
-			return collectSpiritCosmetics(KINGDOM.elderSpirits.values());
-		case "starter-packs":
-			return new Set(STARTER_PACKS.allCosmetics);
-		case "secret-area":
-			return new Set(SECRET_AREA.allCosmetics);
-		case "clothing-shop":
-			return new Set(CLOTHING_SHOP.allCosmetics);
-		case "nesting-workshop":
-			return new Set(NESTING_WORKSHOP.allCosmetics);
-		case "loyalty":
-			return new Set(LOYALTY.allCosmetics);
-		default:
-	}
-
-	const separatorIndex = scope.indexOf(":");
-
-	if (separatorIndex === -1) {
-		return null;
-	}
-
-	const type = scope.slice(0, separatorIndex);
-	const value = scope.slice(separatorIndex + 1);
-
-	if (type === "realm" && isRealm(value)) {
-		return collectSpiritCosmetics(KINGDOM.realms.get(value)!.spirits.values());
-	}
-
-	if (type === "season") {
-		const season = skySeasons().get(Number(value) as SeasonIds);
-
-		if (!season) {
-			return null;
-		}
-
-		const cosmetics = collectSpiritCosmetics(season.spiritsWithGuide.values());
-
-		for (const cosmetic of season.allCosmetics) {
-			cosmetics.add(cosmetic);
-		}
-
-		return cosmetics;
-	}
-
-	if (type === "spirit") {
-		const spirit = spirits().get(Number(value) as SpiritIds);
-
-		if (!spirit) {
-			return null;
-		}
-
-		const cosmetics = new Set(spirit.allCosmetics);
-		const seasonalFriendshipTree = friendshipTreeFor(spirit, "seasonal");
-
-		if (seasonalFriendshipTree) {
-			for (const cosmetic of resolveAllCosmeticsFromItems(
-				friendshipTreeToItems(seasonalFriendshipTree),
-			)) {
-				cosmetics.add(cosmetic);
-			}
-		}
-
-		return cosmetics;
-	}
-
-	if (type === "event") {
-		const event = skyEvents().get(Number(value) as EventIds);
-		return event ? new Set(event.allCosmetics) : null;
-	}
-
-	return null;
 }

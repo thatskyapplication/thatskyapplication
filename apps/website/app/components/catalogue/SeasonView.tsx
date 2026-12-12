@@ -1,10 +1,6 @@
 import { useTranslation } from "react-i18next";
 import { Link, useSearchParams } from "react-router";
 import {
-	catalogueSeasonItems,
-	type Cosmetic,
-	displayFriendshipTreeVariant,
-	friendshipTreeFor,
 	friendshipTreeToItems,
 	friendshipTreeVariants,
 	type SeasonIds,
@@ -13,12 +9,14 @@ import {
 import { EmojiIcon } from "~/components/EmojiIcon.js";
 import { ExternalLink } from "~/components/ExternalLink";
 import { SkeletonText } from "~/components/SkeletonText.js";
+import { seasonFriendshipTrees, seasonItemsOutsideFriendshipTrees } from "~/utility/catalogue.js";
 import { SeasonIdToSeasonalEmoji } from "~/utility/emojis.js";
 import { SUBSECTION_HEADING_CLASS, NOTE_CLASS } from "~/utility/styles.js";
 import type { DateTimeLabels } from "~/utility/time.js";
 import { Tooltip } from "../Tooltip";
 import { BackButton } from "./BackButton";
 import { Breadcrumb } from "./Breadcrumb";
+import { CatalogueShareDialogue } from "./CatalogueShareDialogue";
 import { EverythingButton } from "./EverythingButton";
 import { FriendshipTreeCarousel } from "./FriendshipTreeCarousel";
 import { FriendshipTreeToggle } from "./FriendshipTreeToggle";
@@ -49,10 +47,9 @@ export function SeasonView({
 		(spirit) => friendshipTreeVariants(spirit).length > 1,
 	);
 	const seasonal = hasFriendshipTreeToggle && searchParams.get("tree") === "seasonal";
-	const items = catalogueSeasonItems([season]);
 	const seasonEmoji = SeasonIdToSeasonalEmoji[season.id];
+	const trees = seasonFriendshipTrees(season, seasonal);
 	const spiritTreeColumns = [];
-	const treeCosmetics = new Set<Cosmetic>();
 
 	const timeRange = t("time-range", {
 		ns: "general",
@@ -60,30 +57,15 @@ export function SeasonView({
 		end: dateTimeLabels[season.end.epochMilliseconds],
 	});
 
-	for (const spirit of season.spiritsWithGuide.values()) {
-		const tree = friendshipTreeFor(
-			spirit,
-			seasonal ? "seasonal" : displayFriendshipTreeVariant(spirit),
-		);
-
-		if (!tree || tree.length === 0) {
-			continue;
-		}
-
-		for (const item of friendshipTreeToItems(tree)) {
-			for (const cosmetic of item.cosmetics) {
-				treeCosmetics.add(cosmetic);
-			}
-		}
-
+	for (const { spirit, tree } of trees) {
 		spiritTreeColumns.push(
 			<SpiritTreeColumn data={data} key={spirit.id} locale={locale} spirit={spirit} tree={tree} />,
 		);
 	}
 
-	const itemsOutsideTrees = season.items.filter((item) =>
-		item.cosmetics.some((cosmetic) => !treeCosmetics.has(cosmetic)),
-	);
+	const itemsOutsideTrees = seasonItemsOutsideFriendshipTrees(season, trees);
+
+	const items = [...trees.flatMap(({ tree }) => friendshipTreeToItems(tree)), ...itemsOutsideTrees];
 
 	return (
 		<>
@@ -134,16 +116,24 @@ export function SeasonView({
 				})}
 			</div>
 
-			<div>
-				<h1 className="inline-flex items-center gap-2 text-2xl font-bold text-gray-900 dark:text-gray-100">
-					{seasonEmoji ? <EmojiIcon className="h-6 w-6" emoji={seasonEmoji} /> : null}
-					<ExternalLink href={t(`season-wiki.${season.id}`, { ns: "general" })} icon>
-						{t(`seasons.${season.id}`, { ns: "general" })}
-					</ExternalLink>
-				</h1>
-				<p className={NOTE_CLASS}>
-					{timeZoneEstimated ? <SkeletonText>{timeRange}</SkeletonText> : timeRange}
-				</p>
+			<div className="flex flex-wrap items-start justify-between gap-3">
+				<div>
+					<h1 className="inline-flex items-center gap-2 text-2xl font-bold text-gray-900 dark:text-gray-100">
+						{seasonEmoji ? <EmojiIcon className="h-6 w-6" emoji={seasonEmoji} /> : null}
+						<ExternalLink href={t(`season-wiki.${season.id}`, { ns: "general" })} icon>
+							{t(`seasons.${season.id}`, { ns: "general" })}
+						</ExternalLink>
+					</h1>
+					<p className={NOTE_CLASS}>
+						{timeZoneEstimated ? <SkeletonText>{timeRange}</SkeletonText> : timeRange}
+					</p>
+				</div>
+				<CatalogueShareDialogue
+					data={data}
+					locale={locale}
+					seasonId={season.id}
+					seasonal={seasonal}
+				/>
 			</div>
 
 			{hasFriendshipTreeToggle && (
@@ -161,9 +151,7 @@ export function SeasonView({
 				</div>
 			)}
 
-			{showEverythingButton && (
-				<EverythingButton data={data} items={items} scope={`season:${season.id}`} />
-			)}
+			{showEverythingButton && <EverythingButton data={data} items={items} />}
 
 			<BackButton to="?view=seasons" />
 		</>

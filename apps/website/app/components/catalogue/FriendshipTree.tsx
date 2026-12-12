@@ -400,10 +400,14 @@ export function FriendshipTree(props: FriendshipTreeProps) {
 						textScale,
 					};
 
-					return data === null ? (
+					return optimisticData === null ? (
 						<TreeNode key={node.item.cosmetics.join(",")} {...props} />
 					) : (
-						<InteractiveTreeNode data={data} key={node.item.cosmetics.join(",")} {...props} />
+						<InteractiveTreeNode
+							data={optimisticData}
+							key={node.item.cosmetics.join(",")}
+							{...props}
+						/>
 					);
 				})}
 			</div>

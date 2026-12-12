@@ -16,7 +16,6 @@ export function CollectionView({
 	featured,
 	link,
 	locale,
-	scope,
 	showEverythingButton,
 	title,
 }: {
@@ -25,7 +24,6 @@ export function CollectionView({
 	featured?: { items: readonly Item[]; title: string };
 	link?: { href: string; label: string };
 	locale: string;
-	scope: string;
 	showEverythingButton: boolean;
 	title: string;
 }) {
@@ -60,9 +58,7 @@ export function CollectionView({
 
 			<ItemChecklist data={data} items={collection.items} locale={locale} />
 
-			{showEverythingButton && (
-				<EverythingButton data={data} items={collection.items} scope={scope} />
-			)}
+			{showEverythingButton && <EverythingButton data={data} items={collection.items} />}
 
 			<BackButton to="/me/catalogue" />
 		</>
