@@ -180,7 +180,7 @@ export class Event {
 		this.allCosmetics = resolveAllCosmeticsFromItems(this.offer);
 
 		this.offerInfographicURL = data.offerInfographicURL
-			? String(new URL(`events/${data.id}/offer.webp`, CDN_URL))
+			? String(new URL(`events/${data.id}/offer.avif`, CDN_URL))
 			: null;
 	}
 

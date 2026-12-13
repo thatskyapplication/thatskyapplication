@@ -14,7 +14,7 @@ export class CDN {
 	public constructor(private readonly cdnURL: string) {}
 
 	public friendshipActionRoute(type: FriendshipActionTypes, asset: string) {
-		return `${FriendshipActionTypeToDirectory[type]}/${asset}.gif` as const;
+		return `${FriendshipActionTypeToDirectory[type]}/${asset}.avif` as const;
 	}
 
 	public friendshipActionURL(type: FriendshipActionTypes, asset: string) {

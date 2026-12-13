@@ -94,8 +94,8 @@ function parseUserIds(value: string) {
 }
 
 async function validateAsset(file: File) {
-	if (file.type !== "image/gif") {
-		return { error: "Invalid asset type. Only GIFs are allowed." } as const;
+	if (file.type !== "image/avif") {
+		return { error: "Invalid asset type. Only AVIFs are allowed." } as const;
 	}
 
 	if (file.size > MAXIMUM_FRIENDSHIP_ACTIONS_ASSET_BYTES_SIZE) {
@@ -105,14 +105,15 @@ async function validateAsset(file: File) {
 	}
 
 	const buffer = Buffer.from(await file.arrayBuffer());
-	const signature = buffer.subarray(0, 6).toString("ascii");
+	const signature = buffer.subarray(4, 12).toString("ascii");
+	const dimensionsIndex = buffer.indexOf("ispe");
 
-	if (buffer.length < 10 || (signature !== "GIF87a" && signature !== "GIF89a")) {
-		return { error: "Asset is not a valid GIF." } as const;
+	if (signature !== "ftypavis" || dimensionsIndex === -1 || buffer.length < dimensionsIndex + 16) {
+		return { error: "Asset is not a valid animated AVIF." } as const;
 	}
 
-	const width = buffer.readUInt16LE(6);
-	const height = buffer.readUInt16LE(8);
+	const width = buffer.readUInt32BE(dimensionsIndex + 8);
+	const height = buffer.readUInt32BE(dimensionsIndex + 12);
 
 	if (
 		width > MAXIMUM_FRIENDSHIP_ACTIONS_DIMENSION_SIZE ||
@@ -316,7 +317,7 @@ export const action = async ({ context, request, url }: Route.ActionArgs) => {
 				Body: validatedUpload.buffer,
 				CacheControl: ASSET_CACHE_CONTROL,
 				ContentDisposition: "inline",
-				ContentType: "image/gif",
+				ContentType: "image/avif",
 			}),
 		);
 
@@ -338,7 +339,7 @@ export const action = async ({ context, request, url }: Route.ActionArgs) => {
 		if (!row) {
 			return data(
 				{
-					errors: { asset: "That GIF is already uploaded for this friendship action type." },
+					errors: { asset: "That AVIF is already uploaded for this friendship action type." },
 					intent: "upload",
 					ok: false,
 				} as const,
