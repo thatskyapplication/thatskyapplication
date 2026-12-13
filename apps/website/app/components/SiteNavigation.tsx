@@ -75,9 +75,8 @@ function UserMenu({ user, userDisplayName, userIconURL }: UserMenuProps) {
 		<Menu.Root modal={false}>
 			<Menu.Trigger className="flex items-center gap-3 rounded-lg p-2 transition-colors hover:bg-gray-100 dark:hover:bg-gray-800">
 				<div
-					aria-label={`${userDisplayName}'s avatar`}
+					aria-hidden="true"
 					className="h-8 w-8 rounded-full bg-cover bg-center"
-					role="img"
 					style={{ backgroundImage: `url(${imageURL})` }}
 				/>
 				<div className="hidden flex-col sm:flex">
@@ -97,7 +96,7 @@ function UserMenu({ user, userDisplayName, userIconURL }: UserMenuProps) {
 				>
 					<Menu.Popup className="max-h-(--available-height) w-48 overflow-y-auto rounded-lg border border-gray-200 bg-white py-1 shadow-lg dark:border-gray-700 dark:bg-gray-900">
 						<DesktopUserContextMenuItem icon={User} to="/me">
-							My area
+							{t("my-area", { ns: "general" })}
 						</DesktopUserContextMenuItem>
 						<DesktopUserContextMenuItem icon={Users} to={`/sky-profiles/${user.id}`}>
 							{t("sky-profile.name", { ns: "features" })}
@@ -120,7 +119,7 @@ function UserMenu({ user, userDisplayName, userIconURL }: UserMenuProps) {
 							icon={LogOut}
 							to={`/logout?returnTo=${encodeURIComponent(currentPath)}`}
 						>
-							Log out
+							{t("log-out", { ns: "general" })}
 						</DesktopUserContextMenuItem>
 					</Menu.Popup>
 				</Menu.Positioner>
@@ -132,6 +131,7 @@ function UserMenu({ user, userDisplayName, userIconURL }: UserMenuProps) {
 function LoginButton() {
 	const location = useLocation();
 	const currentPath = location.pathname + location.search;
+	const { t } = useTranslation();
 
 	return (
 		<Link
@@ -139,7 +139,7 @@ function LoginButton() {
 			to={`/login?returnTo=${encodeURIComponent(currentPath)}`}
 		>
 			<LogIn className="h-4 w-4" />
-			<span className="hidden sm:inline">Sign in</span>
+			<span className="hidden sm:inline">{t("sign-in", { ns: "general" })}</span>
 		</Link>
 	);
 }
@@ -181,11 +181,11 @@ function DesktopNavigationLink({ item }: { item: NavigationItem }) {
 }
 
 function DesktopNavigation({
-	activeGroupLabels,
+	activeGroupIds,
 	groups,
 	isCaelusActive,
 }: {
-	activeGroupLabels: ReadonlySet<string>;
+	activeGroupIds: ReadonlySet<NavigationGroup["id"]>;
 	groups: readonly NavigationGroup[];
 	isCaelusActive: boolean;
 }) {
@@ -207,10 +207,10 @@ function DesktopNavigation({
 					</NavigationMenu.Link>
 				</NavigationMenu.Item>
 				{groups.map((group) => {
-					const isActive = activeGroupLabels.has(group.label);
+					const isActive = activeGroupIds.has(group.id);
 
 					return (
-						<NavigationMenu.Item key={group.label}>
+						<NavigationMenu.Item key={group.id}>
 							<NavigationMenu.Trigger
 								className={clsx(
 									NAVIGATION_TRIGGER_CLASS,
@@ -271,7 +271,7 @@ function MobileMenu({ onClose, user, userDisplayName, userIconURL }: MobileMenuP
 				<Dialog.Popup className="fixed top-4 right-4 bottom-4 left-4 z-50 flex flex-col rounded-xl border border-gray-200 bg-white shadow-xl dark:border-gray-700 dark:bg-gray-900">
 					<div className="flex shrink-0 items-center justify-between border-b border-gray-200 p-4 dark:border-gray-700">
 						<Dialog.Title className={clsx(MAJOR_HEADING_CLASS, "text-gray-900 dark:text-gray-100")}>
-							Navigation
+							{t("navigation.title", { ns: "general" })}
 						</Dialog.Title>
 						<Dialog.Close
 							aria-label={t("close", { ns: "general" })}
@@ -285,9 +285,8 @@ function MobileMenu({ onClose, user, userDisplayName, userIconURL }: MobileMenuP
 							<div className="mb-4 rounded-lg bg-gray-50 p-3 dark:bg-gray-800">
 								<div className="mb-3 flex items-center gap-3">
 									<div
-										aria-label={`Avatar of ${userDisplayName ?? user.username}`}
+										aria-hidden="true"
 										className="h-8 w-8 rounded-full bg-cover bg-center"
-										role="img"
 										style={{ backgroundImage: `url(${imageURL})` }}
 									/>
 									<span className="font-medium text-gray-900 dark:text-gray-100">
@@ -296,7 +295,7 @@ function MobileMenu({ onClose, user, userDisplayName, userIconURL }: MobileMenuP
 								</div>
 								<div className="space-y-2">
 									<MobileUserContextMenuItem icon={User} onClick={onClose} to="/me">
-										My area
+										{t("my-area", { ns: "general" })}
 									</MobileUserContextMenuItem>
 									<MobileUserContextMenuItem
 										icon={Users}
@@ -335,7 +334,7 @@ function MobileMenu({ onClose, user, userDisplayName, userIconURL }: MobileMenuP
 										onClick={onClose}
 										to={`/logout?returnTo=${encodeURIComponent(currentPath)}`}
 									>
-										Log out
+										{t("log-out", { ns: "general" })}
 									</MobileUserContextMenuItem>
 								</div>
 							</div>
@@ -347,7 +346,7 @@ function MobileMenu({ onClose, user, userDisplayName, userIconURL }: MobileMenuP
 									to={`/login?returnTo=${encodeURIComponent(currentPath)}`}
 								>
 									<LogIn className="h-4 w-4" />
-									Sign in with Discord
+									{t("sign-in-with-discord", { ns: "general" })}
 								</Link>
 							</div>
 						)}
@@ -363,12 +362,12 @@ function MobileMenu({ onClose, user, userDisplayName, userIconURL }: MobileMenuP
 								<div>
 									<div className="font-medium">{APPLICATION_NAME}</div>
 									<div className="text-sm text-gray-500 dark:text-gray-400">
-										Guides for {APPLICATION_NAME}.
+										{t("navigation.caelus-constellation-description", { ns: "general" })}
 									</div>
 								</div>
 							</Link>
 							{navigationGroups.map((group) => (
-								<div key={group.label}>
+								<div key={group.id}>
 									<h4 className="mb-2 px-3 text-sm font-semibold tracking-wider text-gray-500 uppercase dark:text-gray-400">
 										{group.label}
 									</h4>
@@ -427,6 +426,7 @@ function SiteTopBarContent({ user, userDisplayName, userIconURL }: SiteTopBarPro
 	const location = useLocation();
 	const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
 	const topBarRef = useRef<HTMLDivElement>(null);
+	const { t } = useTranslation();
 	const navigationGroups = useNavigationGroups();
 
 	useEffect(() => {
@@ -454,18 +454,18 @@ function SiteTopBarContent({ user, userDisplayName, userIconURL }: SiteTopBarPro
 		};
 	}, []);
 
-	const activeGroupLabels = new Set(
+	const activeGroupIds = new Set(
 		navigationGroups
 			.filter(
 				(group) =>
-					group.label !== "Links" &&
+					group.id !== "links" &&
 					group.items.some(
 						(item) =>
 							!item.external &&
 							location.pathname.startsWith(item.to.split("/").slice(0, 2).join("/")),
 					),
 			)
-			.map((group) => group.label),
+			.map((group) => group.id),
 	);
 
 	return (
@@ -485,7 +485,7 @@ function SiteTopBarContent({ user, userDisplayName, userIconURL }: SiteTopBarPro
 								thatskyapplication
 							</Link>
 							<DesktopNavigation
-								activeGroupLabels={activeGroupLabels}
+								activeGroupIds={activeGroupIds}
 								groups={navigationGroups}
 								isCaelusActive={location.pathname.startsWith("/caelus")}
 							/>
@@ -503,7 +503,7 @@ function SiteTopBarContent({ user, userDisplayName, userIconURL }: SiteTopBarPro
 								)}
 							</div>
 							<button
-								aria-label="Open navigation menu"
+								aria-label={t("navigation.open-menu", { ns: "general" })}
 								className="rounded-lg p-2 transition-colors hover:bg-gray-100 md:hidden dark:hover:bg-gray-800"
 								onClick={() => setMobileMenuOpen(true)}
 								type="button"
@@ -562,7 +562,7 @@ export function SiteFooter() {
 						</Link>
 						<div className="flex gap-4">
 							<a
-								aria-label="Join Discord server."
+								aria-label={t("navigation.join-discord-server", { ns: "general" })}
 								className="rounded-lg bg-discord-button p-2 transition-colors hover:bg-[#4752C4]"
 								href={INVITE_SUPPORT_SERVER_URL}
 								rel="noopener noreferrer"
@@ -571,7 +571,7 @@ export function SiteFooter() {
 								<SiDiscord className="h-5 w-5 text-white" />
 							</a>
 							<a
-								aria-label="GitHub repository."
+								aria-label={t("navigation.github-organisation", { ns: "general" })}
 								className="rounded-lg bg-gray-800 p-2 transition-colors hover:bg-gray-700"
 								href="https://github.com/thatskyapplication"
 								rel="noopener noreferrer"
@@ -580,7 +580,7 @@ export function SiteFooter() {
 								<SiGithub className="h-5 w-5 text-white" />
 							</a>
 							<a
-								aria-label="Help translate via Crowdin."
+								aria-label={t("navigation.help-translate-crowdin", { ns: "general" })}
 								className="rounded-lg bg-[#2E3440] p-2 transition-colors hover:bg-[#242933]"
 								href={CROWDIN_URL}
 								rel="noopener noreferrer"
@@ -591,10 +591,12 @@ export function SiteFooter() {
 						</div>
 					</div>
 					<div>
-						<h4 className="mb-4 font-semibold text-gray-900 dark:text-gray-100">Features</h4>
+						<h4 className="mb-4 font-semibold text-gray-900 dark:text-gray-100">
+							{t("navigation.features", { ns: "general" })}
+						</h4>
 						<ul className="space-y-2">
 							{navigationGroups
-								.find((group) => group.label === "Features")
+								.find((group) => group.id === "features")
 								?.items.map((item) => (
 									<li key={item.to}>
 										<Link
@@ -608,10 +610,12 @@ export function SiteFooter() {
 						</ul>
 					</div>
 					<div>
-						<h4 className="mb-4 font-semibold text-gray-900 dark:text-gray-100">Support</h4>
+						<h4 className="mb-4 font-semibold text-gray-900 dark:text-gray-100">
+							{t("navigation.support", { ns: "general" })}
+						</h4>
 						<ul className="space-y-2">
 							{navigationGroups
-								.find((group) => group.label === "Links")
+								.find((group) => group.id === "links")
 								?.items.map((item) =>
 									"external" in item ? (
 										<li key={item.to}>

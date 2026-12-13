@@ -28,7 +28,7 @@ export function caelusLinks(t: TFunction) {
 		},
 		{
 			to: "/acknowledgements",
-			label: "Acknowledgements",
+			label: t("acknowledgements.name", { ns: "features" }),
 			description: "The people that make Caelus possible.",
 			icon: <Heart className="h-5 w-5 text-pink-600 dark:text-pink-400" />,
 			external: false,

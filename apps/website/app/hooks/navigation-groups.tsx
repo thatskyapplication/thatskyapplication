@@ -15,7 +15,11 @@ import {
 } from "lucide-react";
 import { useTranslation } from "react-i18next";
 import { EmojiIcon } from "~/components/EmojiIcon.js";
-import { INVITE_APPLICATION_URL, INVITE_SUPPORT_SERVER_URL } from "~/utility/constants";
+import {
+	APPLICATION_NAME,
+	INVITE_APPLICATION_URL,
+	INVITE_SUPPORT_SERVER_URL,
+} from "~/utility/constants";
 import { EMOJIS } from "~/utility/emojis.js";
 
 export interface NavigationItem {
@@ -27,6 +31,7 @@ export interface NavigationItem {
 }
 
 export interface NavigationGroup {
+	id: "features" | "links";
 	label: string;
 	items: readonly NavigationItem[];
 }
@@ -36,7 +41,8 @@ export function useNavigationGroups(): readonly NavigationGroup[] {
 
 	return [
 		{
-			label: "Features",
+			id: "features",
+			label: t("navigation.features", { ns: "general" }),
 			items: [
 				{
 					to: "/calendar",
@@ -107,33 +113,37 @@ export function useNavigationGroups(): readonly NavigationGroup[] {
 			],
 		},
 		{
-			label: "Links",
+			id: "links",
+			label: t("navigation.links", { ns: "general" }),
 			items: [
 				{
 					to: INVITE_SUPPORT_SERVER_URL,
 					label: t("support-server", { ns: "general" }),
 					icon: <SiDiscord className="h-5 w-5" />,
-					description: "Join our Discord support server.",
+					description: t("navigation.support-server-description", { ns: "general" }),
 					external: true,
 				},
 				{
 					to: INVITE_APPLICATION_URL,
-					label: "Invite Caelus",
+					label: t("navigation.invite-caelus", { application: APPLICATION_NAME, ns: "general" }),
 					icon: <Bot className="h-5 w-5" />,
-					description: "Add Caelus to your Discord server.",
+					description: t("navigation.invite-caelus-description", {
+						application: APPLICATION_NAME,
+						ns: "general",
+					}),
 					external: true,
 				},
 				{
 					to: "/caelus/terms-privacy",
-					label: "Terms & privacy",
+					label: t("navigation.terms-privacy", { ns: "general" }),
 					icon: <ExternalLinkIcon className="h-5 w-5" />,
-					description: "Terms of service and privacy policy.",
+					description: t("navigation.terms-privacy-description", { ns: "general" }),
 				},
 				{
 					to: "/acknowledgements",
-					label: "Acknowledgements",
+					label: t("acknowledgements.name", { ns: "features" }),
 					icon: <ExternalLinkIcon className="h-5 w-5" />,
-					description: "Community contributors and credits.",
+					description: t("acknowledgements.description-short", { ns: "features" }),
 				},
 			],
 		},

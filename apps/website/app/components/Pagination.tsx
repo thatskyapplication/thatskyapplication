@@ -6,6 +6,7 @@ import {
 	ChevronsRightIcon,
 } from "lucide-react";
 import type { CSSProperties, ReactNode } from "react";
+import { useTranslation } from "react-i18next";
 import { Form, Link, useSearchParams } from "react-router";
 import { PASSWORD_MANAGER_IGNORE_ATTRIBUTES } from "~/utility/password-manager.js";
 
@@ -80,6 +81,7 @@ export default function Pagination({
 	minimumPage = 1,
 	preventScrollReset = false,
 }: PaginationProps) {
+	const { t } = useTranslation();
 	const [searchParams] = useSearchParams();
 	const excludedSearchParameters = new Set(excludeSearchParameters);
 
@@ -130,25 +132,25 @@ export default function Pagination({
 
 	return (
 		<nav
-			aria-label="Pagination"
+			aria-label={t("pagination.label", { ns: "general" })}
 			className="mt-6 flex justify-center sm:mt-8"
 			style={paginationStyle}
 		>
 			<ul className="flex max-w-full flex-wrap items-center justify-center gap-1.5 sm:gap-2">
 				<li>
 					<PaginationControl
-						aria-label="Go to first page"
+						aria-label={t("pagination.go-to-first-page", { ns: "general" })}
 						disabled={previousDisabled}
 						preventScrollReset={preventScrollReset}
 						to={createPageURL(minimumPage)}
 					>
 						<ChevronsLeftIcon aria-hidden="true" className="h-5 w-5 sm:h-6 sm:w-6" />
-						<span className="ml-1 hidden md:block">Start</span>
+						<span className="ml-1 hidden md:block">{t("pagination.start", { ns: "general" })}</span>
 					</PaginationControl>
 				</li>
 				<li>
 					<PaginationControl
-						aria-label="Go to previous page"
+						aria-label={t("pagination.go-to-previous-page", { ns: "general" })}
 						disabled={previousDisabled}
 						preventScrollReset={preventScrollReset}
 						to={createPageURL(back1)}
@@ -159,7 +161,7 @@ export default function Pagination({
 				{!dates && back2 >= minimumPage && (
 					<li className={neighbourClassName}>
 						<Link
-							aria-label={`Go to page ${back2}`}
+							aria-label={t("pagination.go-to-page", { ns: "general", page: back2 })}
 							className={PAGE_LINK_CLASS_NAME}
 							preventScrollReset={preventScrollReset}
 							to={createPageURL(back2)}
@@ -171,7 +173,9 @@ export default function Pagination({
 				{back1 >= minimumPage && (
 					<li className={neighbourClassName}>
 						<Link
-							aria-label={dates ? undefined : `Go to page ${back1}`}
+							aria-label={
+								dates ? undefined : t("pagination.go-to-page", { ns: "general", page: back1 })
+							}
 							className={PAGE_LINK_CLASS_NAME}
 							preventScrollReset={preventScrollReset}
 							to={createPageURL(back1)}
@@ -214,7 +218,11 @@ export default function Pagination({
 							))}
 							<input
 								aria-current="page"
-								aria-label={`Current page, enter a page from ${minimumPage} to ${maximumPage}`}
+								aria-label={t("pagination.current-page-input", {
+									maximum: maximumPage,
+									minimum: minimumPage,
+									ns: "general",
+								})}
 								className="h-11 w-(--pagination-current-width) rounded-full border border-gray-400 bg-gray-100 px-2 text-center text-base leading-normal font-medium tabular-nums shadow-sm focus-visible:ring-2 focus-visible:ring-blue-500 focus-visible:ring-offset-2 focus-visible:outline-none sm:h-14 sm:w-(--pagination-current-width-sm) sm:px-4 sm:text-lg dark:border-gray-600 dark:bg-gray-900 dark:focus-visible:ring-blue-300 dark:focus-visible:ring-offset-gray-950"
 								defaultValue={currentPage}
 								inputMode="numeric"
@@ -235,7 +243,9 @@ export default function Pagination({
 				{next1 <= maximumPage && (
 					<li className={neighbourClassName}>
 						<Link
-							aria-label={dates ? undefined : `Go to page ${next1}`}
+							aria-label={
+								dates ? undefined : t("pagination.go-to-page", { ns: "general", page: next1 })
+							}
 							className={PAGE_LINK_CLASS_NAME}
 							preventScrollReset={preventScrollReset}
 							to={createPageURL(next1)}
@@ -247,7 +257,7 @@ export default function Pagination({
 				{!dates && next2 <= maximumPage && (
 					<li className={neighbourClassName}>
 						<Link
-							aria-label={`Go to page ${next2}`}
+							aria-label={t("pagination.go-to-page", { ns: "general", page: next2 })}
 							className={PAGE_LINK_CLASS_NAME}
 							preventScrollReset={preventScrollReset}
 							to={createPageURL(next2)}
@@ -258,7 +268,7 @@ export default function Pagination({
 				)}
 				<li>
 					<PaginationControl
-						aria-label="Go to next page"
+						aria-label={t("pagination.go-to-next-page", { ns: "general" })}
 						disabled={nextDisabled}
 						preventScrollReset={preventScrollReset}
 						to={createPageURL(next1)}
@@ -268,12 +278,12 @@ export default function Pagination({
 				</li>
 				<li>
 					<PaginationControl
-						aria-label="Go to last page"
+						aria-label={t("pagination.go-to-last-page", { ns: "general" })}
 						disabled={nextDisabled}
 						preventScrollReset={preventScrollReset}
 						to={createPageURL(maximumPage)}
 					>
-						<span className="mr-1 hidden md:block">End</span>
+						<span className="mr-1 hidden md:block">{t("pagination.end", { ns: "general" })}</span>
 						<ChevronsRightIcon aria-hidden="true" className="h-5 w-5 sm:h-6 sm:w-6" />
 					</PaginationControl>
 				</li>
