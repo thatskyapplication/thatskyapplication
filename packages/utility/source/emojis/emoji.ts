@@ -10,6 +10,11 @@ export function formatEmoji(emoji: Emoji) {
 	return emoji.animated ? `<a:${emoji.name}:${emoji.id}>` : `<:${emoji.name}:${emoji.id}>`;
 }
 
+/**
+ * @remarks WebP is preferred for fetching emojis.
+ *
+ * @see {@link https://docs.discord.com/developers/reference#image-formatting}
+ */
 export function formatEmojiURL(id: Snowflake, animated = false) {
 	return `https://cdn.discordapp.com/emojis/${id}.webp${animated ? "?animated=true" : ""}`;
 }
