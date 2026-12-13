@@ -2231,7 +2231,6 @@ export default {
 			features: "Features",
 			links: "Links",
 			support: "Support",
-			"caelus-description": "Guides for {{application}}.",
 			"caelus-constellation-description": "The Discord application at the heart of it all.",
 			"support-server-description": "Join our Discord support server.",
 			"invite-caelus": "Invite {{application}}",
