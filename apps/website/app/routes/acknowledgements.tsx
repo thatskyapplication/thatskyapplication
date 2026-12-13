@@ -111,7 +111,9 @@ export default function Acknowledgements({ loaderData }: Route.ComponentProps) {
 	return (
 		<SitePage>
 			<div className="container mx-auto max-w-4xl space-y-4">
-				<h1 className={clsx(PAGE_TITLE_CLASS, "mb-6")}>Acknowledgements</h1>
+				<h1 className={clsx(PAGE_TITLE_CLASS, "mb-6")}>
+					{t("acknowledgements.name", { ns: "features" })}
+				</h1>
 				<p className="text-gray-500 dark:text-gray-400">
 					The people and resources that make {APPLICATION_NAME} possible.
 				</p>
