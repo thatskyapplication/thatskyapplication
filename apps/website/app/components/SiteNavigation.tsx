@@ -75,9 +75,8 @@ function UserMenu({ user, userDisplayName, userIconURL }: UserMenuProps) {
 		<Menu.Root modal={false}>
 			<Menu.Trigger className="flex items-center gap-3 rounded-lg p-2 transition-colors hover:bg-gray-100 dark:hover:bg-gray-800">
 				<div
-					aria-label={`${userDisplayName}'s avatar`}
+					aria-hidden="true"
 					className="h-8 w-8 rounded-full bg-cover bg-center"
-					role="img"
 					style={{ backgroundImage: `url(${imageURL})` }}
 				/>
 				<div className="hidden flex-col sm:flex">
@@ -286,9 +285,8 @@ function MobileMenu({ onClose, user, userDisplayName, userIconURL }: MobileMenuP
 							<div className="mb-4 rounded-lg bg-gray-50 p-3 dark:bg-gray-800">
 								<div className="mb-3 flex items-center gap-3">
 									<div
-										aria-label={`Avatar of ${userDisplayName ?? user.username}`}
+										aria-hidden="true"
 										className="h-8 w-8 rounded-full bg-cover bg-center"
-										role="img"
 										style={{ backgroundImage: `url(${imageURL})` }}
 									/>
 									<span className="font-medium text-gray-900 dark:text-gray-100">
@@ -364,10 +362,7 @@ function MobileMenu({ onClose, user, userDisplayName, userIconURL }: MobileMenuP
 								<div>
 									<div className="font-medium">{APPLICATION_NAME}</div>
 									<div className="text-sm text-gray-500 dark:text-gray-400">
-										{t("navigation.caelus-description", {
-											application: APPLICATION_NAME,
-											ns: "general",
-										})}
+										{t("navigation.caelus-constellation-description", { ns: "general" })}
 									</div>
 								</div>
 							</Link>
@@ -576,7 +571,7 @@ export function SiteFooter() {
 								<SiDiscord className="h-5 w-5 text-white" />
 							</a>
 							<a
-								aria-label={t("navigation.github-repository", { ns: "general" })}
+								aria-label={t("navigation.github-organisation", { ns: "general" })}
 								className="rounded-lg bg-gray-800 p-2 transition-colors hover:bg-gray-700"
 								href="https://github.com/thatskyapplication"
 								rel="noopener noreferrer"
