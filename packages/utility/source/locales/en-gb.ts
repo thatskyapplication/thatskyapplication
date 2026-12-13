@@ -2240,7 +2240,6 @@ export default {
 			"terms-privacy-description": "Terms of service and privacy policy.",
 			"join-discord-server": "Join Discord server.",
 			"github-repository": "GitHub repository.",
-			"github-organisation": "View the GitHub organisation.",
 			"help-translate-crowdin": "Help translate via Crowdin.",
 		},
 		pagination: {
