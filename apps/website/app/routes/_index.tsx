@@ -143,27 +143,20 @@ const SOCIAL_LINKS = [
 		Icon: SiDiscord,
 		className: "bg-discord-button hover:bg-[#4752C4]",
 		href: INVITE_SUPPORT_SERVER_URL,
-		label: "Join the Discord support server.",
+		labelKey: "navigation.join-discord-server",
 	},
 	{
 		Icon: SiGithub,
 		className: "bg-gray-800 hover:bg-gray-700",
 		href: "https://github.com/thatskyapplication",
-		label: "View the GitHub organisation.",
+		labelKey: "navigation.github-organisation",
 	},
 	{
 		Icon: SiCrowdin,
 		className: "bg-[#2E3440] hover:bg-[#242933]",
 		href: CROWDIN_URL,
-		label: "Help translate on Crowdin.",
+		labelKey: "navigation.help-translate-crowdin",
 	},
-] as const;
-
-const FOOTER_LINKS = [
-	{ label: "Invite Caelus", to: INVITE_APPLICATION_URL, external: true },
-	{ label: "thatskylink", to: "/thatskylink", external: false },
-	{ label: "Terms & privacy", to: "/caelus/terms-privacy", external: false },
-	{ label: "Acknowledgements", to: "/acknowledgements", external: false },
 ] as const;
 
 const FOOTER_LINK_CLASS =
@@ -180,7 +173,7 @@ function constellationNodes(t: TFunction) {
 			key: "caelus",
 			to: "/caelus",
 			label: APPLICATION_NAME,
-			description: "The Discord application at the heart of it all.",
+			description: t("navigation.caelus-constellation-description", { ns: "general" }),
 			Icon: Bot,
 		},
 		{
@@ -289,6 +282,24 @@ export default function Index() {
 	const { t } = useTranslation();
 
 	const nodes = constellationNodes(t);
+	const footerLinks = [
+		{
+			external: true,
+			label: t("navigation.invite-caelus", { application: APPLICATION_NAME, ns: "general" }),
+			to: INVITE_APPLICATION_URL,
+		},
+		{ external: false, label: "thatskylink", to: "/thatskylink" },
+		{
+			external: false,
+			label: t("navigation.terms-privacy", { ns: "general" }),
+			to: "/caelus/terms-privacy",
+		},
+		{
+			external: false,
+			label: t("acknowledgements.name", { ns: "features" }),
+			to: "/acknowledgements",
+		},
+	] as const;
 
 	return (
 		<div className="relative h-svh w-full overflow-hidden bg-[#04060f] text-white">
@@ -485,7 +496,7 @@ export default function Index() {
 				<div className="flex items-center gap-3">
 					{SOCIAL_LINKS.map((social) => (
 						<a
-							aria-label={social.label}
+							aria-label={t(social.labelKey, { ns: "general" })}
 							className={clsx(
 								"flex h-9 w-9 items-center justify-center rounded-full text-white transition-colors",
 								social.className,
@@ -507,8 +518,8 @@ export default function Index() {
 					</Link>
 				</div>
 				<div className="flex flex-wrap items-center justify-center gap-x-3 gap-y-1 text-[0.7rem] text-sky-200/60 sm:text-xs">
-					{FOOTER_LINKS.map((link, index) => (
-						<Fragment key={link.label}>
+					{footerLinks.map((link, index) => (
+						<Fragment key={link.to}>
 							{index > 0 && (
 								<span aria-hidden className="text-sky-200/25">
 									·
