@@ -265,7 +265,7 @@ export function CatalogueShareImage({
 					<Dialog.Close render={<ActionButton variant="secondary" />}>
 						{t("close", { ns: "general" })}
 					</Dialog.Close>
-					{image && canCopyImage() ? (
+					{image && canCopyImage() && !canShareFile(image.file) ? (
 						<ActionButton
 							onClick={() => void copy(image.file)}
 							variant={status === "copied" ? "success" : "neutral"}
