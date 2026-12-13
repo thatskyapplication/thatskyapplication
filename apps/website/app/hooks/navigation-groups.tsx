@@ -75,7 +75,7 @@ export function useNavigationGroups(): readonly NavigationGroup[] {
 					description: t("schedule.description-short", { ns: "features" }),
 				},
 				{
-					to: "/shard-eruption",
+					to: "/shard-eruptions",
 					label: t("shard-eruption.name-plural", { ns: "features" }),
 					icon: <Zap className="h-5 w-5" />,
 					description: t("shard-eruption.description-short", { ns: "features" }),

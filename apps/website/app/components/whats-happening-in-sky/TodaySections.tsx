@@ -47,7 +47,7 @@ export function TodaySections({
 			</section>
 			<section className={WHATS_HAPPENING_IN_SKY_CARD_CLASS}>
 				<h2 className={SECTION_HEADING_CLASS}>
-					<Link className={ICON_LINK_CLASS} to="/shard-eruption">
+					<Link className={ICON_LINK_CLASS} to="/shard-eruptions">
 						{t("shard-eruption.name-plural", { ns: "features" })}
 						<ArrowRight className="h-4 w-4" />
 					</Link>

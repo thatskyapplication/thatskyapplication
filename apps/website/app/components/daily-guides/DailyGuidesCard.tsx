@@ -616,7 +616,7 @@ export function DailyGuidesCard({
 							</h2>
 							<Link
 								className={SECTION_LINK_CLASS}
-								to={isToday ? "/shard-eruption" : `/shard-eruption?date=${date}`}
+								to={isToday ? "/shard-eruptions" : `/shard-eruptions?date=${date}`}
 							>
 								{t("more", { ns: "general" })}
 								<ArrowRight className="h-3 w-3" />

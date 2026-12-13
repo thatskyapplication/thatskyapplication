@@ -130,7 +130,7 @@ export const loader = async ({ request, context, url }: Route.LoaderArgs) => {
 		nestingWorkshopDate(date)?.getTime() === nestingWorkshopDate(todayDate)?.getTime();
 
 	const upcomingUpdate = upcomingPatchNote(date.toString());
-	const shardEruptionURL = new URL("/shard-eruption", WEBSITE_URL);
+	const shardEruptionURL = new URL("/shard-eruptions", WEBSITE_URL);
 
 	if (!card.isToday) {
 		shardEruptionURL.searchParams.set("date", date.toString());
