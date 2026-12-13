@@ -200,9 +200,10 @@ export default function Pagination({
 								const pageInput = event.currentTarget.elements.namedItem(
 									"page",
 								) as HTMLInputElement;
-								const pageValue = Number(pageInput.value.trim());
+								const pageValue = Number.parseInt(pageInput.value, 10);
 
 								if (!Number.isInteger(pageValue)) {
+									event.preventDefault();
 									pageInput.value = currentPage.toString();
 									return;
 								}
@@ -229,6 +230,15 @@ export default function Pagination({
 								key={currentPage}
 								maxLength={maximumInputLength}
 								name="page"
+								onBlur={(event) => {
+									const pageInput = event.currentTarget;
+
+									if (pageInput.validity.valid && pageInput.value !== pageInput.defaultValue) {
+										pageInput.form?.requestSubmit();
+									} else {
+										pageInput.value = pageInput.defaultValue;
+									}
+								}}
 								pattern={
 									minimumPage < 0
 										? `-?\\d{1,${maximumDigitLength}}`
