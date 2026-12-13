@@ -134,7 +134,7 @@ f:shard-eruption:
           - apps/caelus/fluxer/source/commands/shard-eruption.ts
           - apps/website/app/components/ShardEruptionScheduleChangeBanner.tsx
           - apps/website/app/components/ShardEruptionTimestamp.tsx
-          - apps/website/app/routes/shard-eruption.tsx
+          - apps/website/app/routes/shard-eruptions.tsx
           - apps/website/app/utility/shard-eruption-schedule-change.server.ts
           - apps/website/app/utility/shard-eruption-schedule-change.ts
           - packages/utility/__tests__/shard-eruption.test.ts

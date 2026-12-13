@@ -38,7 +38,7 @@ import { isShardEruptionScheduleChangeDismissed } from "~/utility/shard-eruption
 import { DATE_NAVIGATION_CLASS } from "~/utility/styles.js";
 import { shardEruptionTimestampLabels } from "~/utility/time.js";
 import { getTimePreferences } from "~/utility/time.server";
-import type { Route } from "./+types/shard-eruption.js";
+import type { Route } from "./+types/shard-eruptions.js";
 
 type ShardEruptionCardProps = {
 	selected: boolean;
@@ -199,7 +199,7 @@ export const loader = ({ request, context, url }: Route.LoaderArgs) => {
 		selectedDate: selectedDate?.toString() ?? null,
 		shards,
 		timeZoneEstimated,
-		title: t("shard-eruption", { ns: "general" }),
+		title: t("shard-eruption.name-plural", { ns: "features" }),
 		todayDate: today.toPlainDate().toString(),
 		weekStartsOn: firstDayOfWeek(locale),
 	};

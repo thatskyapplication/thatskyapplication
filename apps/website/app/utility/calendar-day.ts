@@ -273,7 +273,8 @@ function shardEruptionOccurrences(
 				infographicURL: shard.infographic.url,
 				acknowledgement: shard.infographic.acknowledgement,
 				wikiURL: null,
-				pageURL: plainDate <= shardEruptionMaximumDate ? `/shard-eruption?date=${plainDate}` : null,
+				pageURL:
+					plainDate <= shardEruptionMaximumDate ? `/shard-eruptions?date=${plainDate}` : null,
 				catalogueURL: null,
 				times: timestamps.map(({ start, end }) =>
 					t("time-range", {

@@ -9,7 +9,7 @@ const PUBLIC_PATHS = [
 	"/daily-guides",
 	"/donate",
 	"/schedule",
-	"/shard-eruption",
+	"/shard-eruptions",
 	"/sky-elder/terms-privacy",
 	"/sky-profiles",
 	"/spirits",

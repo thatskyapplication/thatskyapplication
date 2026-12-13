@@ -219,7 +219,7 @@ async function fetchFriendshipTreeBackground(
 	{ cdnURL, logger }: FriendshipTreeImageOptions,
 ) {
 	try {
-		const response = await fetch(`${cdnURL}/spirits/${spiritId}/friendship_tree/background.webp`, {
+		const response = await fetch(`${cdnURL}/spirits/${spiritId}/friendship_tree/background.avif`, {
 			signal: AbortSignal.timeout(BACKGROUND_FETCH_TIMEOUT_MILLISECONDS),
 		});
 

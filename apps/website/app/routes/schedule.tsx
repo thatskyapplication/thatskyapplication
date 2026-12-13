@@ -56,7 +56,7 @@ import { formatClockTimes, maintenanceBannerLabels, type TimePreferences } from 
 import { getTimePreferences } from "~/utility/time.server";
 import type { Route } from "./+types/schedule.js";
 
-const SHARD_ERUPTION_PAGE_HREF = "/shard-eruption" as const;
+const SHARD_ERUPTION_PAGE_HREF = "/shard-eruptions" as const;
 
 export const meta: Route.MetaFunction = ({ loaderData, location }) => {
 	const url = String(new URL(location.pathname, WEBSITE_URL));

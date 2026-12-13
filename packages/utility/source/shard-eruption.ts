@@ -15,7 +15,7 @@ const SHARD_STRONG_COLOUR = 0xff4158 as const;
 const SHARD_REGULAR_COLOUR = 0x66798a as const;
 
 function resolveShardEruptionAreaURL(area: AreaName) {
-	return `${CDN_URL}/daily_guides/shard_eruptions/${area.toLowerCase().replaceAll(" ", "_")}.webp`;
+	return `${CDN_URL}/daily_guides/shard_eruptions/${area.toLowerCase().replaceAll(" ", "_")}.avif`;
 }
 
 const SHARD_ERUPTION_PREDICTION_DATA = [

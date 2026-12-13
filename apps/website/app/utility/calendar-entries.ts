@@ -410,7 +410,7 @@ export function calendarEntriesBetween({
 					};
 
 					if (date <= shardEruptionMaximumDate) {
-						input.pageURL = `/shard-eruption?date=${date}`;
+						input.pageURL = `/shard-eruptions?date=${date}`;
 					}
 
 					entries.push(createCalendarEntry(input));

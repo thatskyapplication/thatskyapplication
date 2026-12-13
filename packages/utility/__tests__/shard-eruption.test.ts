@@ -643,7 +643,7 @@ test("Recorded shard eruptions.", async (t) => {
 			deepEqual(shard.infographic, {
 				url: String(
 					new URL(
-						`daily_guides/shard_eruptions/${area.toLowerCase().replaceAll(" ", "_")}.webp`,
+						`daily_guides/shard_eruptions/${area.toLowerCase().replaceAll(" ", "_")}.avif`,
 						CDN_URL,
 					),
 				),

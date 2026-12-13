@@ -310,7 +310,7 @@ export const TREASURE_CANDLES_DOUBLE_CONFIGURATIONS = [
 
 function treasureCandleURL(realmName: ValidRealmName, index: number) {
 	return String(
-		new URL(`daily_guides/treasure_candles/${snakeCaseName(realmName)}/${index}.webp`, CDN_URL),
+		new URL(`daily_guides/treasure_candles/${snakeCaseName(realmName)}/${index}.avif`, CDN_URL),
 	);
 }
 

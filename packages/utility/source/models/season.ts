@@ -220,7 +220,7 @@ export class Season {
 
 	private seasonalCandlesRotationURL(realm: RealmName, identifier: RotationIdentifier) {
 		return String(
-			new URL(`daily_guides/seasonal_candles/${snakeCaseName(realm)}/${identifier}.webp`, CDN_URL),
+			new URL(`daily_guides/seasonal_candles/${snakeCaseName(realm)}/${identifier}.avif`, CDN_URL),
 		);
 	}
 }

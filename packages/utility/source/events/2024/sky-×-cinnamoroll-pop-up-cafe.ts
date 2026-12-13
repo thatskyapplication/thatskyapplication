@@ -15,7 +15,7 @@ for (
 		date: start,
 		amount: 5,
 		infographicURL: String(
-			new URL(`events/${EventId.SkyXCinnamorollPopUpCafe2024}/event_tickets.webp`, CDN_URL),
+			new URL(`events/${EventId.SkyXCinnamorollPopUpCafe2024}/event_tickets.avif`, CDN_URL),
 		),
 	});
 }

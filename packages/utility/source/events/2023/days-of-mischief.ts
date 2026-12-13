@@ -15,7 +15,7 @@ for (
 		date: start,
 		amount: 6,
 		infographicURL: String(
-			new URL(`events/${EventId.DaysOfMischief2023}/event_tickets.webp`, CDN_URL),
+			new URL(`events/${EventId.DaysOfMischief2023}/event_tickets.avif`, CDN_URL),
 		),
 	});
 }

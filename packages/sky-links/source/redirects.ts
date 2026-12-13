@@ -93,7 +93,7 @@ export const REDIRECTS: readonly Redirect[] = [
 	},
 	{ identifiers: ["reddit"], url: "https://reddit.com/r/SkyGame" },
 	{ identifiers: ["reddit2"], url: "https://reddit.com/r/SkyChildrenOfLight" },
-	{ identifiers: ["shards"], url: "https://thatskyapplication.com/shard-eruption" },
+	{ identifiers: ["shards"], url: "https://thatskyapplication.com/shard-eruptions" },
 	{ identifiers: ["store", "webshop", "webstore"], url: "https://store.thatskygame.com" },
 	{ identifiers: ["tgc"], url: "https://thatgamecompany.com" },
 	{ identifiers: ["tiktok"], url: "https://tiktok.com/@thatskygame" },

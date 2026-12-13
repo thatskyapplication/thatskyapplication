@@ -100,7 +100,7 @@ export function FriendshipActionUploadForm({
 						</h3>
 						<div className="flex flex-col gap-2">
 							<p className="text-sm text-gray-600 dark:text-gray-400" id="type-description">
-								Choose which friendship action this GIF belongs to.
+								Choose which friendship action this AVIF belongs to.
 							</p>
 							<Select
 								ariaDescribedBy="type-description"
@@ -125,12 +125,12 @@ export function FriendshipActionUploadForm({
 						<h3 className={SUBSECTION_HEADING_CLASS}>Asset</h3>
 						<div className="flex flex-col gap-2">
 							<label className={FIELD_LABEL_CLASS} htmlFor="asset">
-								Upload a 1:1 GIF up to {MAXIMUM_FRIENDSHIP_ACTIONS_DIMENSION_SIZE}x
+								Upload a 1:1 animated AVIF up to {MAXIMUM_FRIENDSHIP_ACTIONS_DIMENSION_SIZE}x
 								{MAXIMUM_FRIENDSHIP_ACTIONS_DIMENSION_SIZE} and{" "}
 								{(MAXIMUM_FRIENDSHIP_ACTIONS_ASSET_BYTES_SIZE / 1_000_000).toFixed(0)} MB.
 							</label>
 							<input
-								accept="image/gif"
+								accept="image/avif"
 								aria-describedby={errors.asset ? "asset-error" : undefined}
 								aria-invalid={errors.asset ? true : undefined}
 								className="sr-only"
@@ -177,7 +177,7 @@ export function FriendshipActionUploadForm({
 									) : (
 										<>
 											<Upload className="h-8 w-8 shrink-0 text-gray-500 dark:text-gray-400" />
-											<span className={clsx(SUBSECTION_HEADING_CLASS, "px-6")}>Choose a GIF</span>
+											<span className={clsx(SUBSECTION_HEADING_CLASS, "px-6")}>Choose an AVIF</span>
 										</>
 									)}
 								</button>

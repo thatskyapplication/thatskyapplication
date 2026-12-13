@@ -219,7 +219,7 @@ function constellationNodes(t: TFunction) {
 		{
 			...NODE_POSITIONS.shardEruption,
 			key: "shardEruption",
-			to: "/shard-eruption",
+			to: "/shard-eruptions",
 			label: t("shard-eruption.name-plural", { ns: "features" }),
 			description: t("shard-eruption.description-short", { ns: "features" }),
 			Icon: Zap,
