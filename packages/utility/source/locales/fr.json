@@ -1892,7 +1892,37 @@
 		"shard-eruption": "Éruption d'éclats",
 		"donate": "",
 		"wiki": "Wiki",
-		"web-store": ""
+		"web-store": "",
+		"sign-in": "",
+		"log-out": "",
+		"my-area": "",
+		"navigation": {
+			"title": "",
+			"open-menu": "",
+			"features": "",
+			"links": "",
+			"support": "",
+			"caelus-constellation-description": "",
+			"support-server-description": "",
+			"invite-caelus": "",
+			"invite-caelus-description": "",
+			"terms-privacy": "",
+			"terms-privacy-description": "",
+			"join-discord-server": "",
+			"github-organisation": "",
+			"help-translate-crowdin": ""
+		},
+		"pagination": {
+			"label": "",
+			"start": "",
+			"end": "",
+			"go-to-first-page": "",
+			"go-to-previous-page": "",
+			"go-to-next-page": "",
+			"go-to-last-page": "",
+			"go-to-page": "",
+			"current-page-input": ""
+		}
 	},
 	"commands": {
 		"common": {
@@ -2124,13 +2154,14 @@
 			"stopped": "Arrêté {{emoji}}"
 		},
 		"about": {
-			"description": "### Traduire\n\nVous désirez aider à la traduction ? Vous avez trouvé une faute de traduction ? Nous traduisons sur [Crowdin]({{crowdinURL}}), et votre contribution aidera tout le monde !\n### Guides journaliers\n\nRegardez-vous les guides journaliers ? Ils sont remplis manuellement tous les jours au moment de la réinisalisation. Pourquoi pas devenir une de ces merveilleuses personnes ?\n### Actions d'amitiés\n\nLes GIF que vous voyez pour les câlins, ébouriffages de cheveux, krill, etc., sont tous des contributions de la communauté. Proposez le vôtre pour apporter votre pierre à l'édifice !\n### Reporter des problèmes & envoyer des avis\n\nVous avez trouvé un bug ? Vous souhaiter envoyer un avis ? Rejoignez le [serveur d'assistance]({{supportServerInviteURL}}) et faites-le nous savoir !\n### Parrainage\n\nVous pouvez aider à préserver Caelus actif en parrainant ! Vous pouvez parrainer via [GitHub]({{githubSponsorsURL}}) ou directement depuis Discord via le bouton ci-dessous !",
+			"description": "",
 			"magical-companion": "Votre compagnon magique pour [Sky: Enfants de la Lumière]({{url}}).",
 			"links": "[Invitation]({{applicationInviteURL}}) | [Assistance]({{supportServerInviteURL}}) | [Site web]({{websiteURL}})",
 			"final-message": "Rejoignez le [serveur d'assistance]({{url}}) si vous êtes intéressé à propos de quoi que ce soit ici ! Nous sommes toujours là pour prêter main-forte ! 🩵"
 		},
 		"acknowledgements": {
 			"name": "",
+			"description-short": "",
 			"friendship-actions": "",
 			"friendship-actions-contributors": "",
 			"friendship-actions-contributors-description": "",
@@ -2269,7 +2300,17 @@
 			"total-spent-file-title": "Coût total",
 			"total-spent-file-description": "",
 			"total-spent-file-standard-currency": "Monnaie standard",
-			"total-spent-file-seasonal-currency": "Monnaie saisonnière"
+			"total-spent-file-seasonal-currency": "Monnaie saisonnière",
+			"share-image-title": "",
+			"share-image-heading": "",
+			"share-image-date": "",
+			"share-image-alt": "",
+			"share-image-error": "",
+			"share-image-copy": "",
+			"share-image-copied": "",
+			"share-image-copy-error": "",
+			"share-image-share-error": "",
+			"share-image-download": ""
 		},
 		"checklist": {
 			"title": "Liste à cocher",

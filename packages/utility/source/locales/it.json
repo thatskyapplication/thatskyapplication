@@ -14,6 +14,7 @@
 		"sign-in-with-discord": "",
 		"infographic": "Infografica",
 		"infographic-by": "",
+		"infographics-by": "",
 		"daily-quests": "",
 		"travelling-spirit": "",
 		"returning-spirits": "",
@@ -1891,7 +1892,37 @@
 		"shard-eruption": "",
 		"donate": "",
 		"wiki": "",
-		"web-store": ""
+		"web-store": "",
+		"sign-in": "",
+		"log-out": "",
+		"my-area": "",
+		"navigation": {
+			"title": "",
+			"open-menu": "",
+			"features": "",
+			"links": "",
+			"support": "",
+			"caelus-constellation-description": "",
+			"support-server-description": "",
+			"invite-caelus": "",
+			"invite-caelus-description": "",
+			"terms-privacy": "",
+			"terms-privacy-description": "",
+			"join-discord-server": "",
+			"github-organisation": "",
+			"help-translate-crowdin": ""
+		},
+		"pagination": {
+			"label": "",
+			"start": "",
+			"end": "",
+			"go-to-first-page": "",
+			"go-to-previous-page": "",
+			"go-to-next-page": "",
+			"go-to-last-page": "",
+			"go-to-page": "",
+			"current-page-input": ""
+		}
 	},
 	"commands": {
 		"common": {
@@ -2130,6 +2161,7 @@
 		},
 		"acknowledgements": {
 			"name": "",
+			"description-short": "",
 			"friendship-actions": "",
 			"friendship-actions-contributors": "",
 			"friendship-actions-contributors-description": "",
@@ -2268,7 +2300,17 @@
 			"total-spent-file-title": "",
 			"total-spent-file-description": "",
 			"total-spent-file-standard-currency": "",
-			"total-spent-file-seasonal-currency": ""
+			"total-spent-file-seasonal-currency": "",
+			"share-image-title": "",
+			"share-image-heading": "",
+			"share-image-date": "",
+			"share-image-alt": "",
+			"share-image-error": "",
+			"share-image-copy": "",
+			"share-image-copied": "",
+			"share-image-copy-error": "",
+			"share-image-share-error": "",
+			"share-image-download": ""
 		},
 		"checklist": {
 			"title": "",
