@@ -1892,7 +1892,37 @@
 		"shard-eruption": "Erupções de fragmentos",
 		"donate": "Doar",
 		"wiki": "Wiki",
-		"web-store": "Loja virtual"
+		"web-store": "Loja virtual",
+		"sign-in": "",
+		"log-out": "",
+		"my-area": "",
+		"navigation": {
+			"title": "",
+			"open-menu": "",
+			"features": "",
+			"links": "",
+			"support": "",
+			"caelus-constellation-description": "",
+			"support-server-description": "",
+			"invite-caelus": "",
+			"invite-caelus-description": "",
+			"terms-privacy": "",
+			"terms-privacy-description": "",
+			"join-discord-server": "",
+			"github-organisation": "",
+			"help-translate-crowdin": ""
+		},
+		"pagination": {
+			"label": "",
+			"start": "",
+			"end": "",
+			"go-to-first-page": "",
+			"go-to-previous-page": "",
+			"go-to-next-page": "",
+			"go-to-last-page": "",
+			"go-to-page": "",
+			"current-page-input": ""
+		}
 	},
 	"commands": {
 		"common": {
@@ -2124,13 +2154,14 @@
 			"stopped": "Parou {{emoji}}"
 		},
 		"about": {
-			"description": "### Tradução\n\nQuer ajudar a traduzir? Encontrou algum erro de tradução? Nós traduzimos tudo pelo [Crowdin]({{crowdinURL}}), e suas contribuições ajudarão a todos!\n### Guias diários\n\nVocê consulta os guias diários? Eles são preenchidos manualmente todos os dias no reset. Que tal se tornar uma dessas pessoas incríveis?\n### Ações de amizade\n\nOs GIFs que você vê para abraçar, bagunçar o cabelo, krillar etc. são todos contribuídos pela comunidade. Envie os seus também!\n### Reportando problemas e dando feedback\n\nEncontrou um bug? Quer dar algum feedback? Entre no [servidor de suporte]({{supportServerInviteURL}}) e conte tudo pra gente!\n### Patrocínio\n\nVocê pode ajudar a manter o Caelus funcionando ao patrocinar! Você pode patrocinar pelo [GitHub]({{githubSponsorsURL}}) ou diretamente no Discord através do botão abaixo!",
+			"description": "",
 			"magical-companion": "Seu companheiro mágico para [Sky: Children of the Light]({{url}}).",
 			"links": "[Convidar]({{applicationInviteURL}}) | [Suporte]({{supportServerInviteURL}}) | [Website]({{websiteURL}})",
 			"final-message": "Entre no servidor de suporte]({{url}}) se você estiver interessado em qualquer coisa aqui! Estamos sempre aqui para dar uma mãozinha! 🩵"
 		},
 		"acknowledgements": {
 			"name": "Agradecimentos",
+			"description-short": "",
 			"friendship-actions": "Ações de amizade",
 			"friendship-actions-contributors": "Colaboradores das ações de amizade",
 			"friendship-actions-contributors-description": "Estas pessoas contribuíram com ações de amizade para que todos possam aproveitá-las.",
@@ -2269,7 +2300,17 @@
 			"total-spent-file-title": "Custo total",
 			"total-spent-file-description": "O custo total foi grande demais para ser exibido no Discord, então foi preciso gerar um arquivo.",
 			"total-spent-file-standard-currency": "Moeda padrão",
-			"total-spent-file-seasonal-currency": "Moeda sazonal"
+			"total-spent-file-seasonal-currency": "Moeda sazonal",
+			"share-image-title": "",
+			"share-image-heading": "",
+			"share-image-date": "",
+			"share-image-alt": "",
+			"share-image-error": "",
+			"share-image-copy": "",
+			"share-image-copied": "",
+			"share-image-copy-error": "",
+			"share-image-share-error": "",
+			"share-image-download": ""
 		},
 		"checklist": {
 			"title": "Checklist",

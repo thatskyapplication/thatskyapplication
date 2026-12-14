@@ -1887,7 +1887,37 @@
 		"shard-eruption": "碎片噴發",
 		"donate": "贊助",
 		"wiki": "Wiki",
-		"web-store": "網路商店"
+		"web-store": "網路商店",
+		"sign-in": "",
+		"log-out": "",
+		"my-area": "",
+		"navigation": {
+			"title": "",
+			"open-menu": "",
+			"features": "",
+			"links": "",
+			"support": "",
+			"caelus-constellation-description": "",
+			"support-server-description": "",
+			"invite-caelus": "",
+			"invite-caelus-description": "",
+			"terms-privacy": "",
+			"terms-privacy-description": "",
+			"join-discord-server": "",
+			"github-organisation": "",
+			"help-translate-crowdin": ""
+		},
+		"pagination": {
+			"label": "",
+			"start": "",
+			"end": "",
+			"go-to-first-page": "",
+			"go-to-previous-page": "",
+			"go-to-next-page": "",
+			"go-to-last-page": "",
+			"go-to-page": "",
+			"current-page-input": ""
+		}
 	},
 	"commands": {
 		"common": {
@@ -2119,13 +2149,14 @@
 			"stopped": "已停止{{emoji}}"
 		},
 		"about": {
-			"description": "### 翻譯\n\n願意協助翻譯或發現了翻譯錯誤嗎？我們在[Crowdin]({{crowdinURL}})上進行翻譯，您的貢獻將幫助到所有人！\n### 每日指南\n\n您平常會查看每日指南嗎？這些內容都是每天在重置時間由人工填寫的。要不要也成為其中一位超棒的貢獻者呢？\n### 友誼動作\n\n您看到的擁抱、摸頭、被冥龍撞等GIF皆由社群玩家提供。歡迎投稿您自己的作品！\n### 回報問題與提供意見\n\n發現錯誤或想提供建議嗎？歡迎加入[支援伺服器]({{supportServerInviteURL}})告訴我們！\n### 贊助\n\n您可以透過贊助支持Caelus持續運作！可透過[GitHub]({{githubSponsorsURL}})或點擊下方按鈕在Discord內直接贊助！",
+			"description": "",
 			"magical-companion": "您的[《Sky光·遇》]({{url}})魔法夥伴。",
 			"links": "[邀請]({{applicationInviteURL}}) | [支援]({{supportServerInviteURL}}) | [網站]({{websiteURL}})",
 			"final-message": "如果您對以上任何項目感興趣，歡迎加入[支援伺服器]({{url}})！我們隨時樂意提供協助！🩵"
 		},
 		"acknowledgements": {
 			"name": "誌謝",
+			"description-short": "",
 			"friendship-actions": "友誼動作",
 			"friendship-actions-contributors": "友誼動作貢獻者",
 			"friendship-actions-contributors-description": "這些玩家為友誼動作貢獻了內容，讓大家都能一同享樂。",
@@ -2259,7 +2290,17 @@
 			"total-spent-file-title": "總花費",
 			"total-spent-file-description": "你的總花費內容過長，無法直接在Discord中顯示，因此已為你產生檔案。",
 			"total-spent-file-standard-currency": "一般貨幣",
-			"total-spent-file-seasonal-currency": "季節貨幣"
+			"total-spent-file-seasonal-currency": "季節貨幣",
+			"share-image-title": "",
+			"share-image-heading": "",
+			"share-image-date": "",
+			"share-image-alt": "",
+			"share-image-error": "",
+			"share-image-copy": "",
+			"share-image-copied": "",
+			"share-image-copy-error": "",
+			"share-image-share-error": "",
+			"share-image-download": ""
 		},
 		"checklist": {
 			"title": "清單",
