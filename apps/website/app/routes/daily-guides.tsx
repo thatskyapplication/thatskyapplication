@@ -181,7 +181,7 @@ export const loader = async ({ request, context, url }: Route.LoaderArgs) => {
 		},
 		{
 			headers: {
-				"Cache-Control": discordUser ? "private, no-cache" : `private, max-age=${cacheMaxAge}`,
+				"Cache-Control": discordUser ? "no-store" : `private, max-age=${cacheMaxAge}`,
 				Vary: "Cookie",
 			},
 		},

@@ -6,6 +6,7 @@ import {
 	CatalogueSearchType,
 	Cosmetic,
 	displayFriendshipTreeVariant,
+	type Event,
 	type EventFamilyOccurrences,
 	type EventIds,
 	friendshipTreeFor,
@@ -64,6 +65,10 @@ export function seasonItemsOutsideFriendshipTrees(
 	return season.items.filter((item) =>
 		item.cosmetics.some((cosmetic) => !treeCosmetics.has(cosmetic)),
 	);
+}
+
+export function eventNameWithYear(event: Event, t: TFunction) {
+	return `${t(event.name, { ns: "general" })} ${event.start.year}`;
 }
 
 export function eventAnchor(eventId: EventIds) {

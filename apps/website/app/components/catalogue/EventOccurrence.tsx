@@ -1,35 +1,43 @@
 import { clsx } from "clsx";
-import { ExternalLinkIcon, Link2 } from "lucide-react";
+import { Link2 } from "lucide-react";
 import { useTranslation } from "react-i18next";
 import { Link } from "react-router";
-import type { Event } from "@thatskyapplication/utility";
+import type { Event, EventFamily } from "@thatskyapplication/utility";
+import { ExternalLink } from "~/components/ExternalLink";
 import { InfoBox } from "~/components/InfoBox";
 import { SkeletonText } from "~/components/SkeletonText.js";
-import { CARD_CLASS, eventAnchor } from "~/utility/catalogue.js";
+import { CARD_CLASS, eventAnchor, eventNameWithYear } from "~/utility/catalogue.js";
 import { NOTE_CLASS, VIEW_LINK_CLASS } from "~/utility/styles.js";
 import type { DateTimeLabels } from "~/utility/time.js";
+import { CatalogueShareDialogue } from "./CatalogueShareDialogue";
+import { CatalogueShareEventImage } from "./CatalogueShareEventImage";
 import { EverythingButton } from "./EverythingButton";
 import { ItemChecklist } from "./ItemChecklist";
 import { RemainingCostList } from "./RemainingCostList";
 
 export function EventOccurrence({
-	currentName,
 	data,
 	dateTimeLabels,
 	timeZoneEstimated,
 	event,
+	family,
 	locale,
 	showEverythingButton,
 }: {
-	currentName: Event["name"];
 	data: ReadonlySet<number>;
 	dateTimeLabels: DateTimeLabels;
 	timeZoneEstimated: boolean;
 	event: Event;
+	family: EventFamily;
 	locale: string;
 	showEverythingButton: boolean;
 }) {
 	const { t } = useTranslation();
+	const nameWithYear = eventNameWithYear(event, t);
+
+	const otherEventsHaveItems = family.occurrences.some(
+		({ id, offer }) => id !== event.id && offer.length > 0,
+	);
 
 	const timeRange = t(event.endUnconfirmed ? "time-range-end-unconfirmed" : "time-range", {
 		ns: "general",
@@ -45,7 +53,7 @@ export function EventOccurrence({
 			)}
 			id={eventAnchor(event.id)}
 		>
-			<div className="flex items-start justify-between gap-2">
+			<div className="flex flex-wrap items-start justify-between gap-2">
 				<div className="min-w-0">
 					<h2 className="group text-lg font-semibold text-gray-900 dark:text-gray-100">
 						<Link
@@ -53,7 +61,7 @@ export function EventOccurrence({
 							to={`?view=event-family&family=${event.family}#${eventAnchor(event.id)}`}
 						>
 							{event.start.year}
-							{event.name === currentName ? null : (
+							{event.name === family.latest.name ? null : (
 								<span className="text-sm font-normal text-gray-600 dark:text-gray-400">
 									{t(event.name, { ns: "general" })}
 								</span>
@@ -68,16 +76,27 @@ export function EventOccurrence({
 						{timeZoneEstimated ? <SkeletonText>{timeRange}</SkeletonText> : timeRange}
 					</p>
 				</div>
-				<a
-					aria-label={`${t(event.name, { ns: "general" })} ${event.start.year} ${t("wiki", { ns: "general" })}`}
-					className={clsx(VIEW_LINK_CLASS, "inline-flex items-center gap-1")}
-					href={t(`event-wiki.${event.id}`, { ns: "general" })}
-					rel="noopener noreferrer"
-					target="_blank"
-				>
-					{t("wiki", { ns: "general" })}
-					<ExternalLinkIcon className="h-3 w-3" />
-				</a>
+				<div className="flex flex-wrap items-center gap-2">
+					{event.offer.length > 0 && otherEventsHaveItems && (
+						<CatalogueShareDialogue>
+							<CatalogueShareEventImage
+								data={data}
+								eventId={event.id}
+								locale={locale}
+								name={nameWithYear}
+							/>
+						</CatalogueShareDialogue>
+					)}
+					<ExternalLink
+						aria-label={`${nameWithYear} ${t("wiki", { ns: "general" })}`}
+						className={clsx(VIEW_LINK_CLASS, "inline-flex items-center gap-1")}
+						href={t(`event-wiki.${event.id}`, { ns: "general" })}
+						icon
+						iconClassName="h-3 w-3"
+					>
+						{t("wiki", { ns: "general" })}
+					</ExternalLink>
+				</div>
 			</div>
 
 			{event.endUnconfirmed && <InfoBox>{t("end-unconfirmed", { ns: "general" })}</InfoBox>}

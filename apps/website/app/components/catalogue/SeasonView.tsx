@@ -17,6 +17,7 @@ import { Tooltip } from "../Tooltip";
 import { BackButton } from "./BackButton";
 import { Breadcrumb } from "./Breadcrumb";
 import { CatalogueShareDialogue } from "./CatalogueShareDialogue";
+import { CatalogueShareSeasonImage } from "./CatalogueShareSeasonImage";
 import { CatalogueShareSeasonNavigation } from "./CatalogueShareSeasonNavigation";
 import { EverythingButton } from "./EverythingButton";
 import { FriendshipTreeCarousel } from "./FriendshipTreeCarousel";
@@ -129,13 +130,15 @@ export function SeasonView({
 						{timeZoneEstimated ? <SkeletonText>{timeRange}</SkeletonText> : timeRange}
 					</p>
 				</div>
-				<CatalogueShareDialogue
-					data={data}
-					locale={locale}
-					navigation={<CatalogueShareSeasonNavigation seasonId={season.id} />}
-					seasonId={season.id}
-					seasonal={seasonal}
-				/>
+				<CatalogueShareDialogue>
+					<CatalogueShareSeasonImage
+						data={data}
+						locale={locale}
+						navigation={<CatalogueShareSeasonNavigation seasonId={season.id} />}
+						seasonId={season.id}
+						seasonal={seasonal}
+					/>
+				</CatalogueShareDialogue>
 			</div>
 
 			{hasFriendshipTreeToggle && (

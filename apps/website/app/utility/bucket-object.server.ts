@@ -1,5 +1,8 @@
 import { GetObjectCommand, NoSuchKey } from "@aws-sdk/client-s3";
+import { R2_BUCKET_CDN } from "~/config.server.js";
 import S3Client from "~/s3-client.server.js";
+
+const BANNER_CACHE_CONTROL = "public, max-age=3600" as const;
 
 export async function bucketObject(bucket: string, key: string) {
 	const object = await S3Client.send(new GetObjectCommand({ Bucket: bucket, Key: key })).catch(
@@ -28,4 +31,8 @@ export async function bucketObjectResponse(bucket: string, key: string, cacheCon
 	}
 
 	return new Response(body.transformToWebStream(), { headers });
+}
+
+export async function bannerResponse(directory: string) {
+	return bucketObjectResponse(R2_BUCKET_CDN, `${directory}/banner.avif`, BANNER_CACHE_CONTROL);
 }

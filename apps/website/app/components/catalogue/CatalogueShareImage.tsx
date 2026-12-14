@@ -5,14 +5,13 @@ import { Check, Copy, Download, Share2, TriangleAlert } from "lucide-react";
 import { type ReactNode, useEffect, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { useRouteLoaderData } from "react-router";
-import { type SeasonIds, skySeasons, TIME_ZONE } from "@thatskyapplication/utility";
+import { TIME_ZONE } from "@thatskyapplication/utility";
 import { ActionAnchor, ActionButton } from "~/components/ActionButton.js";
 import type { loader as rootLoader } from "~/root";
 import {
+	type CatalogueShareImageFrame,
 	catalogueShareImageClipboardItem,
-	renderCatalogueShareImage,
 } from "~/utility/catalogue-share-image.js";
-import { seasonFriendshipTrees, seasonItemsOutsideFriendshipTrees } from "~/utility/catalogue.js";
 import { avatarURL, isAbortError } from "~/utility/functions.js";
 import { getDocumentHour12 } from "~/utility/hour-cycle.js";
 import { SKELETON_CLASS } from "~/utility/styles.js";
@@ -22,11 +21,11 @@ interface RenderedImage {
 	url: string;
 }
 
+type Draw = (frame: CatalogueShareImageFrame) => Promise<File>;
+
 interface Drawing {
-	data: ReadonlySet<number>;
+	draw: Draw;
 	image: RenderedImage | null;
-	seasonId: SeasonIds;
-	seasonal: boolean;
 }
 
 interface Feedback {
@@ -53,44 +52,30 @@ function canCopyImage() {
 }
 
 export function CatalogueShareImage({
-	data,
+	draw,
 	locale,
+	name,
 	navigation,
-	seasonId,
-	seasonal,
 }: {
-	data: ReadonlySet<number>;
+	draw: Draw;
 	locale: string;
-	navigation: ReactNode;
-	seasonId: SeasonIds;
-	seasonal: boolean;
+	name: string;
+	navigation?: ReactNode;
 }) {
 	const { t } = useTranslation();
 	const rootData = useRouteLoaderData<typeof rootLoader>("root");
-	const name = rootData?.userDisplayName ?? "";
+	const userDisplayName = rootData?.userDisplayName ?? "";
 	const hasSkyProfileIcon = Boolean(rootData?.userIconURL);
 	const discordAvatarURL = rootData?.user ? avatarURL(rootData.user, { size: AVATAR_SIZE }) : null;
-	const seasonName = t(`seasons.${seasonId}`, { ns: "general" });
 	const [attempt, setAttempt] = useState(0);
 	const [drawing, setDrawing] = useState<Drawing | null>(null);
 	const [feedback, setFeedback] = useState<Feedback | null>(null);
-
-	const currentDrawing =
-		drawing?.data === data && drawing.seasonId === seasonId && drawing.seasonal === seasonal
-			? drawing
-			: null;
-
+	const currentDrawing = drawing?.draw === draw ? drawing : null;
 	const image = currentDrawing?.image ?? null;
 	const status = image && feedback?.file === image.file ? feedback.status : null;
 	const drawingURL = drawing?.image?.url;
 
 	useEffect(() => {
-		const season = skySeasons().get(seasonId);
-
-		if (!season) {
-			return;
-		}
-
 		let cancelled = false;
 		const iconURLs = [];
 
@@ -102,11 +87,7 @@ export function CatalogueShareImage({
 			iconURLs.push(discordAvatarURL);
 		}
 
-		const trees = seasonFriendshipTrees(season, seasonal);
-
-		renderCatalogueShareImage({
-			bannerURL: `/seasons/${season.id}/banner`,
-			data,
+		draw({
 			date: t("catalogue.share-image-date", {
 				date: new Intl.DateTimeFormat(locale, {
 					day: "numeric",
@@ -120,22 +101,19 @@ export function CatalogueShareImage({
 				}).format(Date.now()),
 				ns: "features",
 			}),
-			fileName: seasonName,
+			fileName: name,
 			fontFamily: getComputedStyle(document.documentElement).getPropertyValue("--font-lato").trim(),
-			heading: t("catalogue.share-image-heading", { ns: "features", season: seasonName }),
+			heading: t("catalogue.share-image-heading", { name, ns: "features" }),
 			iconURLs,
-			items: seasonItemsOutsideFriendshipTrees(season, trees),
 			localisation: { locale, t },
-			name,
-			seasonId: season.id,
-			trees,
+			userDisplayName,
 		}).then(
 			(file) => {
 				if (cancelled) {
 					return;
 				}
 
-				setDrawing({ data, image: { file, url: URL.createObjectURL(file) }, seasonId, seasonal });
+				setDrawing({ draw, image: { file, url: URL.createObjectURL(file) } });
 			},
 			(error: unknown) => {
 				if (cancelled) {
@@ -143,25 +121,14 @@ export function CatalogueShareImage({
 				}
 
 				captureException(error);
-				setDrawing({ data, image: null, seasonId, seasonal });
+				setDrawing({ draw, image: null });
 			},
 		);
 
 		return () => {
 			cancelled = true;
 		};
-	}, [
-		attempt,
-		data,
-		discordAvatarURL,
-		hasSkyProfileIcon,
-		locale,
-		name,
-		seasonId,
-		seasonName,
-		seasonal,
-		t,
-	]);
+	}, [attempt, discordAvatarURL, draw, hasSkyProfileIcon, locale, name, t, userDisplayName]);
 
 	useEffect(() => {
 		if (!drawingURL) {
@@ -208,7 +175,7 @@ export function CatalogueShareImage({
 	if (image) {
 		preview = (
 			<img
-				alt={t("catalogue.share-image-alt", { ns: "features", season: seasonName })}
+				alt={t("catalogue.share-image-alt", { name, ns: "features" })}
 				className="max-h-[60dvh] self-center rounded-lg"
 				src={image.url}
 			/>

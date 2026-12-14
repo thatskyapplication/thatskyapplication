@@ -143,6 +143,10 @@ export const loader = async ({ context, request, url }: Route.LoaderArgs) => {
 	};
 };
 
+export function headers() {
+	return { "Cache-Control": "no-store" };
+}
+
 export default function WhatsHappeningInSky({ loaderData }: Route.ComponentProps) {
 	const {
 		active,

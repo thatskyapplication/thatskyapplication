@@ -86,6 +86,10 @@ export const action = async ({ request, context, url }: Route.ActionArgs) => {
 	return result.changed ? ({ ok: true, savedAt: lastUpdatedAt.toISOString() } as const) : null;
 };
 
+export function headers() {
+	return { "Cache-Control": "no-store" };
+}
+
 type MeSkyProfileEditorProps = Route.ComponentProps & { showSuccess: boolean };
 
 export default function MeSkyProfile(routeProps: Route.ComponentProps) {

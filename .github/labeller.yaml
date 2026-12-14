@@ -46,8 +46,12 @@ f:catalogue:
           - apps/caelus/discord/source/features/catalogue.ts
           - apps/caelus/discord/source/utility/catalogue.ts
           - apps/website/app/components/catalogue/**/*
+          - apps/website/app/routes/event-families.$familyId.banner.ts
+          - apps/website/app/routes/events.$eventId.banner.ts
           - apps/website/app/routes/me.catalogue.tsx
           - apps/website/app/routes/seasons.$seasonId.banner.ts
+          - apps/website/app/utility/catalogue-share-event-family-image.ts
+          - apps/website/app/utility/catalogue-share-event-image.ts
           - apps/website/app/utility/catalogue-share-image.ts
           - apps/website/app/utility/catalogue.ts
           - packages/utility/__tests__/catalogue.test.ts

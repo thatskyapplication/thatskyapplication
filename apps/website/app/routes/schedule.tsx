@@ -2,7 +2,7 @@ import { clsx } from "clsx";
 import type { TFunction } from "i18next";
 import { AlertTriangle, Mail } from "lucide-react";
 import { useTranslation } from "react-i18next";
-import { Link } from "react-router";
+import { data, type HeadersArgs, Link } from "react-router";
 import { patchNoteVersion, upcomingPatchNote } from "@thatskyapplication/sky-links";
 import {
 	formatEmojiURL,
@@ -423,16 +423,23 @@ export const loader = async ({ request, context, url }: Route.LoaderArgs) => {
 		url: new URL(url.pathname, WEBSITE_URL).href,
 	});
 
-	return {
-		discordComponentEmbed,
-		initialTimestamp,
-		...preferences,
-		initialView: buildScheduleView(initialTimestamp, preferences, t, nestingWorkshop),
-		nestingWorkshop,
-		scheduleChangeDismissed: isShardEruptionScheduleChangeDismissed(request),
-		title,
-	};
+	return data(
+		{
+			discordComponentEmbed,
+			initialTimestamp,
+			...preferences,
+			initialView: buildScheduleView(initialTimestamp, preferences, t, nestingWorkshop),
+			nestingWorkshop,
+			scheduleChangeDismissed: isShardEruptionScheduleChangeDismissed(request),
+			title,
+		},
+		{ headers: discordUser ? { "Cache-Control": "no-store" } : {} },
+	);
 };
+
+export function headers({ loaderHeaders }: HeadersArgs) {
+	return loaderHeaders;
+}
 
 function DisplayCardRow({
 	item,

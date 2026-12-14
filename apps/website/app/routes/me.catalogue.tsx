@@ -169,6 +169,10 @@ export const action = async ({ context, request, url }: Route.ActionArgs) => {
 	return;
 };
 
+export function headers() {
+	return { "Cache-Control": "no-store" };
+}
+
 export default function Catalogue({ loaderData }: Route.ComponentProps) {
 	const {
 		data: dataArray,

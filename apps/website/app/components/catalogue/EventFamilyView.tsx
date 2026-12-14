@@ -34,15 +34,15 @@ export function EventFamilyView({
 				]}
 			/>
 
-			<EventFamilyHeader family={family} locale={locale} />
+			<EventFamilyHeader data={data} family={family} locale={locale} />
 
 			{occurrences.map((event) => (
 				<EventOccurrence
-					currentName={latest.name}
 					data={data}
 					dateTimeLabels={dateTimeLabels}
 					timeZoneEstimated={timeZoneEstimated}
 					event={event}
+					family={family}
 					key={event.id}
 					locale={locale}
 					showEverythingButton={showEverythingButton}

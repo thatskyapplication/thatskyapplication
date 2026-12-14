@@ -3,28 +3,14 @@ import { clsx } from "clsx";
 import { Share2 } from "lucide-react";
 import type { ReactNode } from "react";
 import { useTranslation } from "react-i18next";
-import type { SeasonIds } from "@thatskyapplication/utility";
 import {
 	DIALOGUE_BACKDROP_CLASS,
 	DIALOGUE_POPUP_CLASS,
 	DIALOGUE_TITLE_CLASS,
 	VIEW_LINK_CLASS,
 } from "~/utility/styles.js";
-import { CatalogueShareImage } from "./CatalogueShareImage";
 
-export function CatalogueShareDialogue({
-	data,
-	locale,
-	navigation,
-	seasonId,
-	seasonal,
-}: {
-	data: ReadonlySet<number>;
-	locale: string;
-	navigation?: ReactNode;
-	seasonId: SeasonIds;
-	seasonal: boolean;
-}) {
+export function CatalogueShareDialogue({ children }: { children: ReactNode }) {
 	const { t } = useTranslation();
 
 	return (
@@ -46,13 +32,7 @@ export function CatalogueShareDialogue({
 					<Dialog.Title className={DIALOGUE_TITLE_CLASS}>
 						{t("catalogue.share-image-title", { ns: "features" })}
 					</Dialog.Title>
-					<CatalogueShareImage
-						data={data}
-						locale={locale}
-						navigation={navigation}
-						seasonId={seasonId}
-						seasonal={seasonal}
-					/>
+					{children}
 				</Dialog.Popup>
 			</Dialog.Portal>
 		</Dialog.Root>

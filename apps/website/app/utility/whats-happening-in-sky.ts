@@ -1,4 +1,11 @@
-import type { ChecklistColumn, CostEntry, Emoji, SeasonIds } from "@thatskyapplication/utility";
+import type {
+	ChecklistColumn,
+	CostEntry,
+	Emoji,
+	EventFamilyIds,
+	EventIds,
+	SeasonIds,
+} from "@thatskyapplication/utility";
 import type { ExternalLinkListItem } from "~/components/ExternalLinkList";
 import type { OfferTile } from "~/utility/cosmetics.js";
 
@@ -48,10 +55,10 @@ export interface CardNote {
 	when: string;
 }
 
-interface CardShareProgress {
-	data: ReadonlySet<number>;
-	seasonId: SeasonIds;
-}
+type CardShareProgress =
+	| { data: ReadonlySet<number>; eventId: EventIds; name: string }
+	| { data: ReadonlySet<number>; familyId: EventFamilyIds }
+	| { data: ReadonlySet<number>; seasonId: SeasonIds };
 
 export interface ActiveCard {
 	catalogueURL?: string | undefined;

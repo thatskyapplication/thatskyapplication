@@ -17,6 +17,7 @@ import {
 	currentNestingWorkshop,
 	dailyQuestLabel,
 	type Emoji,
+	type Event,
 	type fetchDailyGuides,
 	isActive,
 	isDailyQuest,
@@ -26,6 +27,7 @@ import {
 	nextNestingWorkshop,
 	type Packet,
 	partitionItemCosts,
+	resolveAllCosmeticsFromItems,
 	returningSpiritsSchedule,
 	ScheduleType,
 	ScheduleTypeToLocaleKey,
@@ -35,6 +37,7 @@ import {
 	skyCurrentEvents,
 	skyCurrentEventsWithEventTickets,
 	skyCurrentSeason,
+	skyEventFamilies,
 	skyUpcomingEvents,
 	skyUpcomingSeason,
 	type Spirit,
@@ -46,6 +49,7 @@ import {
 	upcomingMaintenancePeriods,
 	nextDailyReset,
 } from "@thatskyapplication/utility";
+import { eventNameWithYear } from "~/utility/catalogue.js";
 import {
 	catalogueLocation,
 	cosmeticName,
@@ -323,6 +327,26 @@ function seasonNotes(season: Season, context: ViewContext) {
 	return notes;
 }
 
+function eventShareProgress(event: Event, { owned, t }: ViewContext) {
+	if (!owned) {
+		return null;
+	}
+
+	if (event.allCosmetics.length > 0) {
+		return {
+			data: owned.intersection(new Set(event.allCosmetics)),
+			eventId: event.id,
+			name: eventNameWithYear(event, t),
+		};
+	}
+
+	const familyCosmetics = resolveAllCosmeticsFromItems(skyEventFamilies().get(event.family)!.offer);
+
+	return familyCosmetics.length > 0
+		? { data: owned.intersection(new Set(familyCosmetics)), familyId: event.family }
+		: null;
+}
+
 function seasonCard(season: Season, context: ViewContext): ActiveCard {
 	const {
 		checklist,
@@ -435,6 +459,7 @@ function eventEntries(context: ViewContext) {
 			key: `event-${event.id}`,
 			label: name,
 			offer,
+			shareProgress: eventShareProgress(event, context),
 			toggle:
 				eventsWithTickets.size === 1 && eventsWithTickets.has(event.id)
 					? eventTicketsToggle

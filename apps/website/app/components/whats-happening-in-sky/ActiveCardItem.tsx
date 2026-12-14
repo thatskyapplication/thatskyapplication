@@ -2,6 +2,9 @@ import { clsx } from "clsx";
 import { useTranslation } from "react-i18next";
 import { Link } from "react-router";
 import { CatalogueShareDialogue } from "~/components/catalogue/CatalogueShareDialogue.js";
+import { CatalogueShareEventFamilyImage } from "~/components/catalogue/CatalogueShareEventFamilyImage.js";
+import { CatalogueShareEventImage } from "~/components/catalogue/CatalogueShareEventImage.js";
+import { CatalogueShareSeasonImage } from "~/components/catalogue/CatalogueShareSeasonImage.js";
 import { CostList } from "~/components/catalogue/CostList.js";
 import type { CosmeticTileSelect } from "~/components/cosmetics/CosmeticTile.js";
 import { OfferTiles } from "~/components/cosmetics/OfferTiles.js";
@@ -114,7 +117,7 @@ function CardOffer({
 }
 
 function CardActions({
-	card: { catalogueURL, pageURL, shareProgress, wikiURL },
+	card: { catalogueURL, label, pageURL, shareProgress, wikiURL },
 	locale,
 }: {
 	card: ActiveCard;
@@ -145,12 +148,30 @@ function CardActions({
 				</ExternalLink>
 			)}
 			{shareProgress && (
-				<CatalogueShareDialogue
-					data={shareProgress.data}
-					locale={locale}
-					seasonId={shareProgress.seasonId}
-					seasonal={false}
-				/>
+				<CatalogueShareDialogue>
+					{"seasonId" in shareProgress ? (
+						<CatalogueShareSeasonImage
+							data={shareProgress.data}
+							locale={locale}
+							seasonId={shareProgress.seasonId}
+							seasonal={false}
+						/>
+					) : "eventId" in shareProgress ? (
+						<CatalogueShareEventImage
+							data={shareProgress.data}
+							eventId={shareProgress.eventId}
+							locale={locale}
+							name={shareProgress.name}
+						/>
+					) : (
+						<CatalogueShareEventFamilyImage
+							data={shareProgress.data}
+							familyId={shareProgress.familyId}
+							locale={locale}
+							name={label}
+						/>
+					)}
+				</CatalogueShareDialogue>
 			)}
 		</div>
 	);

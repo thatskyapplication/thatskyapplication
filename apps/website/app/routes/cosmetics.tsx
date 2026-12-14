@@ -12,6 +12,8 @@ import type { TFunction } from "i18next";
 import { useCallback, useEffect, useMemo, useState, useSyncExternalStore } from "react";
 import { useTranslation } from "react-i18next";
 import {
+	data,
+	type HeadersArgs,
 	type Location,
 	redirect,
 	type ShouldRevalidateFunctionArgs,
@@ -112,8 +114,15 @@ export const loader = async ({ context, request, url }: Route.LoaderArgs) => {
 		.where("user_id", "=", discordUser.id)
 		.executeTakeFirst();
 
-	return { discordComponentEmbed, highlightOwned, owned: cataloguePacket?.data ?? [], pageTitle };
+	return data(
+		{ discordComponentEmbed, highlightOwned, owned: cataloguePacket?.data ?? [], pageTitle },
+		{ headers: { "Cache-Control": "no-store" } },
+	);
 };
+
+export function headers({ loaderHeaders }: HeadersArgs) {
+	return loaderHeaders;
+}
 
 export const meta: Route.MetaFunction = ({ loaderData, location }) => {
 	const url = String(new URL(location.pathname, WEBSITE_URL));

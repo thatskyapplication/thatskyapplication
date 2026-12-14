@@ -196,6 +196,10 @@ export const clientAction = async ({ serverAction }: Route.ClientActionArgs) => 
 	}
 };
 
+export function headers() {
+	return { "Cache-Control": "no-store" };
+}
+
 function ChecklistVisibilitySetting({
 	column,
 	hidden,
