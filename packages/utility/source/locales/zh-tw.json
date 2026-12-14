@@ -2912,7 +2912,7 @@
 			"missing-catalogue-progression": "切換是否顯示你的目錄收集進度！",
 			"missing-guess-rank": "切換是否顯示你的猜謎遊戲排名！",
 			"missing-name-modal-text-display-heart-source-content-mention": "你需要先設定名稱才能贈送愛心！此名稱將用於你的光遇個人簡介，並會套用至多項功能。\n\n想進一步了解光遇個人簡介嗎？請造訪[網站]({{url}})或使用{{mention}}查看更多資訊！",
-			"missing-name-modal-text-display-heart-source-content-text": "你需要先設定名稱才能贈送愛心！此名稱將用於你的光遇個人簡介，並會套用至多項功能。\n\n想進一步了解光遇個人簡介嗎？請造訪[網站]({{url}})或使用{{mention}}查看更多資訊！",
+			"missing-name-modal-text-display-heart-source-content-text": "",
 			"missing-name-source-success": {
 				"0": "{{name}}，你現在可以開始贈送愛心了！"
 			}

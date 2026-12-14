@@ -633,7 +633,7 @@
 			"93": "https://sky-filhos-da-luz.fandom.com/pt-br/wiki/Acampamento_de_Verão",
 			"94": "https://sky-filhos-da-luz.fandom.com/pt-br/wiki/Dias_de_Luar/2026",
 			"95": "https://sky-filhos-da-luz.fandom.com/pt-br/wiki/Dias_de_Travessuras/2026",
-			"96": "",
+			"96": "https://sky-filhos-da-luz.fandom.com/pt-br/wiki/Dias_de_Estilo/2026",
 			"97": "",
 			"98": ""
 		},
@@ -1083,7 +1083,7 @@
 			"217": "https://sky-filhos-da-luz.fandom.com/pt-br/wiki/Marinheiro_Lutador"
 		},
 		"time-range": "{{start}}–{{end}}",
-		"time-range-end-unconfirmed": "",
+		"time-range-end-unconfirmed": "De {{start}}",
 		"end-unconfirmed": "Data de término não confirmada.",
 		"cosmetic-common-names": {
 			"0": "Bônus de Asa",
@@ -1893,35 +1893,35 @@
 		"donate": "Doar",
 		"wiki": "Wiki",
 		"web-store": "Loja virtual",
-		"sign-in": "",
-		"log-out": "",
-		"my-area": "",
+		"sign-in": "Entrar",
+		"log-out": "Sair",
+		"my-area": "Minha área",
 		"navigation": {
-			"title": "",
-			"open-menu": "",
-			"features": "",
-			"links": "",
-			"support": "",
-			"caelus-constellation-description": "",
-			"support-server-description": "",
-			"invite-caelus": "",
-			"invite-caelus-description": "",
-			"terms-privacy": "",
-			"terms-privacy-description": "",
-			"join-discord-server": "",
-			"github-organisation": "",
-			"help-translate-crowdin": ""
+			"title": "Navegação",
+			"open-menu": "Abrir menu de navegação",
+			"features": "Funcionalidades",
+			"links": "Links",
+			"support": "Suporte",
+			"caelus-constellation-description": "O aplicativo do Discord no centro de tudo isso.",
+			"support-server-description": "Entre no nosso servidor de suporte do Discord.",
+			"invite-caelus": "Convidar {{application}}",
+			"invite-caelus-description": "Adicione {{application}} ao seu servidor do Discord.",
+			"terms-privacy": "Termos e privacidade",
+			"terms-privacy-description": "Termos de serviço e política de privacidade.",
+			"join-discord-server": "Entre no servidor de suporte do Discord.",
+			"github-organisation": "Ver a organização no GitHub.",
+			"help-translate-crowdin": "Ajude a traduzir via Crowdin."
 		},
 		"pagination": {
-			"label": "",
-			"start": "",
-			"end": "",
-			"go-to-first-page": "",
-			"go-to-previous-page": "",
-			"go-to-next-page": "",
-			"go-to-last-page": "",
-			"go-to-page": "",
-			"current-page-input": ""
+			"label": "Paginação",
+			"start": "Início",
+			"end": "Fim",
+			"go-to-first-page": "Ir para a primeira página",
+			"go-to-previous-page": "Ir para a página anterior",
+			"go-to-next-page": "Ir para a próxima página",
+			"go-to-last-page": "Ir para a última página",
+			"go-to-page": "Ir para a página {{page}}",
+			"current-page-input": "Página atual; introduza uma página de {{minimum}} a {{maximum}}"
 		}
 	},
 	"commands": {
@@ -2133,7 +2133,7 @@
 				"command-option-order-choice-name": {
 					"0": "Ordenar por aparência (ordem cronológica).",
 					"1": "Ordenar por raridade (espíritos que não retornam há bastante tempo).",
-					"2": ""
+					"2": "Ordenar por custo (árvores de amizade mais caras primeiro)."
 				}
 			},
 			"search": {
@@ -2154,14 +2154,14 @@
 			"stopped": "Parou {{emoji}}"
 		},
 		"about": {
-			"description": "",
+			"description": "### Tradução\n\nQuer ajudar a traduzir? Encontrou algum erro de tradução? Nós traduzimos tudo pelo [Crowdin]({{crowdinURL}}), e suas contribuições ajudarão a todos!\n### Guias diários\n\nVocê consulta os guias diários? Eles são preenchidos manualmente todos os dias no reset. Que tal se tornar uma dessas pessoas incríveis?\n### Ações de amizade\n\nAs animações que você vê para abraçar, bagunçar o cabelo, krillar etc. são todos contribuídos pela comunidade. Envie os seus também!\n### Reportando problemas e dando feedback\n\nEncontrou um bug? Quer dar algum feedback? Entre no [servidor de suporte]({{supportServerInviteURL}}) e conte tudo pra gente!\n### Patrocínio\n\nVocê pode ajudar a manter o Caelus funcionando ao patrocinar! Você pode patrocinar pelo [GitHub]({{githubSponsorsURL}}) ou diretamente no Discord através do botão abaixo!",
 			"magical-companion": "Seu companheiro mágico para [Sky: Children of the Light]({{url}}).",
 			"links": "[Convidar]({{applicationInviteURL}}) | [Suporte]({{supportServerInviteURL}}) | [Website]({{websiteURL}})",
 			"final-message": "Entre no servidor de suporte]({{url}}) se você estiver interessado em qualquer coisa aqui! Estamos sempre aqui para dar uma mãozinha! 🩵"
 		},
 		"acknowledgements": {
 			"name": "Agradecimentos",
-			"description-short": "",
+			"description-short": "Contribuidores da comunidade e créditos.",
 			"friendship-actions": "Ações de amizade",
 			"friendship-actions-contributors": "Colaboradores das ações de amizade",
 			"friendship-actions-contributors-description": "Estas pessoas contribuíram com ações de amizade para que todos possam aproveitá-las.",
@@ -2301,16 +2301,16 @@
 			"total-spent-file-description": "O custo total foi grande demais para ser exibido no Discord, então foi preciso gerar um arquivo.",
 			"total-spent-file-standard-currency": "Moeda padrão",
 			"total-spent-file-seasonal-currency": "Moeda sazonal",
-			"share-image-title": "",
-			"share-image-heading": "",
-			"share-image-date": "",
-			"share-image-alt": "",
-			"share-image-error": "",
-			"share-image-copy": "",
-			"share-image-copied": "",
-			"share-image-copy-error": "",
-			"share-image-share-error": "",
-			"share-image-download": ""
+			"share-image-title": "Compartilhar progresso",
+			"share-image-heading": "progresso da {{season}}",
+			"share-image-date": "Compartilhado em {{date}}",
+			"share-image-alt": "Seu progresso na árvore da amizade em {{season}}.",
+			"share-image-error": "Não foi possível criar a imagem.",
+			"share-image-copy": "Copiar imagem",
+			"share-image-copied": "Imagem copiada!",
+			"share-image-copy-error": "Não foi possível copiar a imagem. Tente novamente.",
+			"share-image-share-error": "Não foi possível compartilhar a imagem. Tente novamente.",
+			"share-image-download": "Baixar"
 		},
 		"checklist": {
 			"title": "Checklist",
@@ -2338,13 +2338,13 @@
 			"do-not-disturb-blessing": "Bênção ‘Não perturbe’",
 			"do-not-disturb-blessing-message-incomplete": "Você já resgatou sua bênção diária ‘Não perturbe’?",
 			"do-not-disturb-blessing-message-complete": "Você obteve a bênção ‘Não perturbe’!",
-			"lightmending": "",
-			"lightmending-message-incomplete": "",
-			"lightmending-message-complete": "",
+			"lightmending": "Restauração da Luz",
+			"lightmending-message-incomplete": "Restaurou a luz da lanterna de hoje?",
+			"lightmending-message-complete": "Você restaurou a luz da lanterna de hoje!",
 			"lightmending-wiki-button-url": "",
-			"aviary-village-cafe-bun": "",
-			"aviary-village-cafe-bun-message-incomplete": "",
-			"aviary-village-cafe-bun-message-complete": "",
+			"aviary-village-cafe-bun": "Pãozinho do café da Aldeia Aviária",
+			"aviary-village-cafe-bun-message-incomplete": "Pegou o pãozinho do café da Aldeia Aviária?",
+			"aviary-village-cafe-bun-message-complete": "Você obteve o pãozinho do café da Aldeia Aviária! Que maravilha!",
 			"nothing-to-do": "Ei, olhe só esse filho da Luz! Sem nada para fazer. Essa é a vida."
 		},
 		"cosmetics": {
@@ -2423,23 +2423,23 @@
 			"update-upcoming_other": "A {{update}} será lançada em {{count}} dias."
 		},
 		"data": {
-			"delete-message": "",
+			"delete-message": "Tem certeza que quer apagar seus dados? Isso vai:\n- Apagar seu perfil Sky\n- Apagar seu catálogo\n- Apagar seus corações\n  - Seu id de usuário no histórico de corações se tornará anônimo para os outros\n- Apagar sua maior sequência no quiz\n- Apagar seus dados de checklist\n- Apagar suas notificações por e-mail e deletar seu endereço de e-mail\n- Apagar dados do sorteio\n- Apagar sua função de tradutor, se você tiver uma",
 			"delete-my-data": "Excluir meus dados",
 			"delete-error": "Houve um problema ao excluir seus dados de usuário. Não se preocupe, este incidente está sendo acompanhado e foi convertido em uma solicitação manual de exclusão de dados (em vez de uma automática). Seus dados serão excluídos dentro de 30 dias.\n\nSe quiser, você pode entrar no [servidor de suporte]({{url}}) e pedir para verificar o status da sua solicitação de exclusão de dados.",
 			"delete-success": "Seus dados foram excluídos. Você é uma mariposa agora."
 		},
 		"email": {
-			"notifications": "",
-			"notifications-description": "",
-			"notifications-email": "",
-			"notifications-unverified": "",
-			"notifications-prompt": "",
-			"unsubscribe-description": "",
-			"unsubscribe": "",
-			"unsubscribed": "",
-			"footer": "",
-			"spirits-until_one": "",
-			"spirits-until_other": ""
+			"notifications": "Notificações por e-mail",
+			"notifications-description": "Receba um e-mail quando os espíritos chegarem. O Discord pedirá para você compartilhar seu endereço de e-mail.",
+			"notifications-email": "E-mails enviados para {{email}}.",
+			"notifications-unverified": "Sua conta do Discord precisa de um endereço de e-mail verificado.",
+			"notifications-prompt": "Receba um e-mail quando os espíritos chegarem.",
+			"unsubscribe-description": "Parar de receber notificações por e-mail?",
+			"unsubscribe": "Cancelar inscrição",
+			"unsubscribed": "Você cancelou a inscrição de todas as notificações por e-mail.",
+			"footer": "Você está recebendo este e-mail porque ativou as notificações por e-mail de thatskyapplication.",
+			"spirits-until_one": "{{spirits}} está aqui até {{end}}.",
+			"spirits-until_other": "{{spirits}} estão aqui até {{end}}."
 		},
 		"friendship-actions": {
 			"hug-self": "Compartilhe o amor! Abrace alguém que não seja você!",
@@ -2749,8 +2749,8 @@
 			"detailed-breakdown-aviarys-firework-festival-message": "Disponível a cada 4 horas a partir de {{timestamp}}, com duração de 10 minutos, somente no primeiro dia do mês. Veja abaixo a lista de datas:\n{{timestamps}}\n\n{{status}}",
 			"detailed-breakdown-meteor-shower-message": "Dispovível durante os Dias de Amor a cada hora, de {{timestamp1}} a {{timestamp2}}, com duração de 10 minutos.\n\n{{timestamps}}\n\n{{status}}",
 			"detailed-breakdown-meteor-shower-message-unavailable": "Este evento estará ativo somente durante os Dias de Amor.",
-			"detailed-breakdown-new-year-fireworks-message": "",
-			"detailed-breakdown-new-year-fireworks-message-unavailable": "",
+			"detailed-breakdown-new-year-fireworks-message": "Disponível a cada hora, de {{timestamp1}} a {{timestamp2}}, com duração de 4 minutos.\n\n{{timestamps}}\n\n{{status}}",
+			"detailed-breakdown-new-year-fireworks-message-unavailable": "Este evento só fica ativo no Ano Novo.",
 			"detailed-breakdown-nine-coloured-deer-time-0": "{{timestamp}} (Aparece)",
 			"detailed-breakdown-nine-coloured-deer-time-120": "{{timestamp}} (Caminha)",
 			"detailed-breakdown-nine-coloured-deer-time-600": "{{timestamp}} (Arraias e águas-vivas aparecem)",
@@ -2960,14 +2960,14 @@
 			"title": {
 				"0": "Histórico de espíritos",
 				"1": "Raridade de espíritos",
-				"2": ""
+				"2": "Custo do espírito"
 			},
 			"order-natural": "Ordenar por aparência",
 			"order-label": "Ordem por histórico de espíritos",
 			"order-rarity": "Ordenar por raridade",
-			"order-cost": "",
-			"include-unreturned": "",
-			"exclude-unreturned": ""
+			"order-cost": "Ordenar por custo",
+			"include-unreturned": "Incluir espíritos que ainda não retornaram",
+			"exclude-unreturned": "Excluir espíritos que ainda não retornaram"
 		},
 		"thatskylink": {
 			"description": "Um redirecionador de links para Sky: Filhos da Luz.",
@@ -3022,7 +3022,7 @@
 			"owned": "Possuídos: {{owned}}/{{total}}",
 			"still-to-earn": "Ainda falta obter:",
 			"seasonal-candles-left": "{{remaining}} ({{remainingSeasonPass}} com o Passe de Temporada)",
-			"event-tickets-left": "",
+			"event-tickets-left": "Até {{amount}}",
 			"remaining": "Restantes:",
 			"sign-in-prompt": "Entre na sua conta para ver o que está faltando.",
 			"catalogue-prompt": "Marque os itens que você possui no seu catálogo para ver o que está faltando.",
