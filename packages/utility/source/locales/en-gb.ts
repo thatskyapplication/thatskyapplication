@@ -2647,7 +2647,7 @@ export default {
 				"Your total cost was too big to represent in Discord, so a file had to be made.",
 			"total-spent-file-standard-currency": "Standard currency",
 			"total-spent-file-seasonal-currency": "Seasonal currency",
-			"share-image-title": "Share your progress",
+			"share-image-title": "Share progress",
 			"share-image-heading": "{{season}} progress",
 			"share-image-date": "Shared on {{date}}",
 			"share-image-alt": "Your friendship tree progress in {{season}}.",

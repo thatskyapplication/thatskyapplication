@@ -17,6 +17,7 @@ import { Tooltip } from "../Tooltip";
 import { BackButton } from "./BackButton";
 import { Breadcrumb } from "./Breadcrumb";
 import { CatalogueShareDialogue } from "./CatalogueShareDialogue";
+import { CatalogueShareSeasonNavigation } from "./CatalogueShareSeasonNavigation";
 import { EverythingButton } from "./EverythingButton";
 import { FriendshipTreeCarousel } from "./FriendshipTreeCarousel";
 import { FriendshipTreeToggle } from "./FriendshipTreeToggle";
@@ -131,6 +132,7 @@ export function SeasonView({
 				<CatalogueShareDialogue
 					data={data}
 					locale={locale}
+					navigation={<CatalogueShareSeasonNavigation seasonId={season.id} />}
 					seasonId={season.id}
 					seasonal={seasonal}
 				/>

@@ -1,6 +1,7 @@
 import { clsx } from "clsx";
 import { useTranslation } from "react-i18next";
 import { Link } from "react-router";
+import { CatalogueShareDialogue } from "~/components/catalogue/CatalogueShareDialogue.js";
 import { CostList } from "~/components/catalogue/CostList.js";
 import type { CosmeticTileSelect } from "~/components/cosmetics/CosmeticTile.js";
 import { OfferTiles } from "~/components/cosmetics/OfferTiles.js";
@@ -112,7 +113,13 @@ function CardOffer({
 	);
 }
 
-function CardLinks({ card: { catalogueURL, pageURL, wikiURL } }: { card: ActiveCard }) {
+function CardActions({
+	card: { catalogueURL, pageURL, shareProgress, wikiURL },
+	locale,
+}: {
+	card: ActiveCard;
+	locale: string;
+}) {
 	const { t } = useTranslation();
 
 	return (
@@ -136,6 +143,14 @@ function CardLinks({ card: { catalogueURL, pageURL, wikiURL } }: { card: ActiveC
 				>
 					{t("wiki", { ns: "general" })}
 				</ExternalLink>
+			)}
+			{shareProgress && (
+				<CatalogueShareDialogue
+					data={shareProgress.data}
+					locale={locale}
+					seasonId={shareProgress.seasonId}
+					seasonal={false}
+				/>
 			)}
 		</div>
 	);
@@ -193,7 +208,9 @@ export function ActiveCardItem({
 				</div>
 			))}
 			{card.toggle && <ChecklistToggle toggle={card.toggle} />}
-			{(card.pageURL || card.catalogueURL || card.wikiURL) && <CardLinks card={card} />}
+			{(card.pageURL || card.catalogueURL || card.wikiURL) && (
+				<CardActions card={card} locale={locale} />
+			)}
 		</article>
 	);
 }

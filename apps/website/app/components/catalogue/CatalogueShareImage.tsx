@@ -2,7 +2,7 @@ import { Dialog } from "@base-ui/react/dialog";
 import { captureException } from "@sentry/react-router";
 import { clsx } from "clsx";
 import { Check, Copy, Download, Share2, TriangleAlert } from "lucide-react";
-import { useEffect, useState } from "react";
+import { type ReactNode, useEffect, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { useRouteLoaderData } from "react-router";
 import { type SeasonIds, skySeasons, TIME_ZONE } from "@thatskyapplication/utility";
@@ -16,7 +16,6 @@ import { seasonFriendshipTrees, seasonItemsOutsideFriendshipTrees } from "~/util
 import { avatarURL, isAbortError } from "~/utility/functions.js";
 import { getDocumentHour12 } from "~/utility/hour-cycle.js";
 import { SKELETON_CLASS } from "~/utility/styles.js";
-import { CatalogueShareSeasonNavigation } from "./CatalogueShareSeasonNavigation";
 
 interface RenderedImage {
 	file: File;
@@ -56,11 +55,13 @@ function canCopyImage() {
 export function CatalogueShareImage({
 	data,
 	locale,
+	navigation,
 	seasonId,
 	seasonal,
 }: {
 	data: ReadonlySet<number>;
 	locale: string;
+	navigation: ReactNode;
 	seasonId: SeasonIds;
 	seasonal: boolean;
 }) {
@@ -260,7 +261,7 @@ export function CatalogueShareImage({
 		<>
 			{preview}
 			<div className="flex flex-wrap items-center gap-2">
-				<CatalogueShareSeasonNavigation seasonId={seasonId} />
+				{navigation}
 				<div className="grid w-full grid-cols-2 gap-2 sm:ml-auto sm:flex sm:w-auto sm:flex-wrap sm:justify-end [&>*:nth-child(odd):last-child]:col-span-2">
 					<Dialog.Close render={<ActionButton variant="secondary" />}>
 						{t("close", { ns: "general" })}

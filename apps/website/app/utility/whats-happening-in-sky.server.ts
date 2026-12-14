@@ -12,6 +12,7 @@ import {
 	catalogueSeasonItems,
 	catalogueSpiritItems,
 	checklistResetPayload,
+	collectSpiritCosmetics,
 	communityUpcomingEvents,
 	currentNestingWorkshop,
 	dailyQuestLabel,
@@ -326,6 +327,7 @@ function seasonCard(season: Season, context: ViewContext): ActiveCard {
 	const {
 		checklist,
 		now,
+		owned,
 		preferences: { locale },
 		t,
 	} = context;
@@ -340,6 +342,9 @@ function seasonCard(season: Season, context: ViewContext): ActiveCard {
 
 	const candleEmoji = seasonalCandleEmoji(season.id);
 	const offer = resolveSeasonOffer(season, context);
+	const cosmetics = collectSpiritCosmetics(season.spiritsWithGuide.values()).union(
+		new Set(season.allCosmetics),
+	);
 
 	return {
 		...periodDetails(season.start, season.end, context),
@@ -360,6 +365,7 @@ function seasonCard(season: Season, context: ViewContext): ActiveCard {
 		label: name,
 		notes: seasonNotes(season, context),
 		offer,
+		shareProgress: owned && { data: owned.intersection(cosmetics), seasonId: season.id },
 		toggle: checklistToggle(
 			checklist,
 			"seasonal_candles",

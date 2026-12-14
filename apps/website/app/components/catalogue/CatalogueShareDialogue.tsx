@@ -1,6 +1,7 @@
 import { Dialog } from "@base-ui/react/dialog";
 import { clsx } from "clsx";
 import { Share2 } from "lucide-react";
+import type { ReactNode } from "react";
 import { useTranslation } from "react-i18next";
 import type { SeasonIds } from "@thatskyapplication/utility";
 import {
@@ -14,11 +15,13 @@ import { CatalogueShareImage } from "./CatalogueShareImage";
 export function CatalogueShareDialogue({
 	data,
 	locale,
+	navigation,
 	seasonId,
 	seasonal,
 }: {
 	data: ReadonlySet<number>;
 	locale: string;
+	navigation?: ReactNode;
 	seasonId: SeasonIds;
 	seasonal: boolean;
 }) {
@@ -30,7 +33,7 @@ export function CatalogueShareDialogue({
 				className={clsx("inline-flex cursor-pointer items-center gap-1.5", VIEW_LINK_CLASS)}
 			>
 				<Share2 aria-hidden="true" className="h-4 w-4" />
-				<span className="max-w-40 truncate">{t("share", { ns: "general" })}</span>
+				<span>{t("catalogue.share-image-title", { ns: "features" })}</span>
 			</Dialog.Trigger>
 			<Dialog.Portal>
 				<Dialog.Backdrop className={DIALOGUE_BACKDROP_CLASS} />
@@ -46,6 +49,7 @@ export function CatalogueShareDialogue({
 					<CatalogueShareImage
 						data={data}
 						locale={locale}
+						navigation={navigation}
 						seasonId={seasonId}
 						seasonal={seasonal}
 					/>
