@@ -2649,6 +2649,7 @@ export default {
 			"total-spent-file-seasonal-currency": "Seasonal currency",
 			"share-image-title": "Share progress",
 			"share-image-heading": "{{name}} progress",
+			"share-image-year": "{{year}} in Sky",
 			"share-image-date": "Shared on {{date}}",
 			"share-image-alt": "Your progress in {{name}}.",
 			"share-image-error": "Unable to create the image.",

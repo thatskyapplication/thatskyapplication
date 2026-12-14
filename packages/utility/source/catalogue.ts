@@ -1,5 +1,6 @@
 import { type APITextDisplayComponent, ComponentType } from "discord-api-types/v10";
 import { Cosmetic, CosmeticPackName, MUSIC_SHEETS } from "./cosmetics.js";
+import { skyNow } from "./dates.js";
 import { type Emoji, formatEmoji, resolveCurrencyEmoji } from "./emojis/emoji.js";
 import { skyEventFamilies, skyEvents } from "./events/index.js";
 import { REALM_SPIRITS } from "./kingdom/realms/index.js";
@@ -392,11 +393,11 @@ export function catalogueEventItems(events: Iterable<Event>): readonly Item[] {
 	return items;
 }
 
-export function catalogueItems(): readonly Item[] {
+export function catalogueItems(date = skyNow()): readonly Item[] {
 	return [
 		...catalogueSpiritItems(REALM_SPIRITS.values()),
-		...catalogueSeasonItems(skySeasons().values()),
-		...catalogueEventItems(skyEvents().values()),
+		...catalogueSeasonItems(skySeasons(date).values()),
+		...catalogueEventItems(skyEvents(date).values()),
 		...STARTER_PACKS.items,
 		...SECRET_AREA.items,
 		...CLOTHING_SHOP.items,
@@ -469,8 +470,9 @@ export type CatalogueSpiritSearchEntry = CatalogueSearchEntry<CatalogueSpiritSea
 
 export function catalogueSpiritSearchEntries(
 	resolveName: (key: string) => string,
+	date = skyNow(),
 ): readonly CatalogueSpiritSearchEntry[] {
-	return spirits().map((spirit) => {
+	return spirits(date).map((spirit) => {
 		const keywords = [...spirit.keywords, resolveName(spiritOriginTranslationKey(spirit))];
 
 		if (spirit.isStandardSpirit() || spirit.isSeasonalSpirit()) {
@@ -516,6 +518,7 @@ function itemEntries(
 }
 
 interface CatalogueSearchEntriesOptions<GroupEventFamilies extends boolean> {
+	readonly date?: Temporal.ZonedDateTime;
 	readonly groupEventFamilies: GroupEventFamilies;
 }
 
@@ -531,11 +534,11 @@ export function catalogueSearchEntries(
 
 export function catalogueSearchEntries(
 	resolveName: (key: string) => string,
-	{ groupEventFamilies }: CatalogueSearchEntriesOptions<boolean>,
+	{ date = skyNow(), groupEventFamilies }: CatalogueSearchEntriesOptions<boolean>,
 ): readonly CatalogueSearchEntry[] {
 	const entries: CatalogueSearchEntry[] = [];
 
-	for (const season of skySeasons().toReversed().values()) {
+	for (const season of skySeasons(date).toReversed().values()) {
 		const name = resolveName(`seasons.${season.id}`);
 		const target = { type: CatalogueSearchType.Season, season } as const;
 		entries.push({ name, keywords: [], cosmeticDisplay: null, target });
@@ -543,7 +546,7 @@ export function catalogueSearchEntries(
 	}
 
 	if (groupEventFamilies) {
-		for (const family of skyEventFamilies().values()) {
+		for (const family of skyEventFamilies(date).values()) {
 			for (const [name, occurrences] of family.names) {
 				entries.push({
 					name: resolveName(name),
@@ -555,7 +558,7 @@ export function catalogueSearchEntries(
 		}
 	}
 
-	for (const event of skyEvents().toReversed().values()) {
+	for (const event of skyEvents(date).toReversed().values()) {
 		const name = groupEventFamilies ? null : resolveName(event.name);
 		const target = { type: CatalogueSearchType.Event, event } as const;
 
@@ -566,7 +569,7 @@ export function catalogueSearchEntries(
 		entries.push(...itemEntries(event.offer, target, name, resolveName));
 	}
 
-	const spiritEntries = catalogueSpiritSearchEntries(resolveName);
+	const spiritEntries = catalogueSpiritSearchEntries(resolveName, date);
 	entries.push(...spiritEntries);
 
 	for (const { name, target } of spiritEntries) {

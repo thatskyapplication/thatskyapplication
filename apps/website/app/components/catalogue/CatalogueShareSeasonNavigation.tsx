@@ -7,10 +7,16 @@ import { SeasonIdToSeasonalEmoji } from "~/utility/emojis.js";
 
 const EMOJI_CLASS = "h-4 w-4 shrink-0" as const;
 
-export function CatalogueShareSeasonNavigation({ seasonId }: { seasonId: SeasonIds }) {
+export function CatalogueShareSeasonNavigation({
+	now,
+	seasonId,
+}: {
+	now: Temporal.ZonedDateTime;
+	seasonId: SeasonIds;
+}) {
 	const { t } = useTranslation();
 	const [searchParams] = useSearchParams();
-	const seasonIds = [...skySeasons().keys()];
+	const seasonIds = [...skySeasons(now).keys()];
 	const seasonIndex = seasonIds.indexOf(seasonId);
 
 	const directions = [

@@ -47,12 +47,12 @@ import type { Route } from "./+types/me.catalogue.js";
 function viewTimestamps(searchParams: URLSearchParams, now: Temporal.ZonedDateTime) {
 	switch (searchParams.get("view")) {
 		case "season": {
-			const season = skySeasons().get(Number(searchParams.get("season")) as SeasonIds);
+			const season = skySeasons(now).get(Number(searchParams.get("season")) as SeasonIds);
 			return season ? [season.start.epochMilliseconds, season.end.epochMilliseconds] : [];
 		}
 		case "event-family": {
 			const family = Number(searchParams.get("family"));
-			const eventFamily = isEventFamilyId(family) ? skyEventFamilies().get(family) : undefined;
+			const eventFamily = isEventFamilyId(family) ? skyEventFamilies(now).get(family) : undefined;
 
 			return eventFamily
 				? eventFamily.occurrences.flatMap((event) => [
@@ -208,10 +208,10 @@ export default function Catalogue({ loaderData }: Route.ComponentProps) {
 			);
 			break;
 		case "seasons":
-			content = <SeasonsView data={data} />;
+			content = <SeasonsView data={data} now={now} />;
 			break;
 		case "season": {
-			const season = skySeasons().get(Number(searchParams.get("season")) as SeasonIds);
+			const season = skySeasons(now).get(Number(searchParams.get("season")) as SeasonIds);
 
 			if (season) {
 				content = (
@@ -219,6 +219,7 @@ export default function Catalogue({ loaderData }: Route.ComponentProps) {
 						data={data}
 						dateTimeLabels={dateTimeLabels}
 						locale={locale}
+						now={now}
 						seasonId={season.id}
 						showEverythingButton={showEverythingButton}
 						timeZoneEstimated={timeZoneEstimated}
@@ -229,11 +230,11 @@ export default function Catalogue({ loaderData }: Route.ComponentProps) {
 			break;
 		}
 		case "events":
-			content = <EventsView data={data} />;
+			content = <EventsView data={data} now={now} />;
 			break;
 		case "event-family": {
 			const family = Number(searchParams.get("family"));
-			const eventFamily = isEventFamilyId(family) ? skyEventFamilies().get(family) : undefined;
+			const eventFamily = isEventFamilyId(family) ? skyEventFamilies(now).get(family) : undefined;
 
 			if (eventFamily) {
 				content = (
@@ -242,6 +243,7 @@ export default function Catalogue({ loaderData }: Route.ComponentProps) {
 						dateTimeLabels={dateTimeLabels}
 						family={eventFamily}
 						locale={locale}
+						now={now}
 						showEverythingButton={showEverythingButton}
 						timeZoneEstimated={timeZoneEstimated}
 					/>
@@ -251,7 +253,7 @@ export default function Catalogue({ loaderData }: Route.ComponentProps) {
 			break;
 		}
 		case "spirit": {
-			const spirit = spirits().get(Number(searchParams.get("spirit")) as SpiritIds);
+			const spirit = spirits(now).get(Number(searchParams.get("spirit")) as SpiritIds);
 
 			if (spirit) {
 				content = (
@@ -338,7 +340,7 @@ export default function Catalogue({ loaderData }: Route.ComponentProps) {
 			);
 			break;
 		case "total-spent":
-			content = <TotalSpentView data={data} locale={locale} />;
+			content = <TotalSpentView data={data} locale={locale} now={now} />;
 			break;
 		default:
 	}
@@ -346,7 +348,14 @@ export default function Catalogue({ loaderData }: Route.ComponentProps) {
 	const isStartView = !content;
 
 	if (isStartView) {
-		content = <StartView data={data} now={now} showEverythingButton={showEverythingButton} />;
+		content = (
+			<StartView
+				data={data}
+				locale={locale}
+				now={now}
+				showEverythingButton={showEverythingButton}
+			/>
+		);
 	}
 
 	return (
@@ -360,7 +369,7 @@ export default function Catalogue({ loaderData }: Route.ComponentProps) {
 					<span>{t("navigation-back", { ns: "general" })}</span>
 				</Link>
 
-				{isStartView ? null : <CatalogueSearch />}
+				{isStartView ? null : <CatalogueSearch now={now} />}
 
 				{content}
 			</div>

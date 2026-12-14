@@ -334,6 +334,7 @@ export {
 } from "./schedule.js";
 export {
 	isSeasonId,
+	SEASON_ID_VALUES,
 	SEASONAL_CANDLES_PER_DAY,
 	SEASONAL_CANDLES_PER_DAY_WITH_SEASON_PASS,
 	SeasonId,

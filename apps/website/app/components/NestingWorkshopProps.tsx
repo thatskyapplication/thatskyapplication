@@ -13,9 +13,11 @@ export interface NestingWorkshopProp {
 export function NestingWorkshopProps({
 	locale,
 	nestingWorkshop,
+	now,
 }: {
 	locale: string;
 	nestingWorkshop: readonly NestingWorkshopProp[];
+	now: Temporal.ZonedDateTime;
 }) {
 	const { t } = useTranslation();
 	const { onOpenChange, selectTile, selection } = useCosmeticSelection();
@@ -29,7 +31,7 @@ export function NestingWorkshopProps({
 					itemOfferTile(item, { name: itemName(item, t), owned, seasonPassEmoji: null }),
 				)}
 			/>
-			<CosmeticPopover onOpenChange={onOpenChange} selection={selection} />
+			<CosmeticPopover now={now} onOpenChange={onOpenChange} selection={selection} />
 		</>
 	);
 }

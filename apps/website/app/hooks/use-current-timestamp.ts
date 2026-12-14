@@ -1,12 +1,13 @@
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { useRevalidator } from "react-router";
-import { TIME_ZONE } from "@thatskyapplication/utility";
+import { nextDailyReset, TIME_ZONE } from "@thatskyapplication/utility";
 
 const DAILY_REVALIDATION_DELAY = 2_000 as const;
 
-function dayTimestamp(timestamp: number, timeZone: string) {
-	return Temporal.Instant.fromEpochMilliseconds(timestamp).toZonedDateTimeISO(timeZone).startOfDay()
-		.epochMilliseconds;
+function nextDayTimestamp(timestamp: number, timeZone: string) {
+	return nextDailyReset(
+		Temporal.Instant.fromEpochMilliseconds(timestamp).toZonedDateTimeISO(timeZone),
+	).epochMilliseconds;
 }
 
 export function useCurrentTimestamp(initialTimestamp: number) {
@@ -56,17 +57,35 @@ export function useDailyRevalidator(
 	timeZone: string,
 ) {
 	const { revalidate } = useRevalidator();
-	const isStale =
-		dayTimestamp(currentTimestamp, timeZone) > dayTimestamp(loaderTimestamp, timeZone);
+	const newestLoaderTimestamp = useRef(loaderTimestamp);
+	const deviceClockLead = useRef(0);
+	const revalidatedDayEnd = useRef<number | null>(null);
 
 	useEffect(() => {
-		if (!isStale) {
-			return;
+		if (loaderTimestamp > newestLoaderTimestamp.current) {
+			newestLoaderTimestamp.current = loaderTimestamp;
+			deviceClockLead.current = Date.now() - loaderTimestamp;
 		}
+	}, [loaderTimestamp]);
 
-		const timeout = setTimeout(() => void revalidate(), DAILY_REVALIDATION_DELAY);
+	useEffect(() => {
+		const dayEnd = nextDayTimestamp(loaderTimestamp, timeZone);
+
+		const lead =
+			revalidatedDayEnd.current === dayEnd
+				? deviceClockLead.current
+				: Math.min(deviceClockLead.current, 0);
+
+		const timeout = setTimeout(
+			() => {
+				revalidatedDayEnd.current = dayEnd;
+				void revalidate();
+			},
+			Math.max(dayEnd + lead - Date.now(), 0) + DAILY_REVALIDATION_DELAY,
+		);
+
 		return () => clearTimeout(timeout);
-	}, [currentTimestamp, isStale, revalidate]);
+	}, [currentTimestamp, loaderTimestamp, revalidate, timeZone]);
 }
 
 export function useSkyDailyResetRevalidator(currentTimestamp: number, loaderTimestamp: number) {

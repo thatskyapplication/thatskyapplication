@@ -748,7 +748,7 @@ export function buildWhatsHappeningInSkyView({
 	const { hour12, locale, timeZone } = preferences;
 
 	const context: ViewContext = {
-		catalogue: releasedCosmetics().catalogue,
+		catalogue: releasedCosmetics(now).catalogue,
 		checklist,
 		dateTimeFormat: new Intl.DateTimeFormat(locale, {
 			dateStyle: "medium",

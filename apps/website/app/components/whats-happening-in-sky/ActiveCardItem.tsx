@@ -119,9 +119,11 @@ function CardOffer({
 function CardActions({
 	card: { catalogueURL, label, pageURL, shareProgress, wikiURL },
 	locale,
+	now,
 }: {
 	card: ActiveCard;
 	locale: string;
+	now: Temporal.ZonedDateTime;
 }) {
 	const { t } = useTranslation();
 
@@ -153,6 +155,7 @@ function CardActions({
 						<CatalogueShareSeasonImage
 							data={shareProgress.data}
 							locale={locale}
+							now={now}
 							seasonId={shareProgress.seasonId}
 							seasonal={false}
 						/>
@@ -162,6 +165,7 @@ function CardActions({
 							eventId={shareProgress.eventId}
 							locale={locale}
 							name={shareProgress.name}
+							now={now}
 						/>
 					) : (
 						<CatalogueShareEventFamilyImage
@@ -169,6 +173,7 @@ function CardActions({
 							familyId={shareProgress.familyId}
 							locale={locale}
 							name={label}
+							now={now}
 						/>
 					)}
 				</CatalogueShareDialogue>
@@ -180,11 +185,13 @@ function CardActions({
 export function ActiveCardItem({
 	card,
 	locale,
+	now,
 	onSelectTile,
 	timeZoneEstimated,
 }: {
 	card: ActiveCard;
 	locale: string;
+	now: Temporal.ZonedDateTime;
 	onSelectTile: CosmeticTileSelect;
 	timeZoneEstimated: boolean;
 }) {
@@ -230,7 +237,7 @@ export function ActiveCardItem({
 			))}
 			{card.toggle && <ChecklistToggle toggle={card.toggle} />}
 			{(card.pageURL || card.catalogueURL || card.wikiURL) && (
-				<CardActions card={card} locale={locale} />
+				<CardActions card={card} locale={locale} now={now} />
 			)}
 		</article>
 	);

@@ -53,6 +53,7 @@ f:catalogue:
           - apps/website/app/utility/catalogue-share-event-family-image.ts
           - apps/website/app/utility/catalogue-share-event-image.ts
           - apps/website/app/utility/catalogue-share-image.ts
+          - apps/website/app/utility/catalogue-share-year-image.ts
           - apps/website/app/utility/catalogue.ts
           - packages/utility/__tests__/catalogue.test.ts
           - packages/utility/source/catalogue.ts

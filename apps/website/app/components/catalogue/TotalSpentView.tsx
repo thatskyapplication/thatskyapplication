@@ -57,12 +57,20 @@ function CostStat({
 	);
 }
 
-export function TotalSpentView({ data, locale }: { data: ReadonlySet<number>; locale: string }) {
+export function TotalSpentView({
+	data,
+	locale,
+	now,
+}: {
+	data: ReadonlySet<number>;
+	locale: string;
+	now: Temporal.ZonedDateTime;
+}) {
 	const { t } = useTranslation();
 
 	const { ascendedCandles, candles, events, hearts, loyalty, money, seasons, total } =
 		useMemo(() => {
-			const spentCosts = sumCosts(partitionItemCosts(catalogueItems(), data).obtained);
+			const spentCosts = sumCosts(partitionItemCosts(catalogueItems(now), data).obtained);
 
 			let money = 0;
 			let candles = 0;
@@ -117,7 +125,7 @@ export function TotalSpentView({ data, locale }: { data: ReadonlySet<number>; lo
 				seasons,
 				total: spentCosts.length,
 			};
-		}, [data]);
+		}, [data, now]);
 
 	return (
 		<>

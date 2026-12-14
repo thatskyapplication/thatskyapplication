@@ -11,9 +11,15 @@ import { BackButton } from "./BackButton";
 import { Breadcrumb } from "./Breadcrumb";
 import { SectionCard } from "./SectionCard";
 
-export function EventsView({ data }: { data: ReadonlySet<number> }) {
+export function EventsView({
+	data,
+	now,
+}: {
+	data: ReadonlySet<number>;
+	now: Temporal.ZonedDateTime;
+}) {
 	const { t } = useTranslation();
-	const families = useMemo(() => [...skyEventFamilies().values()], []);
+	const families = useMemo(() => [...skyEventFamilies(now).values()], [now]);
 
 	return (
 		<>

@@ -1,4 +1,5 @@
 import { type APIContainerComponent, ButtonStyle, ComponentType } from "@discordjs/core/http-only";
+import { useMemo } from "react";
 import { useTranslation } from "react-i18next";
 import { redirect, type ShouldRevalidateFunctionArgs, useSearchParams } from "react-router";
 import {
@@ -8,6 +9,7 @@ import {
 	type SpiritIds,
 	spirits,
 	spiritsHistoryContainer,
+	TIME_ZONE,
 	TRAVELLING_DATES,
 	visitsForSpirit,
 	VISITS_ABSENT_WITH_SEASONS,
@@ -231,9 +233,13 @@ export default function Spirits({ loaderData }: Route.ComponentProps) {
 	const { t } = useTranslation();
 	const [searchParams] = useSearchParams();
 	const currentTimestamp = useCurrentTimestamp(loaderData.initialTimestamp);
+	const now = useMemo(
+		() => Temporal.Instant.fromEpochMilliseconds(currentTimestamp).toZonedDateTimeISO(TIME_ZONE),
+		[currentTimestamp],
+	);
 	const selectedSpirit =
 		loaderData.selection.status === "selected"
-			? spirits().get(loaderData.selection.spiritId)
+			? spirits(now).get(loaderData.selection.spiritId)
 			: undefined;
 
 	return (
@@ -248,7 +254,7 @@ export default function Spirits({ loaderData }: Route.ComponentProps) {
 					</p>
 				</header>
 
-				<SpiritSearch />
+				<SpiritSearch now={now} />
 
 				{selectedSpirit ? (
 					<SpiritView

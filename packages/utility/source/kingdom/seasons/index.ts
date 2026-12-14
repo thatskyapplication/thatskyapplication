@@ -241,12 +241,12 @@ export function resolveTravellingSpirit(date: Temporal.ZonedDateTime) {
 	const travelling = TRAVELLING_DATES.findLast(({ start, end }) => isActive(start, end, date));
 
 	return typeof travelling?.spiritId === "number"
-		? currentSeasonalSpirits().get(travelling.spiritId)
+		? currentSeasonalSpirits(date).get(travelling.spiritId)
 		: null;
 }
 
 export function resolveReturningSpirits(date: Temporal.ZonedDateTime) {
-	const returningSpirits = currentSeasonalSpirits().filter((spirit) =>
+	const returningSpirits = currentSeasonalSpirits(date).filter((spirit) =>
 		spirit.isSeasonalSpirit() ? spirit.visit(date).current.returning : false,
 	);
 

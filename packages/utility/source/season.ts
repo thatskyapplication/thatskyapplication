@@ -39,7 +39,7 @@ export const SeasonId = {
 	Pearl: 30,
 } as const satisfies Readonly<Record<string, number>>;
 
-const SEASON_ID_VALUES = Object.values(SeasonId);
+export const SEASON_ID_VALUES = Object.values(SeasonId);
 export type SeasonIds = (typeof SEASON_ID_VALUES)[number];
 
 export function isSeasonId(seasonId: number): seasonId is SeasonIds {

@@ -9,17 +9,19 @@ export function CatalogueShareEventImage({
 	eventId,
 	locale,
 	name,
+	now,
 }: {
 	data: ReadonlySet<number>;
 	eventId: EventIds;
 	locale: string;
 	name: string;
+	now: Temporal.ZonedDateTime;
 }) {
 	const draw = useCallback(
 		async (frame: CatalogueShareImageFrame) =>
-			renderCatalogueShareEventImage({ ...frame, data, event: skyEvents().get(eventId)! }),
-		[data, eventId],
+			renderCatalogueShareEventImage({ ...frame, data, event: skyEvents(now).get(eventId)! }),
+		[data, eventId, now],
 	);
 
-	return <CatalogueShareImage draw={draw} locale={locale} name={name} />;
+	return <CatalogueShareImage draw={draw} locale={locale} name={name} now={now} />;
 }

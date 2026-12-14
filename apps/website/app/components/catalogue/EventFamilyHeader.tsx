@@ -13,10 +13,12 @@ export function EventFamilyHeader({
 	data,
 	family,
 	locale,
+	now,
 }: {
 	data: ReadonlySet<number>;
 	family: EventFamily;
 	locale: string;
+	now: Temporal.ZonedDateTime;
 }) {
 	const { t } = useTranslation();
 	const { latest } = family;
@@ -53,6 +55,7 @@ export function EventFamilyHeader({
 							familyId={family.id}
 							locale={locale}
 							name={currentName}
+							now={now}
 						/>
 					) : (
 						<CatalogueShareEventImage
@@ -60,6 +63,7 @@ export function EventFamilyHeader({
 							eventId={event.id}
 							locale={locale}
 							name={eventNameWithYear(event, t)}
+							now={now}
 						/>
 					)}
 				</CatalogueShareDialogue>

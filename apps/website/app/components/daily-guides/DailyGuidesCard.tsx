@@ -141,9 +141,9 @@ export function DailyGuidesCard({
 		setSelectedInfographic(null);
 	}
 
-	const now = isToday
-		? Temporal.Instant.fromEpochMilliseconds(currentTimestamp).toZonedDateTimeISO(TIME_ZONE)
-		: Temporal.PlainDate.from(date).toZonedDateTime(TIME_ZONE);
+	const currentDateTime =
+		Temporal.Instant.fromEpochMilliseconds(currentTimestamp).toZonedDateTimeISO(TIME_ZONE);
+	const now = isToday ? currentDateTime : Temporal.PlainDate.from(date).toZonedDateTime(TIME_ZONE);
 	const currentUnix = Math.floor(currentTimestamp / 1_000);
 	const today = now.startOfDay();
 	const quest1 = dailyGuides.quest1;
@@ -741,7 +741,11 @@ export function DailyGuidesCard({
 							</Link>
 						</div>
 						{nestingWorkshop.length > 0 && (
-							<NestingWorkshopProps locale={locale} nestingWorkshop={nestingWorkshop} />
+							<NestingWorkshopProps
+								locale={locale}
+								nestingWorkshop={nestingWorkshop}
+								now={currentDateTime}
+							/>
 						)}
 						{editors?.nestingWorkshop}
 					</div>

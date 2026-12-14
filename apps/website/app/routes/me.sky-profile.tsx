@@ -1,6 +1,6 @@
 import { clsx } from "clsx";
 import { ArrowLeft, Check, ExternalLinkIcon } from "lucide-react";
-import type { SyntheticEvent } from "react";
+import { type SyntheticEvent, useMemo } from "react";
 import { useTranslation } from "react-i18next";
 import { data, Form, Link } from "react-router";
 import {
@@ -16,9 +16,11 @@ import {
 	SKY_PROFILE_WINGED_LIGHT_TYPE_VALUES,
 	SkyProfileEditType,
 	SkyProfilePersonalityToMBTI,
+	skyNow,
 	skySeasons,
 	spirits,
 	SkyProfileEditTypeToLocaleKey,
+	TIME_ZONE,
 } from "@thatskyapplication/utility";
 import { ActionButton, ActionLink } from "~/components/ActionButton";
 import { EmojiIcon } from "~/components/EmojiIcon.js";
@@ -58,6 +60,7 @@ export const loader = async ({ context, request, url }: Route.LoaderArgs) => {
 
 	return {
 		discordUserId: discordUser.id,
+		now: skyNow().epochMilliseconds,
 		profile: toSkyProfileEditorValue(skyProfilePacket),
 		profileRevision: skyProfilePacket?.last_updated_at?.toISOString() ?? "new",
 	};
@@ -110,10 +113,14 @@ export default function MeSkyProfile(routeProps: Route.ComponentProps) {
 }
 
 function MeSkyProfileEditor({ loaderData, actionData, showSuccess }: MeSkyProfileEditorProps) {
-	const { discordUserId, profile: initialProfile } = loaderData;
+	const { discordUserId, now: nowMillis, profile: initialProfile } = loaderData;
 	const { i18n, t } = useTranslation();
 	const cdn = useCDN();
-	const availableSeasonIds = [...skySeasons().keys()];
+	const now = useMemo(
+		() => Temporal.Instant.fromEpochMilliseconds(nowMillis).toZonedDateTimeISO(TIME_ZONE),
+		[nowMillis],
+	);
+	const availableSeasonIds = [...skySeasons(now).keys()];
 	const editor = useSkyProfileEditor({
 		imageInvalidMessage: t("asset-image-invalid", {
 			ns: "general",
@@ -163,7 +170,7 @@ function MeSkyProfileEditor({ loaderData, actionData, showSuccess }: MeSkyProfil
 		name: displayNames.of(country) ?? country,
 		value: country,
 	})).sort((a, b) => a.name.localeCompare(b.name, i18n.language));
-	const spiritOptions = [...spirits().values()]
+	const spiritOptions = [...spirits(now).values()]
 		.map((spirit) => ({
 			label: t(`spirits.${spirit.id}`, { ns: "general" }),
 			value: spirit.id.toString(),

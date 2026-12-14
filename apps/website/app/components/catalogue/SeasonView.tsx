@@ -30,6 +30,7 @@ export function SeasonView({
 	data,
 	dateTimeLabels,
 	locale,
+	now,
 	seasonId,
 	showEverythingButton,
 	timeZoneEstimated,
@@ -37,13 +38,14 @@ export function SeasonView({
 	data: ReadonlySet<number>;
 	dateTimeLabels: DateTimeLabels;
 	locale: string;
+	now: Temporal.ZonedDateTime;
 	seasonId: SeasonIds;
 	showEverythingButton: boolean;
 	timeZoneEstimated: boolean;
 }) {
 	const { t } = useTranslation();
 	const [searchParams] = useSearchParams();
-	const seasons = skySeasons();
+	const seasons = skySeasons(now);
 	const season = seasons.get(seasonId)!;
 	const hasFriendshipTreeToggle = season.spiritsWithGuide.some(
 		(spirit) => friendshipTreeVariants(spirit).length > 1,
@@ -134,7 +136,8 @@ export function SeasonView({
 					<CatalogueShareSeasonImage
 						data={data}
 						locale={locale}
-						navigation={<CatalogueShareSeasonNavigation seasonId={season.id} />}
+						navigation={<CatalogueShareSeasonNavigation now={now} seasonId={season.id} />}
+						now={now}
 						seasonId={season.id}
 						seasonal={seasonal}
 					/>

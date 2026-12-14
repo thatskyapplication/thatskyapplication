@@ -1,3 +1,5 @@
+import { captureException } from "@sentry/react-router";
+import pQueue, { TimeoutError } from "p-queue";
 import {
 	BACKGROUND_PADDING,
 	catalogueComplete,
@@ -5,6 +7,7 @@ import {
 	catalogueProgress,
 	costEntryEmoji,
 	drawFriendshipTreeContent,
+	type Event,
 	type EventFamilyOccurrences,
 	type FriendshipTree,
 	type FriendshipTreeLayout,
@@ -31,13 +34,14 @@ import { WEBSITE_NAME } from "~/utility/constants.js";
 import {
 	CosmeticToEmoji,
 	EMOJIS,
+	itemEmoji,
 	MISCELLANEOUS_EMOJIS,
 	SeasonIdToSeasonalEmoji,
 } from "~/utility/emojis.js";
 
 const TREE_SCALE = 0.5 as const;
 const PANEL_INSET = BACKGROUND_PADDING * TREE_SCALE;
-const CARD_RADIUS = PANEL_RADIUS * TREE_SCALE;
+export const CARD_RADIUS = PANEL_RADIUS * TREE_SCALE;
 export const CARD_GAP = 24 as const;
 const CARD_BORDER_WIDTH = 1.5 as const;
 
@@ -46,7 +50,7 @@ const ARTWORK_CARD_STYLE = {
 	colour: "rgba(255, 255, 255, 0.045)",
 } as const;
 
-const PANEL_CARD_STYLE = {
+export const PANEL_CARD_STYLE = {
 	borderColour: "rgba(255, 255, 255, 0.12)",
 	colour: "rgba(0, 0, 0, 0.8)",
 } as const;
@@ -71,10 +75,8 @@ const GLOW_GROUND_LIGHTNESS = 0.06 as const;
 const GLOW_GROUND_SATURATION_LIMIT = 0.4 as const;
 const GLOW_SATURATION_LIMIT = 0.85 as const;
 
-const GLOWS = [
-	{ alpha: 0.5, lightness: 0.42, radius: 0.62, x: 0.12, y: 0 },
-	{ alpha: 0.28, lightness: 0.35, radius: 0.5, x: 0.95, y: 1 },
-] as const;
+export const BOTTOM_GLOW = { alpha: 0.28, lightness: 0.35, radius: 0.5, x: 0.95, y: 1 } as const;
+const GLOWS = [{ alpha: 0.5, lightness: 0.42, radius: 0.62, x: 0.12, y: 0 }, BOTTOM_GLOW] as const;
 
 const SCRIM_TOP_COLOUR = "rgba(0, 0, 0, 0.12)" as const;
 const SCRIM_BOTTOM_COLOUR = "rgba(0, 0, 0, 0.5)" as const;
@@ -104,7 +106,7 @@ const RING_TEXT_WIDTH_RATIO = 1.5 as const;
 const RING_MINIMUM_GAP = 6 as const;
 const RING_DISC_COLOUR = "rgba(0, 0, 0, 0.35)" as const;
 const HEADER_HEIGHT = Math.max(RING_SIZE, HEADER_TEXT_HEIGHT);
-const CONTENT_TOP = MARGIN + HEADER_HEIGHT + HEADER_CARDS_GAP;
+export const CONTENT_TOP = MARGIN + HEADER_HEIGHT + HEADER_CARDS_GAP;
 const PROGRESS_BAR_HEIGHT = 4 as const;
 const PROGRESS_TRACK_COLOUR = "rgba(255, 255, 255, 0.14)" as const;
 const PROGRESS_COLOUR = "rgba(255, 255, 255, 0.85)" as const;
@@ -113,18 +115,18 @@ const FOOTER_ICON_SIZE = 32 as const;
 const FOOTER_ICON_GAP = 8 as const;
 const FOOTER_ENTRY_GAP = 24 as const;
 const FOOTER_ROW_GAP = 8 as const;
-const FOOTER_PADDING_X = 20 as const;
-const FOOTER_PADDING_TOP = 20 as const;
-const FOOTER_PADDING_BOTTOM = 20 as const;
+export const FOOTER_PADDING_X = 20 as const;
+export const FOOTER_PADDING_TOP = 20 as const;
+export const FOOTER_PADDING_BOTTOM = 20 as const;
 const COMPLETE_COLOUR = "oklch(87.1% 0.15 154.449)" as const;
 const COMPLETE_ICON_PATHS = ["M21.801 10A10 10 0 1 1 17 3.335", "m9 11 3 3L22 4"] as const;
 const COMPLETE_ICON_VIEW_BOX_SIZE = 24 as const;
 const COMPLETE_ICON_STROKE_WIDTH = 2 as const;
 const LABEL_FONT_SIZE = 26 as const;
-const LABEL_HEIGHT = 32 as const;
+export const LABEL_HEIGHT = 32 as const;
 const LABEL_GAP = 8 as const;
 const ITEM_ICON_SIZE = IMAGE_SIZE * TREE_SCALE;
-const DIMMED_ITEM_OPACITY = 0.25 as const;
+export const DIMMED_ITEM_OPACITY = 0.25 as const;
 const SHELF_PADDING_X = 24 as const;
 const SHELF_PADDING_Y = 20 as const;
 const SHELF_HEADING_GAP = 48 as const;
@@ -133,8 +135,15 @@ const SHELF_PIECE_GAP = 8 as const;
 const SHELF_PRICE_GAP = 8 as const;
 export const SHELF_ROW_GAP = 16 as const;
 const ITEM_CARD_LABEL_GAP = 16 as const;
+const ITEM_CARD_ARTWORK_HEIGHT = 130 as const;
+const ITEM_CARD_ARTWORK_FOCUS_Y = 0.35 as const;
+const ITEM_CARD_ARTWORK_FADE_START = 0.3 as const;
+const ITEM_CARD_ARTWORK_LABEL_OVERLAP = 26 as const;
 const ROW_BALANCE_STEP = 8 as const;
 const ASSET_LOAD_TIMEOUT_MS = 20_000 as const;
+const EMOJI_DOWNLOAD_CONCURRENCY = 32 as const;
+const EMOJI_RETRY_DELAYS_MS = [1_000, 2_000] as const;
+const MISSING_EMOJI_FINGERPRINT = "catalogue-share-missing-emoji" as const;
 const LOGO_PATH = "/android-chrome-192x192.png" as const;
 const LOGO_SIZE = 30 as const;
 const LOGO_RADIUS = 8 as const;
@@ -153,6 +162,9 @@ const IMAGE_TYPE = "image/webp" as const;
 const IMAGE_QUALITY = 0.9 as const;
 const CLIPBOARD_IMAGE_TYPE = "image/png" as const;
 
+const reportedMissingEmojis = new Set<Snowflake>();
+const emojiDownloadQueue = new pQueue({ concurrency: EMOJI_DOWNLOAD_CONCURRENCY });
+
 export interface CatalogueShareImageFrame {
 	date: string;
 	fileName: string;
@@ -160,6 +172,7 @@ export interface CatalogueShareImageFrame {
 	heading: string;
 	iconURLs: readonly string[];
 	localisation: Pick<MessageFormatting, "locale" | "t">;
+	signal: AbortSignal;
 	userDisplayName: string;
 }
 
@@ -210,6 +223,7 @@ interface ItemShelf {
 
 interface Row<Entry> {
 	entries: Entry[];
+	gap: number;
 	width: number;
 }
 
@@ -228,6 +242,8 @@ interface ItemShelfLayout {
 }
 
 interface ItemCard {
+	artwork: Blob | null;
+	artworkStrip: boolean;
 	height: number;
 	labelWidth: number;
 	rows: readonly Row<ItemSlot>[];
@@ -245,9 +261,22 @@ interface Tint {
 	saturation: number;
 }
 
+interface Glow {
+	alpha: number;
+	lightness: number;
+	radius: number;
+	tint?: Tint;
+	x: number;
+	y: number;
+}
+
 interface Backdrop {
 	artwork: ImageBitmap | null;
 	tint: Tint;
+}
+
+export interface SeasonBackdrop extends Backdrop {
+	emoji: ImageBitmap | null;
 }
 
 async function loadImage(url: string) {
@@ -272,18 +301,23 @@ async function firstLoadedImage(urls: readonly string[]) {
 	return null;
 }
 
-async function firstExistingImage(urls: readonly string[]) {
+async function firstExistingFile(urls: readonly string[]) {
 	const signal = AbortSignal.timeout(ASSET_LOAD_TIMEOUT_MS);
 
 	for (const url of urls) {
 		const response = await fetch(url, { signal });
 
 		if (response.status !== 404) {
-			return response.ok ? createImageBitmap(await response.blob()) : null;
+			return response.ok ? response.blob() : null;
 		}
 	}
 
 	return null;
+}
+
+async function firstExistingImage(urls: readonly string[]) {
+	const file = await firstExistingFile(urls);
+	return file ? createImageBitmap(file) : null;
 }
 
 async function loadFont(definition: string) {
@@ -295,7 +329,7 @@ async function loadFont(definition: string) {
 	]).catch(() => null);
 }
 
-async function loadFrameImages({ fontFamily, iconURLs }: CatalogueShareImageFrame) {
+export async function loadFrameImages({ fontFamily, iconURLs }: CatalogueShareImageFrame) {
 	const [icon, logo] = await Promise.all([
 		firstLoadedImage(iconURLs),
 		loadImage(LOGO_PATH).catch(() => null),
@@ -306,12 +340,108 @@ async function loadFrameImages({ fontFamily, iconURLs }: CatalogueShareImageFram
 	return { icon, logo };
 }
 
-async function emojiImages(ids: ReadonlySet<Snowflake>) {
-	return new Map(
+function reportMissingEmoji(id: Snowflake, reason: string) {
+	if (reportedMissingEmojis.has(id)) {
+		return;
+	}
+
+	reportedMissingEmojis.add(id);
+	const message = `Emoji ${id} could not be drawn in a share picture (${reason}).`;
+	console.warn(message);
+
+	captureException(new Error(message), {
+		extra: { id },
+		fingerprint: [MISSING_EMOJI_FINGERPRINT, id],
+	});
+}
+
+function downloadEmoji(url: string, signal: AbortSignal, cache: RequestCache = "default") {
+	return emojiDownloadQueue.add(
+		async ({ signal: downloadSignal }) => {
+			const response = await fetch(url, { cache, signal: downloadSignal ?? null });
+			return response.ok ? response.blob() : `HTTP ${response.status}`;
+		},
+		{ signal, timeout: ASSET_LOAD_TIMEOUT_MS },
+	);
+}
+
+async function downloadEmojiWithRetries(url: string, signal: AbortSignal) {
+	for (const delay of EMOJI_RETRY_DELAYS_MS) {
+		try {
+			const download = await downloadEmoji(url, signal);
+
+			if (typeof download !== "string") {
+				return download;
+			}
+		} catch (error) {
+			if (!(error instanceof TypeError) && !(error instanceof TimeoutError)) {
+				throw error;
+			}
+		}
+
+		await new Promise((resolve) => {
+			setTimeout(resolve, delay);
+		});
+	}
+
+	try {
+		return await downloadEmoji(url, signal);
+	} catch (error) {
+		if (error instanceof TypeError) {
+			return "unreachable";
+		}
+
+		throw error;
+	}
+}
+
+async function questionMarkImage(query: string, signal: AbortSignal) {
+	const download = await downloadEmoji(
+		`${formatEmojiURL(MISCELLANEOUS_EMOJIS.QuestionMark.id)}${query}`,
+		signal,
+		"no-cache",
+	);
+
+	if (typeof download === "string") {
+		throw new Error(`The question mark emoji could not be loaded (${download}).`);
+	}
+
+	return createImageBitmap(download);
+}
+
+export async function emojiImages(ids: ReadonlySet<Snowflake>, signal: AbortSignal, size?: number) {
+	const query = size === undefined ? "" : `?size=${size}`;
+	const failures = new Map<Snowflake, string>();
+	let questionMark: Promise<ImageBitmap> | undefined;
+
+	const images = new Map(
 		await Promise.all(
-			Array.from(ids, async (id) => [id, await loadImage(formatEmojiURL(id))] as const),
+			Array.from(ids, async (id) => {
+				const download = await downloadEmojiWithRetries(`${formatEmojiURL(id)}${query}`, signal);
+
+				const image =
+					typeof download === "string" ? null : await createImageBitmap(download).catch(() => null);
+
+				if (image) {
+					return [id, image] as const;
+				}
+
+				failures.set(id, typeof download === "string" ? download : "undecodable");
+				questionMark ??= questionMarkImage(query, signal).then((questionMarkBitmap) => {
+					questionMark = undefined;
+					return questionMarkBitmap;
+				});
+
+				return [id, await questionMark] as const;
+			}),
 		),
 	);
+
+	for (const [id, reason] of failures) {
+		reportMissingEmoji(id, reason);
+	}
+
+	return images;
 }
 
 function encodeCanvas(canvas: HTMLCanvasElement, type: string, quality?: number) {
@@ -473,7 +603,7 @@ function mostVividTint(images: Iterable<ImageBitmap>) {
 	return mostVivid;
 }
 
-function tintColour(
+export function tintColour(
 	{ hue, saturation }: Tint,
 	lightness: number,
 	alpha: number,
@@ -491,16 +621,19 @@ async function loadArtworkBackdrop(urls: readonly string[]): Promise<Backdrop | 
 	return artwork ? { artwork, tint: vividTint(artwork) } : null;
 }
 
-async function loadSeasonBackdrop(seasonId: SeasonIds): Promise<Backdrop> {
+export async function loadSeasonBackdrop(seasonId: SeasonIds): Promise<SeasonBackdrop> {
 	const backdrop = await loadArtworkBackdrop([`/seasons/${seasonId}/banner`]);
 
 	if (backdrop) {
-		return backdrop;
+		return { ...backdrop, emoji: null };
 	}
 
-	const emoji = SeasonIdToSeasonalEmoji[seasonId];
-	const emojiImage = emoji ? await loadImage(formatEmojiURL(emoji.id)).catch(() => null) : null;
-	return { artwork: null, tint: emojiImage ? vividTint(emojiImage) : FALLBACK_TINT };
+	const seasonalEmoji = SeasonIdToSeasonalEmoji[seasonId];
+	const emoji = seasonalEmoji
+		? await loadImage(formatEmojiURL(seasonalEmoji.id)).catch(() => null)
+		: null;
+
+	return { artwork: null, emoji, tint: emoji ? vividTint(emoji) : FALLBACK_TINT };
 }
 
 function costEntries(costs: ReturnType<typeof sumCosts>, locale: string): FooterEntry[] {
@@ -554,7 +687,7 @@ function treeFooter(
 	return { colour: SECONDARY_TEXT_COLOUR, entries: costEntries(remaining, locale) };
 }
 
-function progressLabel(
+export function progressLabel(
 	name: string,
 	percentage: number | null,
 	{ t }: Pick<MessageFormatting, "t">,
@@ -564,22 +697,31 @@ function progressLabel(
 		: t("catalogue.main-progress-label", { name, number: percentage, ns: "features" });
 }
 
+export function shelfItemPieces(item: Item, data: ReadonlySet<number>): ShelfItemPiece[] {
+	const { cosmeticDisplay, cosmetics } = item;
+
+	return [cosmeticDisplay, ...cosmetics.filter((cosmetic) => cosmetic !== cosmeticDisplay)].map(
+		(cosmetic) => ({
+			dimmed: !data.has(cosmetic),
+			emojiId: (
+				(cosmetic === cosmeticDisplay ? itemEmoji(item) : CosmeticToEmoji[cosmetic]) ??
+				MISCELLANEOUS_EMOJIS.QuestionMark
+			).id,
+		}),
+	);
+}
+
 export function placeShelfItems(
 	items: readonly Item[],
 	data: ReadonlySet<number>,
 	{ locale }: Pick<MessageFormatting, "locale">,
 ): ShelfItem[] {
-	return items.map(({ cosmeticDisplay, cosmetics, cost }) => ({
-		pieces: [cosmeticDisplay, ...cosmetics.filter((cosmetic) => cosmetic !== cosmeticDisplay)].map(
-			(cosmetic) => ({
-				dimmed: !data.has(cosmetic),
-				emojiId: (CosmeticToEmoji[cosmetic] ?? MISCELLANEOUS_EMOJIS.QuestionMark).id,
-			}),
-		),
-		price: cost
+	return items.map((item) => ({
+		pieces: shelfItemPieces(item, data),
+		price: item.cost
 			? {
 					colour: SECONDARY_TEXT_COLOUR,
-					entries: costEntries(sumCosts([cost]), locale),
+					entries: costEntries(sumCosts([item.cost]), locale),
 				}
 			: null,
 	}));
@@ -608,7 +750,7 @@ function collectFooterEmojiIds(footer: Footer | null, emojiIds: Set<Snowflake>) 
 	}
 }
 
-function collectShelfItemEmojiIds(items: readonly ShelfItem[], emojiIds: Set<Snowflake>) {
+export function collectShelfItemEmojiIds(items: readonly ShelfItem[], emojiIds: Set<Snowflake>) {
 	for (const { pieces, price } of items) {
 		for (const { emojiId } of pieces) {
 			emojiIds.add(emojiId);
@@ -616,6 +758,12 @@ function collectShelfItemEmojiIds(items: readonly ShelfItem[], emojiIds: Set<Sno
 
 		collectFooterEmojiIds(price, emojiIds);
 	}
+}
+
+export async function loadEventArtwork({ family, id }: Event) {
+	return firstExistingFile([`/events/${id}/banner`, `/event-families/${family}/banner`]).catch(
+		() => null,
+	);
 }
 
 export async function loadEventAssets(
@@ -632,7 +780,7 @@ export async function loadEventAssets(
 			`/event-families/${events[0].family}/banner`,
 		]),
 		loadFrameImages(frame),
-		emojiImages(emojiIds),
+		emojiImages(emojiIds, frame.signal),
 	]);
 
 	const backdrop = artworkBackdrop ?? {
@@ -686,7 +834,7 @@ function wrapRows<Entry extends { width: number }>(
 			row.entries.push(entry);
 			row.width += gap + entry.width;
 		} else {
-			rows.push({ entries: [entry], width: entry.width });
+			rows.push({ entries: [entry], gap, width: entry.width });
 		}
 	}
 
@@ -746,6 +894,66 @@ function footerContentHeight(rowCount: number) {
 	return rowCount * FOOTER_ICON_SIZE + (rowCount - 1) * FOOTER_ROW_GAP;
 }
 
+export function drawCoveringImage(
+	context: CanvasRenderingContext2D,
+	image: ImageBitmap,
+	x: number,
+	y: number,
+	width: number,
+	height: number,
+	focusX = 0.5,
+	focusY = 0,
+) {
+	const scale = Math.max(width / image.width, height / image.height);
+	const drawWidth = image.width * scale;
+	const drawHeight = image.height * scale;
+	context.imageSmoothingQuality = "high";
+
+	context.drawImage(
+		image,
+		x + (width - drawWidth) * focusX,
+		y + (height - drawHeight) * focusY,
+		drawWidth,
+		drawHeight,
+	);
+}
+
+async function drawFadingArtwork(
+	context: CanvasRenderingContext2D,
+	artwork: Blob,
+	x: number,
+	y: number,
+	width: number,
+	height: number,
+) {
+	const image = await createImageBitmap(artwork).catch(() => null);
+
+	if (!image) {
+		return;
+	}
+
+	const { a: pixelRatio } = context.getTransform();
+	const layer = document.createElement("canvas");
+	layer.width = Math.ceil(width * pixelRatio);
+	layer.height = Math.ceil(height * pixelRatio);
+	const layerContext = canvasContext(layer);
+	layerContext.scale(pixelRatio, pixelRatio);
+	drawCoveringImage(layerContext, image, 0, 0, width, height, 0.5, ITEM_CARD_ARTWORK_FOCUS_Y);
+	image.close();
+	layerContext.globalCompositeOperation = "destination-in";
+	const mask = layerContext.createLinearGradient(0, 0, 0, height);
+	mask.addColorStop(ITEM_CARD_ARTWORK_FADE_START, "rgba(0, 0, 0, 1)");
+	mask.addColorStop(1, "rgba(0, 0, 0, 0)");
+	layerContext.fillStyle = mask;
+	layerContext.fillRect(0, 0, width, height);
+	context.save();
+	context.beginPath();
+	context.roundRect(x, y, width, height, [CARD_RADIUS, CARD_RADIUS, 0, 0]);
+	context.clip();
+	context.drawImage(layer, x, y, width, height);
+	context.restore();
+}
+
 function drawArtworkBackground(
 	context: CanvasRenderingContext2D,
 	artwork: ImageBitmap,
@@ -755,15 +963,11 @@ function drawArtworkBackground(
 ) {
 	context.fillStyle = groundColour(tint, 1);
 	context.fillRect(0, 0, width, height);
-	const scale = Math.max(width / artwork.width, BANNER_HEIGHT / artwork.height);
-	const drawWidth = artwork.width * scale;
-	const drawHeight = artwork.height * scale;
 	context.save();
 	context.beginPath();
 	context.rect(0, 0, width, BANNER_HEIGHT);
 	context.clip();
-	context.imageSmoothingQuality = "high";
-	context.drawImage(artwork, (width - drawWidth) / 2, 0, drawWidth, drawHeight);
+	drawCoveringImage(context, artwork, 0, 0, width, BANNER_HEIGHT);
 	context.restore();
 	const fade = context.createLinearGradient(0, BANNER_HEIGHT * BANNER_FADE_START, 0, BANNER_HEIGHT);
 
@@ -780,21 +984,25 @@ function drawArtworkBackground(
 	context.fillRect(0, 0, width * BANNER_SIDE_FADE_WIDTH, BANNER_HEIGHT);
 }
 
-function drawGlowBackground(
+export function drawGlowBackground(
 	context: CanvasRenderingContext2D,
 	tint: Tint,
 	width: number,
 	height: number,
+	glows: readonly Glow[] = GLOWS,
 ) {
 	context.fillStyle = tintColour(tint, GLOW_GROUND_LIGHTNESS, 1, GLOW_GROUND_SATURATION_LIMIT);
 	context.fillRect(0, 0, width, height);
 
-	for (const glow of GLOWS) {
+	for (const { tint: glowTint = tint, ...glow } of glows) {
 		const x = width * glow.x;
 		const y = height * glow.y;
 		const gradient = context.createRadialGradient(x, y, 0, x, y, width * glow.radius);
-		gradient.addColorStop(0, tintColour(tint, glow.lightness, glow.alpha, GLOW_SATURATION_LIMIT));
-		gradient.addColorStop(1, tintColour(tint, glow.lightness, 0, GLOW_SATURATION_LIMIT));
+		gradient.addColorStop(
+			0,
+			tintColour(glowTint, glow.lightness, glow.alpha, GLOW_SATURATION_LIMIT),
+		);
+		gradient.addColorStop(1, tintColour(glowTint, glow.lightness, 0, GLOW_SATURATION_LIMIT));
 		context.fillStyle = gradient;
 		context.fillRect(0, 0, width, height);
 	}
@@ -992,7 +1200,7 @@ export function drawCard(
 	context.restore();
 }
 
-function drawProgressBar(
+export function drawProgressBar(
 	context: CanvasRenderingContext2D,
 	percentage: number | null,
 	x: number,
@@ -1076,7 +1284,7 @@ function drawFooter(
 
 			const textX = entryX + (entry.icon ? FOOTER_ICON_SIZE + FOOTER_ICON_GAP : 0);
 			fillVerticallyCentredText(context, entry.text, textX, rowY + FOOTER_ICON_SIZE / 2);
-			entryX += entry.width + FOOTER_ENTRY_GAP;
+			entryX += entry.width + row.gap;
 		}
 
 		rowY += FOOTER_ICON_SIZE + FOOTER_ROW_GAP;
@@ -1085,7 +1293,7 @@ function drawFooter(
 	context.restore();
 }
 
-function drawLabel(
+export function drawLabel(
 	context: CanvasRenderingContext2D,
 	label: string,
 	labelName: string,
@@ -1180,7 +1388,7 @@ export function drawItemRows(
 				);
 			}
 
-			slotX += width + SHELF_ITEM_GAP;
+			slotX += width + row.gap;
 		}
 
 		rowTop += rowHeight(row) + SHELF_ROW_GAP;
@@ -1232,18 +1440,29 @@ function drawItemShelf(
 export function itemCard(
 	context: CanvasRenderingContext2D,
 	shelf: ItemShelf,
+	gap: number,
 	fontFamily: string,
 	maximumWidth: number,
+	artwork: Blob | null = null,
+	artworkStrip = artwork !== null,
 ): ItemCard {
 	const maximumContentWidth = maximumWidth - SHELF_PADDING_X * 2;
 	context.font = font(LABEL_FONT_SIZE, fontFamily);
 	const labelWidth = Math.min(context.measureText(shelf.label).width, maximumContentWidth);
 	const slots = itemSlots(context, shelf.items, fontFamily);
-	const rows = wrapRows(slots, SHELF_ITEM_GAP, maximumContentWidth);
+	const rows = wrapRows(slots, gap, maximumContentWidth);
 
 	return {
+		artwork,
+		artworkStrip,
 		height:
-			SHELF_PADDING_Y * 2 + LABEL_HEIGHT + ITEM_CARD_LABEL_GAP + rowsHeight(rows, SHELF_ROW_GAP),
+			SHELF_PADDING_Y * 2 +
+			LABEL_HEIGHT +
+			ITEM_CARD_LABEL_GAP +
+			rowsHeight(rows, SHELF_ROW_GAP) +
+			(artworkStrip
+				? ITEM_CARD_ARTWORK_HEIGHT - ITEM_CARD_ARTWORK_LABEL_OVERLAP - SHELF_PADDING_Y
+				: 0),
 		labelWidth,
 		rows,
 		shelf,
@@ -1251,13 +1470,14 @@ export function itemCard(
 	};
 }
 
-export function drawItemCardRows(
+export async function drawItemCardRows(
 	context: CanvasRenderingContext2D,
 	rows: readonly Row<ItemCard>[],
 	images: ReadonlyMap<Snowflake, ImageBitmap>,
 	fontFamily: string,
 	y: number,
 	width: number,
+	style: CardStyle = ARTWORK_CARD_STYLE,
 ) {
 	let cardY = y;
 
@@ -1266,10 +1486,30 @@ export function drawItemCardRows(
 		const spareWidth = (width - row.width) / row.entries.length;
 		let cardX = MARGIN;
 
-		for (const { labelWidth, rows: cardItemRows, shelf, width: cardWidth } of row.entries) {
-			const labelY = cardY + SHELF_PADDING_Y;
+		for (const {
+			artwork,
+			artworkStrip,
+			labelWidth,
+			rows: cardItemRows,
+			shelf,
+			width: cardWidth,
+		} of row.entries) {
+			drawCard(context, cardX, cardY, cardWidth + spareWidth, height, style);
 
-			drawCard(context, cardX, cardY, cardWidth + spareWidth, height);
+			if (artwork) {
+				await drawFadingArtwork(
+					context,
+					artwork,
+					cardX,
+					cardY,
+					cardWidth + spareWidth,
+					ITEM_CARD_ARTWORK_HEIGHT,
+				);
+			}
+
+			const labelY = artworkStrip
+				? cardY + ITEM_CARD_ARTWORK_HEIGHT - ITEM_CARD_ARTWORK_LABEL_OVERLAP
+				: cardY + SHELF_PADDING_Y;
 
 			drawLabel(
 				context,
@@ -1290,7 +1530,7 @@ export function drawItemCardRows(
 				labelY + LABEL_HEIGHT + ITEM_CARD_LABEL_GAP,
 			);
 
-			cardX += cardWidth + spareWidth + CARD_GAP;
+			cardX += cardWidth + spareWidth + row.gap;
 		}
 
 		cardY += height + CARD_GAP;
@@ -1451,7 +1691,7 @@ export async function renderCatalogueShareSeasonImage(options: CatalogueShareSea
 	const [backdrop, frameImages, images] = await Promise.all([
 		loadSeasonBackdrop(season.id),
 		loadFrameImages(options),
-		emojiImages(emojiIds),
+		emojiImages(emojiIds, options.signal),
 	]);
 
 	const canvas = document.createElement("canvas");

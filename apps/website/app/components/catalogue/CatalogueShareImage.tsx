@@ -56,11 +56,13 @@ export function CatalogueShareImage({
 	locale,
 	name,
 	navigation,
+	now,
 }: {
 	draw: Draw;
 	locale: string;
 	name: string;
 	navigation?: ReactNode;
+	now: Temporal.ZonedDateTime;
 }) {
 	const { t } = useTranslation();
 	const rootData = useRouteLoaderData<typeof rootLoader>("root");
@@ -76,7 +78,7 @@ export function CatalogueShareImage({
 	const drawingURL = drawing?.image?.url;
 
 	useEffect(() => {
-		let cancelled = false;
+		const controller = new AbortController();
 		const iconURLs = [];
 
 		if (hasSkyProfileIcon) {
@@ -98,7 +100,7 @@ export function CatalogueShareImage({
 					timeZone: TIME_ZONE,
 					timeZoneName: "longOffset",
 					hour12: getDocumentHour12(),
-				}).format(Date.now()),
+				}).format(Math.max(Date.now(), now.epochMilliseconds)),
 				ns: "features",
 			}),
 			fileName: name,
@@ -106,17 +108,18 @@ export function CatalogueShareImage({
 			heading: t("catalogue.share-image-heading", { name, ns: "features" }),
 			iconURLs,
 			localisation: { locale, t },
+			signal: controller.signal,
 			userDisplayName,
 		}).then(
 			(file) => {
-				if (cancelled) {
+				if (controller.signal.aborted) {
 					return;
 				}
 
 				setDrawing({ draw, image: { file, url: URL.createObjectURL(file) } });
 			},
 			(error: unknown) => {
-				if (cancelled) {
+				if (controller.signal.aborted) {
 					return;
 				}
 
@@ -125,10 +128,8 @@ export function CatalogueShareImage({
 			},
 		);
 
-		return () => {
-			cancelled = true;
-		};
-	}, [attempt, discordAvatarURL, draw, hasSkyProfileIcon, locale, name, t, userDisplayName]);
+		return () => controller.abort();
+	}, [attempt, discordAvatarURL, draw, hasSkyProfileIcon, locale, name, now, t, userDisplayName]);
 
 	useEffect(() => {
 		if (!drawingURL) {

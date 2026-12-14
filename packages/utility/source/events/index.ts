@@ -30,37 +30,35 @@ let startedEvents: {
 	until: Temporal.ZonedDateTime | null;
 } | null = null;
 
-export function skyEvents(): ReadonlyCollection<EventIds, Event> {
-	const now = skyNow();
-
+export function skyEvents(date = skyNow()): ReadonlyCollection<EventIds, Event> {
 	if (
 		startedEvents !== null &&
-		Temporal.ZonedDateTime.compare(now, startedEvents.from) >= 0 &&
-		(startedEvents.until === null || Temporal.ZonedDateTime.compare(now, startedEvents.until) < 0)
+		Temporal.ZonedDateTime.compare(date, startedEvents.from) >= 0 &&
+		(startedEvents.until === null || Temporal.ZonedDateTime.compare(date, startedEvents.until) < 0)
 	) {
 		return startedEvents.events;
 	}
 
-	const events = EVENTS.filter((event) => Temporal.ZonedDateTime.compare(now, event.start) >= 0);
+	const events = EVENTS.filter((event) => Temporal.ZonedDateTime.compare(date, event.start) >= 0);
 	let until: Temporal.ZonedDateTime | null = null;
 
 	for (const event of EVENTS.values()) {
 		if (
-			Temporal.ZonedDateTime.compare(now, event.start) < 0 &&
+			Temporal.ZonedDateTime.compare(date, event.start) < 0 &&
 			(until === null || Temporal.ZonedDateTime.compare(event.start, until) < 0)
 		) {
 			until = event.start;
 		}
 	}
 
-	startedEvents = { events, from: now, until };
+	startedEvents = { events, from: date, until };
 	return events;
 }
 
-export function skyEventFamilies(): ReadonlyCollection<EventFamilyIds, EventFamily> {
+export function skyEventFamilies(date = skyNow()): ReadonlyCollection<EventFamilyIds, EventFamily> {
 	const grouped = new Collection<EventFamilyIds, [Event, ...Event[]]>();
 
-	for (const event of skyEvents().toReversed().values()) {
+	for (const event of skyEvents(date).toReversed().values()) {
 		const occurrences = grouped.get(event.family);
 
 		if (occurrences) {

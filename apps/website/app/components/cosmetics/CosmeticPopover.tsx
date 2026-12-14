@@ -14,9 +14,9 @@ import {
 } from "~/utility/cosmetics.js";
 import { MISCELLANEOUS_EMOJIS } from "~/utility/emojis.js";
 
-function CosmeticDetails({ tile }: { tile: CosmeticTileData }) {
+function CosmeticDetails({ now, tile }: { now: Temporal.ZonedDateTime; tile: CosmeticTileData }) {
 	const { i18n, t } = useTranslation();
-	const entry = releasedCosmetics().catalogue.get(tile.cosmetic);
+	const entry = releasedCosmetics(now).catalogue.get(tile.cosmetic);
 	const sources = cosmeticSources(entry, t);
 	const reserveEmojiSpace = sources.some((source) => source.emoji);
 
@@ -97,9 +97,11 @@ function CosmeticDetails({ tile }: { tile: CosmeticTileData }) {
 }
 
 export function CosmeticPopover({
+	now,
 	onOpenChange,
 	selection,
 }: {
+	now: Temporal.ZonedDateTime;
 	onOpenChange: (open: boolean, eventDetails: Popover.Root.ChangeEventDetails) => void;
 	selection: CosmeticSelection | null;
 }) {
@@ -120,7 +122,7 @@ export function CosmeticPopover({
 						finalFocus={selection?.opener === "keyboard"}
 						initialFocus={selection?.opener === "keyboard"}
 					>
-						{selection && <CosmeticDetails tile={selection.tile} />}
+						{selection && <CosmeticDetails now={now} tile={selection.tile} />}
 					</Popover.Popup>
 				</Popover.Positioner>
 			</Popover.Portal>

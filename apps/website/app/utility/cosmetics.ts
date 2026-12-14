@@ -1520,21 +1520,21 @@ function addCatalogueItems(
 	}
 }
 
-function cosmeticCatalogue() {
+function cosmeticCatalogue(date: Temporal.ZonedDateTime) {
 	const catalogue = new Map<Cosmetic, CosmeticCatalogueEntry>();
 
-	for (const spirit of spirits().values()) {
+	for (const spirit of spirits(date).values()) {
 		addCatalogueItems(catalogue, friendshipTreeToItems(spirit.displayFriendshipTree), {
 			type: CatalogueSearchType.Spirit,
 			spirit,
 		});
 	}
 
-	for (const season of skySeasons().values()) {
+	for (const season of skySeasons(date).values()) {
 		addCatalogueItems(catalogue, season.items, { type: CatalogueSearchType.Season, season });
 	}
 
-	for (const event of skyEvents().values()) {
+	for (const event of skyEvents(date).values()) {
 		addCatalogueItems(catalogue, event.offer, { type: CatalogueSearchType.Event, event });
 	}
 
@@ -1552,8 +1552,8 @@ interface ReleasedCosmetics {
 	readonly sections: readonly CosmeticsSection[];
 }
 
-export function releasedCosmetics(): ReleasedCosmetics {
-	const catalogue = cosmeticCatalogue();
+export function releasedCosmetics(date: Temporal.ZonedDateTime): ReleasedCosmetics {
+	const catalogue = cosmeticCatalogue(date);
 
 	const sections = ALL_COSMETICS_SECTIONS.map(({ heading, icon, table, tiles }) => ({
 		heading,

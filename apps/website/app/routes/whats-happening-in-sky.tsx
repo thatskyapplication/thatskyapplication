@@ -1,3 +1,4 @@
+import { useMemo } from "react";
 import { useTranslation } from "react-i18next";
 import { Link } from "react-router";
 import {
@@ -5,6 +6,7 @@ import {
 	fetchNestingWorkshop,
 	resolveNestingWorkshopItems,
 	skyNow,
+	TIME_ZONE,
 	WEBSITE_URL,
 } from "@thatskyapplication/utility";
 import { CosmeticPopover } from "~/components/cosmetics/CosmeticPopover.js";
@@ -165,6 +167,10 @@ export default function WhatsHappeningInSky({ loaderData }: Route.ComponentProps
 
 	const { t } = useTranslation();
 	const { onOpenChange, selectTile, selection } = useCosmeticSelection();
+	const now = useMemo(
+		() => Temporal.Instant.fromEpochMilliseconds(initialTimestamp).toZonedDateTimeISO(TIME_ZONE),
+		[initialTimestamp],
+	);
 
 	return (
 		<SitePage>
@@ -200,6 +206,7 @@ export default function WhatsHappeningInSky({ loaderData }: Route.ComponentProps
 										card={entry}
 										key={entry.key}
 										locale={locale}
+										now={now}
 										onSelectTile={selectTile}
 										timeZoneEstimated={timeZoneEstimated}
 									/>
@@ -273,7 +280,7 @@ export default function WhatsHappeningInSky({ loaderData }: Route.ComponentProps
 					</aside>
 				</div>
 			</div>
-			<CosmeticPopover onOpenChange={onOpenChange} selection={selection} />
+			<CosmeticPopover now={now} onOpenChange={onOpenChange} selection={selection} />
 		</SitePage>
 	);
 }

@@ -20,6 +20,7 @@ import {
 	placeItemShelf,
 	resizeCanvas,
 	rowsHeight,
+	SHELF_ITEM_GAP,
 } from "~/utility/catalogue-share-image.js";
 
 const MINIMUM_CONTENT_WIDTH = 1000 as const;
@@ -48,7 +49,9 @@ export async function renderCatalogueShareEventFamilyImage(
 	const canvas = document.createElement("canvas");
 	const context = canvasContext(canvas);
 
-	const cards = shelves.map((shelf) => itemCard(context, shelf, fontFamily, MAXIMUM_CONTENT_WIDTH));
+	const cards = shelves.map((shelf) =>
+		itemCard(context, shelf, SHELF_ITEM_GAP, fontFamily, MAXIMUM_CONTENT_WIDTH),
+	);
 
 	const cardWidths = cards.map((card) => card.width);
 
@@ -74,6 +77,6 @@ export async function renderCatalogueShareEventFamilyImage(
 	resizeCanvas(canvas, contentWidth, contentBottom, EVENT_PIXEL_RATIO);
 	drawBackdrop(context, backdrop);
 	drawFrame(context, options, frameImages, percentage, contentBottom, headerTop);
-	drawItemCardRows(context, rows, images, fontFamily, contentTop, contentWidth);
+	await drawItemCardRows(context, rows, images, fontFamily, contentTop, contentWidth);
 	return encodeImageFile(canvas, fileName);
 }

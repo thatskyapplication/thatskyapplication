@@ -3,6 +3,7 @@ import { clsx } from "clsx";
 import { Share2 } from "lucide-react";
 import type { ReactNode } from "react";
 import { useTranslation } from "react-i18next";
+import { ActionButton } from "~/components/ActionButton.js";
 import {
 	DIALOGUE_BACKDROP_CLASS,
 	DIALOGUE_POPUP_CLASS,
@@ -10,16 +11,30 @@ import {
 	VIEW_LINK_CLASS,
 } from "~/utility/styles.js";
 
-export function CatalogueShareDialogue({ children }: { children: ReactNode }) {
+export function CatalogueShareDialogue({
+	children,
+	label,
+	primary = false,
+}: {
+	children: ReactNode;
+	label?: string;
+	primary?: boolean;
+}) {
 	const { t } = useTranslation();
+	const title = t("catalogue.share-image-title", { ns: "features" });
 
 	return (
 		<Dialog.Root>
 			<Dialog.Trigger
-				className={clsx("inline-flex cursor-pointer items-center gap-1.5", VIEW_LINK_CLASS)}
+				className={
+					primary
+						? undefined
+						: clsx("inline-flex cursor-pointer items-center gap-1.5", VIEW_LINK_CLASS)
+				}
+				render={primary ? <ActionButton size="large" variant="primary" /> : undefined}
 			>
 				<Share2 aria-hidden="true" className="h-4 w-4" />
-				<span>{t("catalogue.share-image-title", { ns: "features" })}</span>
+				<span>{label ?? title}</span>
 			</Dialog.Trigger>
 			<Dialog.Portal>
 				<Dialog.Backdrop className={DIALOGUE_BACKDROP_CLASS} />
@@ -29,9 +44,7 @@ export function CatalogueShareDialogue({ children }: { children: ReactNode }) {
 						"max-h-[calc(100dvh-2rem)] w-[min(64rem,calc(100vw-2rem))] gap-3 overflow-y-auto p-5",
 					)}
 				>
-					<Dialog.Title className={DIALOGUE_TITLE_CLASS}>
-						{t("catalogue.share-image-title", { ns: "features" })}
-					</Dialog.Title>
+					<Dialog.Title className={DIALOGUE_TITLE_CLASS}>{title}</Dialog.Title>
 					{children}
 				</Dialog.Popup>
 			</Dialog.Portal>

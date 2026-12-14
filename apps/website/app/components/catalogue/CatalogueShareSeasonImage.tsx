@@ -11,12 +11,14 @@ export function CatalogueShareSeasonImage({
 	data,
 	locale,
 	navigation,
+	now,
 	seasonId,
 	seasonal,
 }: {
 	data: ReadonlySet<number>;
 	locale: string;
 	navigation?: ReactNode;
+	now: Temporal.ZonedDateTime;
 	seasonId: SeasonIds;
 	seasonal: boolean;
 }) {
@@ -27,10 +29,10 @@ export function CatalogueShareSeasonImage({
 			renderCatalogueShareSeasonImage({
 				...frame,
 				data,
-				season: skySeasons().get(seasonId)!,
+				season: skySeasons(now).get(seasonId)!,
 				seasonal,
 			}),
-		[data, seasonId, seasonal],
+		[data, now, seasonId, seasonal],
 	);
 
 	return (
@@ -39,6 +41,7 @@ export function CatalogueShareSeasonImage({
 			locale={locale}
 			name={t(`seasons.${seasonId}`, { ns: "general" })}
 			navigation={navigation}
+			now={now}
 		/>
 	);
 }

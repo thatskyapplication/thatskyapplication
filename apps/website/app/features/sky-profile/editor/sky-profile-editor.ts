@@ -7,6 +7,7 @@ import {
 	type Packet,
 	PLATFORM_ID_VALUES,
 	type PlatformIds,
+	SEASON_ID_VALUES,
 	type SeasonIds,
 	SKY_PROFILE_WINGED_LIGHT_TYPE_VALUES,
 	type SkyProfilePersonalityTypes,
@@ -32,7 +33,7 @@ function orderedIdsForStorage<T extends number>(
 }
 
 function seasonIdsForStorage(seasons: readonly number[] | null): SeasonIds[] | null {
-	return orderedIdsForStorage(seasons, [...skySeasons().keys()]);
+	return orderedIdsForStorage(seasons, SEASON_ID_VALUES);
 }
 
 function platformIdsForStorage(platforms: readonly number[] | null): PlatformIds[] | null {

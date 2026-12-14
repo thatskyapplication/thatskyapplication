@@ -9,13 +9,13 @@ import { CatalogueSearchAutocomplete } from "~/components/catalogue/CatalogueSea
 import { SeasonIdToSeasonalEmoji } from "~/utility/emojis.js";
 import { fromSpiritHistory, SPIRIT_HISTORY_LOCATION_STATE, spiritURL } from "~/utility/spirits.js";
 
-export function SpiritSearch() {
+export function SpiritSearch({ now }: { now: Temporal.ZonedDateTime }) {
 	const { t } = useTranslation();
 	const location = useLocation();
 	const [searchParams] = useSearchParams();
 	const getEntries = useCallback(
-		() => catalogueSpiritSearchEntries((key) => t(key, { ns: "general" })),
-		[t],
+		() => catalogueSpiritSearchEntries((key) => t(key, { ns: "general" }), now),
+		[now, t],
 	);
 	const selected = searchParams.has("spirit");
 	const preserveHistory = !selected || fromSpiritHistory(location.state);

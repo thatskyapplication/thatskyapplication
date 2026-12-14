@@ -11,6 +11,7 @@ export function EventFamilyView({
 	dateTimeLabels,
 	family,
 	locale,
+	now,
 	showEverythingButton,
 	timeZoneEstimated,
 }: {
@@ -18,6 +19,7 @@ export function EventFamilyView({
 	dateTimeLabels: DateTimeLabels;
 	family: EventFamily;
 	locale: string;
+	now: Temporal.ZonedDateTime;
 	showEverythingButton: boolean;
 	timeZoneEstimated: boolean;
 }) {
@@ -34,7 +36,7 @@ export function EventFamilyView({
 				]}
 			/>
 
-			<EventFamilyHeader data={data} family={family} locale={locale} />
+			<EventFamilyHeader data={data} family={family} locale={locale} now={now} />
 
 			{occurrences.map((event) => (
 				<EventOccurrence
@@ -45,6 +47,7 @@ export function EventFamilyView({
 					family={family}
 					key={event.id}
 					locale={locale}
+					now={now}
 					showEverythingButton={showEverythingButton}
 				/>
 			))}

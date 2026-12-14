@@ -31,6 +31,7 @@
 		"isbot": "^5.2.5",
 		"kysely": "catalog:",
 		"lucide-react": "catalog:",
+		"p-queue": "catalog:",
 		"pg": "catalog:",
 		"pino": "catalog:",
 		"react": "catalog:",

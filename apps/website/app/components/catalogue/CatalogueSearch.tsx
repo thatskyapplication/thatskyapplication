@@ -65,11 +65,15 @@ function targetResult(entry: CatalogueSearchEntry, t: TFunction) {
 	}
 }
 
-export function CatalogueSearch() {
+export function CatalogueSearch({ now }: { now: Temporal.ZonedDateTime }) {
 	const { t } = useTranslation();
 	const getEntries = useCallback(
-		() => catalogueSearchEntries((key) => t(key, { ns: "general" }), { groupEventFamilies: true }),
-		[t],
+		() =>
+			catalogueSearchEntries((key) => t(key, { ns: "general" }), {
+				date: now,
+				groupEventFamilies: true,
+			}),
+		[now, t],
 	);
 
 	return (

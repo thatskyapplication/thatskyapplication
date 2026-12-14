@@ -26,6 +26,8 @@ import {
 	formatEmoji,
 	formatEmojiURL,
 	resolveCostToString,
+	skyNow,
+	TIME_ZONE,
 	WEBSITE_URL,
 } from "@thatskyapplication/utility";
 import { CatalogueSearchAutocomplete } from "~/components/catalogue/CatalogueSearchAutocomplete.js";
@@ -35,6 +37,7 @@ import { EmojiIcon } from "~/components/EmojiIcon.js";
 import { SitePage } from "~/components/PageLayout";
 import database from "~/database.server";
 import { useCosmeticSelection } from "~/hooks/use-cosmetic-selection.js";
+import { useCurrentTimestamp, useSkyDailyResetRevalidator } from "~/hooks/use-current-timestamp.js";
 import { getInstance, getLocale } from "~/middleware/i18next.js";
 import { getRequestSession } from "~/middleware/session";
 import { WEBSITE_COLOUR, WEBSITE_ICON_URL } from "~/utility/constants.js";
@@ -67,25 +70,26 @@ const HIGHLIGHT_OWNED_COOKIE_MAX_AGE = 31536000 as const;
 
 const subscribeToNothing = () => () => {};
 
-function cosmeticParameterTarget(searchParams: URLSearchParams) {
+function cosmeticParameterTarget(searchParams: URLSearchParams, now: Temporal.ZonedDateTime) {
 	const cosmetic = searchParams.get(COSMETIC_SEARCH_PARAMETER);
 	return cosmetic === null
 		? undefined
-		: releasedCosmetics().anchorTargets.get(cosmeticAnchor(cosmetic));
+		: releasedCosmetics(now).anchorTargets.get(cosmeticAnchor(cosmetic));
 }
 
 export const loader = async ({ context, request, url }: Route.LoaderArgs) => {
 	const locale = getLocale(context);
 	const t = getInstance(context).getFixedT(locale);
 	const pageTitle = t("cosmetics.title", { ns: "features" });
-	const cosmeticTarget = cosmeticParameterTarget(url.searchParams);
+	const now = skyNow();
+	const cosmeticTarget = cosmeticParameterTarget(url.searchParams, now);
 
 	if (url.searchParams.has(COSMETIC_SEARCH_PARAMETER) && !cosmeticTarget) {
 		throw redirect(url.pathname);
 	}
 
 	const cosmeticCard = cosmeticTarget
-		? cosmeticContainer({ locale, t, tile: cosmeticTarget.tile })
+		? cosmeticContainer({ locale, now, t, tile: cosmeticTarget.tile })
 		: null;
 
 	const discordComponentEmbed =
@@ -102,7 +106,13 @@ export const loader = async ({ context, request, url }: Route.LoaderArgs) => {
 	const discordUser = getRequestSession(context).get("discord_user");
 
 	if (!discordUser) {
-		return { discordComponentEmbed, highlightOwned: false, owned: null, pageTitle };
+		return {
+			discordComponentEmbed,
+			highlightOwned: false,
+			now: now.epochMilliseconds,
+			owned: null,
+			pageTitle,
+		};
 	}
 
 	const highlightOwned =
@@ -115,7 +125,13 @@ export const loader = async ({ context, request, url }: Route.LoaderArgs) => {
 		.executeTakeFirst();
 
 	return data(
-		{ discordComponentEmbed, highlightOwned, owned: cataloguePacket?.data ?? [], pageTitle },
+		{
+			discordComponentEmbed,
+			highlightOwned,
+			now: now.epochMilliseconds,
+			owned: cataloguePacket?.data ?? [],
+			pageTitle,
+		},
 		{ headers: { "Cache-Control": "no-store" } },
 	);
 };
@@ -180,16 +196,18 @@ interface CosmeticSearchEntry {
 
 interface CosmeticContainerOptions {
 	locale: string;
+	now: Temporal.ZonedDateTime;
 	t: TFunction;
 	tile: CosmeticTileData;
 }
 
 function cosmeticContainer({
 	locale,
+	now,
 	t,
 	tile,
 }: CosmeticContainerOptions): APIComponentEmbedContainer {
-	const sources = cosmeticSources(releasedCosmetics().catalogue.get(tile.cosmetic), t);
+	const sources = cosmeticSources(releasedCosmetics(now).catalogue.get(tile.cosmetic), t);
 	const thumbnail = {
 		type: ComponentType.Thumbnail,
 		media: { url: formatEmojiURL(tile.emoji.id) },
@@ -256,11 +274,11 @@ function cosmeticContainer({
 	return { type: ComponentType.Container, accent_color: WEBSITE_COLOUR, components };
 }
 
-function CosmeticSearch() {
+function CosmeticSearch({ now }: { now: Temporal.ZonedDateTime }) {
 	const { i18n, t } = useTranslation();
 
 	const getEntries = useCallback(() => {
-		const { catalogue, sections } = releasedCosmetics();
+		const { catalogue, sections } = releasedCosmetics(now);
 		const entries: CosmeticSearchEntry[] = [];
 
 		for (const section of sections) {
@@ -285,7 +303,7 @@ function CosmeticSearch() {
 		}
 
 		return entries;
-	}, [i18n, t]);
+	}, [i18n, now, t]);
 
 	return (
 		<CatalogueSearchAutocomplete
@@ -391,7 +409,13 @@ function CosmeticGroup({
 export default function Cosmetics({ loaderData }: Route.ComponentProps) {
 	const { i18n, t } = useTranslation();
 	const location = useLocation();
-	const { groups } = releasedCosmetics();
+	const currentTimestamp = useCurrentTimestamp(loaderData.now);
+	useSkyDailyResetRevalidator(currentTimestamp, loaderData.now);
+	const now = useMemo(
+		() => Temporal.Instant.fromEpochMilliseconds(loaderData.now).toZonedDateTimeISO(TIME_ZONE),
+		[loaderData.now],
+	);
+	const { groups } = releasedCosmetics(now);
 	const hydrated = useSyncExternalStore(
 		subscribeToNothing,
 		() => true,
@@ -410,7 +434,7 @@ export default function Cosmetics({ loaderData }: Route.ComponentProps) {
 	const [adoptedLocation, setAdoptedLocation] = useState<Location | null>(null);
 
 	const cosmeticNames = useMemo(() => {
-		const { catalogue, sections } = releasedCosmetics();
+		const { catalogue, sections } = releasedCosmetics(now);
 		const names = new Map<Cosmetic, string>();
 
 		for (const section of sections) {
@@ -424,7 +448,7 @@ export default function Cosmetics({ loaderData }: Route.ComponentProps) {
 		}
 
 		return names;
-	}, [i18n, t]);
+	}, [i18n, now, t]);
 
 	const dimmedCosmetics = useMemo(() => {
 		const dimmed = new Set<Cosmetic>();
@@ -435,7 +459,7 @@ export default function Cosmetics({ loaderData }: Route.ComponentProps) {
 
 		const owned = new Set([...loaderData.owned, ...UNLOCKED_BY_DEFAULT_COSMETICS]);
 
-		for (const section of releasedCosmetics().sections) {
+		for (const section of releasedCosmetics(now).sections) {
 			for (const { cosmetic } of section.tiles) {
 				if (!owned.has(cosmetic)) {
 					dimmed.add(cosmetic);
@@ -444,11 +468,11 @@ export default function Cosmetics({ loaderData }: Route.ComponentProps) {
 		}
 
 		return dimmed;
-	}, [highlightOwned, loaderData.owned]);
+	}, [highlightOwned, loaderData.owned, now]);
 
 	const anchorTarget = hydrated
-		? (releasedCosmetics().anchorTargets.get(location.hash.slice(1)) ??
-			cosmeticParameterTarget(new URLSearchParams(location.search)))
+		? (releasedCosmetics(now).anchorTargets.get(location.hash.slice(1)) ??
+			cosmeticParameterTarget(new URLSearchParams(location.search), now))
 		: undefined;
 
 	if (anchorTarget && adoptedLocation !== location) {
@@ -491,7 +515,7 @@ export default function Cosmetics({ loaderData }: Route.ComponentProps) {
 
 	const selectTile = useCallback<CosmeticTileSelect>(
 		(tile, element, keyboard) => {
-			const target = releasedCosmetics().anchorTargets.get(tile.anchor);
+			const target = releasedCosmetics(now).anchorTargets.get(tile.anchor);
 
 			selectCosmetic(tile, element, keyboard);
 
@@ -499,7 +523,7 @@ export default function Cosmetics({ loaderData }: Route.ComponentProps) {
 				setActiveTables((previous) => withActiveTable(previous, target.groupIndex, target.table));
 			}
 		},
-		[selectCosmetic],
+		[now, selectCosmetic],
 	);
 
 	const onHighlightOwnedChange = (checked: boolean) => {
@@ -521,7 +545,7 @@ export default function Cosmetics({ loaderData }: Route.ComponentProps) {
 				<hr />
 				<div className="flex flex-wrap items-center gap-x-6 gap-y-3">
 					<div className="w-full max-w-xl">
-						<CosmeticSearch />
+						<CosmeticSearch now={now} />
 					</div>
 					{loaderData.owned !== null && (
 						<Field.Root className="flex items-center gap-2">
@@ -557,7 +581,7 @@ export default function Cosmetics({ loaderData }: Route.ComponentProps) {
 				</div>
 			</div>
 
-			<CosmeticPopover onOpenChange={onOpenChange} selection={selection} />
+			<CosmeticPopover now={now} onOpenChange={onOpenChange} selection={selection} />
 		</SitePage>
 	);
 }

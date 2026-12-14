@@ -31,14 +31,18 @@ import { EmojiIcon } from "~/components/EmojiIcon.js";
 import { CARD_CLASS, eventAnchor } from "~/utility/catalogue.js";
 import { EventIdToEventTicketEmoji, SeasonIdToSeasonalEmoji } from "~/utility/emojis.js";
 import { CatalogueSearch } from "./CatalogueSearch";
+import { CatalogueShareDialogue } from "./CatalogueShareDialogue";
+import { CatalogueShareYearImage } from "./CatalogueShareYearImage";
 import { SectionCard } from "./SectionCard";
 
 export function StartView({
 	data,
+	locale,
 	now,
 	showEverythingButton,
 }: {
 	data: ReadonlySet<number>;
+	locale: string;
 	now: Temporal.ZonedDateTime;
 	showEverythingButton: boolean;
 }) {
@@ -53,10 +57,11 @@ export function StartView({
 	const currentEvents = skyCurrentEvents(now);
 	const travellingSpirit = resolveTravellingSpirit(now);
 	const returningSpirits = resolveReturningSpirits(now);
+	const latestYear = skySeasons(now).last()!.start.year;
 
 	const overallProgress = useMemo(
-		() => cataloguePercentage(catalogueProgress(catalogueItems(), data)),
-		[data],
+		() => cataloguePercentage(catalogueProgress(catalogueItems(now), data)),
+		[data, now],
 	);
 
 	const sections = useMemo(() => {
@@ -75,12 +80,12 @@ export function StartView({
 				to: "?view=elders",
 			},
 			{
-				percentage: percentage(catalogueSeasonItems(skySeasons().values())),
+				percentage: percentage(catalogueSeasonItems(skySeasons(now).values())),
 				title: t("season-plural", { ns: "general" }),
 				to: "?view=seasons",
 			},
 			{
-				percentage: percentage(catalogueEventItems(skyEvents().values())),
+				percentage: percentage(catalogueEventItems(skyEvents(now).values())),
 				title: t("events", { ns: "general" }),
 				to: "?view=events",
 			},
@@ -110,7 +115,7 @@ export function StartView({
 				to: "?view=loyalty",
 			},
 		];
-	}, [data, t]);
+	}, [data, now, t]);
 
 	const quickAccess: { emoji: Emoji | null | undefined; label: string; to: string }[] = [];
 
@@ -151,9 +156,17 @@ export function StartView({
 	return (
 		<>
 			<div>
-				<h1 className="mb-1 text-4xl font-bold text-gray-900 dark:text-gray-100">
-					{t("catalogue.main-title", { ns: "features" })}
-				</h1>
+				<div className="flex flex-wrap items-center justify-between gap-3">
+					<h1 className="text-4xl font-bold text-gray-900 dark:text-gray-100">
+						{t("catalogue.main-title", { ns: "features" })}
+					</h1>
+					<CatalogueShareDialogue
+						label={t("catalogue.share-image-year", { ns: "features", year: latestYear })}
+						primary
+					>
+						<CatalogueShareYearImage data={data} locale={locale} now={now} year={latestYear} />
+					</CatalogueShareDialogue>
+				</div>
 				<p className="mt-4 text-base whitespace-pre-line text-gray-600 dark:text-gray-400">
 					{t("catalogue.main-description", {
 						ns: "features",
@@ -162,7 +175,7 @@ export function StartView({
 				</p>
 			</div>
 
-			<CatalogueSearch />
+			<CatalogueSearch now={now} />
 
 			{quickAccess.length > 0 && (
 				<div className="flex flex-wrap gap-2">

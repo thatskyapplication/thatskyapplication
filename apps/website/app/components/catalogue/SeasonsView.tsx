@@ -10,7 +10,13 @@ import { BackButton } from "./BackButton";
 import { Breadcrumb } from "./Breadcrumb";
 import { SectionCard } from "./SectionCard";
 
-export function SeasonsView({ data }: { data: ReadonlySet<number> }) {
+export function SeasonsView({
+	data,
+	now,
+}: {
+	data: ReadonlySet<number>;
+	now: Temporal.ZonedDateTime;
+}) {
 	const { t } = useTranslation();
 
 	return (
@@ -25,7 +31,7 @@ export function SeasonsView({ data }: { data: ReadonlySet<number> }) {
 			</p>
 
 			<div className="grid grid-cols-1 gap-4 md:grid-cols-2">
-				{skySeasons()
+				{skySeasons(now)
 					.toReversed()
 					.map((season) => (
 						<SectionCard

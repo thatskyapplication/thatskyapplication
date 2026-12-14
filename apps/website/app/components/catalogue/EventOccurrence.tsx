@@ -22,6 +22,7 @@ export function EventOccurrence({
 	event,
 	family,
 	locale,
+	now,
 	showEverythingButton,
 }: {
 	data: ReadonlySet<number>;
@@ -30,6 +31,7 @@ export function EventOccurrence({
 	event: Event;
 	family: EventFamily;
 	locale: string;
+	now: Temporal.ZonedDateTime;
 	showEverythingButton: boolean;
 }) {
 	const { t } = useTranslation();
@@ -84,6 +86,7 @@ export function EventOccurrence({
 								eventId={event.id}
 								locale={locale}
 								name={nameWithYear}
+								now={now}
 							/>
 						</CatalogueShareDialogue>
 					)}

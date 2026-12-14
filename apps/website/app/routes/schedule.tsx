@@ -1,6 +1,7 @@
 import { clsx } from "clsx";
 import type { TFunction } from "i18next";
 import { AlertTriangle, Mail } from "lucide-react";
+import { useMemo } from "react";
 import { useTranslation } from "react-i18next";
 import { data, type HeadersArgs, Link } from "react-router";
 import { patchNoteVersion, upcomingPatchNote } from "@thatskyapplication/sky-links";
@@ -444,10 +445,12 @@ export function headers({ loaderHeaders }: HeadersArgs) {
 function DisplayCardRow({
 	item,
 	locale,
+	now,
 	timeZoneEstimated,
 }: {
 	item: DisplayCard;
 	locale: string;
+	now: Temporal.ZonedDateTime;
 	timeZoneEstimated: boolean;
 }) {
 	const { t } = useTranslation();
@@ -528,7 +531,7 @@ function DisplayCardRow({
 			</span>
 			{item.nestingWorkshop && (
 				<div className="col-span-2 mt-1 md:col-span-4">
-					<NestingWorkshopProps locale={locale} nestingWorkshop={item.nestingWorkshop} />
+					<NestingWorkshopProps locale={locale} nestingWorkshop={item.nestingWorkshop} now={now} />
 				</div>
 			)}
 		</div>
@@ -549,6 +552,10 @@ export default function Schedule({ loaderData }: Route.ComponentProps) {
 	const { t } = useTranslation();
 	const currentTimestamp = useCurrentTimestamp(initialTimestamp);
 	useSkyDailyResetRevalidator(currentTimestamp, initialTimestamp);
+	const now = useMemo(
+		() => Temporal.Instant.fromEpochMilliseconds(currentTimestamp).toZonedDateTimeISO(TIME_ZONE),
+		[currentTimestamp],
+	);
 
 	const { active, upcoming, maintenances, localTime, skyTime } =
 		currentTimestamp === initialTimestamp
@@ -588,6 +595,7 @@ export default function Schedule({ loaderData }: Route.ComponentProps) {
 										item={item}
 										key={item.key}
 										locale={locale}
+										now={now}
 										timeZoneEstimated={timeZoneEstimated}
 									/>
 								))}
@@ -607,6 +615,7 @@ export default function Schedule({ loaderData }: Route.ComponentProps) {
 									item={item}
 									key={item.key}
 									locale={locale}
+									now={now}
 									timeZoneEstimated={timeZoneEstimated}
 								/>
 							))}

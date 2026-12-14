@@ -12,13 +12,11 @@ let known: {
 	until: Temporal.ZonedDateTime | null;
 } | null = null;
 
-export function spirits(): ReadonlyCollection<SpiritIds, Spirit> {
-	const now = skyNow();
-
+export function spirits(date = skyNow()): ReadonlyCollection<SpiritIds, Spirit> {
 	if (
 		known !== null &&
-		Temporal.ZonedDateTime.compare(now, known.from) >= 0 &&
-		(known.until === null || Temporal.ZonedDateTime.compare(now, known.until) < 0)
+		Temporal.ZonedDateTime.compare(date, known.from) >= 0 &&
+		(known.until === null || Temporal.ZonedDateTime.compare(date, known.until) < 0)
 	) {
 		return known.spirits;
 	}
@@ -27,7 +25,7 @@ export function spirits(): ReadonlyCollection<SpiritIds, Spirit> {
 
 	for (const { start } of SEASONS.values()) {
 		if (
-			Temporal.ZonedDateTime.compare(now, start) < 0 &&
+			Temporal.ZonedDateTime.compare(date, start) < 0 &&
 			(until === null || Temporal.ZonedDateTime.compare(start, until) < 0)
 		) {
 			until = start;
@@ -35,7 +33,7 @@ export function spirits(): ReadonlyCollection<SpiritIds, Spirit> {
 	}
 
 	const merged = REALM_SPIRITS.merge<SeasonalSpirit | GuideSpirit, Spirit>(
-		currentSeasonalSpirits(),
+		currentSeasonalSpirits(date),
 		(value) => ({ keep: true, value }),
 		(value) => ({ keep: true, value }),
 		() => {
@@ -43,6 +41,6 @@ export function spirits(): ReadonlyCollection<SpiritIds, Spirit> {
 		},
 	);
 
-	known = { from: now, spirits: merged, until };
+	known = { from: date, spirits: merged, until };
 	return merged;
 }
