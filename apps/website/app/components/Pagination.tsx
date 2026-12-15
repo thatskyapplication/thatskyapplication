@@ -132,25 +132,33 @@ export default function Pagination({
 
 	return (
 		<nav
-			aria-label={t("pagination.label", { ns: "general" })}
+			aria-label={t(dates ? "pagination.dates-label" : "pagination.label", { ns: "general" })}
 			className="mt-6 flex justify-center sm:mt-8"
 			style={paginationStyle}
 		>
 			<ul className="flex max-w-full flex-wrap items-center justify-center gap-1.5 sm:gap-2">
 				<li>
 					<PaginationControl
-						aria-label={t("pagination.go-to-first-page", { ns: "general" })}
+						aria-label={t(
+							dates ? "pagination.go-to-earliest-date" : "pagination.go-to-first-page",
+							{ ns: "general" },
+						)}
 						disabled={previousDisabled}
 						preventScrollReset={preventScrollReset}
 						to={createPageURL(minimumPage)}
 					>
 						<ChevronsLeftIcon aria-hidden="true" className="h-5 w-5 sm:h-6 sm:w-6" />
-						<span className="ml-1 hidden md:block">{t("pagination.start", { ns: "general" })}</span>
+						<span className="ml-1 hidden md:block">
+							{t(dates ? "pagination.earliest" : "pagination.start", { ns: "general" })}
+						</span>
 					</PaginationControl>
 				</li>
 				<li>
 					<PaginationControl
-						aria-label={t("pagination.go-to-previous-page", { ns: "general" })}
+						aria-label={t(
+							dates ? "pagination.go-to-previous-day" : "pagination.go-to-previous-page",
+							{ ns: "general" },
+						)}
 						disabled={previousDisabled}
 						preventScrollReset={preventScrollReset}
 						to={createPageURL(back1)}
@@ -278,7 +286,9 @@ export default function Pagination({
 				)}
 				<li>
 					<PaginationControl
-						aria-label={t("pagination.go-to-next-page", { ns: "general" })}
+						aria-label={t(dates ? "pagination.go-to-next-day" : "pagination.go-to-next-page", {
+							ns: "general",
+						})}
 						disabled={nextDisabled}
 						preventScrollReset={preventScrollReset}
 						to={createPageURL(next1)}
@@ -288,12 +298,16 @@ export default function Pagination({
 				</li>
 				<li>
 					<PaginationControl
-						aria-label={t("pagination.go-to-last-page", { ns: "general" })}
+						aria-label={t(dates ? "pagination.go-to-latest-date" : "pagination.go-to-last-page", {
+							ns: "general",
+						})}
 						disabled={nextDisabled}
 						preventScrollReset={preventScrollReset}
 						to={createPageURL(maximumPage)}
 					>
-						<span className="mr-1 hidden md:block">{t("pagination.end", { ns: "general" })}</span>
+						<span className="mr-1 hidden md:block">
+							{t(dates ? "pagination.latest" : "pagination.end", { ns: "general" })}
+						</span>
 						<ChevronsRightIcon aria-hidden="true" className="h-5 w-5 sm:h-6 sm:w-6" />
 					</PaginationControl>
 				</li>

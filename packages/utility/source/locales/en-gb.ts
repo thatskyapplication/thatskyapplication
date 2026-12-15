@@ -2251,6 +2251,13 @@ export default {
 			"go-to-last-page": "Go to last page",
 			"go-to-page": "Go to page {{page}}",
 			"current-page-input": "Current page, enter a page from {{minimum}} to {{maximum}}",
+			"dates-label": "Dates",
+			earliest: "Earliest",
+			latest: "Latest",
+			"go-to-earliest-date": "Go to earliest date",
+			"go-to-previous-day": "Go to previous day",
+			"go-to-next-day": "Go to next day",
+			"go-to-latest-date": "Go to latest date",
 		},
 	},
 	commands: {
