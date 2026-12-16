@@ -55,7 +55,7 @@ import {
 import {
 	cardContainer,
 	fitsDiscordComponentEmbed,
-	linkButtonRows,
+	linkTextDisplay,
 } from "~/utility/discord-component-embed.server.js";
 import { EMOJIS, MISCELLANEOUS_EMOJIS } from "~/utility/emojis.js";
 import { hexColour } from "~/utility/functions.js";
@@ -268,7 +268,7 @@ function cosmeticContainer({
 			links.push({ label: t("wiki", { ns: "general" }), to: source.wikiURL });
 		}
 
-		components.push(...linkButtonRows(links));
+		components.push(linkTextDisplay(links));
 	}
 
 	return { type: ComponentType.Container, accent_color: WEBSITE_COLOUR, components };

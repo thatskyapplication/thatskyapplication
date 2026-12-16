@@ -6,7 +6,7 @@ import { GITHUB_SPONSORS_URL, WEBSITE_URL } from "@thatskyapplication/utility";
 import { SitePage } from "~/components/PageLayout";
 import { getInstance, getLocale } from "~/middleware/i18next.js";
 import { DISCORD_DONATION_URL, WEBSITE_COLOUR, WEBSITE_ICON_URL } from "~/utility/constants";
-import { cardContainer, linkButtonRows } from "~/utility/discord-component-embed.server.js";
+import { cardContainer, linkTextDisplay } from "~/utility/discord-component-embed.server.js";
 import { hexColour } from "~/utility/functions.js";
 import { PAGE_TITLE_CLASS } from "~/utility/styles.js";
 import type { Route } from "./+types/donate.js";
@@ -51,7 +51,7 @@ export const loader = ({ context, url }: Route.LoaderArgs) => {
 		colour: WEBSITE_COLOUR,
 		components: [
 			{ type: ComponentType.Separator },
-			...linkButtonRows(DONATION_METHODS.map(({ href, name }) => ({ label: name, to: href }))),
+			linkTextDisplay(DONATION_METHODS.map(({ href, name }) => ({ label: name, to: href }))),
 		],
 		description: DONATE_DESCRIPTION,
 		icon: WEBSITE_ICON_URL,

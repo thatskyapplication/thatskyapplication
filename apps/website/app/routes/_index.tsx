@@ -30,7 +30,7 @@ import {
 	WEBSITE_ICON_URL,
 	WEBSITE_NAME,
 } from "~/utility/constants";
-import { cardContainer, linkButtonRows } from "~/utility/discord-component-embed.server.js";
+import { cardContainer, linkTextDisplay } from "~/utility/discord-component-embed.server.js";
 import { EMOJIS } from "~/utility/emojis.js";
 import type { Route } from "./+types/_index.js";
 
@@ -268,7 +268,7 @@ export const loader = ({ context, url }: Route.LoaderArgs) => {
 
 	const discordComponentEmbed = cardContainer({
 		colour: WEBSITE_COLOUR,
-		components: [{ type: ComponentType.Separator }, ...linkButtonRows(nodes)],
+		components: [{ type: ComponentType.Separator }, linkTextDisplay(nodes)],
 		description: WEBSITE_DESCRIPTION,
 		icon: WEBSITE_ICON_URL,
 		title: WEBSITE_NAME,

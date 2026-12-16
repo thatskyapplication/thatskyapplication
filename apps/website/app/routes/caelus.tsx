@@ -11,7 +11,7 @@ import {
 	INVITE_APPLICATION_URL,
 	WEBSITE_NAME,
 } from "~/utility/constants";
-import { cardContainer, linkButtonRows } from "~/utility/discord-component-embed.server.js";
+import { cardContainer, linkTextDisplay } from "~/utility/discord-component-embed.server.js";
 import { hexColour } from "~/utility/functions.js";
 import type { Route } from "./+types/caelus.js";
 
@@ -43,7 +43,7 @@ export const loader = ({ context, url }: Route.LoaderArgs) => {
 		colour: APPLICATION_COLOUR,
 		components: [
 			{ type: ComponentType.Separator },
-			...linkButtonRows([
+			linkTextDisplay([
 				{ label: "Add to server", to: INVITE_APPLICATION_URL },
 				...caelusLinks(getInstance(context).getFixedT(getLocale(context))),
 			]),
