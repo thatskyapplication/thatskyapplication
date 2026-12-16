@@ -20,7 +20,7 @@ import { InfographicPreview, type SelectedInfographic } from "~/components/Infog
 import { SitePage } from "~/components/PageLayout";
 import Pagination from "~/components/Pagination.js";
 import { ShardEruptionScheduleChangeBanner } from "~/components/ShardEruptionScheduleChangeBanner";
-import { ShardEruptionTimestamp } from "~/components/ShardEruptionTimestamp.js";
+import { ShardEruptionTimestamps } from "~/components/ShardEruptionTimestamps.js";
 import { ShardRewardIcon } from "~/components/ShardRewardIcon.js";
 import { SkeletonText } from "~/components/SkeletonText.js";
 import { useCurrentTimestamp, useSkyDailyResetRevalidator } from "~/hooks/use-current-timestamp.js";
@@ -47,6 +47,7 @@ type ShardEruptionCardProps = {
 				timestamps: {
 					start: { unix: number; format: string };
 					end: { unix: number; format: string };
+					weekday: string | null;
 				}[];
 		  })
 		| null;
@@ -149,7 +150,7 @@ export const loader = ({ request, context, url }: Route.LoaderArgs) => {
 		const shard = shardEruption(date);
 
 		const todayFormat = new Intl.DateTimeFormat(locale, {
-			timeZone,
+			timeZone: TIME_ZONE,
 			dateStyle: "full",
 		}).format(date.epochMilliseconds);
 
@@ -265,16 +266,12 @@ function ShardEruptionCard({
 						<span className="text-sm">{shard.reward}</span>
 						<ShardRewardIcon className="ml-1" strong={shard.strong} />
 					</div>
-					{shard.timestamps.map(({ start, end }) => (
-						<ShardEruptionTimestamp
-							currentUnix={currentUnix}
-							end={end}
-							key={start.unix}
-							start={start}
-							timeZoneEstimated={timeZoneEstimated}
-							variant="shard-eruption"
-						/>
-					))}
+					<ShardEruptionTimestamps
+						currentUnix={currentUnix}
+						timeZoneEstimated={timeZoneEstimated}
+						timestamps={shard.timestamps}
+						variant="shard-eruption"
+					/>
 				</>
 			) : (
 				<p className="my-4 pt-6">{t("none", { ns: "general" })}</p>

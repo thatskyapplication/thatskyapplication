@@ -41,7 +41,7 @@ import {
 	type NestingWorkshopProp,
 	NestingWorkshopProps,
 } from "~/components/NestingWorkshopProps.js";
-import { ShardEruptionTimestamp } from "~/components/ShardEruptionTimestamp.js";
+import { ShardEruptionTimestamps } from "~/components/ShardEruptionTimestamps.js";
 import { ShardRewardIcon } from "~/components/ShardRewardIcon.js";
 import { SkeletonText } from "~/components/SkeletonText.js";
 import { Toggletip } from "~/components/Toggletip.js";
@@ -653,18 +653,13 @@ export function DailyGuidesCard({
 										<h3 className="mb-2 text-xs font-medium text-gray-500 dark:text-gray-400">
 											{t("daily-guides.shard-eruption-timestamps", { ns: "features" })}
 										</h3>
-										<div className="space-y-1">
-											{shard.timestamps.map(({ start, end }) => (
-												<ShardEruptionTimestamp
-													currentUnix={currentUnix}
-													end={end}
-													key={start.unix}
-													start={start}
-													timeZoneEstimated={timeZoneEstimated}
-													variant="daily-guides"
-												/>
-											))}
-										</div>
+										<ShardEruptionTimestamps
+											className="justify-end gap-y-1"
+											currentUnix={currentUnix}
+											timeZoneEstimated={timeZoneEstimated}
+											timestamps={shard.timestamps}
+											variant="daily-guides"
+										/>
 									</div>
 								</div>
 								<div className="space-y-2 sm:hidden">
@@ -685,18 +680,13 @@ export function DailyGuidesCard({
 										<span className="text-sm text-gray-700 dark:text-gray-300">{shard.reward}</span>
 										<ShardRewardIcon strong={shard.strong} />
 									</div>
-									<div className="space-y-1">
-										{shard.timestamps.map(({ start, end }) => (
-											<ShardEruptionTimestamp
-												currentUnix={currentUnix}
-												end={end}
-												key={start.unix}
-												start={start}
-												timeZoneEstimated={timeZoneEstimated}
-												variant="daily-guides"
-											/>
-										))}
-									</div>
+									<ShardEruptionTimestamps
+										className="justify-start gap-y-1"
+										currentUnix={currentUnix}
+										timeZoneEstimated={timeZoneEstimated}
+										timestamps={shard.timestamps}
+										variant="daily-guides"
+									/>
 								</div>
 							</div>
 						) : (

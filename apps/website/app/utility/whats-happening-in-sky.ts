@@ -104,6 +104,7 @@ export interface TodayView {
 		timestamps: readonly {
 			end: { format: string; unix: number };
 			start: { format: string; unix: number };
+			weekday: string | null;
 		}[];
 		toggle: ChecklistToggleData | undefined;
 	} | null;

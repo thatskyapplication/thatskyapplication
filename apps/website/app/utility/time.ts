@@ -52,12 +52,23 @@ export function shardEruptionTimestampLabels(
 		hour12,
 	});
 
+	const weekdayFormat = new Intl.DateTimeFormat(locale, { timeZone, weekday: "short" });
+
 	const label = (date: Temporal.ZonedDateTime) => ({
 		format: timeFormat.format(date.epochMilliseconds),
 		unix: epochSeconds(date),
 	});
 
-	return timestamps.map(({ end, start }) => ({ end: label(end), start: label(start) }));
+	return timestamps.map(({ end, start }) => ({
+		end: label(end),
+		start: label(start),
+		weekday: start
+			.withTimeZone(timeZone)
+			.toPlainDate()
+			.equals(start.withTimeZone(TIME_ZONE).toPlainDate())
+			? null
+			: weekdayFormat.format(start.epochMilliseconds),
+	}));
 }
 
 export function dateTimeFormatter({ locale, timeZone, hour12 }: TimePreferences) {

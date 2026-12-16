@@ -2,7 +2,7 @@ import { ArrowRight } from "lucide-react";
 import { useTranslation } from "react-i18next";
 import { Link } from "react-router";
 import { EmojiIcon } from "~/components/EmojiIcon.js";
-import { ShardEruptionTimestamp } from "~/components/ShardEruptionTimestamp";
+import { ShardEruptionTimestamps } from "~/components/ShardEruptionTimestamps";
 import { ShardRewardIcon } from "~/components/ShardRewardIcon.js";
 import { useCurrentTimestamp, useSkyDailyResetRevalidator } from "~/hooks/use-current-timestamp.js";
 import { MISCELLANEOUS_EMOJIS } from "~/utility/emojis.js";
@@ -69,16 +69,13 @@ export function TodaySections({
 									<ShardRewardIcon strong={shard.strong} />
 								</span>
 							</div>
-							{shard.timestamps.map(({ end, start }) => (
-								<ShardEruptionTimestamp
-									currentUnix={Math.floor(currentTimestamp / 1_000)}
-									end={end}
-									key={start.unix}
-									start={start}
-									timeZoneEstimated={timeZoneEstimated}
-									variant="daily-guides"
-								/>
-							))}
+							<ShardEruptionTimestamps
+								className="gap-y-1"
+								currentUnix={Math.floor(currentTimestamp / 1_000)}
+								timeZoneEstimated={timeZoneEstimated}
+								timestamps={shard.timestamps}
+								variant="daily-guides"
+							/>
 						</div>
 						{shard.toggle && <ChecklistToggle toggle={shard.toggle} />}
 					</>
