@@ -1,8 +1,8 @@
 import { clsx } from "clsx";
-import { ArrowLeft, Check, ExternalLinkIcon } from "lucide-react";
+import { Check, ExternalLinkIcon } from "lucide-react";
 import { type SyntheticEvent, useMemo } from "react";
 import { useTranslation } from "react-i18next";
-import { data, Form, Link } from "react-router";
+import { data, Form } from "react-router";
 import {
 	ALLOWED_IMAGE_MEDIA_TYPES,
 	COUNTRY_VALUES,
@@ -23,6 +23,7 @@ import {
 	TIME_ZONE,
 } from "@thatskyapplication/utility";
 import { ActionButton, ActionLink } from "~/components/ActionButton";
+import { Breadcrumb } from "~/components/Breadcrumb";
 import { EmojiIcon } from "~/components/EmojiIcon.js";
 import { SitePage } from "~/components/PageLayout";
 import { SaveConfirmation, SaveStatus, useSaveConfirmation } from "~/components/SaveStatus.js";
@@ -231,13 +232,10 @@ function MeSkyProfileEditor({ loaderData, actionData, showSuccess }: MeSkyProfil
 	return (
 		<SitePage>
 			<div className="mx-auto flex w-full max-w-3xl flex-col gap-5">
-				<Link
-					className="inline-flex items-center gap-2 text-sm text-gray-600 transition-colors hover:text-gray-900 dark:text-gray-400 dark:hover:text-gray-100"
-					to="/me"
-				>
-					<ArrowLeft className="h-4 w-4" />
-					<span>{t("navigation-back", { ns: "general" })}</span>
-				</Link>
+				<Breadcrumb
+					current={t("sky-profile.name", { ns: "features" })}
+					trail={[{ label: t("my-area", { ns: "general" }), to: "/me" }]}
+				/>
 
 				<div>
 					<h1 className="mb-1 text-4xl font-bold">{t("sky-profile.name", { ns: "features" })}</h1>

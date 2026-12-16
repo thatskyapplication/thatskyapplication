@@ -1,7 +1,7 @@
 import { SiDiscord } from "@icons-pack/react-simple-icons";
 import { clsx } from "clsx";
-import { ArrowLeft } from "lucide-react";
-import { Link, redirect } from "react-router";
+import { redirect } from "react-router";
+import { Breadcrumb } from "~/components/Breadcrumb";
 import { SitePage } from "~/components/PageLayout";
 import { caelusInGuild } from "~/utility/caelus.server.js";
 import { APPLICATION_NAME, INVITE_APPLICATION_URL } from "~/utility/constants.js";
@@ -32,13 +32,10 @@ export default function ServerDashboard({ loaderData }: Route.ComponentProps) {
 					<div className="relative overflow-hidden">
 						<div className="relative z-10">
 							<div className="mb-8 flex items-center justify-between">
-								<Link
-									className="inline-flex items-center gap-2 text-gray-600 transition-colors hover:text-gray-900 dark:text-gray-400 dark:hover:text-gray-100"
-									to="/caelus/dashboard"
-								>
-									<ArrowLeft className="h-4 w-4" />
-									Back
-								</Link>
+								<Breadcrumb
+									current={guild.name}
+									trail={[{ label: "Dashboard", to: "/caelus/dashboard" }]}
+								/>
 							</div>
 
 							<div className="mb-8 flex items-center gap-4">

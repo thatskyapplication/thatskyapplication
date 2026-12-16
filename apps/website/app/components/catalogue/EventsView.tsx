@@ -7,8 +7,6 @@ import {
 } from "@thatskyapplication/utility";
 import { eventFamilyYears } from "~/utility/catalogue.js";
 import { EventIdToEventTicketEmoji } from "~/utility/emojis.js";
-import { BackButton } from "./BackButton";
-import { Breadcrumb } from "./Breadcrumb";
 import { SectionCard } from "./SectionCard";
 
 export function EventsView({
@@ -23,11 +21,6 @@ export function EventsView({
 
 	return (
 		<>
-			<Breadcrumb
-				current={t("events", { ns: "general" })}
-				trail={[{ label: t("catalogue.main-title", { ns: "features" }), to: "/me/catalogue" }]}
-			/>
-
 			<div className="grid grid-cols-1 gap-4 md:grid-cols-2">
 				{families.map((family) => (
 					<SectionCard
@@ -41,8 +34,6 @@ export function EventsView({
 					/>
 				))}
 			</div>
-
-			<BackButton to="/me/catalogue" />
 		</>
 	);
 }

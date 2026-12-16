@@ -3,15 +3,16 @@ import { createHash } from "node:crypto";
 import { DeleteObjectCommand, PutObjectCommand } from "@aws-sdk/client-s3";
 import type { Snowflake } from "@discordjs/core/http-only";
 import { clsx } from "clsx";
-import { ArrowLeft, TriangleAlert } from "lucide-react";
+import { TriangleAlert } from "lucide-react";
 import { useState } from "react";
-import { data, Link } from "react-router";
+import { data } from "react-router";
 import {
 	CDN,
 	FRIENDSHIP_ACTION_TYPE_VALUES,
 	type FriendshipActionTypes,
 	isFriendshipActionType,
 } from "@thatskyapplication/utility";
+import { Breadcrumb } from "~/components/Breadcrumb";
 import {
 	type FriendshipAction,
 	FriendshipActionCard,
@@ -400,13 +401,7 @@ export default function AdminFriendshipActions({ actionData, loaderData }: Route
 	return (
 		<SitePage>
 			<div className="mx-auto flex w-full max-w-5xl flex-col gap-5">
-				<Link
-					className="inline-flex items-center gap-2 text-sm text-gray-600 transition-colors hover:text-gray-900 dark:text-gray-400 dark:hover:text-gray-100"
-					to="/admin"
-				>
-					<ArrowLeft className="h-4 w-4" />
-					<span>Back</span>
-				</Link>
+				<Breadcrumb current="Friendship actions" trail={[{ label: "Admin", to: "/admin" }]} />
 
 				<div>
 					<h1 className="mb-1 text-4xl font-bold">Friendship actions</h1>

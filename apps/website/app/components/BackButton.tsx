@@ -1,15 +1,15 @@
 import { ArrowLeft } from "lucide-react";
-import { useTranslation } from "react-i18next";
 import { Link, useNavigate } from "react-router";
 
 export function BackButton({
+	label,
 	restorePreviousLocation = false,
 	to,
 }: {
+	label: string;
 	restorePreviousLocation?: boolean;
 	to: string;
 }) {
-	const { t } = useTranslation();
 	const navigate = useNavigate();
 
 	return (
@@ -31,7 +31,7 @@ export function BackButton({
 			to={to}
 		>
 			<ArrowLeft aria-hidden="true" className="h-4 w-4" />
-			{t("navigation-back", { ns: "general" })}
+			{label}
 		</Link>
 	);
 }

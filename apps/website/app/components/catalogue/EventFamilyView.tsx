@@ -1,8 +1,5 @@
-import { useTranslation } from "react-i18next";
 import type { EventFamily } from "@thatskyapplication/utility";
 import type { DateTimeLabels } from "~/utility/time.js";
-import { BackButton } from "./BackButton";
-import { Breadcrumb } from "./Breadcrumb";
 import { EventFamilyHeader } from "./EventFamilyHeader";
 import { EventOccurrence } from "./EventOccurrence";
 
@@ -23,19 +20,10 @@ export function EventFamilyView({
 	showEverythingButton: boolean;
 	timeZoneEstimated: boolean;
 }) {
-	const { t } = useTranslation();
-	const { latest, occurrences } = family;
+	const { occurrences } = family;
 
 	return (
 		<>
-			<Breadcrumb
-				current={t(latest.name, { ns: "general" })}
-				trail={[
-					{ label: t("catalogue.main-title", { ns: "features" }), to: "/me/catalogue" },
-					{ label: t("events", { ns: "general" }), to: "?view=events" },
-				]}
-			/>
-
 			<EventFamilyHeader data={data} family={family} locale={locale} now={now} />
 
 			{occurrences.map((event) => (
@@ -51,8 +39,6 @@ export function EventFamilyView({
 					showEverythingButton={showEverythingButton}
 				/>
 			))}
-
-			<BackButton to="?view=events" />
 		</>
 	);
 }

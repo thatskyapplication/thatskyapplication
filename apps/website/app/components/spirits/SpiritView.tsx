@@ -3,7 +3,7 @@ import { BookOpenCheck } from "lucide-react";
 import { useTranslation } from "react-i18next";
 import { Link, useLocation } from "react-router";
 import { spiritOriginTranslationKey, type Spirit } from "@thatskyapplication/utility";
-import { BackButton } from "~/components/catalogue/BackButton.js";
+import { BackButton } from "~/components/BackButton.js";
 import { EmojiIcon } from "~/components/EmojiIcon.js";
 import { ExternalLink } from "~/components/ExternalLink";
 import { ShareButton } from "~/components/ShareButton.js";
@@ -40,7 +40,11 @@ export function SpiritView({
 
 	return (
 		<section aria-labelledby="selected-spirit-title" className="flex flex-col gap-5">
-			<BackButton restorePreviousLocation={fromSpiritHistory(location.state)} to={historyURL} />
+			<BackButton
+				label={t("spirit-plural", { ns: "general" })}
+				restorePreviousLocation={fromSpiritHistory(location.state)}
+				to={historyURL}
+			/>
 
 			<div>
 				<div className="mb-2 flex items-center gap-2 text-sm text-gray-600 dark:text-gray-400">

@@ -6,8 +6,6 @@ import {
 	skySeasons,
 } from "@thatskyapplication/utility";
 import { SeasonIdToSeasonalEmoji } from "~/utility/emojis.js";
-import { BackButton } from "./BackButton";
-import { Breadcrumb } from "./Breadcrumb";
 import { SectionCard } from "./SectionCard";
 
 export function SeasonsView({
@@ -21,11 +19,6 @@ export function SeasonsView({
 
 	return (
 		<>
-			<Breadcrumb
-				current={t("season-plural", { ns: "general" })}
-				trail={[{ label: t("catalogue.main-title", { ns: "features" }), to: "/me/catalogue" }]}
-			/>
-
 			<p className="text-base text-gray-600 dark:text-gray-400">
 				{t("catalogue.seasons-description", { ns: "features" })}
 			</p>
@@ -45,7 +38,6 @@ export function SeasonsView({
 						/>
 					))}
 			</div>
-			<BackButton to="/me/catalogue" />
 		</>
 	);
 }

@@ -4,6 +4,7 @@ import { stringifySetCookie } from "cookie";
 import { useTranslation } from "react-i18next";
 import { data, Form, redirect, useNavigation } from "react-router";
 import { ActionButton } from "~/components/ActionButton";
+import { Breadcrumb } from "~/components/Breadcrumb";
 import { SitePage } from "~/components/PageLayout";
 import { SaveConfirmation, SaveStatus, useSaveConfirmation } from "~/components/SaveStatus.js";
 import { PRODUCTION } from "~/config.server";
@@ -167,6 +168,11 @@ export default function Settings({ loaderData }: Route.ComponentProps) {
 		<SitePage>
 			<SaveStatus isSaving={isSaving} showSuccess={showSuccess || showEmailNotificationsSuccess} />
 			<div className="mx-auto flex w-full max-w-3xl flex-col gap-6">
+				<Breadcrumb
+					current={t("settings.name", { ns: "features" })}
+					trail={[{ label: t("my-area", { ns: "general" }), to: "/me" }]}
+				/>
+
 				<h1 className={PAGE_TITLE_CLASS}>{t("settings.name", { ns: "features" })}</h1>
 
 				<div className={SECTION_CLASS}>

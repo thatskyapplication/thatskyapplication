@@ -1,5 +1,5 @@
 import type { Snowflake } from "@discordjs/core/http-only";
-import { ArrowLeft, HandHeart, HeartPlus } from "lucide-react";
+import { HandHeart, HeartPlus } from "lucide-react";
 import { useTranslation } from "react-i18next";
 import { Link } from "react-router";
 import {
@@ -13,6 +13,7 @@ import {
 	skyToday,
 	totalHearts,
 } from "@thatskyapplication/utility";
+import { Breadcrumb } from "~/components/Breadcrumb";
 import { SitePage } from "~/components/PageLayout";
 import Pagination from "~/components/Pagination";
 import { SkeletonText } from "~/components/SkeletonText.js";
@@ -153,13 +154,10 @@ export default function HeartHistory({ loaderData }: Route.ComponentProps) {
 	return (
 		<SitePage>
 			<div className="mx-auto flex w-full max-w-3xl flex-col gap-5">
-				<Link
-					className="inline-flex items-center gap-2 text-sm text-gray-600 transition-colors hover:text-gray-900 dark:text-gray-400 dark:hover:text-gray-100"
-					to="/me"
-				>
-					<ArrowLeft className="h-4 w-4" />
-					<span>{t("navigation-back", { ns: "general" })}</span>
-				</Link>
+				<Breadcrumb
+					current={t("heart.history-title", { ns: "features" })}
+					trail={[{ label: t("my-area", { ns: "general" }), to: "/me" }]}
+				/>
 
 				<div>
 					<h1 className="mb-1 text-4xl font-bold text-gray-900 dark:text-gray-100">

@@ -1,11 +1,7 @@
 import { clsx } from "clsx";
-import { useTranslation } from "react-i18next";
 import type { Item } from "@thatskyapplication/utility";
-import { ExternalLink } from "~/components/ExternalLink";
 import { CARD_CLASS } from "~/utility/catalogue.js";
-import { SUBSECTION_HEADING_CLASS, VIEW_LINK_CLASS } from "~/utility/styles.js";
-import { BackButton } from "./BackButton";
-import { Breadcrumb } from "./Breadcrumb";
+import { SUBSECTION_HEADING_CLASS } from "~/utility/styles.js";
 import { EverythingButton } from "./EverythingButton";
 import { ItemChecklist } from "./ItemChecklist";
 import { RemainingCostList } from "./RemainingCostList";
@@ -14,39 +10,17 @@ export function CollectionView({
 	collection,
 	data,
 	featured,
-	link,
 	locale,
 	showEverythingButton,
-	title,
 }: {
 	collection: { readonly items: readonly Item[] };
 	data: ReadonlySet<number>;
 	featured?: { items: readonly Item[]; title: string };
-	link?: { href: string; label: string };
 	locale: string;
 	showEverythingButton: boolean;
-	title: string;
 }) {
-	const { t } = useTranslation();
-
 	return (
 		<>
-			<div className="flex flex-wrap items-center justify-between gap-2">
-				<Breadcrumb
-					current={title}
-					trail={[{ label: t("catalogue.main-title", { ns: "features" }), to: "/me/catalogue" }]}
-				/>
-				{link && (
-					<ExternalLink
-						className={clsx(VIEW_LINK_CLASS, "inline-flex items-center gap-1.5")}
-						href={link.href}
-						icon
-					>
-						{link.label}
-					</ExternalLink>
-				)}
-			</div>
-
 			<RemainingCostList data={data} items={collection.items} locale={locale} />
 
 			{featured && featured.items.length > 0 && (
@@ -59,8 +33,6 @@ export function CollectionView({
 			<ItemChecklist data={data} items={collection.items} locale={locale} />
 
 			{showEverythingButton && <EverythingButton data={data} items={collection.items} />}
-
-			<BackButton to="/me/catalogue" />
 		</>
 	);
 }

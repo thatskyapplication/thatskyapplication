@@ -1,7 +1,7 @@
-import { ArrowLeft } from "lucide-react";
+import { clsx } from "clsx";
 import { type ReactNode, useMemo } from "react";
 import { useTranslation } from "react-i18next";
-import { Link, useSearchParams } from "react-router";
+import { useSearchParams } from "react-router";
 import {
 	CLOTHING_SHOP,
 	fetchNestingWorkshop,
@@ -23,6 +23,8 @@ import {
 	CatalogueCollection,
 	CatalogueCollectionToLocaleKey,
 } from "@thatskyapplication/utility";
+import { BackButton } from "~/components/BackButton";
+import { Breadcrumb } from "~/components/Breadcrumb";
 import { CatalogueSearch } from "~/components/catalogue/CatalogueSearch";
 import { CollectionView } from "~/components/catalogue/CollectionView";
 import { EldersView } from "~/components/catalogue/EldersView";
@@ -35,11 +37,13 @@ import { SeasonView } from "~/components/catalogue/SeasonView";
 import { SpiritView } from "~/components/catalogue/SpiritView";
 import { StartView } from "~/components/catalogue/StartView";
 import { TotalSpentView } from "~/components/catalogue/TotalSpentView";
+import { ExternalLink } from "~/components/ExternalLink";
 import { SitePage } from "~/components/PageLayout";
 import database from "~/database.server";
 import { useCurrentTimestamp, useSkyDailyResetRevalidator } from "~/hooks/use-current-timestamp.js";
-import { parseCosmetics } from "~/utility/catalogue.js";
+import { parseCosmetics, realmAnchor } from "~/utility/catalogue.js";
 import { requireDiscordAuthentication } from "~/utility/functions.server.js";
+import { VIEW_LINK_CLASS } from "~/utility/styles.js";
 import { dateTimeLabels } from "~/utility/time.js";
 import { getTimePreferences } from "~/utility/time.server.js";
 import type { Route } from "./+types/me.catalogue.js";
@@ -193,27 +197,39 @@ export default function Catalogue({ loaderData }: Route.ComponentProps) {
 		[nowMillis],
 	);
 	const view = searchParams.get("view");
-
+	const myAreaLink = { label: t("my-area", { ns: "general" }), to: "/me" };
+	const catalogueLink = {
+		label: t("catalogue.main-title", { ns: "features" }),
+		to: "/me/catalogue",
+	};
+	const trail = [myAreaLink, catalogueLink];
+	let title: string | null = null;
+	let externalLink: { href: string; label: string } | null = null;
 	let content: ReactNode = null;
 
 	switch (view) {
 		case "realms":
+			title = t("catalogue.standard-spirits", { ns: "features" });
 			content = (
 				<RealmsView data={data} locale={locale} showEverythingButton={showEverythingButton} />
 			);
 			break;
 		case "elders":
+			title = t("catalogue.elders", { ns: "features" });
 			content = (
 				<EldersView data={data} locale={locale} showEverythingButton={showEverythingButton} />
 			);
 			break;
 		case "seasons":
+			title = t("season-plural", { ns: "general" });
 			content = <SeasonsView data={data} now={now} />;
 			break;
 		case "season": {
 			const season = skySeasons(now).get(Number(searchParams.get("season")) as SeasonIds);
 
 			if (season) {
+				trail.push({ label: t("season-plural", { ns: "general" }), to: "?view=seasons" });
+				title = t(`seasons.${season.id}`, { ns: "general" });
 				content = (
 					<SeasonView
 						data={data}
@@ -230,6 +246,7 @@ export default function Catalogue({ loaderData }: Route.ComponentProps) {
 			break;
 		}
 		case "events":
+			title = t("events", { ns: "general" });
 			content = <EventsView data={data} now={now} />;
 			break;
 		case "event-family": {
@@ -237,6 +254,8 @@ export default function Catalogue({ loaderData }: Route.ComponentProps) {
 			const eventFamily = isEventFamilyId(family) ? skyEventFamilies(now).get(family) : undefined;
 
 			if (eventFamily) {
+				trail.push({ label: t("events", { ns: "general" }), to: "?view=events" });
+				title = t(eventFamily.latest.name, { ns: "general" });
 				content = (
 					<EventFamilyView
 						data={data}
@@ -256,6 +275,27 @@ export default function Catalogue({ loaderData }: Route.ComponentProps) {
 			const spirit = spirits(now).get(Number(searchParams.get("spirit")) as SpiritIds);
 
 			if (spirit) {
+				if (spirit.isStandardSpirit()) {
+					trail.push(
+						{ label: t("catalogue.standard-spirits", { ns: "features" }), to: "?view=realms" },
+						{
+							label: t(`realms.${spirit.realm}`, { ns: "general" }),
+							to: `?view=realms#${realmAnchor(spirit.realm)}`,
+						},
+					);
+				} else if (spirit.isElderSpirit()) {
+					trail.push({ label: t("catalogue.elders", { ns: "features" }), to: "?view=elders" });
+				} else {
+					trail.push(
+						{ label: t("season-plural", { ns: "general" }), to: "?view=seasons" },
+						{
+							label: t(`seasons.${spirit.seasonId}`, { ns: "general" }),
+							to: `?view=season&season=${spirit.seasonId}`,
+						},
+					);
+				}
+
+				title = t(`spirits.${spirit.id}`, { ns: "general" });
 				content = (
 					<SpiritView
 						data={data}
@@ -269,6 +309,7 @@ export default function Catalogue({ loaderData }: Route.ComponentProps) {
 			break;
 		}
 		case "returning-spirits":
+			title = t("returning-spirits", { ns: "general" });
 			content = (
 				<ReturningSpiritsView
 					data={data}
@@ -280,39 +321,40 @@ export default function Catalogue({ loaderData }: Route.ComponentProps) {
 			);
 			break;
 		case "starter-packs":
+			title = t("catalogue.starter-packs", { ns: "features" });
 			content = (
 				<CollectionView
 					collection={STARTER_PACKS}
 					data={data}
 					locale={locale}
 					showEverythingButton={showEverythingButton}
-					title={t("catalogue.starter-packs", { ns: "features" })}
 				/>
 			);
 			break;
 		case "secret-area":
+			title = t("catalogue.secret-area", { ns: "features" });
 			content = (
 				<CollectionView
 					collection={SECRET_AREA}
 					data={data}
 					locale={locale}
 					showEverythingButton={showEverythingButton}
-					title={t("catalogue.secret-area", { ns: "features" })}
 				/>
 			);
 			break;
 		case "clothing-shop":
+			title = t("catalogue.clothing-shop", { ns: "features" });
 			content = (
 				<CollectionView
 					collection={CLOTHING_SHOP}
 					data={data}
 					locale={locale}
 					showEverythingButton={showEverythingButton}
-					title={t("catalogue.clothing-shop", { ns: "features" })}
 				/>
 			);
 			break;
 		case "nesting-workshop":
+			title = t(CatalogueCollectionToLocaleKey[CatalogueCollection.NestingWorkshop]);
 			content = (
 				<CollectionView
 					collection={NESTING_WORKSHOP}
@@ -323,55 +365,66 @@ export default function Catalogue({ loaderData }: Route.ComponentProps) {
 					}}
 					locale={locale}
 					showEverythingButton={showEverythingButton}
-					title={t(CatalogueCollectionToLocaleKey[CatalogueCollection.NestingWorkshop])}
 				/>
 			);
 			break;
 		case "loyalty":
+			title = t("catalogue.loyalty", { ns: "features" });
+			externalLink = { href: skyWebStoreURL(locale), label: t("web-store", { ns: "general" }) };
 			content = (
 				<CollectionView
 					collection={LOYALTY}
 					data={data}
-					link={{ href: skyWebStoreURL(locale), label: t("web-store", { ns: "general" }) }}
 					locale={locale}
 					showEverythingButton={showEverythingButton}
-					title={t("catalogue.loyalty", { ns: "features" })}
 				/>
 			);
 			break;
 		case "total-spent":
+			title = t("catalogue.total-spent", { ns: "features" });
 			content = <TotalSpentView data={data} locale={locale} now={now} />;
 			break;
 		default:
 	}
 
-	const isStartView = !content;
-
-	if (isStartView) {
-		content = (
-			<StartView
-				data={data}
-				locale={locale}
-				now={now}
-				showEverythingButton={showEverythingButton}
-			/>
-		);
-	}
+	const parentLink = trail.at(-1)!;
 
 	return (
 		<SitePage>
 			<div className="grid w-full grid-cols-[1fr_min(48rem,100%)_1fr] gap-y-5 [&>:not([data-full-bleed])]:col-start-2">
-				<Link
-					className="inline-flex items-center gap-2 text-sm text-gray-600 transition-colors hover:text-gray-900 dark:text-gray-400 dark:hover:text-gray-100"
-					to="/me"
-				>
-					<ArrowLeft className="h-4 w-4" />
-					<span>{t("navigation-back", { ns: "general" })}</span>
-				</Link>
+				{title === null ? (
+					<>
+						<Breadcrumb current={catalogueLink.label} trail={[myAreaLink]} />
 
-				{isStartView ? null : <CatalogueSearch now={now} />}
+						<StartView
+							data={data}
+							locale={locale}
+							now={now}
+							showEverythingButton={showEverythingButton}
+						/>
+					</>
+				) : (
+					<>
+						<div className="flex flex-wrap items-center justify-between gap-2">
+							<Breadcrumb current={title} trail={trail} />
+							{externalLink && (
+								<ExternalLink
+									className={clsx(VIEW_LINK_CLASS, "inline-flex items-center gap-1.5")}
+									href={externalLink.href}
+									icon
+								>
+									{externalLink.label}
+								</ExternalLink>
+							)}
+						</div>
 
-				{content}
+						<CatalogueSearch now={now} />
+
+						{content}
+
+						<BackButton label={parentLink.label} to={parentLink.to} />
+					</>
+				)}
 			</div>
 		</SitePage>
 	);

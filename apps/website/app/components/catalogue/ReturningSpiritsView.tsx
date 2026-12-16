@@ -3,8 +3,6 @@ import { resolveReturningSpirits, returningSpiritsSchedule } from "@thatskyappli
 import { SkeletonText } from "~/components/SkeletonText.js";
 import { NOTE_CLASS } from "~/utility/styles.js";
 import type { DateTimeLabels } from "~/utility/time.js";
-import { BackButton } from "./BackButton";
-import { Breadcrumb } from "./Breadcrumb";
 import { FriendshipTreeCarousel } from "./FriendshipTreeCarousel";
 import { SpiritTreeColumn } from "./SpiritTreeColumn";
 
@@ -50,11 +48,6 @@ export function ReturningSpiritsView({
 
 	return (
 		<>
-			<Breadcrumb
-				current={t("returning-spirits", { ns: "general" })}
-				trail={[{ label: t("catalogue.main-title", { ns: "features" }), to: "/me/catalogue" }]}
-			/>
-
 			{returningSpirits && (
 				<div>
 					<h1 className="text-2xl font-bold text-gray-900 dark:text-gray-100">
@@ -71,7 +64,6 @@ export function ReturningSpiritsView({
 			{spiritTreeColumns.length > 0 && (
 				<FriendshipTreeCarousel>{spiritTreeColumns}</FriendshipTreeCarousel>
 			)}
-			<BackButton to="/me/catalogue" />
 		</>
 	);
 }

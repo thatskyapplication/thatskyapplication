@@ -578,7 +578,7 @@ export default function SkyProfile({ loaderData }: Route.ComponentProps) {
 				<div className="mt-6 grid grid-cols-2 gap-2 sm:flex sm:flex-wrap sm:items-center">
 					<ActionLink to={backURL} variant="neutral">
 						<ChevronLeftIcon className="mr-2 h-6 w-6 shrink-0" />
-						<span className="truncate">{t("navigation-back", { ns: "general" })}</span>
+						<span className="truncate">{t("sky-profile.name-plural", { ns: "features" })}</span>
 					</ActionLink>
 					<ActionLink to="/sky-profiles/random" variant="neutral">
 						<EmojiIcon

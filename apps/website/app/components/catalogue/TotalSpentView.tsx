@@ -13,8 +13,6 @@ import {
 import { EmojiIcon } from "~/components/EmojiIcon.js";
 import { EMOJIS, MISCELLANEOUS_EMOJIS, SeasonIdToSeasonalEmoji } from "~/utility/emojis.js";
 import { NOTE_CLASS } from "~/utility/styles.js";
-import { BackButton } from "./BackButton";
-import { Breadcrumb } from "./Breadcrumb";
 
 function Section({ children, title }: { children: ReactNode; title: string }) {
 	return (
@@ -129,11 +127,6 @@ export function TotalSpentView({
 
 	return (
 		<>
-			<Breadcrumb
-				current={t("catalogue.total-spent", { ns: "features" })}
-				trail={[{ label: t("catalogue.main-title", { ns: "features" }), to: "/me/catalogue" }]}
-			/>
-
 			{total === 0 ? (
 				<p className="text-base text-gray-600 dark:text-gray-400">
 					{t("catalogue.main-total-spent-nothing", { ns: "features" })}
@@ -252,7 +245,6 @@ export function TotalSpentView({
 					)}
 				</>
 			)}
-			<BackButton to="/me/catalogue" />
 		</>
 	);
 }

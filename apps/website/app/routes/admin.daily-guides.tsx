@@ -1,6 +1,6 @@
-import { ArrowLeft, Pencil } from "lucide-react";
+import { Pencil } from "lucide-react";
 import type { ReactNode } from "react";
-import { data, Link, type ShouldRevalidateFunctionArgs } from "react-router";
+import { data, type ShouldRevalidateFunctionArgs } from "react-router";
 import {
 	type APIDailyGuidesUser,
 	currentNestingWorkshop,
@@ -23,6 +23,7 @@ import {
 	updateDailyGuides,
 	updateNestingWorkshop,
 } from "@thatskyapplication/utility";
+import { Breadcrumb } from "~/components/Breadcrumb";
 import { DailyGuidesCard } from "~/components/daily-guides/DailyGuidesCard.js";
 import { DailyGuidesDistributeForm } from "~/components/daily-guides/DailyGuidesDistributeForm.js";
 import {
@@ -536,13 +537,7 @@ export default function AdminDailyGuides({ loaderData }: Route.ComponentProps) {
 	return (
 		<SitePage>
 			<div className="mx-auto flex w-full max-w-6xl flex-col gap-4">
-				<Link
-					className="inline-flex items-center gap-2 text-sm text-gray-600 transition-colors hover:text-gray-900 dark:text-gray-400 dark:hover:text-gray-100"
-					to="/admin"
-				>
-					<ArrowLeft className="h-4 w-4" />
-					<span>Back</span>
-				</Link>
+				<Breadcrumb current="Daily guides" trail={[{ label: "Admin", to: "/admin" }]} />
 
 				<DailyGuidesCard
 					card={card}

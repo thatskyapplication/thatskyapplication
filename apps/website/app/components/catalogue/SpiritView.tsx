@@ -9,10 +9,8 @@ import {
 	type Spirit,
 } from "@thatskyapplication/utility";
 import { ExternalLink } from "~/components/ExternalLink";
-import { realmAnchor, TREE_COLUMN_CLASS } from "~/utility/catalogue.js";
+import { TREE_COLUMN_CLASS } from "~/utility/catalogue.js";
 import { NOTE_CLASS, VIEW_LINK_CLASS } from "~/utility/styles.js";
-import { BackButton } from "./BackButton";
-import { Breadcrumb } from "./Breadcrumb";
 import { EverythingButton } from "./EverythingButton";
 import { FriendshipTree } from "./FriendshipTree";
 import { FriendshipTreeCarousel } from "./FriendshipTreeCarousel";
@@ -29,8 +27,6 @@ export function SpiritView({
 	spirit: Spirit;
 }) {
 	const { t } = useTranslation();
-	const isStandardSpirit = spirit.isStandardSpirit();
-	const isElderSpirit = spirit.isElderSpirit();
 	const isGuideSpirit = spirit.isGuideSpirit();
 
 	const friendshipTrees = friendshipTreeVariants(spirit).map((variant) => ({
@@ -40,29 +36,6 @@ export function SpiritView({
 
 	const items = friendshipTrees.flatMap(({ tree }) => friendshipTreeToItems(tree));
 	const spiritName = t(`spirits.${spirit.id}`, { ns: "general" });
-
-	const trail = [{ label: t("catalogue.main-title", { ns: "features" }), to: "/me/catalogue" }];
-
-	if (isStandardSpirit) {
-		trail.push(
-			{ label: t("catalogue.standard-spirits", { ns: "features" }), to: "?view=realms" },
-			{
-				label: t(`realms.${spirit.realm}`, { ns: "general" }),
-				to: `?view=realms#${realmAnchor(spirit.realm)}`,
-			},
-		);
-	} else if (isElderSpirit) {
-		trail.push({ label: t("catalogue.elders", { ns: "features" }), to: "?view=elders" });
-	} else {
-		trail.push(
-			{ label: t("season-plural", { ns: "general" }), to: "?view=seasons" },
-			{
-				label: t(`seasons.${spirit.seasonId}`, { ns: "general" }),
-				to: `?view=season&season=${spirit.seasonId}`,
-			},
-		);
-	}
-
 	const { previous: before, next: after } = KINGDOM.adjacentSpirits(spirit.id);
 	const [onlyFriendshipTree] = friendshipTrees;
 	let friendshipTreeContent: ReactNode;
@@ -100,8 +73,6 @@ export function SpiritView({
 
 	return (
 		<>
-			<Breadcrumb current={spiritName} trail={trail} />
-
 			<h1 className="text-2xl font-bold text-gray-900 dark:text-gray-100">
 				<ExternalLink href={t(`spirit-wiki.${spirit.id}`, { ns: "general" })} icon>
 					{spiritName}
@@ -130,8 +101,6 @@ export function SpiritView({
 			</div>
 
 			{showEverythingButton && <EverythingButton data={data} items={items} />}
-
-			<BackButton to={trail.at(-1)!.to} />
 		</>
 	);
 }

@@ -1,5 +1,5 @@
-import { ArrowLeft } from "lucide-react";
-import { data, Link } from "react-router";
+import { data } from "react-router";
+import { Breadcrumb } from "~/components/Breadcrumb";
 import { SitePage } from "~/components/PageLayout";
 import {
 	type SkyProfileReport,
@@ -91,13 +91,7 @@ export default function AdminSkyProfileReports({ loaderData }: Route.ComponentPr
 	return (
 		<SitePage>
 			<div className="mx-auto flex w-full max-w-3xl flex-col gap-5">
-				<Link
-					className="inline-flex items-center gap-2 text-sm text-gray-600 transition-colors hover:text-gray-900 dark:text-gray-400 dark:hover:text-gray-100"
-					to="/admin"
-				>
-					<ArrowLeft className="h-4 w-4" />
-					<span>Back</span>
-				</Link>
+				<Breadcrumb current="Sky profile reports" trail={[{ label: "Admin", to: "/admin" }]} />
 
 				<div>
 					<h1 className="mb-1 text-4xl font-bold">Sky profile reports</h1>

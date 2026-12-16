@@ -13,8 +13,6 @@ import {
 } from "@thatskyapplication/utility";
 import { InfoBox } from "~/components/InfoBox";
 import { realmAnchor } from "~/utility/catalogue.js";
-import { BackButton } from "./BackButton";
-import { Breadcrumb } from "./Breadcrumb";
 import { EverythingButton } from "./EverythingButton";
 import { FriendshipTreeCarousel } from "./FriendshipTreeCarousel";
 import { RemainingCostList } from "./RemainingCostList";
@@ -59,11 +57,6 @@ export function RealmsView({
 
 	return (
 		<>
-			<Breadcrumb
-				current={t("catalogue.standard-spirits", { ns: "features" })}
-				trail={[{ label: t("catalogue.main-title", { ns: "features" }), to: "/me/catalogue" }]}
-			/>
-
 			<InfoBox>{t("catalogue.realms-percentage-note", { ns: "features" })}</InfoBox>
 
 			<RemainingCurrency costs={remainingCosts} locale={locale} />
@@ -107,7 +100,6 @@ export function RealmsView({
 					{showEverythingButton && <EverythingButton data={data} items={items} />}
 				</Fragment>
 			))}
-			<BackButton to="/me/catalogue" />
 		</>
 	);
 }

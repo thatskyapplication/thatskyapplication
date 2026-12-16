@@ -1,7 +1,4 @@
-import { useTranslation } from "react-i18next";
 import { catalogueSpiritItems, KINGDOM } from "@thatskyapplication/utility";
-import { BackButton } from "./BackButton";
-import { Breadcrumb } from "./Breadcrumb";
 import { EverythingButton } from "./EverythingButton";
 import { FriendshipTreeCarousel } from "./FriendshipTreeCarousel";
 import { RemainingCostList } from "./RemainingCostList";
@@ -16,7 +13,6 @@ export function EldersView({
 	locale: string;
 	showEverythingButton: boolean;
 }) {
-	const { t } = useTranslation();
 	const items = catalogueSpiritItems(KINGDOM.elderSpirits.values());
 	const spiritTreeColumns = [];
 
@@ -32,18 +28,11 @@ export function EldersView({
 
 	return (
 		<>
-			<Breadcrumb
-				current={t("catalogue.elders", { ns: "features" })}
-				trail={[{ label: t("catalogue.main-title", { ns: "features" }), to: "/me/catalogue" }]}
-			/>
-
 			<RemainingCostList data={data} items={items} locale={locale} />
 
 			<FriendshipTreeCarousel>{spiritTreeColumns}</FriendshipTreeCarousel>
 
 			{showEverythingButton && <EverythingButton data={data} items={items} />}
-
-			<BackButton to="/me/catalogue" />
 		</>
 	);
 }

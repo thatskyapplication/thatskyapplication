@@ -1,13 +1,6 @@
 import { Popover } from "@base-ui/react/popover";
 import { clsx } from "clsx";
-import {
-	ArrowLeft,
-	CheckCircle,
-	Circle,
-	Eye,
-	EyeOff,
-	Settings as SettingsIcon,
-} from "lucide-react";
+import { CheckCircle, Circle, Eye, EyeOff, Settings as SettingsIcon } from "lucide-react";
 import { useId } from "react";
 import { useTranslation } from "react-i18next";
 import { data, Link } from "react-router";
@@ -27,6 +20,7 @@ import {
 	skyCurrentSeason,
 	skyNow,
 } from "@thatskyapplication/utility";
+import { Breadcrumb } from "~/components/Breadcrumb";
 import { ExternalLink } from "~/components/ExternalLink";
 import { SitePage } from "~/components/PageLayout";
 import { SkeletonText } from "~/components/SkeletonText";
@@ -372,13 +366,10 @@ export default function Checklist({ loaderData }: Route.ComponentProps) {
 	return (
 		<SitePage>
 			<div className="mx-auto flex w-full max-w-3xl flex-col gap-5">
-				<Link
-					className="inline-flex items-center gap-2 text-sm text-gray-600 transition-colors hover:text-gray-900 dark:text-gray-400 dark:hover:text-gray-100"
-					to="/me"
-				>
-					<ArrowLeft className="h-4 w-4" />
-					<span>{t("navigation-back", { ns: "general" })}</span>
-				</Link>
+				<Breadcrumb
+					current={t("checklist.title", { ns: "features" })}
+					trail={[{ label: t("my-area", { ns: "general" }), to: "/me" }]}
+				/>
 
 				<div>
 					<div className="mb-1 flex items-center justify-between gap-4">

@@ -14,8 +14,6 @@ import { SeasonIdToSeasonalEmoji } from "~/utility/emojis.js";
 import { SUBSECTION_HEADING_CLASS, NOTE_CLASS } from "~/utility/styles.js";
 import type { DateTimeLabels } from "~/utility/time.js";
 import { Tooltip } from "../Tooltip";
-import { BackButton } from "./BackButton";
-import { Breadcrumb } from "./Breadcrumb";
 import { CatalogueShareDialogue } from "./CatalogueShareDialogue";
 import { CatalogueShareSeasonImage } from "./CatalogueShareSeasonImage";
 import { CatalogueShareSeasonNavigation } from "./CatalogueShareSeasonNavigation";
@@ -73,14 +71,6 @@ export function SeasonView({
 
 	return (
 		<>
-			<Breadcrumb
-				current={t(`seasons.${season.id}`, { ns: "general" })}
-				trail={[
-					{ label: t("catalogue.main-title", { ns: "features" }), to: "/me/catalogue" },
-					{ label: t("season-plural", { ns: "general" }), to: "?view=seasons" },
-				]}
-			/>
-
 			<div className="flex flex-wrap items-center gap-1.5">
 				{seasons.map((option) => {
 					const emoji = SeasonIdToSeasonalEmoji[option.id];
@@ -160,8 +150,6 @@ export function SeasonView({
 			)}
 
 			{showEverythingButton && <EverythingButton data={data} items={items} />}
-
-			<BackButton to="?view=seasons" />
 		</>
 	);
 }

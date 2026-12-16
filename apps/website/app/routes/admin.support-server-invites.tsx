@@ -5,11 +5,12 @@ import {
 } from "@discordjs/core/http-only";
 import { DiscordAPIError } from "@discordjs/rest";
 import { clsx } from "clsx";
-import { ArrowLeft, Check, Plus, TriangleAlert } from "lucide-react";
+import { Check, Plus, TriangleAlert } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
-import { data, Form, Link } from "react-router";
+import { data, Form } from "react-router";
 import type { Packet } from "@thatskyapplication/utility";
 import { ActionButton } from "~/components/ActionButton.js";
+import { Breadcrumb } from "~/components/Breadcrumb";
 import { SitePage } from "~/components/PageLayout";
 import Select from "~/components/Select";
 import {
@@ -486,13 +487,7 @@ export default function AdminSupportServerInvites({
 	return (
 		<SitePage>
 			<div className="mx-auto flex w-full max-w-5xl flex-col gap-5">
-				<Link
-					className="inline-flex items-center gap-2 text-sm text-gray-600 transition-colors hover:text-gray-900 dark:text-gray-400 dark:hover:text-gray-100"
-					to="/admin"
-				>
-					<ArrowLeft className="h-4 w-4" />
-					<span>Back</span>
-				</Link>
+				<Breadcrumb current="Support server invites" trail={[{ label: "Admin", to: "/admin" }]} />
 
 				<div>
 					<h1 className="mb-1 text-4xl font-bold">Support server invites</h1>
