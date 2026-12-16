@@ -769,7 +769,7 @@ test("Shard eruption schedule does not search before the first eruption date.", 
 	equal(result.active, false);
 });
 
-test("Shard eruption schedule moves from the old sequence to the predicted schedule.", () => {
+test("Shard eruption schedule moves from Season of Shattering to scheduled shard eruptions.", () => {
 	const result = shardEruptionSchedule(skyDate(2022, 9, 30, 23, 50));
 	equal(result.start.toString(), "2022-10-01T07:48:40.8-07:00[America/Los_Angeles]");
 	equal(result.end.toString(), "2022-10-01T11:40:00-07:00[America/Los_Angeles]");
