@@ -5,6 +5,7 @@ export const EMOJIS = productionEmojis();
 export const {
 	CosmeticToEmoji,
 	DyeTypeToEmoji,
+	EMOTE_EMOJIS,
 	EventIdToEventTicketEmoji,
 	itemEmoji,
 	MISCELLANEOUS_EMOJIS,

@@ -162,6 +162,16 @@ f:sky-profile:
           - apps/website/app/utility/sky-profile-reports.ts
           - packages/utility/source/sky-profile-container.ts
           - packages/utility/source/sky-profile.ts
+f:surveys:
+  - changed-files:
+      - any-glob-to-any-file:
+          - apps/caelus/discord/source/features/survey-upsell.ts
+          - apps/website/app/components/surveys/**/*
+          - apps/website/app/routes/admin.surveys*.{ts,tsx}
+          - apps/website/app/routes/surveys.*.{ts,tsx}
+          - apps/website/app/utility/survey-administration.server.ts
+          - apps/website/app/utility/surveys.server.ts
+          - apps/website/app/utility/surveys.ts
 f:welcome:
   - changed-files:
       - any-glob-to-any-file: apps/caelus/discord/source/features/welcome.ts

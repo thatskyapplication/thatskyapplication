@@ -128,6 +128,7 @@ import {
 	spiritsParseSpiritsHistoryCustomId,
 	spiritsViewSpirit,
 } from "../features/spirits.js";
+import { surveyUpsell } from "../features/survey-upsell.js";
 import {
 	welcomeHandleAssetSettingDeleteButton,
 	welcomeHandleEditButton,
@@ -429,6 +430,13 @@ export default {
 				await command.chatInput(data);
 			} catch (error) {
 				void recoverInteractionError(data, error);
+				return;
+			}
+
+			try {
+				await surveyUpsell(data);
+			} catch (error) {
+				pino.error(error, "Failed to send the survey upsell.");
 			}
 
 			return;
@@ -448,6 +456,13 @@ export default {
 				await command.userContextMenu(data);
 			} catch (error) {
 				void recoverInteractionError(data, error);
+				return;
+			}
+
+			try {
+				await surveyUpsell(data);
+			} catch (error) {
+				pino.error(error, "Failed to send the survey upsell.");
 			}
 
 			return;

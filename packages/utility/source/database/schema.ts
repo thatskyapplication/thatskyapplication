@@ -80,20 +80,6 @@ export interface DiscordOauth {
   user_id: string;
 }
 
-export interface Feedback {
-  completed_at: Timestamp;
-  question1: string;
-  question2: string;
-  question3: string;
-  question4: string;
-  user_id: string;
-}
-
-export interface FeedbackUpsell {
-  created_at: Timestamp;
-  user_id: string;
-}
-
 export interface FriendshipActions {
   asset: string;
   created_at: Generated<Timestamp | null>;
@@ -226,6 +212,58 @@ export interface SupportServerInvites {
   uses: Generated<number>;
 }
 
+export interface SurveyAnswers {
+  content: string | null;
+  option_index: number | null;
+  question_id: number;
+  response_id: number;
+}
+
+export interface SurveyPages {
+  description: string | null;
+  position: number;
+  survey_id: number;
+  title: string | null;
+}
+
+export interface SurveyQuestions {
+  description: string | null;
+  id: Generated<number>;
+  label: string;
+  maximum_length: number | null;
+  options: string[] | null;
+  page: number;
+  position: number;
+  required: Generated<boolean>;
+  survey_id: number;
+  type: number;
+}
+
+export interface SurveyResponses {
+  id: Generated<number>;
+  submitted_at: Generated<Timestamp>;
+  survey_id: number;
+  user_id: string | null;
+}
+
+export interface Surveys {
+  banner_paths: Generated<string[]>;
+  caelus_upsell: Generated<boolean>;
+  caelus_upsell_command_ids: Generated<string[]>;
+  closed_at: Timestamp | null;
+  description: string | null;
+  heart_reward: Generated<number>;
+  id: Generated<number>;
+  opened_at: Timestamp | null;
+  title: string;
+}
+
+export interface SurveyUpsells {
+  created_at: Generated<Timestamp>;
+  survey_id: number;
+  user_id: string;
+}
+
 export interface Users {
   artist: boolean | null;
   crowdin_user_id: number | null;
@@ -253,8 +291,6 @@ export interface DB {
   daily_guides: DailyGuides;
   daily_guides_distribution: DailyGuidesDistribution;
   discord_oauth: DiscordOauth;
-  feedback: Feedback;
-  feedback_upsell: FeedbackUpsell;
   friendship_actions: FriendshipActions;
   game_sessions: GameSessions;
   giveaway: Giveaway;
@@ -269,6 +305,12 @@ export interface DB {
   sky_profile_reports: SkyProfileReports;
   sky_profiles: SkyProfiles;
   support_server_invites: SupportServerInvites;
+  survey_answers: SurveyAnswers;
+  survey_pages: SurveyPages;
+  survey_questions: SurveyQuestions;
+  survey_responses: SurveyResponses;
+  survey_upsells: SurveyUpsells;
+  surveys: Surveys;
   users: Users;
   welcome: Welcome;
 }

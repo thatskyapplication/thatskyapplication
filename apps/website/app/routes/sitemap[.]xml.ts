@@ -1,21 +1,5 @@
 import { spirits, WEBSITE_URL } from "@thatskyapplication/utility";
-
-const PUBLIC_PATHS = [
-	"/",
-	"/acknowledgements",
-	"/caelus/terms-privacy",
-	"/calendar",
-	"/cosmetics",
-	"/daily-guides",
-	"/donate",
-	"/schedule",
-	"/shard-eruptions",
-	"/sky-elder/terms-privacy",
-	"/sky-profiles",
-	"/spirits",
-	"/thatskylink",
-	"/whats-happening-in-sky",
-] as const;
+import { PUBLIC_PATHS } from "~/utility/constants.js";
 
 function sitemapEntry(path: string) {
 	return `<url><loc>${new URL(path, WEBSITE_URL).href}</loc></url>`;

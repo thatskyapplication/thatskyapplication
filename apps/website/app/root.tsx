@@ -1,10 +1,8 @@
 import { Tooltip } from "@base-ui/react/tooltip";
 import { type APIContainerComponent, Locale } from "@discordjs/core/http-only";
 import "./tailwind.css";
-import { SiDiscord } from "@icons-pack/react-simple-icons";
 import { captureException } from "@sentry/react-router";
 import type { i18n as I18n, Resource, ResourceKey, ResourceLanguage } from "i18next";
-import { House } from "lucide-react";
 import type React from "react";
 import { useEffect } from "react";
 import { useTranslation } from "react-i18next";
@@ -21,9 +19,10 @@ import {
 	useRouteLoaderData,
 } from "react-router";
 import { CDN, WEBSITE_URL } from "@thatskyapplication/utility";
-import { ActionAnchor, ActionLink } from "~/components/ActionButton";
 import ConditionalLayout from "~/components/ConditionalLayout";
+import { ErrorPageButtons } from "~/components/ErrorPageButtons.js";
 import { CentredSitePage } from "~/components/PageLayout";
+import { SurveyBanner } from "~/components/surveys/SurveyBanner";
 import { CDN_URL } from "~/config.server";
 import database from "~/database.server";
 import { useFailureRecovery } from "~/hooks/use-failure-recovery.js";
@@ -31,7 +30,6 @@ import { getLocale, i18nextMiddleware } from "~/middleware/i18next";
 import { getRequestSession, sessionMiddleware } from "~/middleware/session";
 import {
 	EXCLUDE_TOP_BAR_AND_FOOTER,
-	INVITE_SUPPORT_SERVER_URL,
 	LOCALE_RESOURCES_ELEMENT_ID,
 	WEBSITE_COLOUR,
 	WEBSITE_DESCRIPTION,
@@ -41,6 +39,8 @@ import {
 import { cookieStoreSet } from "~/utility/cookie-store.client";
 import { discordComponentEmbedPayload } from "~/utility/discord-component-embed";
 import { hexColour } from "~/utility/functions.js";
+import { SURVEY_BANNER_PATHS } from "~/utility/surveys.js";
+import { fetchSurveyBanner } from "~/utility/surveys.server.js";
 import {
 	getBrowserTimeZone,
 	TIME_ZONE_COOKIE_MAX_AGE,
@@ -125,22 +125,7 @@ export function ErrorBoundary({ error }: Route.ErrorBoundaryProps) {
 				<p className="my-4 text-lg text-pretty whitespace-pre-line text-gray-600 dark:text-gray-400">
 					{t("error-description", { ns: "general" })}
 				</p>
-				<div className="mt-8 flex flex-wrap items-center justify-center gap-3">
-					<ActionLink size="large" to="/" variant="primary">
-						<House className="h-5 w-5" />
-						{t("home", { ns: "general" })}
-					</ActionLink>
-					<ActionAnchor
-						href={INVITE_SUPPORT_SERVER_URL}
-						rel="noopener noreferrer"
-						size="large"
-						target="_blank"
-						variant="neutral"
-					>
-						<SiDiscord className="h-5 w-5" />
-						{t("support-server", { ns: "general" })}
-					</ActionAnchor>
-				</div>
+				<ErrorPageButtons className="mt-8" />
 			</div>
 		</CentredSitePage>
 	);
@@ -215,13 +200,20 @@ export async function loader({ context, request, url }: Route.LoaderArgs) {
 	);
 	const session = getRequestSession(context);
 	const user = session.get("discord_user") ?? null;
-	const skyProfile = user
-		? await database
-				.selectFrom("sky_profiles")
-				.select(["name", "icon"])
-				.where("user_id", "=", user.id)
-				.executeTakeFirst()
-		: null;
+
+	const [skyProfile, surveyBanner] = await Promise.all([
+		user
+			? database
+					.selectFrom("sky_profiles")
+					.select(["name", "icon"])
+					.where("user_id", "=", user.id)
+					.executeTakeFirst()
+			: null,
+		(SURVEY_BANNER_PATHS as readonly string[]).includes(pathname)
+			? fetchSurveyBanner(pathname, request.headers.get("Cookie"), user?.id ?? null)
+			: null,
+	]);
+
 	const skyProfileName = skyProfile?.name;
 	const userDisplayName = user ? (skyProfileName ?? user.username) : null;
 	const userIconURL =
@@ -232,6 +224,8 @@ export async function loader({ context, request, url }: Route.LoaderArgs) {
 		cdnURL: CDN_URL,
 		locale,
 		...resolvePreferredTimeZone(request),
+		skyProfileName: skyProfileName ?? null,
+		surveyBanner,
 		user,
 		userDisplayName,
 		userIconURL,
@@ -239,7 +233,8 @@ export async function loader({ context, request, url }: Route.LoaderArgs) {
 }
 
 export default function App({ loaderData }: Route.ComponentProps) {
-	const { locale, timeZone, timeZoneEstimated, user, userDisplayName, userIconURL } = loaderData;
+	const { locale, surveyBanner, timeZone, timeZoneEstimated, user, userDisplayName, userIconURL } =
+		loaderData;
 	const { i18n } = useTranslation();
 	const { revalidate } = useRevalidator();
 
@@ -262,6 +257,7 @@ export default function App({ loaderData }: Route.ComponentProps) {
 	return (
 		<Tooltip.Provider>
 			<ConditionalLayout user={user} userDisplayName={userDisplayName} userIconURL={userIconURL}>
+				{surveyBanner && <SurveyBanner key={surveyBanner.id} survey={surveyBanner} />}
 				<Outlet />
 			</ConditionalLayout>
 		</Tooltip.Provider>

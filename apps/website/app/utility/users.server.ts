@@ -14,10 +14,9 @@ const USER_CHIP_ICON_SIZE = 64 as const;
 
 const cdn = new CDN(CDN_URL);
 
-export async function resolveUsers(userIds: readonly Snowflake[]) {
+function readCachedUsers(userIds: readonly Snowflake[]) {
 	const users = new Map<Snowflake, APIUser>();
 	const unknownUserIds: Snowflake[] = [];
-	const failedUserIds: Snowflake[] = [];
 	const uncachedUserIds: Snowflake[] = [];
 
 	for (const userId of userIds) {
@@ -31,6 +30,13 @@ export async function resolveUsers(userIds: readonly Snowflake[]) {
 			unknownUserIds.push(userId);
 		}
 	}
+
+	return { uncachedUserIds, unknownUserIds, users };
+}
+
+export async function resolveUsers(userIds: readonly Snowflake[]) {
+	const { uncachedUserIds, unknownUserIds, users } = readCachedUsers(userIds);
+	const failedUserIds: Snowflake[] = [];
 
 	const results = await Promise.allSettled(
 		uncachedUserIds.map((userId) => discord.users.get(userId)),
@@ -58,7 +64,7 @@ export async function resolveUsers(userIds: readonly Snowflake[]) {
 	return { failedUserIds, unknownUserIds, users };
 }
 
-export async function resolveUserChips(userIds: readonly Snowflake[]) {
+async function fetchSkyProfiles(userIds: readonly Snowflake[]) {
 	const skyProfilePackets =
 		userIds.length === 0
 			? []
@@ -68,38 +74,52 @@ export async function resolveUserChips(userIds: readonly Snowflake[]) {
 					.$narrowType<{ name: string }>()
 					.execute();
 
-	const skyProfiles = new Map(skyProfilePackets.map((packet) => [packet.user_id, packet]));
+	return new Map(skyProfilePackets.map((packet) => [packet.user_id, packet]));
+}
+
+function userChip(
+	userId: Snowflake,
+	skyProfile: { icon: string | null; name: string } | undefined,
+	user: APIUser | undefined,
+): UserChipUser {
+	if (skyProfile) {
+		return {
+			iconURL: skyProfile.icon
+				? cdn.skyProfileIconURL(userId, skyProfile.icon)
+				: defaultAvatarURL(userId),
+			id: userId,
+			name: skyProfile.name,
+			skyProfile: true,
+		};
+	}
+
+	return {
+		iconURL: user ? avatarURL(user, { size: USER_CHIP_ICON_SIZE }) : defaultAvatarURL(userId),
+		id: userId,
+		name: user ? (user.global_name ?? user.username) : null,
+		skyProfile: false,
+	};
+}
+
+export async function resolveUserChips(userIds: readonly Snowflake[]) {
+	const skyProfiles = await fetchSkyProfiles(userIds);
 	const { users } = await resolveUsers(userIds.filter((userId) => !skyProfiles.has(userId)));
 
 	return new Map<Snowflake, UserChipUser>(
-		userIds.map((userId) => {
-			const skyProfile = skyProfiles.get(userId);
-
-			if (skyProfile) {
-				return [
-					userId,
-					{
-						iconURL: skyProfile.icon
-							? cdn.skyProfileIconURL(userId, skyProfile.icon)
-							: defaultAvatarURL(userId),
-						id: userId,
-						name: skyProfile.name,
-						skyProfile: true,
-					},
-				];
-			}
-
-			const user = users.get(userId);
-
-			return [
-				userId,
-				{
-					iconURL: user ? avatarURL(user, { size: USER_CHIP_ICON_SIZE }) : defaultAvatarURL(userId),
-					id: userId,
-					name: user ? (user.global_name ?? user.username) : null,
-					skyProfile: false,
-				},
-			];
-		}),
+		userIds.map((userId) => [userId, userChip(userId, skyProfiles.get(userId), users.get(userId))]),
 	);
+}
+
+export async function resolveCachedUserChips(userIds: readonly Snowflake[]) {
+	const skyProfiles = await fetchSkyProfiles(userIds);
+	const { uncachedUserIds, users } = readCachedUsers(
+		userIds.filter((userId) => !skyProfiles.has(userId)),
+	);
+
+	return {
+		uncachedUserIds,
+		userChips: userIds.map((userId) =>
+			userChip(userId, skyProfiles.get(userId), users.get(userId)),
+		),
+	};
 }

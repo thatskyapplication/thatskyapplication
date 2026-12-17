@@ -30,6 +30,7 @@ import { R2_BUCKET_CDN, CDN_URL, SUPPORT_SERVER_GUILD_ID } from "~/config.server
 import database from "~/database.server.js";
 import pino from "~/pino.js";
 import S3Client from "~/s3-client.server.js";
+import { DISCORD_USER_ID_REGEX } from "~/utility/constants.js";
 import { FriendshipActionTypeToLabel } from "~/utility/friendship-actions.js";
 import { requireAdminAccess } from "~/utility/functions.server.js";
 import { SECTION_HEADING_CLASS, WARNING_BANNER_CLASS } from "~/utility/styles.js";
@@ -40,7 +41,6 @@ import type { Route } from "./+types/admin.friendship-actions.js";
 
 const ASSET_CACHE_CONTROL = "public, max-age=31536000, immutable" as const;
 const FRIENDSHIP_ACTION_ASSET_REGEX = /^[0-9a-f]{32}$/;
-const DISCORD_USER_ID_REGEX = /^\d{17,19}$/;
 
 const REFERENCE_REGEX = new RegExp(
 	`^https:\\/\\/discord\\.com\\/channels\\/${SUPPORT_SERVER_GUILD_ID}\\/\\d{19}$`,

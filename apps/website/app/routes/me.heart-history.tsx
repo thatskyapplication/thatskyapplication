@@ -18,8 +18,10 @@ import { SitePage } from "~/components/PageLayout";
 import Pagination from "~/components/Pagination";
 import { SkeletonText } from "~/components/SkeletonText.js";
 import { Toggletip } from "~/components/Toggletip";
+import { APPLICATION_ID } from "~/config.server.js";
 import database from "~/database.server";
 import { getInstance, getLocale } from "~/middleware/i18next.js";
+import { APPLICATION_NAME } from "~/utility/constants.js";
 import { MISCELLANEOUS_EMOJIS } from "~/utility/emojis.js";
 import { parsePage } from "~/utility/functions.js";
 import { requireDiscordAuthentication } from "~/utility/functions.server.js";
@@ -29,6 +31,8 @@ import { getTimePreferences } from "~/utility/time.server.js";
 import type { Route } from "./+types/me.heart-history.js";
 
 const HEART_HISTORY_MAXIMUM_DISPLAY_NUMBER = 30 as const;
+
+const PLAIN_NAME_CLASS = "block truncate font-medium text-gray-900 dark:text-gray-100" as const;
 
 export const loader = async ({ context, request, url }: Route.LoaderArgs) => {
 	const { locale, timeZone, timeZoneEstimated, hour12 } = getTimePreferences(request, context);
@@ -71,6 +75,7 @@ export const loader = async ({ context, request, url }: Route.LoaderArgs) => {
 	);
 
 	return {
+		applicationId: APPLICATION_ID,
 		currentPage,
 		dateTimeLabels: dateTimeLabels(
 			heartPackets.map((heartPacket) => heartPacket.timestamp.getTime()),
@@ -88,18 +93,20 @@ export const loader = async ({ context, request, url }: Route.LoaderArgs) => {
 };
 
 function ProfileName({
+	applicationId,
 	profileName,
 	userId,
 }: {
+	applicationId: Snowflake;
 	profileName: string | null;
 	userId: Snowflake | null;
 }) {
 	if (!userId) {
-		return (
-			<span className="block truncate font-medium text-gray-900 dark:text-gray-100">
-				{DELETED_USER_TEXT}
-			</span>
-		);
+		return <span className={PLAIN_NAME_CLASS}>{DELETED_USER_TEXT}</span>;
+	}
+
+	if (userId === applicationId) {
+		return <span className={PLAIN_NAME_CLASS}>{APPLICATION_NAME}</span>;
 	}
 
 	if (!profileName) {
@@ -136,6 +143,7 @@ function NoProfileUserId({ userId }: { userId: Snowflake }) {
 
 export default function HeartHistory({ loaderData }: Route.ComponentProps) {
 	const {
+		applicationId,
 		currentPage,
 		dateTimeLabels,
 		doubleHearts,
@@ -263,7 +271,11 @@ export default function HeartHistory({ loaderData }: Route.ComponentProps) {
 												/>
 											</p>
 											<p className="min-w-0 text-sm">
-												<ProfileName profileName={relatedProfileName} userId={relatedUserId} />
+												<ProfileName
+													applicationId={applicationId}
+													profileName={relatedProfileName}
+													userId={relatedUserId}
+												/>
 											</p>
 										</div>
 										<time className={NOTE_CLASS} dateTime={timestamp}>

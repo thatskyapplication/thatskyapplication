@@ -1,5 +1,9 @@
 import { setInterval } from "node:timers";
-import type { APIUser, RESTGetAPICurrentUserGuildsResult } from "@discordjs/core/http-only";
+import type {
+	APIUser,
+	RESTGetAPIApplicationCommandsResult,
+	RESTGetAPICurrentUserGuildsResult,
+} from "@discordjs/core/http-only";
 
 interface CacheEntry<T> {
 	data: T;
@@ -53,3 +57,4 @@ class BaseCache<Data> {
 export const guildCache = new BaseCache<RESTGetAPICurrentUserGuildsResult>();
 export const userCache = new BaseCache<{ user: APIUser | null }>();
 export const developerCache = new BaseCache<boolean>();
+export const applicationCommandCache = new BaseCache<RESTGetAPIApplicationCommandsResult>();

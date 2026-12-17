@@ -2,6 +2,22 @@ import { Locale } from "@discordjs/core/http-only";
 import { WEBSITE_URL } from "@thatskyapplication/utility";
 
 export const EXCLUDE_TOP_BAR_AND_FOOTER = ["/"] as const;
+export const PUBLIC_PATHS = [
+	"/",
+	"/acknowledgements",
+	"/caelus/terms-privacy",
+	"/calendar",
+	"/cosmetics",
+	"/daily-guides",
+	"/donate",
+	"/schedule",
+	"/shard-eruptions",
+	"/sky-elder/terms-privacy",
+	"/sky-profiles",
+	"/spirits",
+	"/thatskylink",
+	"/whats-happening-in-sky",
+] as const;
 export const APPLICATION_NAME = "Caelus" as const;
 export const APPLICATION_COLOUR = 0xa5b5f1 as const;
 export const WEBSITE_NAME = "thatskyapplication" as const;
@@ -52,6 +68,10 @@ export const SPIRITS_DESCRIPTION =
 	"Browse spirit history in Sky, see which spirits have been away the longest, and explore their friendship trees." as const;
 
 export const SHARD_ERUPTION_MAXIMUM_PAGE = 50 as const;
+
+export const DISCORD_USER_ID_REGEX = /^\d{17,19}$/;
+
+export const USER_CHIP_BATCH_SIZE = 10 as const;
 
 export const SKY_PROFILES_DESCRIPTION = "See the Sky profiles of the community!" as const;
 

@@ -39,8 +39,12 @@ export async function deleteUserData(interaction: APIMessageComponentButtonInter
 			await transaction.deleteFrom("game_sessions").where("user_id", "=", userId).execute();
 			await transaction.deleteFrom("giveaway").where("user_id", "=", userId).execute();
 			await transaction.deleteFrom("giveaway_upsell").where("user_id", "=", userId).execute();
-			await transaction.deleteFrom("feedback").where("user_id", "=", userId).execute();
-			await transaction.deleteFrom("feedback_upsell").where("user_id", "=", userId).execute();
+			await transaction
+				.updateTable("survey_responses")
+				.set({ user_id: null })
+				.where("user_id", "=", userId)
+				.execute();
+			await transaction.deleteFrom("survey_upsells").where("user_id", "=", userId).execute();
 			await transaction.deleteFrom("discord_oauth").where("user_id", "=", userId).execute();
 			await transaction.deleteFrom("notifications_email").where("user_id", "=", userId).execute();
 			await transaction

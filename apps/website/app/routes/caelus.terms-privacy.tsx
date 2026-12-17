@@ -39,6 +39,14 @@ export default function TermsPrivacy() {
 					) or delete your data.
 				</p>
 
+				<h2 className={MAJOR_HEADING_CLASS}>Surveys</h2>
+				<p>
+					Answering a survey stores your answers and when you sent them. If you're signed in and
+					don't answer anonymously, your user id is stored with them. Deleting your data removes
+					your user id from your answers, which makes them anonymous. Anonymous answers store no
+					user id, so they can't be traced back to you.
+				</p>
+
 				<h2 className={MAJOR_HEADING_CLASS}>Deleting your data</h2>
 				<p>
 					Use the <code>/data delete</code> command.

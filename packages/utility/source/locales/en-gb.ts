@@ -2797,7 +2797,7 @@ export default {
 		},
 		data: {
 			"delete-message":
-				"Are you sure you want to delete your data? This will:\n- Delete your Sky profile\n- Delete your catalogue\n- Delete your hearts\n  - Your user id in heart histories for others will be anonymised\n- Delete your maximum streak in the guessing game\n- Delete your checklist data\n- Turn off email notifications and delete your email address\n- Remove giveaway data\n- Remove your translator role, if you have one",
+				"Are you sure you want to delete your data? This will:\n- Delete your Sky profile\n- Delete your catalogue\n- Delete your hearts\n  - Your user id in heart histories for others will be anonymised\n- Delete your maximum streak in the guessing game\n- Delete your checklist data\n- Anonymise your survey answers\n- Turn off email notifications and delete your email address\n- Remove giveaway data\n- Remove your translator role, if you have one",
 			"delete-my-data": "Delete my data",
 			"delete-error":
 				"There was an issue deleting your user data. Don't worry, this incident is being tracked and has been converted into a manual data deletion request (as opposed to an automatic one). Your data will be deleted within 30 days.\n\nIf you want, you may join the [support server]({{url}}) and request to see the status of your data deletion request.",
@@ -3426,6 +3426,41 @@ export default {
 			"order-cost": "Order by cost",
 			"include-unreturned": "Include spirits yet to return",
 			"exclude-unreturned": "Exclude spirits yet to return",
+		},
+		surveys: {
+			"banner-description": "A new survey! Why not help out?",
+			"take-part": "Take the survey",
+			dismiss: "Dismiss",
+			upsell: "Hey! We'd love for you to take part in our survey!",
+			"upsell-once": "You won't see this again.",
+			"sign-in-prompt":
+				"Your answers will be anonymous. Sign in with Discord if you'd like them linked to your account.",
+			"answering-as": "Answering as {{name}}.",
+			"heart-reward_one": "You'll get {{count}} heart for answering with your account!",
+			"heart-reward_other": "You'll get {{count}} hearts for answering with your account!",
+			anonymous: "Answer anonymously",
+			"anonymous-description": "Your Discord account will not be stored.",
+			"anonymous-description-heart-reward":
+				"Your Discord account will not be stored and no hearts will be given.",
+			optional: "Optional",
+			"clear-selection": "Clear selection",
+			"page-of": "Page {{page}} of {{total}}",
+			submit: "Submit",
+			submitting: "Submitting…",
+			closed: "This survey has closed.",
+			responded: "Thanks for answering!",
+			"name-sky-kid-prompt": "Your Sky kid doesn't have a name yet. Why not give them one?",
+			"name-sky-kid": "Name your Sky kid",
+			"not-found-title": "Unknown survey",
+			"not-found-description": "There is no survey here.",
+			"area-title": "Surveys",
+			"area-description":
+				"This is the surveys area. We're still surveying for surveys. Or maybe surveys have been surveyed and there is a survey. We might need a survey to figure that out.",
+			"error-required": "This question needs an answer.",
+			"error-too-long": "Answers can be up to {{maximum}} characters.",
+			"error-invalid-option": "Choose one of the options.",
+			"error-changed":
+				"This survey changed while you were answering. Reload the page to see the latest version.",
 		},
 		thatskylink: {
 			description: "A link redirector for Sky: Children of the Light.",
