@@ -2207,6 +2207,8 @@ export default {
 		"cannot-view-thread": "I lack permissions to view this thread.",
 		"missing-use-activities-permission":
 			"You are missing the `Use Activities` permission. Someone needs to adjust the permissions!",
+		"unsupported-activities-channel":
+			"Activities cannot be launched here. Try a text channel, a voice channel or a direct message!",
 		clear: "Clear",
 		"link-copied": "Link copied!",
 		"no-results": "No results.",
@@ -2399,10 +2401,6 @@ export default {
 		},
 		"Gift-Heart": {
 			"command-name": "Gift Heart",
-		},
-		guess: {
-			"command-name": "guess",
-			"command-description": "Begin a Sky guessing game! How many can you get right in a row?",
 		},
 		heart: {
 			"command-name": "heart",

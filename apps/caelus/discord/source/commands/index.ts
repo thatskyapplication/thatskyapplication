@@ -7,7 +7,6 @@ import configure from "./chat-inputs/configure.js";
 import dailyGuides from "./chat-inputs/daily-guides.js";
 import data from "./chat-inputs/data.js";
 import friendship_action from "./chat-inputs/friendship-action.js";
-import guess from "./chat-inputs/guess.js";
 import heart from "./chat-inputs/heart.js";
 import quest from "./chat-inputs/quest.js";
 import schedule from "./chat-inputs/schedule.js";
@@ -28,7 +27,6 @@ export const CHAT_INPUT_COMMANDS = [
 	dailyGuides,
 	data,
 	friendship_action,
-	guess,
 	heart,
 	quest,
 	schedule,

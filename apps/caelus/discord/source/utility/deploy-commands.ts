@@ -611,22 +611,6 @@ const COMMANDS: RESTPutAPIApplicationCommandsJSONBody = [
 		],
 	},
 	{
-		name: t("guess.command-name", { ns: "commands" }),
-		name_localizations: localisations("guess.command-name"),
-		description: t("guess.command-description", { ns: "commands" }),
-		description_localizations: localisations("guess.command-description"),
-		type: ApplicationCommandType.ChatInput,
-		integration_types: [
-			ApplicationIntegrationType.GuildInstall,
-			ApplicationIntegrationType.UserInstall,
-		],
-		contexts: [
-			InteractionContextType.Guild,
-			InteractionContextType.BotDM,
-			InteractionContextType.PrivateChannel,
-		],
-	},
-	{
 		name: t("heart.command-name", { ns: "commands" }),
 		name_localizations: localisations("heart.command-name"),
 		description: t("heart.command-description", { ns: "commands" }),

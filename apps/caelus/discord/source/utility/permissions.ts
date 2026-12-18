@@ -4,6 +4,7 @@ import {
 	type APIMessageComponentButtonInteraction,
 	type APIUserApplicationCommandInteraction,
 	ApplicationIntegrationType,
+	ChannelType,
 	InteractionContextType,
 	MessageFlags,
 	PermissionFlagsBits,
@@ -12,6 +13,13 @@ import { t } from "i18next";
 import { client } from "../discord.js";
 import type { GuildMember } from "../models/discord/guild-member.js";
 import type { Guild, GuildChannel } from "../models/discord/guild.js";
+
+const ACTIVITY_CHANNEL_TYPES: ReadonlySet<ChannelType> = new Set<ChannelType>([
+	ChannelType.GuildText,
+	ChannelType.DM,
+	ChannelType.GuildVoice,
+	ChannelType.GroupDM,
+]);
 
 const ALL_PERMISSIONS = Object.values(PermissionFlagsBits).reduce(
 	(bitField, permission) => bitField | permission,
@@ -184,9 +192,16 @@ export async function cannotUseUserInstallable(
 	return false;
 }
 
-export async function cannotUseActivities(
-	interaction: APIChatInputApplicationCommandInteraction | APIMessageComponentButtonInteraction,
-) {
+export async function cannotUseActivities(interaction: APIMessageComponentButtonInteraction) {
+	if (!ACTIVITY_CHANNEL_TYPES.has(interaction.channel.type)) {
+		await client.api.interactions.reply(interaction.id, interaction.token, {
+			content: t("unsupported-activities-channel", { lng: interaction.locale, ns: "general" }),
+			flags: MessageFlags.Ephemeral,
+		});
+
+		return true;
+	}
+
 	if (
 		interaction.member &&
 		(BigInt(interaction.member.permissions) & PermissionFlagsBits.UseEmbeddedActivities) === 0n

@@ -105,7 +105,6 @@ f:friendship-actions:
 f:guess:
   - changed-files:
       - any-glob-to-any-file:
-          - apps/caelus/discord/source/commands/chat-inputs/guess.ts
           - apps/caelus/discord/source/features/guess.ts
           - apps/games/source/**/*
           - packages/utility/__tests__/guess.test.ts
