@@ -1865,7 +1865,13 @@
 			"3065": "La Perle",
 			"3071": "Manteau Duveteux Style",
 			"3072": "Pinces Papillon Style",
-			"3078": "Flocon Hivernal Merveilleux"
+			"3076": "",
+			"3077": "",
+			"3078": "Flocon Hivernal Merveilleux",
+			"3079": "",
+			"3080": "",
+			"3081": "",
+			"3082": ""
 		},
 		"interaction-error": "Oh non, ça n'était pas censé arriver !\n\nSentez-vous libre de rejoindre notre [serveur d'assistance]({{url}}) et reporter ce problème ! 🩵",
 		"interaction-not-in-cached-guild": "Cette commande nécessite que je sois présent sur le serveur. [Invitez-moi]({{url1}}) avec l'ensemble de permissions « bot » et réessayez !\nSi vous avez besoin d'aide, rejoignez le [serveur d'assistance]({{url2}}) !",
@@ -1923,7 +1929,14 @@
 			"go-to-next-page": "",
 			"go-to-last-page": "",
 			"go-to-page": "",
-			"current-page-input": ""
+			"current-page-input": "",
+			"dates-label": "",
+			"earliest": "",
+			"latest": "",
+			"go-to-earliest-date": "",
+			"go-to-previous-day": "",
+			"go-to-next-day": "",
+			"go-to-latest-date": ""
 		}
 	},
 	"commands": {
@@ -2305,6 +2318,7 @@
 			"total-spent-file-seasonal-currency": "Monnaie saisonnière",
 			"share-image-title": "",
 			"share-image-heading": "",
+			"share-image-year": "",
 			"share-image-date": "",
 			"share-image-alt": "",
 			"share-image-error": "",

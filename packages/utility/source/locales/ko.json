@@ -1860,7 +1860,13 @@
 			"3065": "진주호",
 			"3071": "멋쟁이 푹신한 코트",
 			"3072": "멋쟁이 나비 집게핀 헤어스타일",
-			"3078": "놀라운 겨울 눈송이"
+			"3076": "",
+			"3077": "",
+			"3078": "놀라운 겨울 눈송이",
+			"3079": "",
+			"3080": "",
+			"3081": "",
+			"3082": ""
 		},
 		"interaction-error": "",
 		"interaction-not-in-cached-guild": "",
@@ -1918,7 +1924,14 @@
 			"go-to-next-page": "",
 			"go-to-last-page": "",
 			"go-to-page": "",
-			"current-page-input": ""
+			"current-page-input": "",
+			"dates-label": "",
+			"earliest": "",
+			"latest": "",
+			"go-to-earliest-date": "",
+			"go-to-previous-day": "",
+			"go-to-next-day": "",
+			"go-to-latest-date": ""
 		}
 	},
 	"commands": {
@@ -2295,6 +2308,7 @@
 			"total-spent-file-seasonal-currency": "",
 			"share-image-title": "",
 			"share-image-heading": "",
+			"share-image-year": "",
 			"share-image-date": "",
 			"share-image-alt": "",
 			"share-image-error": "",
