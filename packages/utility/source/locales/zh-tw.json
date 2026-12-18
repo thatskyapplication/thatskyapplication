@@ -1874,6 +1874,7 @@
 		"interaction-response-retired": "此回應已過期。請[加入支援伺服器]({{url}})以取得更多資訊！",
 		"cannot-view-thread": "我沒有權限檢視此討論串。",
 		"missing-use-activities-permission": "你缺少`使用活動`權限，需要有人調整一下權限！",
+		"unsupported-activities-channel": "",
 		"clear": "清除",
 		"link-copied": "已複製連結！",
 		"no-results": "查無結果。",
@@ -2058,10 +2059,6 @@
 		},
 		"Gift-Heart": {
 			"command-name": "贈送愛心"
-		},
-		"guess": {
-			"command-name": "猜測",
-			"command-description": "開始光遇知識猜謎！在這局中您能連續答對多少次？"
 		},
 		"heart": {
 			"command-name": "愛心",
@@ -2419,7 +2416,7 @@
 			"update-upcoming_other": "{{update}}將於{{count}}天後發布。"
 		},
 		"data": {
-			"delete-message": "你確定要刪除你的資料嗎？這將會：\n- 刪除你的光遇個人簡介\n- 刪除你的目錄\n- 刪除你的愛心\n  - 你在其他人愛心紀錄中的使用者ID將會匿名化\n- 刪除你在猜謎遊戲中的最高連勝紀錄\n- 刪除你的清單資料\n- 關閉電子郵件通知並刪除你的電子郵件地址\n- 移除抽獎資料\n- 移除你的翻譯者身分組（若你擁有該身分組）",
+			"delete-message": "",
 			"delete-my-data": "刪除本人資料",
 			"delete-error": "在刪除您的用戶資料時出了點問題，但請放心，系統已將該問題列入追蹤，並改為人工處理（非系統自動刪除）。我們會在30天內刪除您的資料。\n\n如果您想瞭解關於您的資料刪除進度，歡迎加入我們的[支援社群]({{url}})並提出請求。",
 			"delete-success": "已刪除您的資料，現在的您是一位萌新。"
@@ -2962,6 +2959,36 @@
 			"order-cost": "依花費排序",
 			"include-unreturned": "包含尚未回歸的先靈",
 			"exclude-unreturned": "排除尚未回歸的先靈"
+		},
+		"surveys": {
+			"banner-description": "",
+			"take-part": "",
+			"dismiss": "",
+			"upsell": "",
+			"upsell-once": "",
+			"sign-in-prompt": "",
+			"answering-as": "",
+			"anonymous": "",
+			"anonymous-description": "",
+			"anonymous-description-heart-reward": "",
+			"optional": "",
+			"clear-selection": "",
+			"page-of": "",
+			"submit": "",
+			"submitting": "",
+			"closed": "",
+			"responded": "",
+			"name-sky-kid-prompt": "",
+			"name-sky-kid": "",
+			"not-found-title": "",
+			"not-found-description": "",
+			"area-title": "",
+			"area-description": "",
+			"error-required": "",
+			"error-too-long": "",
+			"error-invalid-option": "",
+			"error-changed": "",
+			"heart-reward_other": ""
 		},
 		"thatskylink": {
 			"description": "《Sky光·遇》的連結導向服務。",
