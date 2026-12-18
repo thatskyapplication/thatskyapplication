@@ -3052,7 +3052,6 @@
 			"suppress-join-notifications-app-missing-member-not-missing": "Recomenda-se desativar as mensagens padrão de entrada do Discord para reduzir a poluição no chat. Você pode encontrar isso nas configurações do servidor.",
 			"suppress-join-notifications-app-not-missing": "Recomenda-se desativar as mensagens padrão de entrada do Discord para reduzir a poluição no chat. Você pode fazer isso interagindo com o botão abaixo.",
 			"suppress-join-notifications-missing-permissions": "Permissões insuficientes para gerenciar as configurações do servidor. Procure ajuda de alguém que tenha a permissão de `Gerenciar Servidor`.",
-			"accent-colour-invalid": "Código de cor hexadecimal inválido. Para facilitar, use uma ferramenta de escolha de cores!",
 			"welcome-with-a-hug": "Dê as boas-vindas com um abraço!",
 			"hug-self": "É você! Que tal abraçar os outros?",
 			"hug-disabled": "Este servidor desativou os abraços.",

@@ -3019,7 +3019,6 @@
 			"suppress-join-notifications-app-missing-member-not-missing": "",
 			"suppress-join-notifications-app-not-missing": "チャンネルがメッセージで埋まるのを防ぐため、Discordのデフォルトの参加メッセージを無効にすることをおすすめします。以下のボタンから設定を変更できます。",
 			"suppress-join-notifications-missing-permissions": "サーバー設定を管理する権限がありません。`サーバー管理`権限を持つユーザーに設定を確認してもらってください。",
-			"accent-colour-invalid": "無効なカラーコードです。色の指定にはカラーピッカーツールが便利です！",
 			"welcome-with-a-hug": "ハグであたたかく迎えよう！",
 			"hug-self": "それは君だよ！ほかの人をハグしてみない？",
 			"hug-disabled": "このサーバーではハグ機能は利用できません。",

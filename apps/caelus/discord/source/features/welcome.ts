@@ -3,6 +3,7 @@ import { DeleteObjectCommand, PutObjectCommand } from "@aws-sdk/client-s3";
 import {
 	type APIAttachment,
 	type APIChatInputApplicationCommandGuildInteraction,
+	type APIColorPickerComponent,
 	type APIComponentInContainer,
 	type APIComponentInMessageActionRow,
 	type APIContainerComponent,
@@ -11,7 +12,6 @@ import {
 	type APIMessageComponentSelectMenuInteraction,
 	type APIMessageTopLevelComponent,
 	type APIModalSubmitGuildInteraction,
-	type APITextInputComponent,
 	ButtonStyle,
 	ChannelType,
 	ComponentType,
@@ -54,7 +54,6 @@ import { can } from "../utility/permissions.js";
 import { claimFriendshipActionAsset, friendshipActionComponents } from "./friendship-actions.js";
 
 const WELCOME_MESSAGE_MAXIMUM_LENGTH = 1000 as const;
-const hexadecimalRegularExpression = /^[0-9A-Fa-f]+$/;
 
 const WELCOME_CHANNEL_PERMISSIONS =
 	PermissionFlagsBits.ViewChannel | PermissionFlagsBits.SendMessages;
@@ -301,18 +300,14 @@ export async function welcomeHandleEditButton(
 		.where("guild_id", "=", interaction.guild_id)
 		.executeTakeFirst();
 
-	const textInputAccentColour: APITextInputComponent = {
-		type: ComponentType.TextInput,
+	const colourPickerAccentColour: APIColorPickerComponent = {
+		type: ComponentType.ColorPicker,
 		custom_id: CustomId.WelcomeEditModalAccentColour,
-		placeholder: "#123456",
-		max_length: 7,
-		min_length: 7,
-		style: TextInputStyle.Short,
 		required: false,
 	};
 
 	if (typeof welcomePacket?.accent_colour === "number") {
-		textInputAccentColour.value = `#${welcomePacket.accent_colour.toString(16).padStart(6, "0")}`;
+		colourPickerAccentColour.default = welcomePacket.accent_colour;
 	}
 
 	await client.api.interactions.createModal(interaction.id, interaction.token, {
@@ -365,7 +360,7 @@ export async function welcomeHandleEditButton(
 			},
 			{
 				type: ComponentType.Label,
-				component: textInputAccentColour,
+				component: colourPickerAccentColour,
 				label: t("welcome.edit-modal-label-accent-colour-label", {
 					lng: locale,
 					ns: "features",
@@ -478,7 +473,7 @@ export async function welcomeHandleEditModal(interaction: APIModalSubmitGuildInt
 	const components = new ModalResolver(interaction.data);
 	const channel = components.getChannelValues(CustomId.WelcomeEditModalChannel);
 	const message = components.getTextInputValue(CustomId.WelcomeEditModalMessage);
-	const accentColour = components.getTextInputValue(CustomId.WelcomeEditModalAccentColour);
+	const accentColour = components.getColourPickerValue(CustomId.WelcomeEditModalAccentColour);
 	const hug = components.getCheckboxValue(CustomId.WelcomeEditModalHug);
 	const asset = components.getFileUploadValues(CustomId.WelcomeEditModalAsset)[0];
 
@@ -486,22 +481,11 @@ export async function welcomeHandleEditModal(interaction: APIModalSubmitGuildInt
 		guild_id: interaction.guild_id,
 		welcome_channel_id: channel.length === 0 ? null : channel[0]!.id,
 		message: message.length === 0 ? null : message,
+		accent_colour: accentColour,
 		hug,
 	};
 
 	const errors = [];
-
-	if (accentColour.length === 0) {
-		data.accent_colour = null;
-	} else {
-		const hexadecimalString = accentColour.slice(1);
-
-		if (accentColour.startsWith("#") && hexadecimalRegularExpression.test(hexadecimalString)) {
-			data.accent_colour = Number.parseInt(hexadecimalString, 16);
-		} else {
-			errors.push(t("welcome.accent-colour-invalid", { lng: locale, ns: "features" }));
-		}
-	}
 
 	if (asset) {
 		if (isValidImageAttachment(asset, MAXIMUM_ASSET_SIZE)) {

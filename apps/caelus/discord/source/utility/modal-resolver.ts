@@ -126,4 +126,14 @@ export class ModalResolver {
 
 		return field.value;
 	}
+
+	public getColourPickerValue(customId: string) {
+		const field = this.components.get(customId);
+
+		if (!(field && ComponentType.ColorPicker === field.type)) {
+			throw new Error(`Custom id ${customId} is not a colour picker component.`);
+		}
+
+		return field.value;
+	}
 }

@@ -3029,7 +3029,6 @@
 			"suppress-join-notifications-app-missing-member-not-missing": "建議停用Discord預設的加入訊息以減少畫面雜亂。你可以在伺服器設定中找到此選項。",
 			"suppress-join-notifications-app-not-missing": "建議停用Discord預設的加入訊息以減少畫面雜亂。你可以點擊下方按鈕進行設定。",
 			"suppress-join-notifications-missing-permissions": "缺少管理伺服器設定的權限。請向擁有`管理伺服器`權限的成員尋求協助。",
-			"accent-colour-invalid": "無效的十六進位色碼。建議使用色碼挑選工具查詢會更方便！",
 			"welcome-with-a-hug": "用擁抱表示歡迎！",
 			"hug-self": "這是你自己！何不去擁抱其他人呢？",
 			"hug-disabled": "此伺服器已停用擁抱功能。",

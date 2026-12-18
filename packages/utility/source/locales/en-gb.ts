@@ -3496,7 +3496,7 @@ export default {
 			"edit-modal-label-welcome-message-text-input-placeholder": "Welcome to the server, {{user}}!",
 			"edit-modal-label-accent-colour-label": "Accent colour",
 			"edit-modal-label-accent-colour-description":
-				"A hexadecimal colour code may be used to colour the left side of the container.",
+				"Choose a colour for the left side of the container.",
 			"edit-modal-label-hug-label": "Show hug button",
 			"edit-modal-label-hug-description": "A hug button may be attached to the welcome message!",
 			"edit-modal-label-asset-label": "Media",
@@ -3512,8 +3512,6 @@ export default {
 				"It is recommended to disable Discord's default join messages to reduce clutter. You can do this by interacting with the button below.",
 			"suppress-join-notifications-missing-permissions":
 				"Missing permissions to manage server settings. Seek out help from someone who has the `Manage Server` permission.",
-			"accent-colour-invalid":
-				"Invalid hexadecimal colour code. Look up a colour picker tool for ease!",
 			"welcome-with-a-hug": "Welcome with a hug!",
 			"hug-self": "This is you! Why not hug the others?",
 			"hug-disabled": "This server has disabled hugging.",
