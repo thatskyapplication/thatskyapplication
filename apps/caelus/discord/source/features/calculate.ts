@@ -2,7 +2,6 @@ import {
 	type APIChatInputApplicationCommandInteraction,
 	type APIComponentInContainer,
 	type APIEmbed,
-	type APITextDisplayComponent,
 	ComponentType,
 	MessageFlags,
 	SeparatorSpacingSize,
@@ -16,7 +15,6 @@ import {
 	daysLeftText,
 	eventDaysLeftText,
 	formatEmoji,
-	formatEmojiURL,
 	isActive,
 	resolveCurrencyEmoji,
 	SEASONAL_CANDLES_PER_DAY,
@@ -342,21 +340,19 @@ export async function seasonalCandles(
 	const { seasonalCandlesLeft, seasonalCandlesLeftWithSeasonPass } =
 		season.remainingSeasonalCandles(today);
 
+	const seasonEmoji = SeasonIdToSeasonalEmoji[season.id];
+	const title = t("calculate.seasonal-candles.title", { lng: locale, ns: "features" });
+
 	const containerComponents: APIComponentInContainer[] = [
 		{
 			type: ComponentType.TextDisplay,
-			content: `## ${t("calculate.seasonal-candles.title", { lng: locale, ns: "features" })}`,
+			content: seasonEmoji ? `## ${formatEmoji(seasonEmoji)} ${title}` : `## ${title}`,
 		},
 		{
 			type: ComponentType.Separator,
 			divider: true,
 			spacing: SeparatorSpacingSize.Small,
 		},
-	];
-
-	const seasonEmoji = SeasonIdToSeasonalEmoji[season.id];
-
-	const textDisplayComponents: APITextDisplayComponent[] = [
 		{
 			type: ComponentType.TextDisplay,
 			content: `${t("calculate.start", { lng: locale, ns: "features" })} ${resolveCurrencyEmoji({ emoji, amount: start.toLocaleString(locale) })}\n${t("calculate.goal", { lng: locale, ns: "features" })} ${resolveCurrencyEmoji({ emoji, amount: goal.toLocaleString(locale) })}\n${t("calculate.required", { lng: locale, ns: "features" })} ${resolveCurrencyEmoji({ emoji, amount: amountRequired.toLocaleString(locale) })}`,
@@ -380,28 +376,12 @@ export async function seasonalCandles(
 				}),
 			}),
 		},
+		{
+			type: ComponentType.Separator,
+			divider: true,
+			spacing: SeparatorSpacingSize.Small,
+		},
 	];
-
-	if (seasonEmoji) {
-		containerComponents.push({
-			type: ComponentType.Section,
-			accessory: {
-				type: ComponentType.Thumbnail,
-				media: {
-					url: formatEmojiURL(seasonEmoji.id),
-				},
-			},
-			components: textDisplayComponents,
-		});
-	} else {
-		containerComponents.push(...textDisplayComponents);
-	}
-
-	containerComponents.push({
-		type: ComponentType.Separator,
-		divider: true,
-		spacing: SeparatorSpacingSize.Small,
-	});
 
 	if (doubleSeasonalLightDates) {
 		const formatOptions: Intl.DateTimeFormatOptions = {
