@@ -1879,6 +1879,7 @@
 		"interaction-response-retired": "",
 		"cannot-view-thread": "",
 		"missing-use-activities-permission": "",
+		"unsupported-activities-channel": "",
 		"clear": "",
 		"link-copied": "",
 		"no-results": "",
@@ -2063,10 +2064,6 @@
 		},
 		"Gift-Heart": {
 			"command-name": ""
-		},
-		"guess": {
-			"command-name": "",
-			"command-description": ""
 		},
 		"heart": {
 			"command-name": "herz",
@@ -2974,6 +2971,37 @@
 			"order-cost": "",
 			"include-unreturned": "",
 			"exclude-unreturned": ""
+		},
+		"surveys": {
+			"banner-description": "",
+			"take-part": "",
+			"dismiss": "",
+			"upsell": "",
+			"upsell-once": "",
+			"sign-in-prompt": "",
+			"answering-as": "",
+			"anonymous": "",
+			"anonymous-description": "",
+			"anonymous-description-heart-reward": "",
+			"optional": "",
+			"clear-selection": "",
+			"page-of": "",
+			"submit": "",
+			"submitting": "",
+			"closed": "",
+			"responded": "",
+			"name-sky-kid-prompt": "",
+			"name-sky-kid": "",
+			"not-found-title": "",
+			"not-found-description": "",
+			"area-title": "",
+			"area-description": "",
+			"error-required": "",
+			"error-too-long": "",
+			"error-invalid-option": "",
+			"error-changed": "",
+			"heart-reward_one": "",
+			"heart-reward_other": ""
 		},
 		"thatskylink": {
 			"description": "",
