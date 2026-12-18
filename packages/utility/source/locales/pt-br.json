@@ -1192,7 +1192,8 @@
 			"29": "Manto da Noite Estrelada",
 			"30": "Pé de Pato Solar",
 			"31": "Pulôver de bruxa traquina",
-			"32": "Presente do Cervo de Nove Cores"
+			"32": "Presente do Cervo de Nove Cores",
+			"33": "Adorno Maravilhoso de Inverno"
 		},
 		"cosmetic-names": {
 			"3": "Traje base",
@@ -1863,7 +1864,8 @@
 			"3064": "",
 			"3065": "A Pérola",
 			"3071": "Casaco Felpudo Estiloso",
-			"3072": "Presilhas de Borboleta Estilosas"
+			"3072": "Presilhas de Borboleta Estilosas",
+			"3078": "Floco de Neve Maravilhoso de Inverno"
 		},
 		"interaction-error": "Ah não, isso não era pra acontecer!\n\nSinta-se à vontade para entrar no nosso [servidor de suporte]({{url}}) e reportar esse problema! 🩵",
 		"interaction-not-in-cached-guild": "Esse comando requer que eu esteja presente no servidor. [Me convide]({{url1}}) com o escopo \"bot\" e tente de novo!\nSe precisar de ajuda, entre no [servidor de suporte]({{url2}})!",

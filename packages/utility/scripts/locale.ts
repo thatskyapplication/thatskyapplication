@@ -5127,6 +5127,10 @@ const MAPPINGS: LocaleMapping[] = [
 		tsKey: "Cosmetic.StyleButterflyClips",
 	},
 	{
+		upstreamKey: "commerce_item_name_feast_snowflakehat",
+		tsKey: "Cosmetic.WondrousWinterSnowflake",
+	},
+	{
 		upstreamKey: "commerce_item_name_fortune_pack",
 		tsKey: "CosmeticPackName.DaysOfFortunePack",
 	},
@@ -5269,6 +5273,10 @@ const MAPPINGS: LocaleMapping[] = [
 	{
 		upstreamKey: "commerce_item_name_sunlight_wetsuit",
 		tsKey: "CosmeticPackName.SunlightDiverDuo",
+	},
+	{
+		upstreamKey: "commerce_item_name_feast_fluffycape",
+		tsKey: "CosmeticPackName.WondrousWinterAdornment",
 	},
 	{
 		upstreamKey: "lootbox_name_color_black",

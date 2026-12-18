@@ -1192,7 +1192,8 @@
 			"29": "Sternennacht-Mantel",
 			"30": "Sonnenlicht-Taucher-Duo",
 			"31": "Schalk-Hexenpullover",
-			"32": "Geschenk des Neunfarbigen Hirsches"
+			"32": "Geschenk des Neunfarbigen Hirsches",
+			"33": "Wundersamer Winterschmuck"
 		},
 		"cosmetic-names": {
 			"3": "",
@@ -1863,7 +1864,8 @@
 			"3064": "",
 			"3065": "Die Perle",
 			"3071": "Stil-Flauschmantel",
-			"3072": "Stil-Schmetterlingsspangen"
+			"3072": "Stil-Schmetterlingsspangen",
+			"3078": "Wundersame Winterschneeflocke"
 		},
 		"interaction-error": "",
 		"interaction-not-in-cached-guild": "",

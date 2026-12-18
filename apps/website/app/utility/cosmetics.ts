@@ -245,6 +245,7 @@ const COSMETICS_ORDER: readonly CosmeticsSectionDefinition[] = [
 			FULL_OUTFIT_EMOJIS.FullOutfit41,
 			FULL_OUTFIT_EMOJIS.FullOutfit44,
 			FULL_OUTFIT_EMOJIS.FullOutfit45,
+			FULL_OUTFIT_EMOJIS.FullOutfit46,
 		],
 	},
 	{
@@ -481,6 +482,7 @@ const COSMETICS_ORDER: readonly CosmeticsSectionDefinition[] = [
 			NECKLACE_EMOJIS.Necklace53,
 			NECKLACE_EMOJIS.Necklace51,
 			NECKLACE_EMOJIS.Necklace60,
+			NECKLACE_EMOJIS.Necklace63,
 		],
 	},
 	{
@@ -779,6 +781,7 @@ const COSMETICS_ORDER: readonly CosmeticsSectionDefinition[] = [
 			HAIR_ACCESSORY_EMOJIS.HairAccessory88,
 			HAIR_ACCESSORY_EMOJIS.HairAccessory89,
 			HAIR_ACCESSORY_EMOJIS.HairAccessory90,
+			HAIR_ACCESSORY_EMOJIS.HairAccessory92,
 		],
 	},
 	{
@@ -813,6 +816,7 @@ const COSMETICS_ORDER: readonly CosmeticsSectionDefinition[] = [
 			HEAD_ACCESSORY_EMOJIS.HeadAccessory24,
 			HEAD_ACCESSORY_EMOJIS.HeadAccessory25,
 			HEAD_ACCESSORY_EMOJIS.HeadAccessory14,
+			HEAD_ACCESSORY_EMOJIS.HeadAccessory28,
 		],
 	},
 	{
@@ -1016,6 +1020,8 @@ const COSMETICS_ORDER: readonly CosmeticsSectionDefinition[] = [
 			CAPE_EMOJIS.Cape195,
 			CAPE_EMOJIS.Cape193,
 			CAPE_EMOJIS.Cape194,
+			CAPE_EMOJIS.Cape198,
+			CAPE_EMOJIS.Cape199,
 			CAPE_EMOJIS.Cape197,
 		],
 	},
@@ -1187,6 +1193,10 @@ const COSMETICS_ORDER: readonly CosmeticsSectionDefinition[] = [
 			LARGE_PLACEABLE_PROPS_EMOJIS.LargePlaceableProp49,
 			LARGE_PLACEABLE_PROPS_EMOJIS.LargePlaceableProp60,
 			LARGE_PLACEABLE_PROPS_EMOJIS.LargePlaceableProp68,
+			LARGE_PLACEABLE_PROPS_EMOJIS.LargePlaceableProp142,
+			LARGE_PLACEABLE_PROPS_EMOJIS.LargePlaceableProp143,
+			LARGE_PLACEABLE_PROPS_EMOJIS.LargePlaceableProp144,
+			LARGE_PLACEABLE_PROPS_EMOJIS.LargePlaceableProp145,
 			LARGE_PLACEABLE_PROPS_EMOJIS.LargePlaceableProp109,
 			LARGE_PLACEABLE_PROPS_EMOJIS.LargePlaceableProp110,
 			LARGE_PLACEABLE_PROPS_EMOJIS.LargePlaceableProp105,

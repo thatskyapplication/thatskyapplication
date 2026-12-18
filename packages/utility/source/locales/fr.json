@@ -1192,7 +1192,8 @@
 			"29": "Manteau de La Nuit étoilée",
 			"30": "Duo de plongeurs ensoleillés",
 			"31": "Pull de sorcière de la malice",
-			"32": "Cadeau d cerf aux neuf couleurs"
+			"32": "Cadeau d cerf aux neuf couleurs",
+			"33": "Parure Hivernale Merveilleuse"
 		},
 		"cosmetic-names": {
 			"3": "Tenue de base",
@@ -1863,7 +1864,8 @@
 			"3064": "",
 			"3065": "La Perle",
 			"3071": "Manteau Duveteux Style",
-			"3072": "Pinces Papillon Style"
+			"3072": "Pinces Papillon Style",
+			"3078": "Flocon Hivernal Merveilleux"
 		},
 		"interaction-error": "Oh non, ça n'était pas censé arriver !\n\nSentez-vous libre de rejoindre notre [serveur d'assistance]({{url}}) et reporter ce problème ! 🩵",
 		"interaction-not-in-cached-guild": "Cette commande nécessite que je sois présent sur le serveur. [Invitez-moi]({{url1}}) avec l'ensemble de permissions « bot » et réessayez !\nSi vous avez besoin d'aide, rejoignez le [serveur d'assistance]({{url2}}) !",

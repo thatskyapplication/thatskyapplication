@@ -1192,7 +1192,8 @@
 			"29": "Mantello della Notte stellata",
 			"30": "Completo subacqueo solare",
 			"31": "Maglione da strega",
-			"32": "Dono del Cervo dai nove colori"
+			"32": "Dono del Cervo dai nove colori",
+			"33": "Ornamento Invernale Meraviglioso"
 		},
 		"cosmetic-names": {
 			"3": "",
@@ -1863,7 +1864,8 @@
 			"3064": "",
 			"3065": "La Perla",
 			"3071": "Giorni di Stile - Cappotto Soffice",
-			"3072": "Giorni di Stile - Fermagli a Farfalla"
+			"3072": "Giorni di Stile - Fermagli a Farfalla",
+			"3078": "Fiocco di Neve Invernale Meraviglioso"
 		},
 		"interaction-error": "",
 		"interaction-not-in-cached-guild": "",

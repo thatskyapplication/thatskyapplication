@@ -978,6 +978,10 @@ const FULL_OUTFIT_EMOJIS = {
 	 * Wrestling Sailor.
 	 */
 	FullOutfit45: { id: "1560712205668843680", name: "45_full_outfit" },
+	/**
+	 * Days of Feast 2026.
+	 */
+	FullOutfit46: { id: "1583419161151934514", name: "46_full_outfit" },
 } as const satisfies Readonly<Record<string, Emoji>>;
 
 const MASK_EMOJIS = {
@@ -1754,6 +1758,10 @@ const NECKLACE_EMOJIS = {
 	 * Mischief Feline Friend.
 	 */
 	Necklace62: { id: "1562997571402727515", name: "62_necklace" },
+	/**
+	 * Days of Feast 2026.
+	 */
+	Necklace63: { id: "1583419158484484259", name: "63_necklace" },
 } as const satisfies Readonly<Record<string, Emoji>>;
 
 const HAIR_EMOJIS = {
@@ -2896,6 +2904,10 @@ const HAIR_ACCESSORY_EMOJIS = {
 	 * Mischief Magical Hat.
 	 */
 	HairAccessory91: { id: "1562997555229630514", name: "91_hair_accessory" },
+	/**
+	 * Wondrous Winter Snowflake.
+	 */
+	HairAccessory92: { id: "1583419178470342727", name: "92_hair_accessory" },
 } as const satisfies Readonly<Record<string, Emoji>>;
 
 const HEAD_ACCESSORY_EMOJIS = {
@@ -3007,6 +3019,10 @@ const HEAD_ACCESSORY_EMOJIS = {
 	 * Days of Moonlight 2026.
 	 */
 	HeadAccessory27: { id: "1552077085865017535", name: "27_head_accessory" },
+	/**
+	 * Wondrous Winter Adornment head accessory.
+	 */
+	HeadAccessory28: { id: "1583419176540966972", name: "28_head_accessory" },
 } as const satisfies Readonly<Record<string, Emoji>>;
 
 const CAPE_EMOJIS = {
@@ -3798,6 +3814,14 @@ const CAPE_EMOJIS = {
 	 * Style Fluffy Coat.
 	 */
 	Cape197: { id: "1575840481005535323", name: "197_cape" },
+	/**
+	 * Days of Feast 2026.
+	 */
+	Cape198: { id: "1583419163152621649", name: "198_cape" },
+	/**
+	 * Wondrous Winter Adornment cape.
+	 */
+	Cape199: { id: "1583419174372245625", name: "199_cape" },
 } as const satisfies Readonly<Record<string, Emoji>>;
 
 const HELD_PROPS_EMOJIS = {
@@ -4632,6 +4656,22 @@ const LARGE_PLACEABLE_PROPS_EMOJIS = {
 	 * The Pearl.
 	 */
 	LargePlaceableProp141: { id: "1575823862044692591", name: "141_large_placeable_prop" },
+	/**
+	 * Ice single bed.
+	 */
+	LargePlaceableProp142: { id: "1583419165270614026", name: "142_large_placeable_prop" },
+	/**
+	 * Ice console table.
+	 */
+	LargePlaceableProp143: { id: "1583419167585996881", name: "143_large_placeable_prop" },
+	/**
+	 * Ice wood-fired oven.
+	 */
+	LargePlaceableProp144: { id: "1583419169708441682", name: "144_large_placeable_prop" },
+	/**
+	 * Ice sofa side.
+	 */
+	LargePlaceableProp145: { id: "1583419171922772018", name: "145_large_placeable_prop" },
 } as const satisfies Readonly<Record<string, Emoji>>;
 
 const SMALL_PLACEABLE_PROPS_EMOJIS = {

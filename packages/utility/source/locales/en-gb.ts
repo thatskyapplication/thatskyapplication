@@ -1513,6 +1513,7 @@ export default {
 			[CosmeticPackName.FlOwPack]: "Flower + FlOw Pack",
 			[CosmeticPackName.StarryNightsMantle]: "Starry Night's Mantle",
 			[CosmeticPackName.SunlightDiverDuo]: "Sunlight Diver Duo",
+			[CosmeticPackName.WondrousWinterAdornment]: "Wondrous Winter Adornment",
 		} satisfies Record<CosmeticPackName, string>,
 		"cosmetic-names": {
 			[Cosmetic.BaseOutfit]: "Base outfit",
@@ -2188,6 +2189,13 @@ export default {
 			[Cosmetic.ThePearl]: "The Pearl",
 			[Cosmetic.StyleFluffyCoat]: "Style Fluffy Coat",
 			[Cosmetic.StyleButterflyClips]: "Style Butterfly Clips",
+			[Cosmetic.WondrousWinterAdornmentCape]: "Wondrous Winter Adornment cape",
+			[Cosmetic.WondrousWinterAdornmentHeadAccessory]: "Wondrous Winter Adornment head accessory",
+			[Cosmetic.WondrousWinterSnowflake]: "Wondrous Winter Snowflake",
+			[Cosmetic.IceSingleBed]: "Ice single bed",
+			[Cosmetic.IceConsoleTable]: "Ice console table",
+			[Cosmetic.IceWoodFiredOven]: "Ice wood-fired oven",
+			[Cosmetic.IceSofaSide]: "Ice sofa side",
 		},
 		"interaction-error":
 			"Oh no, that wasn't supposed to happen!\n\nFeel free to join our [support server]({{url}}) and report this issue! 🩵",

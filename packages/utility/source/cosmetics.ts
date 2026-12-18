@@ -3874,6 +3874,18 @@ export enum Cosmetic {
 	DaysOfStyle2026FaceAccessory = 3070,
 	StyleFluffyCoat = 3071,
 	StyleButterflyClips = 3072,
+
+	// 18/12/2026 | Days of Feast.
+	DaysOfFeast2026NeckAccessory = 3073,
+	DaysOfFeast2026Outfit = 3074,
+	DaysOfFeast2026Cape = 3075,
+	WondrousWinterAdornmentCape = 3076,
+	WondrousWinterAdornmentHeadAccessory = 3077,
+	WondrousWinterSnowflake = 3078,
+	IceSingleBed = 3079,
+	IceConsoleTable = 3080,
+	IceWoodFiredOven = 3081,
+	IceSofaSide = 3082,
 }
 
 export enum CosmeticCommon {
@@ -3985,6 +3997,7 @@ export enum CosmeticPackName {
 	FlOwPack = 28,
 	StarryNightsMantle = 29,
 	SunlightDiverDuo = 30,
+	WondrousWinterAdornment = 33,
 }
 
 export const EXPRESSION_LEVELS: ReadonlyMap<Cosmetic, number> = new Map(

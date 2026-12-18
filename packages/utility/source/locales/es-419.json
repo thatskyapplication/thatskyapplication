@@ -1192,7 +1192,8 @@
 			"29": "Manto de La noche estrellada",
 			"30": "Conjunto de buceo de luz solar",
 			"31": "Suéter de bruja traviesa",
-			"32": "Regalo del ciervo de los nueve colores"
+			"32": "Regalo del ciervo de los nueve colores",
+			"33": "Adorno Invernal Maravilloso"
 		},
 		"cosmetic-names": {
 			"3": "",
@@ -1863,7 +1864,8 @@
 			"3064": "",
 			"3065": "La Perla",
 			"3071": "Abrigo Esponjoso del Estilo",
-			"3072": "Pasadores de Mariposa del Estilo"
+			"3072": "Pasadores de Mariposa del Estilo",
+			"3078": "Copo de Nieve Invernal Maravilloso"
 		},
 		"interaction-error": "",
 		"interaction-not-in-cached-guild": "",

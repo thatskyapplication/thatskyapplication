@@ -531,6 +531,7 @@ const FULL_OUTFIT_EMOJIS = {
 	FullOutfit43: { id: "1495324967699611779", name: "43_full_outfit" },
 	FullOutfit44: { id: "1560712246974226523", name: "44_full_outfit" },
 	FullOutfit45: { id: "1560712251554668584", name: "45_full_outfit" },
+	FullOutfit46: { id: "1583419185269309647", name: "46_full_outfit" },
 } as const satisfies Readonly<Record<string, Emoji>>;
 
 const MASK_EMOJIS = {
@@ -724,6 +725,7 @@ const NECKLACE_EMOJIS = {
 	Necklace58: { id: "1529496734483349554", name: "58_necklace" },
 	Necklace60: { id: "1560726013015756951", name: "60_necklace" },
 	Necklace62: { id: "1562997595343683684", name: "62_necklace" },
+	Necklace63: { id: "1583419181322338404", name: "63_necklace" },
 } as const satisfies Readonly<Record<string, Emoji>>;
 
 const HAIR_EMOJIS = {
@@ -1014,6 +1016,7 @@ const HAIR_ACCESSORY_EMOJIS = {
 	HairAccessory89: { id: "1560712209468752013", name: "89_hair_accessory" },
 	HairAccessory90: { id: "1560712240901005443", name: "90_hair_accessory" },
 	HairAccessory91: { id: "1562997589803012237", name: "91_hair_accessory" },
+	HairAccessory92: { id: "1583419202428215376", name: "92_hair_accessory" },
 } as const satisfies Readonly<Record<string, Emoji>>;
 
 const HEAD_ACCESSORY_EMOJIS = {
@@ -1044,6 +1047,7 @@ const HEAD_ACCESSORY_EMOJIS = {
 	HeadAccessory25: { id: "1561010881112834208", name: "25_head_accessory" },
 	HeadAccessory26: { id: "1529491258488393748", name: "26_head_accessory" },
 	HeadAccessory27: { id: "1552077096300318861", name: "27_head_accessory" },
+	HeadAccessory28: { id: "1583419200377069568", name: "28_head_accessory" },
 } as const satisfies Readonly<Record<string, Emoji>>;
 
 const CAPE_EMOJIS = {
@@ -1244,6 +1248,8 @@ const CAPE_EMOJIS = {
 	Cape195: { id: "1560712249671417878", name: "195_cape" },
 	Cape196: { id: "1562997592596549722", name: "196_cape" },
 	Cape197: { id: "1575840489985286165", name: "197_cape" },
+	Cape198: { id: "1583419187563602021", name: "198_cape" },
+	Cape199: { id: "1583419198472851567", name: "199_cape" },
 } as const satisfies Readonly<Record<string, Emoji>>;
 
 const HELD_PROPS_EMOJIS = {
@@ -1457,6 +1463,10 @@ const LARGE_PLACEABLE_PROPS_EMOJIS = {
 	LargePlaceableProp139: { id: "1568195651701833748", name: "139_large_placeable_prop" },
 	LargePlaceableProp140: { id: "1568195654839443536", name: "140_large_placeable_prop" },
 	LargePlaceableProp141: { id: "1575823865115054101", name: "141_large_placeable_prop" },
+	LargePlaceableProp142: { id: "1583419189690110062", name: "142_large_placeable_prop" },
+	LargePlaceableProp143: { id: "1583419191858298981", name: "143_large_placeable_prop" },
+	LargePlaceableProp144: { id: "1583419194060574850", name: "144_large_placeable_prop" },
+	LargePlaceableProp145: { id: "1583419196388147220", name: "145_large_placeable_prop" },
 } as const satisfies Readonly<Record<string, Emoji>>;
 
 const SMALL_PLACEABLE_PROPS_EMOJIS = {

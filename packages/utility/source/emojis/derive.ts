@@ -3140,6 +3140,16 @@ export function deriveEmojis<const Tables extends EmojiTables>(
 		[Cosmetic.DaysOfStyle2026FaceAccessory]: FACE_ACCESSORY_EMOJIS.FaceAccessory34,
 		[Cosmetic.StyleFluffyCoat]: CAPE_EMOJIS.Cape197,
 		[Cosmetic.StyleButterflyClips]: HAIR_EMOJIS.Hair193,
+		[Cosmetic.DaysOfFeast2026NeckAccessory]: NECKLACE_EMOJIS.Necklace63,
+		[Cosmetic.DaysOfFeast2026Outfit]: FULL_OUTFIT_EMOJIS.FullOutfit46,
+		[Cosmetic.DaysOfFeast2026Cape]: CAPE_EMOJIS.Cape198,
+		[Cosmetic.WondrousWinterAdornmentCape]: CAPE_EMOJIS.Cape199,
+		[Cosmetic.WondrousWinterAdornmentHeadAccessory]: HEAD_ACCESSORY_EMOJIS.HeadAccessory28,
+		[Cosmetic.WondrousWinterSnowflake]: HAIR_ACCESSORY_EMOJIS.HairAccessory92,
+		[Cosmetic.IceSingleBed]: LARGE_PLACEABLE_PROPS_EMOJIS.LargePlaceableProp142,
+		[Cosmetic.IceConsoleTable]: LARGE_PLACEABLE_PROPS_EMOJIS.LargePlaceableProp143,
+		[Cosmetic.IceWoodFiredOven]: LARGE_PLACEABLE_PROPS_EMOJIS.LargePlaceableProp144,
+		[Cosmetic.IceSofaSide]: LARGE_PLACEABLE_PROPS_EMOJIS.LargePlaceableProp145,
 	} as const satisfies Readonly<Record<Cosmetic, Emoji | null>>;
 
 	const SeasonIdToSeasonalEmoji = {
