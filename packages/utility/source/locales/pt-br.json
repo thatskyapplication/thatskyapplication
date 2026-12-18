@@ -1865,7 +1865,13 @@
 			"3065": "A Pérola",
 			"3071": "Casaco Felpudo Estiloso",
 			"3072": "Presilhas de Borboleta Estilosas",
-			"3078": "Floco de Neve Maravilhoso de Inverno"
+			"3076": "",
+			"3077": "",
+			"3078": "Floco de Neve Maravilhoso de Inverno",
+			"3079": "",
+			"3080": "",
+			"3081": "",
+			"3082": ""
 		},
 		"interaction-error": "Ah não, isso não era pra acontecer!\n\nSinta-se à vontade para entrar no nosso [servidor de suporte]({{url}}) e reportar esse problema! 🩵",
 		"interaction-not-in-cached-guild": "Esse comando requer que eu esteja presente no servidor. [Me convide]({{url1}}) com o escopo \"bot\" e tente de novo!\nSe precisar de ajuda, entre no [servidor de suporte]({{url2}})!",
@@ -1923,7 +1929,14 @@
 			"go-to-next-page": "Ir para a próxima página",
 			"go-to-last-page": "Ir para a última página",
 			"go-to-page": "Ir para a página {{page}}",
-			"current-page-input": "Página atual; introduza uma página de {{minimum}} a {{maximum}}"
+			"current-page-input": "Página atual; introduza uma página de {{minimum}} a {{maximum}}",
+			"dates-label": "",
+			"earliest": "",
+			"latest": "",
+			"go-to-earliest-date": "",
+			"go-to-previous-day": "",
+			"go-to-next-day": "",
+			"go-to-latest-date": ""
 		}
 	},
 	"commands": {
@@ -2305,6 +2318,7 @@
 			"total-spent-file-seasonal-currency": "Moeda sazonal",
 			"share-image-title": "Compartilhar progresso",
 			"share-image-heading": "progresso da {{name}}",
+			"share-image-year": "",
 			"share-image-date": "Compartilhado em {{date}}",
 			"share-image-alt": "",
 			"share-image-error": "Não foi possível criar a imagem.",

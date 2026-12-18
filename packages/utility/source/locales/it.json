@@ -1865,7 +1865,13 @@
 			"3065": "La Perla",
 			"3071": "Giorni di Stile - Cappotto Soffice",
 			"3072": "Giorni di Stile - Fermagli a Farfalla",
-			"3078": "Fiocco di Neve Invernale Meraviglioso"
+			"3076": "",
+			"3077": "",
+			"3078": "Fiocco di Neve Invernale Meraviglioso",
+			"3079": "",
+			"3080": "",
+			"3081": "",
+			"3082": ""
 		},
 		"interaction-error": "",
 		"interaction-not-in-cached-guild": "",
@@ -1923,7 +1929,14 @@
 			"go-to-next-page": "",
 			"go-to-last-page": "",
 			"go-to-page": "",
-			"current-page-input": ""
+			"current-page-input": "",
+			"dates-label": "",
+			"earliest": "",
+			"latest": "",
+			"go-to-earliest-date": "",
+			"go-to-previous-day": "",
+			"go-to-next-day": "",
+			"go-to-latest-date": ""
 		}
 	},
 	"commands": {
@@ -2305,6 +2318,7 @@
 			"total-spent-file-seasonal-currency": "",
 			"share-image-title": "",
 			"share-image-heading": "",
+			"share-image-year": "",
 			"share-image-date": "",
 			"share-image-alt": "",
 			"share-image-error": "",
