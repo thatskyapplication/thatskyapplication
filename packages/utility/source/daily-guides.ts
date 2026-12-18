@@ -13,6 +13,7 @@ const DAILY_GUIDES_DAYS_COUNT_MAXIMUM_DAYS = 90 as const;
 export const DailyGuidesDistributionType = {
 	Compact: 0,
 	Media: 1,
+	Collapsible: 2,
 } as const satisfies Readonly<Record<string, number>>;
 
 export const DAILY_GUIDES_DISTRIBUTION_TYPE_VALUES = Object.values(DailyGuidesDistributionType);

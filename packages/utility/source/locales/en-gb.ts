@@ -2740,10 +2740,13 @@ export default {
 			"distribution-type-label": {
 				[DailyGuidesDistributionType.Compact]: "Compact",
 				[DailyGuidesDistributionType.Media]: "Media",
+				[DailyGuidesDistributionType.Collapsible]: "Collapsible",
 			} satisfies Readonly<Record<DailyGuidesDistributionTypes, string>>,
 			"distribution-type-description": {
 				[DailyGuidesDistributionType.Compact]: "A compact format which is easily digestible.",
 				[DailyGuidesDistributionType.Media]: "All media is inlined. This will be big.",
+				[DailyGuidesDistributionType.Collapsible]:
+					"All media is inlined but collapsed until opened.",
 			} satisfies Readonly<Record<DailyGuidesDistributionTypes, string>>,
 			"setup-description":
 				"Set up delivery of daily guides in your server! Use the select menus below to select a channel and to select an optional desired format.",

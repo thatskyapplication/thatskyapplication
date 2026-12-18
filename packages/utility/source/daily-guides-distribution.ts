@@ -1,7 +1,10 @@
 import {
 	type APIButtonComponent,
+	type APICollapsibleItem,
+	type APIComponentInCollapsibleItem,
 	type APIComponentInContainer,
 	type APIContainerComponent,
+	type APIMediaGalleryComponent,
 	type APIMediaGalleryItem,
 	type APITextDisplayComponent,
 	ComponentType,
@@ -55,6 +58,8 @@ import { spiritWikiMarkdownLink } from "./spirits.js";
 import type { MessageFormatting } from "./types/index.js";
 import type { Item } from "./utility/spirits.js";
 
+const MAXIMUM_COLLAPSIBLE_ITEM_TEXT_LENGTH = 100 as const;
+
 interface DailyQuestWithMedia {
 	acknowledgement: string | null;
 	index: number;
@@ -89,6 +94,19 @@ interface DailyGuidesContainer {
 	isToday: boolean;
 	missingDailyQuests: boolean;
 	missingTravellingRock: boolean;
+}
+
+function truncateCollapsibleItemText(text: string) {
+	return text.length > MAXIMUM_COLLAPSIBLE_ITEM_TEXT_LENGTH
+		? `${text.slice(0, MAXIMUM_COLLAPSIBLE_ITEM_TEXT_LENGTH - 3)}...`
+		: text;
+}
+
+function viewCollapsibleItem(
+	components: APIComponentInCollapsibleItem[],
+	{ locale, t }: Pick<MessageFormatting, "locale" | "t">,
+): APICollapsibleItem {
+	return { label: t("view", { lng: locale, ns: "general" }), components };
 }
 
 function dailyGuidesEventData(
@@ -246,15 +264,76 @@ export function dailyGuidesContainer(
 	}
 
 	if (quests.length > 0) {
-		containerComponents.push({
-			type: ComponentType.TextDisplay,
-			content: `### ${t("daily-guides.quests-heading", { lng: locale, ns: "features" })}\n${quests
-				.map(
-					({ quest, url }, index) =>
-						`${index + 1}. ${type === DailyGuidesDistributionType.Compact && url ? `[${dailyQuestLabel(quest, t, { lng: locale })}](${url})` : dailyQuestLabel(quest, t, { lng: locale })}`,
-				)
-				.join("\n")}`,
-		});
+		const questsHeading = `### ${t("daily-guides.quests-heading", { lng: locale, ns: "features" })}`;
+
+		if (type === DailyGuidesDistributionType.Collapsible) {
+			let questsText = questsHeading;
+			let questsCollapsibleItems: APICollapsibleItem[] = [];
+
+			for (const [index, { acknowledgement, quest, url }] of quests.entries()) {
+				const label = dailyQuestLabel(quest, t, { lng: locale });
+				const numberedLabel = `${index + 1}. ${label}`;
+
+				if (!url) {
+					if (questsCollapsibleItems.length > 0) {
+						containerComponents.push({
+							type: ComponentType.Collapsible,
+							items: questsCollapsibleItems,
+						});
+
+						questsCollapsibleItems = [];
+					}
+
+					questsText += questsText === "" ? numberedLabel : `\n${numberedLabel}`;
+					continue;
+				}
+
+				if (questsText !== "") {
+					containerComponents.push({ type: ComponentType.TextDisplay, content: questsText });
+					questsText = "";
+				}
+
+				const components: APIComponentInCollapsibleItem[] = [
+					{
+						type: ComponentType.MediaGallery,
+						items: [{ media: { url }, description: label }],
+					},
+				];
+
+				if (acknowledgement) {
+					components.push({
+						type: ComponentType.TextDisplay,
+						content: `-# ${t("infographic-by", { lng: locale, ns: "general", acknowledgement })}`,
+					});
+				}
+
+				questsCollapsibleItems.push({
+					label: truncateCollapsibleItemText(numberedLabel),
+					components,
+				});
+			}
+
+			if (questsText !== "") {
+				containerComponents.push({ type: ComponentType.TextDisplay, content: questsText });
+			}
+
+			if (questsCollapsibleItems.length > 0) {
+				containerComponents.push({
+					type: ComponentType.Collapsible,
+					items: questsCollapsibleItems,
+				});
+			}
+		} else {
+			containerComponents.push({
+				type: ComponentType.TextDisplay,
+				content: `${questsHeading}\n${quests
+					.map(
+						({ quest, url }, index) =>
+							`${index + 1}. ${type === DailyGuidesDistributionType.Compact && url ? `[${dailyQuestLabel(quest, t, { lng: locale })}](${url})` : dailyQuestLabel(quest, t, { lng: locale })}`,
+					)
+					.join("\n")}`,
+			});
+		}
 
 		if (type === DailyGuidesDistributionType.Media) {
 			const questsWithMedia: DailyQuestWithMedia[] = [];
@@ -323,6 +402,8 @@ export function dailyGuidesContainer(
 	const treasureCandleSchedule = treasureCandles(today);
 	const treasureCandleLinks: string[] = [];
 	const treasureCandleNotes: string[] = [];
+	const treasureCandleCollapsibleItems: APICollapsibleItem[] = [];
+	let treasureCandleGalleries: APIMediaGalleryComponent[] = [];
 	let treasureCandleGalleryItems: APIMediaGalleryItem[] = [];
 
 	containerComponents.push({
@@ -344,11 +425,11 @@ export function dailyGuidesContainer(
 					: `${index * 4 + 1}–${index * 4 + 4}`;
 
 			treasureCandleLinks.push(`[${label}](${url})`);
-		} else if (type === DailyGuidesDistributionType.Media) {
+		} else {
 			treasureCandleGalleryItems.push({ media: { url } });
 
 			if (treasureCandleGalleryItems.length === 10 || endsAvailabilityWindow) {
-				containerComponents.push({
+				treasureCandleGalleries.push({
 					type: ComponentType.MediaGallery,
 					items: treasureCandleGalleryItems,
 				});
@@ -379,12 +460,29 @@ export function dailyGuidesContainer(
 			if (description) {
 				treasureCandleNotes.push(description);
 			}
-		} else if (type === DailyGuidesDistributionType.Media && description) {
-			containerComponents.push({
-				type: ComponentType.TextDisplay,
-				content: `-# ${description}`,
+		} else if (type === DailyGuidesDistributionType.Media) {
+			containerComponents.push(...treasureCandleGalleries);
+
+			if (description) {
+				containerComponents.push({
+					type: ComponentType.TextDisplay,
+					content: `-# ${description}`,
+				});
+			}
+		} else {
+			const treasureCandleCollapsibleItem = viewCollapsibleItem(treasureCandleGalleries, {
+				locale,
+				t,
 			});
+
+			if (description) {
+				treasureCandleCollapsibleItem.description = truncateCollapsibleItemText(description);
+			}
+
+			treasureCandleCollapsibleItems.push(treasureCandleCollapsibleItem);
 		}
+
+		treasureCandleGalleries = [];
 	}
 
 	if (treasureCandleSchedule.length === 0) {
@@ -399,6 +497,11 @@ export function dailyGuidesContainer(
 				treasureCandleLinks.join(" | "),
 				...treasureCandleNotes.map((note) => `-# ${note}`),
 			].join("\n"),
+		});
+	} else if (type === DailyGuidesDistributionType.Collapsible) {
+		containerComponents.push({
+			type: ComponentType.Collapsible,
+			items: treasureCandleCollapsibleItems,
 		});
 	}
 
@@ -469,11 +572,20 @@ export function dailyGuidesContainer(
 			content: seasonalCandlesContent,
 		});
 
-		if (type === DailyGuidesDistributionType.Media && seasonalCandlesRotation) {
-			containerComponents.push({
+		if (seasonalCandlesRotation && type !== DailyGuidesDistributionType.Compact) {
+			const seasonalCandlesGallery: APIMediaGalleryComponent = {
 				type: ComponentType.MediaGallery,
 				items: [{ media: { url: seasonalCandlesRotation } }],
-			});
+			};
+
+			if (type === DailyGuidesDistributionType.Media) {
+				containerComponents.push(seasonalCandlesGallery);
+			} else {
+				containerComponents.push({
+					type: ComponentType.Collapsible,
+					items: [viewCollapsibleItem([seasonalCandlesGallery], { locale, t })],
+				});
+			}
 		}
 	}
 
@@ -526,7 +638,7 @@ export function dailyGuidesContainer(
 		let shardEruptionContent = `### ${t("shard-eruption", { lng: locale, ns: "general" })}\n\n`;
 
 		if (shard) {
-			if (type === DailyGuidesDistributionType.Compact) {
+			if (type !== DailyGuidesDistributionType.Media) {
 				shardEruptionContent += `${shardEruptionInformationString(shard, { emojis, locale, t })}\n`;
 			}
 
@@ -553,8 +665,8 @@ export function dailyGuidesContainer(
 			],
 		});
 
-		if (type === DailyGuidesDistributionType.Media && shard) {
-			containerComponents.push(
+		if (shard && type !== DailyGuidesDistributionType.Compact) {
+			const shardEruptionInfographic: APIComponentInCollapsibleItem[] = [
 				{
 					type: ComponentType.MediaGallery,
 					items: [{ media: { url: shard.infographic.url } }],
@@ -563,7 +675,16 @@ export function dailyGuidesContainer(
 					type: ComponentType.TextDisplay,
 					content: `-# ${t("infographic-by", { lng: locale, ns: "general", acknowledgement: shard.infographic.acknowledgement })}`,
 				},
-			);
+			];
+
+			if (type === DailyGuidesDistributionType.Media) {
+				containerComponents.push(...shardEruptionInfographic);
+			} else {
+				containerComponents.push({
+					type: ComponentType.Collapsible,
+					items: [viewCollapsibleItem(shardEruptionInfographic, { locale, t })],
+				});
+			}
 		}
 	}
 
@@ -591,11 +712,20 @@ export function dailyGuidesContainer(
 			content: travellingRockContent,
 		});
 
-		if (travellingRockURL && type === DailyGuidesDistributionType.Media) {
-			containerComponents.push({
+		if (travellingRockURL && type !== DailyGuidesDistributionType.Compact) {
+			const travellingRockGallery: APIMediaGalleryComponent = {
 				type: ComponentType.MediaGallery,
 				items: [{ media: { url: travellingRockURL } }],
-			});
+			};
+
+			if (type === DailyGuidesDistributionType.Media) {
+				containerComponents.push(travellingRockGallery);
+			} else {
+				containerComponents.push({
+					type: ComponentType.Collapsible,
+					items: [viewCollapsibleItem([travellingRockGallery], { locale, t })],
+				});
+			}
 		}
 	} else {
 		missingTravellingRock = true;
@@ -701,7 +831,7 @@ export function dailyGuidesContainer(
 		containerComponents.push(
 			{
 				type: ComponentType.Separator,
-				divider: true,
+				divider: containerComponents.at(-1)?.type !== ComponentType.Collapsible,
 				spacing: SeparatorSpacingSize.Small,
 			},
 			footer,
