@@ -5,9 +5,9 @@ packages:
 catalog:
   "@aws-sdk/client-s3": ^3.1181.0
   "@discordjs/collection": ^2.1.1
-  "@discordjs/core": 3.0.0-dev.1796083369-4f18e1534
-  "@discordjs/rest": 3.0.0-dev.1796083369-4f18e1534
-  "@discordjs/ws": 3.0.0-dev.1796083369-4f18e1534
+  "@discordjs/core": 3.0.0-dev.1797508895-727eb107e
+  "@discordjs/rest": 3.0.0-dev.1797508895-727eb107e
+  "@discordjs/ws": 3.0.0-dev.1797508895-727eb107e
   "@hono/node-server": ^2.1.11
   "@icons-pack/react-simple-icons": 10.2.0
   "@sentry/node": ^11.21.0
@@ -22,7 +22,7 @@ catalog:
   "@typescript/native": "npm:typescript@^7.0.2"
   clsx: ^2.1.1
   croner: ^11.0.1
-  discord-api-types: ^0.38.62
+  discord-api-types: ^0.38.64
   hono: ^4.13.23
   i18next: ^27.2.10
   kysely: ^0.29.9

@@ -98,7 +98,7 @@ if (!tree || tree.length === 0) {
 }
 
 const infographic = seasonId !== undefined && !postSeason ? "seasonal" : "current";
-const fileName = `${spirit.id}-${infographic}${locale === DEFAULT_LOCALE ? "" : `-${locale}`}.webp`;
+const fileName = `${spirit.id}-${infographic}${locale === DEFAULT_LOCALE ? "" : `-${locale}`}.avif`;
 const background = values.background === undefined ? undefined : await readFile(values.background);
 const i18next = createInstance();
 await i18next.init({ fallbackLng: DEFAULT_LOCALE, resources: RESOURCES, returnEmptyString: false });

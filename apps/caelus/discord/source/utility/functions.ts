@@ -25,7 +25,11 @@ import { calculateUserDefaultAvatarIndex } from "@discordjs/rest";
 import { DiscordSnowflake } from "@sapphire/snowflake";
 import { diffJson } from "diff";
 import { t } from "i18next";
-import { ALLOWED_IMAGE_MEDIA_TYPES, MAXIMUM_ASSET_SIZE } from "@thatskyapplication/utility";
+import {
+	ALLOWED_IMAGE_MEDIA_TYPES,
+	isAnimatedHash,
+	MAXIMUM_ASSET_SIZE,
+} from "@thatskyapplication/utility";
 import { client } from "../discord.js";
 import type { GuildChannel } from "../models/discord/guild.js";
 import type { AnnouncementThread, PrivateThread, PublicThread } from "../models/discord/thread.js";
@@ -249,7 +253,10 @@ export function avatarURL(user: APIUser) {
 			: Number(user.discriminator) % 5;
 
 	return user.avatar
-		? client.rest.cdn.avatar(user.id, user.avatar, { size: 4096 })
+		? client.rest.cdn.avatar(user.id, user.avatar, {
+				extension: isAnimatedHash(user.avatar) ? "avif" : "webp",
+				size: 4096,
+			})
 		: client.rest.cdn.defaultAvatar(index);
 }
 

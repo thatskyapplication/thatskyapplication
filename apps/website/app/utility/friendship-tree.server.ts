@@ -19,13 +19,13 @@ const FRIENDSHIP_TREE_FILES = new Map<string, { spirit: Spirit; variant: Friends
 
 for (const spirit of spirits().values()) {
 	for (const variant of friendshipTreeVariants(spirit)) {
-		FRIENDSHIP_TREE_FILES.set(`${spirit.id}-${variant}.webp`, { spirit, variant });
+		FRIENDSHIP_TREE_FILES.set(`${spirit.id}-${variant}.avif`, { spirit, variant });
 	}
 }
 
 export function friendshipTreeImageURLs(spirit: Spirit, locale: string) {
 	return friendshipTreeVariants(spirit).map((variant) => {
-		const imageURL = new URL(`/spirits/friendship-trees/${spirit.id}-${variant}.webp`, WEBSITE_URL);
+		const imageURL = new URL(`/spirits/friendship-trees/${spirit.id}-${variant}.avif`, WEBSITE_URL);
 		imageURL.searchParams.set("lng", locale);
 
 		if (SENTRY_RELEASE) {
@@ -63,7 +63,7 @@ export async function friendshipTreeImageResponse(
 	return new Response(new Uint8Array(image), {
 		headers: {
 			"Cache-Control": immutable ? IMMUTABLE_CACHE_CONTROL : SHORT_CACHE_CONTROL,
-			"Content-Type": "image/webp",
+			"Content-Type": "image/avif",
 		},
 	});
 }

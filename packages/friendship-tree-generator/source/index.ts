@@ -1,5 +1,5 @@
 import { fileURLToPath } from "node:url";
-import { createCanvas, GlobalFonts, type Image, loadImage } from "@napi-rs/canvas";
+import { type AvifConfig, createCanvas, GlobalFonts, type Image, loadImage } from "@napi-rs/canvas";
 import pQueue from "p-queue";
 import {
 	drawFriendshipTreePanel,
@@ -43,6 +43,7 @@ const LEVEL_BADGE_FONT_FAMILIES: Readonly<
 const EMOJI_FETCH_TIMEOUT_MILLISECONDS = 10_000 as const;
 const BACKGROUND_FETCH_TIMEOUT_MILLISECONDS = 10_000 as const;
 const IMAGE_DIMENSION = 1750 as const;
+const AVIF_ENCODING_OPTIONS = { quality: 70, speed: 6 } as const satisfies AvifConfig;
 const EMOJIS = productionEmojis();
 
 type FriendshipTreeLocalisation = Pick<MessageFormatting, "locale" | "t">;
@@ -138,7 +139,7 @@ async function drawFriendshipTree(
 
 			drawFriendshipTreePanel(canvas.getContext("2d"), layout, images, seasonId, treeText, EMOJIS);
 
-			return canvas.encode("webp");
+			return canvas.encode("avif", AVIF_ENCODING_OPTIONS);
 		}
 
 		if (photo.width !== photo.height) {
@@ -160,7 +161,7 @@ async function drawFriendshipTree(
 
 		context.scale(scale, scale);
 		drawFriendshipTreePanel(context, layout, images, seasonId, treeText, EMOJIS);
-		return canvas.encode("webp");
+		return canvas.encode("avif", AVIF_ENCODING_OPTIONS);
 	});
 }
 

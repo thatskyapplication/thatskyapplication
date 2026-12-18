@@ -1,5 +1,6 @@
 import type { APIUser, Snowflake } from "@discordjs/core/http-only";
 import { CDN, calculateUserDefaultAvatarIndex, type ImageURLOptions } from "@discordjs/rest";
+import { isAnimatedHash } from "@thatskyapplication/utility";
 
 const cdn = new CDN();
 
@@ -12,7 +13,12 @@ export function avatarURL(
 			? calculateUserDefaultAvatarIndex(user.id)
 			: Number(user.discriminator) % 5;
 
-	return user.avatar ? cdn.avatar(user.id, user.avatar, options) : cdn.defaultAvatar(index);
+	return user.avatar
+		? cdn.avatar(user.id, user.avatar, {
+				extension: isAnimatedHash(user.avatar) ? "avif" : "webp",
+				...options,
+			})
+		: cdn.defaultAvatar(index);
 }
 
 export function defaultAvatarURL(userId: Snowflake) {
@@ -20,7 +26,7 @@ export function defaultAvatarURL(userId: Snowflake) {
 }
 
 export function guildIconURL(guildId: string, icon: string) {
-	return cdn.icon(guildId, icon, { size: 4096 });
+	return cdn.icon(guildId, icon, { extension: isAnimatedHash(icon) ? "avif" : "webp", size: 4096 });
 }
 
 export async function writeToClipboard(text: string) {

@@ -9,7 +9,7 @@ import pino from "../pino.js";
 import { CDN_URL } from "./configuration.js";
 
 export function friendshipTreeFileName(variant: FriendshipTreeVariant) {
-	return `friendship-tree-${variant}.webp`;
+	return `friendship-tree-${variant}.avif`;
 }
 
 export function friendshipTreeImage(
