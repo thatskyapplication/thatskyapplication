@@ -2166,7 +2166,16 @@
 			"stopped": "Parou {{emoji}}"
 		},
 		"about": {
-			"description": "### Tradução\n\nQuer ajudar a traduzir? Encontrou algum erro de tradução? Nós traduzimos tudo pelo [Crowdin]({{crowdinURL}}), e suas contribuições ajudarão a todos!\n### Guias diários\n\nVocê consulta os guias diários? Eles são preenchidos manualmente todos os dias no reset. Que tal se tornar uma dessas pessoas incríveis?\n### Ações de amizade\n\nAs animações que você vê para abraçar, bagunçar o cabelo, krillar etc. são todos contribuídos pela comunidade. Envie os seus também!\n### Reportando problemas e dando feedback\n\nEncontrou um bug? Quer dar algum feedback? Entre no [servidor de suporte]({{supportServerInviteURL}}) e conte tudo pra gente!\n### Patrocínio\n\nVocê pode ajudar a manter o Caelus funcionando ao patrocinar! Você pode patrocinar pelo [GitHub]({{githubSponsorsURL}}) ou diretamente no Discord através do botão abaixo!",
+			"translating": "Tradução",
+			"translating-description": "Quer ajudar a traduzir? Encontrou algum erro de tradução? Nós traduzimos tudo pelo [Crowdin]({{crowdinURL}}), e suas contribuições ajudarão a todos!",
+			"daily-guides": "Guias diários",
+			"daily-guides-description": "Você consulta os guias diários? Eles são preenchidos manualmente todos os dias no reset. Que tal se tornar uma dessas pessoas incríveis?",
+			"friendship-actions": "Ações de amizade",
+			"friendship-actions-description": "As animações que você vê para abraçar, bagunçar o cabelo, krillar etc. são todos contribuídos pela comunidade. Envie os seus também!",
+			"reporting-issues-and-giving-feedback": "Reportando problemas e dando feedback",
+			"reporting-issues-and-giving-feedback-description": "Encontrou um bug? Quer dar algum feedback? Entre no [servidor de suporte]({{supportServerInviteURL}}) e conte tudo pra gente!",
+			"sponsoring": "Patrocínio",
+			"sponsoring-description": "Você pode ajudar a manter o Caelus funcionando ao patrocinar! Você pode patrocinar pelo [GitHub]({{githubSponsorsURL}}) ou diretamente no Discord através do botão abaixo!",
 			"magical-companion": "Seu companheiro mágico para [Sky: Children of the Light]({{url}}).",
 			"links": "[Convidar]({{applicationInviteURL}}) | [Suporte]({{supportServerInviteURL}}) | [Website]({{websiteURL}})",
 			"final-message": "Entre no servidor de suporte]({{url}}) se você estiver interessado em qualquer coisa aqui! Estamos sempre aqui para dar uma mãozinha! 🩵"

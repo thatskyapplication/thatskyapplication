@@ -60,14 +60,72 @@ export async function about(locale: Locale): Promise<[APIMessageTopLevelComponen
 					spacing: SeparatorSpacingSize.Small,
 				},
 				{
-					type: ComponentType.TextDisplay,
-					content: t("about.description", {
-						lng: locale,
-						ns: "features",
-						crowdinURL: CROWDIN_URL,
-						supportServerInviteURL: SUPPORT_SERVER_INVITE_URL,
-						githubSponsorsURL: GITHUB_SPONSORS_URL,
-					}),
+					type: ComponentType.Collapsible,
+					items: [
+						{
+							label: t("about.translating", { lng: locale, ns: "features" }),
+							components: [
+								{
+									type: ComponentType.TextDisplay,
+									content: t("about.translating-description", {
+										lng: locale,
+										ns: "features",
+										crowdinURL: CROWDIN_URL,
+									}),
+								},
+							],
+						},
+						{
+							label: t("about.daily-guides", { lng: locale, ns: "features" }),
+							components: [
+								{
+									type: ComponentType.TextDisplay,
+									content: t("about.daily-guides-description", { lng: locale, ns: "features" }),
+								},
+							],
+						},
+						{
+							label: t("about.friendship-actions", { lng: locale, ns: "features" }),
+							components: [
+								{
+									type: ComponentType.TextDisplay,
+									content: t("about.friendship-actions-description", {
+										lng: locale,
+										ns: "features",
+									}),
+								},
+							],
+						},
+						{
+							label: t("about.reporting-issues-and-giving-feedback", {
+								lng: locale,
+								ns: "features",
+							}),
+							components: [
+								{
+									type: ComponentType.TextDisplay,
+									content: t("about.reporting-issues-and-giving-feedback-description", {
+										lng: locale,
+										ns: "features",
+										supportServerInviteURL: SUPPORT_SERVER_INVITE_URL,
+									}),
+								},
+							],
+						},
+						{
+							label: t("about.sponsoring", { lng: locale, ns: "features" }),
+							components: [
+								{
+									type: ComponentType.TextDisplay,
+									content: t("about.sponsoring-description", {
+										lng: locale,
+										ns: "features",
+										githubSponsorsURL: GITHUB_SPONSORS_URL,
+									}),
+								},
+							],
+						},
+					],
 				},
 				{
 					type: ComponentType.ActionRow,

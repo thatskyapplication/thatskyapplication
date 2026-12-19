@@ -2161,7 +2161,16 @@
 			"stopped": "已停止{{emoji}}"
 		},
 		"about": {
-			"description": "### 協助翻譯\n\n願意幫忙翻譯，或發現翻譯錯誤嗎？我們都在[Crowdin]({{crowdinURL}})上進行翻譯，你的貢獻能幫助到每個人！\n### 每日指南\n\n平常會看每日指南嗎？這些資料都是每天在重置時間由人工填寫的。要不要也成為其中一位超棒的貢獻者呢？\n### 友誼動作\n\n你在擁抱、摸摸頭、被冥龍撞等互動中看到的動畫，都是由社群玩家提供的。歡迎提交你自己的錄影加入其中！\n### 回報問題與提供意見\n\n發現錯誤或想提供建議嗎？歡迎加入[支援伺服器]({{supportServerInviteURL}})告訴我們！\n### 贊助支持\n\n你可以透過贊助讓Caelus持續運作！歡迎透過[GitHub]({{githubSponsorsURL}})贊助，或直接點擊下方的Discord按鈕支持我們！",
+			"translating": "協助翻譯",
+			"translating-description": "願意幫忙翻譯，或發現翻譯錯誤嗎？我們都在[Crowdin]({{crowdinURL}})上進行翻譯，你的貢獻能幫助到每個人！",
+			"daily-guides": "每日指南",
+			"daily-guides-description": "平常會看每日指南嗎？這些資料都是每天在重置時間由人工填寫的。要不要也成為其中一位超棒的貢獻者呢？",
+			"friendship-actions": "友誼動作",
+			"friendship-actions-description": "你在擁抱、摸摸頭、被冥龍撞等互動中看到的動畫，都是由社群玩家提供的。歡迎提交你自己的錄影加入其中！",
+			"reporting-issues-and-giving-feedback": "回報問題與提供意見",
+			"reporting-issues-and-giving-feedback-description": "發現錯誤或想提供建議嗎？歡迎加入[支援伺服器]({{supportServerInviteURL}})告訴我們！",
+			"sponsoring": "贊助支持",
+			"sponsoring-description": "你可以透過贊助讓Caelus持續運作！歡迎透過[GitHub]({{githubSponsorsURL}})贊助，或直接點擊下方的Discord按鈕支持我們！",
 			"magical-companion": "您的[《Sky光·遇》]({{url}})魔法夥伴。",
 			"links": "[邀請]({{applicationInviteURL}}) | [支援]({{supportServerInviteURL}}) | [網站]({{websiteURL}})",
 			"final-message": "如果您對以上任何項目感興趣，歡迎加入[支援伺服器]({{url}})！我們隨時樂意提供協助！🩵"

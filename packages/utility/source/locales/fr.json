@@ -2166,7 +2166,6 @@
 			"stopped": "Arrêté {{emoji}}"
 		},
 		"about": {
-			"description": "",
 			"magical-companion": "Votre compagnon magique pour [Sky: Enfants de la Lumière]({{url}}).",
 			"links": "[Invitation]({{applicationInviteURL}}) | [Assistance]({{supportServerInviteURL}}) | [Site web]({{websiteURL}})",
 			"final-message": "Rejoignez le [serveur d'assistance]({{url}}) si vous êtes intéressé à propos de quoi que ce soit ici ! Nous sommes toujours là pour prêter main-forte ! 🩵"
