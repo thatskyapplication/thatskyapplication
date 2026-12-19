@@ -295,6 +295,18 @@ test("Shard eruption exceptions.", async (t) => {
 test("Shard eruption relocations.", async (t) => {
 	for (const { date, realm, area, reward } of [
 		{
+			date: skyDate(2022, 10, 7),
+			realm: RealmName.ValleyOfTriumph,
+			area: AreaName.VillageOfDreams,
+			reward: 2.5,
+		},
+		{
+			date: skyDate(2022, 10, 12),
+			realm: RealmName.GoldenWasteland,
+			area: AreaName.TheOuterBailey,
+			reward: 200,
+		},
+		{
 			date: skyDate(2025, 12, 13),
 			realm: RealmName.DaylightPrairie,
 			area: AreaName.PrairieCave,
@@ -836,8 +848,8 @@ const EXPECTED_SCHEDULED_SHARD_ERUPTIONS = {
 		timestamps: ["02:18:40.8–06:10", "10:18:40.8–14:10", "18:18:40.8–22:10"],
 	},
 	"2022-10-07": {
-		realm: RealmName.HiddenForest,
-		area: AreaName.SacredPond,
+		realm: RealmName.ValleyOfTriumph,
+		area: AreaName.VillageOfDreams,
 		strong: true,
 		reward: 2.5,
 		timestamps: ["07:48:40.8–11:40", "13:48:40.8–17:40", "19:48:40.8–23:40"],
@@ -859,8 +871,8 @@ const EXPECTED_SCHEDULED_SHARD_ERUPTIONS = {
 		timestamps: ["03:38:40.8–07:30", "09:38:40.8–13:30", "15:38:40.8–19:30"],
 	},
 	"2022-10-12": {
-		realm: RealmName.HiddenForest,
-		area: AreaName.ForestBrook,
+		realm: RealmName.GoldenWasteland,
+		area: AreaName.TheOuterBailey,
 		strong: false,
 		reward: 200,
 		timestamps: ["01:58:40.8–05:50", "09:58:40.8–13:50", "17:58:40.8–21:50"],

@@ -181,6 +181,12 @@ const SHARD_ERUPTION_CANCELLATIONS: ReadonlySet<string> = new Set([
 ]);
 
 const SHARD_ERUPTION_RELOCATIONS: Readonly<Record<string, ShardEruptionArea>> = {
+	// This was moved to the Village of Dreams (Hidden Forest shard eruptions were disabled until 0.19.0).
+	// https://discord.com/channels/575762611111592007/628684058414678026/1021603498753802270
+	"2022-10-07": AreaName.VillageOfDreams,
+	// This was moved to The Outer Bailey (Hidden Forest shard eruptions were disabled until 0.19.0).
+	// https://discord.com/channels/575762611111592007/628684058414678026/1021603498753802270
+	"2022-10-12": AreaName.TheOuterBailey,
 	// This was moved to the Prairie Cave (clashed with Days of Feast 2025).
 	"2025-12-13": AreaName.PrairieCave,
 	// This was moved to the Graveyard (clashed with Days of Fortune 2026).
