@@ -1882,6 +1882,7 @@
 		"share": "",
 		"share-error": "",
 		"try-again": "",
+		"website": "",
 		"view": "",
 		"more": "",
 		"maintenance": "",
@@ -2161,6 +2162,14 @@
 			"stopped": ""
 		},
 		"about": {
+			"translating": "",
+			"translating-description": "",
+			"daily-guides-description": "",
+			"friendship-actions-description": "",
+			"reporting-issues-and-giving-feedback": "",
+			"reporting-issues-and-giving-feedback-description": "",
+			"sponsoring": "",
+			"sponsoring-description": "",
 			"magical-companion": "",
 			"links": "",
 			"final-message": ""
@@ -2283,6 +2292,7 @@
 			"friendship-tree-node-level": "",
 			"friendship-tree-node-level-badge": "",
 			"friendship-tree-remaining-cost": "",
+			"total-cost": "",
 			"select-cosmetics-string-select-menu-placeholder": "",
 			"spirit-previous-spirit": "",
 			"spirit-next-spirit": "",
@@ -2373,11 +2383,13 @@
 			"description-short": "",
 			"distribution-type-label": {
 				"0": "",
-				"1": ""
+				"1": "",
+				"2": ""
 			},
 			"distribution-type-description": {
 				"0": "",
-				"1": ""
+				"1": "",
+				"2": ""
 			},
 			"setup-description": "",
 			"setup-no-channel-selected": "",
