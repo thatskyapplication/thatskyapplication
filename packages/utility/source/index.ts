@@ -341,6 +341,7 @@ export {
 	type SeasonIds,
 } from "./season.js";
 export {
+	resolveShardEruptionMaximumDate,
 	type ShardEruptionData,
 	shardEruption,
 	shardEruptionContainer,

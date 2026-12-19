@@ -1,5 +1,10 @@
 import type { TFunction } from "i18next";
-import { clampPlainDate, parsePlainDate, TIME_ZONE } from "@thatskyapplication/utility";
+import {
+	clampPlainDate,
+	parsePlainDate,
+	resolveShardEruptionMaximumDate,
+	TIME_ZONE,
+} from "@thatskyapplication/utility";
 import { calendarDayOccurrences } from "~/utility/calendar-day.js";
 import { calendarEntriesBetween } from "~/utility/calendar-entries.js";
 import {
@@ -14,7 +19,6 @@ import {
 	isCalendarView,
 	isDayMarkerKind,
 } from "~/utility/calendar.js";
-import { SHARD_ERUPTION_MAXIMUM_PAGE } from "~/utility/constants.js";
 import { firstDayOfWeek } from "~/utility/locale.js";
 
 const EARLIEST_UTC_OFFSET = "-12:00" as const;
@@ -68,9 +72,7 @@ export function calendarData({
 		.toZonedDateTimeISO(TIME_ZONE)
 		.toPlainDate();
 
-	const shardEruptionMaximumDate = skyToday
-		.add({ days: SHARD_ERUPTION_MAXIMUM_PAGE * 30 + 30 })
-		.toString();
+	const shardEruptionMaximumDate = resolveShardEruptionMaximumDate(skyToday).toString();
 
 	const dailyGuidesMaximumDate = skyToday.toString();
 	const isMonth = view === CalendarView.Month;

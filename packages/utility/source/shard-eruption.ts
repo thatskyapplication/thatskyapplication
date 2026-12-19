@@ -14,6 +14,7 @@ import type { MessageFormatting } from "./types/index.js";
 const SHARD_STRONG_COLOUR = 0xff4158 as const;
 const SHARD_REGULAR_COLOUR = 0x66798a as const;
 const SHARD_ERUPTION_MEMORY_TRIGGER_ID = 2105409675 as const;
+const SHARD_ERUPTION_YEARS_AHEAD = 3 as const;
 
 function resolveShardEruptionAreaURL(area: AreaName) {
 	return `${CDN_URL}/daily_guides/shard_eruptions/${area.toLowerCase().replaceAll(" ", "_")}.avif`;
@@ -485,6 +486,10 @@ export function shardEruption(input: Temporal.ZonedDateTime): ShardEruptionData 
 			acknowledgement: "Clement",
 		},
 	};
+}
+
+export function resolveShardEruptionMaximumDate(today: Temporal.PlainDate) {
+	return today.add({ years: SHARD_ERUPTION_YEARS_AHEAD });
 }
 
 export function shardEruptionInformationString(

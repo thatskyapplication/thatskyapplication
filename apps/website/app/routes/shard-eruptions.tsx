@@ -7,6 +7,7 @@ import {
 	epochSeconds,
 	formatEmojiURL,
 	parsePlainDate,
+	resolveShardEruptionMaximumDate,
 	type ShardEruptionData,
 	shardEruption,
 	shardEruptionContainer,
@@ -25,12 +26,7 @@ import { ShardRewardIcon } from "~/components/ShardRewardIcon.js";
 import { SkeletonText } from "~/components/SkeletonText.js";
 import { useCurrentTimestamp, useSkyDailyResetRevalidator } from "~/hooks/use-current-timestamp.js";
 import { getInstance, getLocale } from "~/middleware/i18next.js";
-import {
-	SHARD_ERUPTION_DESCRIPTION,
-	SHARD_ERUPTION_MAXIMUM_PAGE,
-	WEBSITE_COLOUR,
-	WEBSITE_ICON_URL,
-} from "~/utility/constants";
+import { SHARD_ERUPTION_DESCRIPTION, WEBSITE_COLOUR, WEBSITE_ICON_URL } from "~/utility/constants";
 import { EMOJIS, MISCELLANEOUS_EMOJIS } from "~/utility/emojis.js";
 import { hexColour } from "~/utility/functions.js";
 import { firstDayOfWeek } from "~/utility/locale.js";
@@ -89,10 +85,12 @@ export const loader = ({ request, context, url }: Route.LoaderArgs) => {
 	const now = skyNow();
 	const today = now.startOfDay();
 	const startDate = SHARD_ERUPTION_START_DATE.toPlainDate();
-	const maximumDate = today.toPlainDate().add({ days: SHARD_ERUPTION_MAXIMUM_PAGE * 30 + 30 });
+	const maximumDate = resolveShardEruptionMaximumDate(today.toPlainDate());
 	const startDaysOffset = startDate.since(today.toPlainDate()).days;
+	const maximumDaysOffset = maximumDate.since(today.toPlainDate()).days;
 	const minimumPage =
 		startDaysOffset > 0 ? Math.floor((startDaysOffset - 1) / 30) : Math.floor(startDaysOffset / 30);
+	const maximumPage = Math.floor((maximumDaysOffset - 1) / 30);
 	const jumpingToPage = Boolean(pageParameter);
 	let dateSelection: { date: Temporal.PlainDate; page: number } | null = null;
 	let selectedDate: Temporal.PlainDate | null = null;
@@ -138,12 +136,12 @@ export const loader = ({ request, context, url }: Route.LoaderArgs) => {
 		page = 0;
 	}
 
-	page = Math.max(minimumPage, Math.min(SHARD_ERUPTION_MAXIMUM_PAGE, page));
+	page = Math.max(minimumPage, Math.min(maximumPage, page));
 
 	const amount = page === 0 ? 31 : 30;
 	const pageStartIndex = page * amount + (page <= 0 ? 0 : 1);
 	const startIndex = Math.max(pageStartIndex, startDaysOffset);
-	const endIndex = pageStartIndex + amount;
+	const endIndex = Math.min(pageStartIndex + amount, maximumDaysOffset + 1);
 
 	for (let index = startIndex; index < endIndex; index++) {
 		const date = today.add({ days: index });
@@ -193,6 +191,7 @@ export const loader = ({ request, context, url }: Route.LoaderArgs) => {
 		),
 		locale,
 		maximumDate: maximumDate.toString(),
+		maximumPage,
 		minimumDate: startDate.toString(),
 		minimumPage,
 		page,
@@ -294,6 +293,7 @@ export default function ShardEruption({ loaderData }: Route.ComponentProps) {
 		currentUnix: initialUnix,
 		locale,
 		maximumDate,
+		maximumPage,
 		minimumDate,
 		minimumPage,
 		page,
@@ -400,7 +400,7 @@ export default function ShardEruption({ loaderData }: Route.ComponentProps) {
 					<Pagination
 						currentPage={page}
 						excludeSearchParameters={["date", "today"]}
-						maximumPage={SHARD_ERUPTION_MAXIMUM_PAGE}
+						maximumPage={maximumPage}
 						minimumPage={minimumPage}
 					/>
 				</div>

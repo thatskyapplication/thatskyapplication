@@ -16,6 +16,7 @@ import {
 import { getFixedT, t } from "i18next";
 import {
 	parsePlainDate,
+	resolveShardEruptionMaximumDate,
 	shardEruption,
 	shardEruptionContainer,
 	SHARD_ERUPTION_START_DATE,
@@ -103,13 +104,19 @@ function todayData(
 ): [APIMessageTopLevelComponent] {
 	const now = skyNow();
 	const minimumOffset = SHARD_ERUPTION_START_DATE.toPlainDate().since(now.toPlainDate()).days;
+
+	const maximumOffset = resolveShardEruptionMaximumDate(now.toPlainDate()).since(
+		now.toPlainDate(),
+	).days;
+
 	const offset = requestedDate?.since(now.toPlainDate()).days ?? 0;
-	const effectiveOffset = Math.max(offset, minimumOffset);
+	const effectiveOffset = Math.min(Math.max(offset, minimumOffset), maximumOffset);
 	const date = now.add({ days: effectiveOffset });
 	const shardYesterday =
 		effectiveOffset === minimumOffset ? undefined : shardEruption(date.subtract({ days: 1 }));
 	const shard = shardEruption(now);
-	const shardTomorrow = shardEruption(date.add({ days: 1 }));
+	const shardTomorrow =
+		effectiveOffset === maximumOffset ? undefined : shardEruption(date.add({ days: 1 }));
 
 	const buttonYesterday: APIButtonComponentWithCustomId = {
 		type: ComponentType.Button,
@@ -131,7 +138,11 @@ function todayData(
 
 	const buttonTomorrow: APIButtonComponentWithCustomId = {
 		type: ComponentType.Button,
-		custom_id: `${CustomId.ShardEruptionTodayNext}§${date.add({ days: 1 }).toPlainDate().toString()}`,
+		custom_id: `${CustomId.ShardEruptionTodayNext}§${now
+			.add({ days: Math.min(effectiveOffset + 1, maximumOffset) })
+			.toPlainDate()
+			.toString()}`,
+		disabled: effectiveOffset === maximumOffset,
 		label: t("navigation-next", { lng: locale, ns: "general" }),
 		style: ButtonStyle.Secondary,
 	};
@@ -217,11 +228,17 @@ function browseData(
 	requestedDate: Temporal.PlainDate | null = null,
 ): [APIMessageTopLevelComponent] {
 	const today = skyToday();
-	const minimumOffset = SHARD_ERUPTION_START_DATE.toPlainDate().since(today.toPlainDate()).days;
-	const offset = requestedDate?.since(today.toPlainDate()).days ?? 0;
-	const effectiveOffset = Math.max(offset, minimumOffset);
-	const shardToday = today.add({ days: effectiveOffset });
 	const browseInterval = MAXIMUM_OPTION_NUMBER * SHARD_ERUPTION_DATES.length;
+	const minimumOffset = SHARD_ERUPTION_START_DATE.toPlainDate().since(today.toPlainDate()).days;
+
+	const maximumOffset =
+		resolveShardEruptionMaximumDate(today.toPlainDate()).since(today.toPlainDate()).days -
+		browseInterval +
+		1;
+
+	const offset = requestedDate?.since(today.toPlainDate()).days ?? 0;
+	const effectiveOffset = Math.min(Math.max(offset, minimumOffset), maximumOffset);
+	const shardToday = today.add({ days: effectiveOffset });
 
 	return [
 		{
@@ -302,10 +319,11 @@ function browseData(
 						},
 						{
 							type: ComponentType.Button,
-							custom_id: `${CustomId.ShardEruptionBrowseNext}§${shardToday
-								.add({ days: browseInterval })
+							custom_id: `${CustomId.ShardEruptionBrowseNext}§${today
+								.add({ days: Math.min(effectiveOffset + browseInterval, maximumOffset) })
 								.toPlainDate()
 								.toString()}`,
+							disabled: effectiveOffset === maximumOffset,
 							label: t("navigation-next", { lng: locale, ns: "general" }),
 							style: ButtonStyle.Secondary,
 						},
