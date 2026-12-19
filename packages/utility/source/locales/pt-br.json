@@ -1887,7 +1887,7 @@
 		"share": "Compartilhar",
 		"share-error": "Não foi possível compartilhar o link. Tente novamente.",
 		"try-again": "Tente novamente",
-		"website": "Website",
+		"website": "",
 		"view": "Exibir",
 		"more": "Mais",
 		"maintenance": "Manutenção",
@@ -2394,11 +2394,13 @@
 			"description-short": "Ver os guias diários de hoje.",
 			"distribution-type-label": {
 				"0": "Compacto",
-				"1": "Mídia"
+				"1": "Mídia",
+				"2": ""
 			},
 			"distribution-type-description": {
 				"0": "Um formato compacto que é fácil de consumir.",
-				"1": "Toda a mídia será incorporada. Isso ficará grande."
+				"1": "Toda a mídia será incorporada. Isso ficará grande.",
+				"2": ""
 			},
 			"setup-description": "Configure o envio de guias diários no seu servidor! Use os menus de seleção abaixo para escolher um canal e selecionar um formato opcional desejado.",
 			"setup-no-channel-selected": "Nenhum canal selecionado.",

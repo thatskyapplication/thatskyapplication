@@ -2383,11 +2383,13 @@
 			"description-short": "查看今天的每日指南。",
 			"distribution-type-label": {
 				"0": "精簡",
-				"1": "媒體"
+				"1": "媒體",
+				"2": ""
 			},
 			"distribution-type-description": {
 				"0": "精簡格式，易於瀏覽。",
-				"1": "所有媒體都會內嵌顯示，訊息篇幅會較大。"
+				"1": "所有媒體都會內嵌顯示，訊息篇幅會較大。",
+				"2": ""
 			},
 			"setup-description": "在你的伺服器設定每日指南推播！請使用下方選單選擇頻道，並可選擇偏好的格式。",
 			"setup-no-channel-selected": "尚未選擇頻道。",

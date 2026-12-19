@@ -2167,6 +2167,14 @@
 			"stopped": "Arrêté {{emoji}}"
 		},
 		"about": {
+			"translating": "",
+			"translating-description": "",
+			"daily-guides-description": "",
+			"friendship-actions-description": "",
+			"reporting-issues-and-giving-feedback": "",
+			"reporting-issues-and-giving-feedback-description": "",
+			"sponsoring": "",
+			"sponsoring-description": "",
 			"magical-companion": "Votre compagnon magique pour [Sky: Enfants de la Lumière]({{url}}).",
 			"links": "[Invitation]({{applicationInviteURL}}) | [Assistance]({{supportServerInviteURL}}) | [Site web]({{websiteURL}})",
 			"final-message": "Rejoignez le [serveur d'assistance]({{url}}) si vous êtes intéressé à propos de quoi que ce soit ici ! Nous sommes toujours là pour prêter main-forte ! 🩵"
@@ -2386,11 +2394,13 @@
 			"description-short": "Voir le guide journalier d'aujourd'hui.",
 			"distribution-type-label": {
 				"0": "Compact",
-				"1": "Média"
+				"1": "Média",
+				"2": ""
 			},
 			"distribution-type-description": {
 				"0": "Un format compact plus facile à digérer.",
-				"1": "Tous les médias sont intégrés. Ça va être très gros."
+				"1": "Tous les médias sont intégrés. Ça va être très gros.",
+				"2": ""
 			},
 			"setup-description": "",
 			"setup-no-channel-selected": "Salon non sélectionné.",
