@@ -301,7 +301,7 @@ export default function Thatskylink() {
 
 				{links.length > 0 && (
 					<section className="space-y-4">
-						<h2 className={MAJOR_HEADING_CLASS}>{t("thatskylink.links", { ns: "features" })}</h2>
+						<h2 className={MAJOR_HEADING_CLASS}>{t("navigation.links", { ns: "general" })}</h2>
 						<ul className={GRID_CLASS}>
 							{links.map((link) => (
 								<li className={CARD_CLASS} key={link.identifiers.join(" ")}>

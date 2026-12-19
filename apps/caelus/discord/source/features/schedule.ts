@@ -618,10 +618,7 @@ function shardEruptionDetailedBreakdown(
 				type: ComponentType.Button,
 				style: ButtonStyle.Link,
 				url: SHARD_ERUPTION_URL,
-				label: t("schedule.detailed-breakdown-shard-eruptions-website", {
-					lng: locale,
-					ns: "features",
-				}),
+				label: t("website", { lng: locale, ns: "general" }),
 			},
 			components: [
 				{

@@ -972,7 +972,7 @@ export async function viewTotalSpent(interaction: APIMessageComponentButtonInter
 		files: [
 			{
 				data: [
-					`# ${t("catalogue.total-spent-file-title", { lng: locale, ns: "features" })}`,
+					`# ${t("catalogue.total-cost", { lng: locale, ns: "features" })}`,
 					"",
 					t("catalogue.total-spent-file-description", { lng: locale, ns: "features" }),
 					"",

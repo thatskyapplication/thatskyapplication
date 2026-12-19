@@ -414,9 +414,7 @@ export function FriendshipTree(props: FriendshipTreeProps) {
 			{totalCosts.length > 0 ? (
 				<div
 					aria-label={t(
-						readOnly
-							? "catalogue.friendship-tree-total-cost"
-							: "catalogue.friendship-tree-remaining-cost",
+						readOnly ? "catalogue.total-cost" : "catalogue.friendship-tree-remaining-cost",
 						{ ns: "features" },
 					)}
 					className="mt-3 flex min-h-4 items-center justify-center border-t border-white/10 pt-2 text-xs font-medium text-white/80"

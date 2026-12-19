@@ -76,7 +76,7 @@ export async function about(locale: Locale): Promise<[APIMessageTopLevelComponen
 							],
 						},
 						{
-							label: t("about.daily-guides", { lng: locale, ns: "features" }),
+							label: t("daily-guides.name", { lng: locale, ns: "features" }),
 							components: [
 								{
 									type: ComponentType.TextDisplay,
@@ -85,7 +85,7 @@ export async function about(locale: Locale): Promise<[APIMessageTopLevelComponen
 							],
 						},
 						{
-							label: t("about.friendship-actions", { lng: locale, ns: "features" }),
+							label: t("acknowledgements.friendship-actions", { lng: locale, ns: "features" }),
 							components: [
 								{
 									type: ComponentType.TextDisplay,

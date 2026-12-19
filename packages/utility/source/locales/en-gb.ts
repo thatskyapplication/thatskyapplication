@@ -2216,6 +2216,7 @@ export default {
 		share: "Share",
 		"share-error": "Unable to share link. Try again.",
 		"try-again": "Try again",
+		website: "Website",
 		view: "View",
 		more: "More",
 		maintenance: "Maintenance",
@@ -2509,10 +2510,8 @@ export default {
 			translating: "Translating",
 			"translating-description":
 				"Willing to help translate? Spotted a translation mistake? We translate over at [Crowdin]({{crowdinURL}}), and your contributions will help everyone!",
-			"daily-guides": "Daily guides",
 			"daily-guides-description":
 				"Do you look up the daily guides? They're manually filled in every day at reset. Why not be one of those awesome people?",
-			"friendship-actions": "Friendship actions",
 			"friendship-actions-description":
 				"The animations you see for hugging, hair tousling, krilling, etc. are all contributed by the community. Submit your own recording into the mix!",
 			"reporting-issues-and-giving-feedback": "Reporting issues & giving feedback",
@@ -2653,7 +2652,7 @@ export default {
 			"friendship-tree-node-level": "Level {{level}}",
 			"friendship-tree-node-level-badge": "Lv{{1}}",
 			"friendship-tree-remaining-cost": "Remaining cost",
-			"friendship-tree-total-cost": "Total cost",
+			"total-cost": "Total cost",
 			"select-cosmetics-string-select-menu-placeholder": "Select what you have!",
 			"spirit-previous-spirit": "Previous spirit",
 			"spirit-next-spirit": "Next spirit",
@@ -2668,7 +2667,6 @@ export default {
 			"total-spent": "Total spent",
 			"total-spent-subtext": "This reflects the _current_ prices of obtained cosmetics.",
 			"main-total-spent-nothing": "Nothing yet",
-			"total-spent-file-title": "Total cost",
 			"total-spent-file-description":
 				"Your total cost was too big to represent in Discord, so a file had to be made.",
 			"total-spent-file-standard-currency": "Standard currency",
@@ -2924,16 +2922,13 @@ export default {
 				"connection-lost": "Lost connection to the activity.",
 				"connection-rejected": "The activity refused this connection.",
 				"connection-timed-out": "Connecting to the activity took too long.",
-				retry: "Try again",
 				"give-control": "Give control",
 				"take-control": "Take control",
 				host: "Host",
 				"presence-selecting": "Selecting a game…",
-				share: "Share",
 				"share-message_one": "I got {{count}} in a row in {{mode}}! Can you beat that?",
 				"share-message_other": "I got {{count}} in a row in {{mode}}! Can you beat that?",
 				"sky-profile-website": "Customise your full Sky profile",
-				website: "Website",
 			},
 		},
 		heart: {
@@ -3172,7 +3167,6 @@ export default {
 			"detailed-breakdown-turtle-wiki-button-url":
 				"https://sky-children-of-the-light.fandom.com/wiki/Additional_Light_Sources#Sunset_Sanctuary_Turtle",
 			"detailed-breakdown-shard-eruptions-view": "View shard eruptions",
-			"detailed-breakdown-shard-eruptions-website": "Website",
 			"detailed-breakdown-shard-eruptions-upcoming":
 				"There is no shard eruption today. The next shard eruption will occur {{timestamp}}.",
 			"detailed-breakdown-shard-eruptions-message":
@@ -3484,7 +3478,6 @@ export default {
 			"meta-description":
 				"A link redirector for Sky: Children of the Light. Browse every short link, from the wiki and patch notes to Sky profiles and This Month in Sky.",
 			"search-placeholder": "Search links…",
-			links: "Links",
 			patterns: "Patterns",
 			"patch-notes": "Patch notes",
 			"sky-profiles": "Follow this with a user id to open that Sky kid's Sky profile.",
