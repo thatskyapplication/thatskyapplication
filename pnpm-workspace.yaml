@@ -4,10 +4,10 @@ packages:
   - "packages/*"
 catalog:
   "@aws-sdk/client-s3": ^3.1181.0
-  "@discordjs/collection": ^2.1.1
-  "@discordjs/core": 3.0.0-dev.1797508895-727eb107e
-  "@discordjs/rest": 3.0.0-dev.1797508895-727eb107e
-  "@discordjs/ws": 3.0.0-dev.1797508895-727eb107e
+  "@discordjs/collection": 3.0.0-dev.1797681710-c792602b4
+  "@discordjs/core": 3.0.0-dev.1797681710-c792602b4
+  "@discordjs/rest": 3.0.0-dev.1797681710-c792602b4
+  "@discordjs/ws": 3.0.0-dev.1797681710-c792602b4
   "@hono/node-server": ^2.1.11
   "@icons-pack/react-simple-icons": 10.2.0
   "@sentry/node": ^11.21.0

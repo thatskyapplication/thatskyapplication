@@ -187,17 +187,17 @@ catalogs:
       specifier: ^3.1181.0
       version: 3.1181.0
     '@discordjs/collection':
-      specifier: ^2.1.1
-      version: 2.1.1
+      specifier: 3.0.0-dev.1797681710-c792602b4
+      version: 3.0.0-dev.1797681710-c792602b4
     '@discordjs/core':
-      specifier: 3.0.0-dev.1797508895-727eb107e
-      version: 3.0.0-dev.1797508895-727eb107e
+      specifier: 3.0.0-dev.1797681710-c792602b4
+      version: 3.0.0-dev.1797681710-c792602b4
     '@discordjs/rest':
-      specifier: 3.0.0-dev.1797508895-727eb107e
-      version: 3.0.0-dev.1797508895-727eb107e
+      specifier: 3.0.0-dev.1797681710-c792602b4
+      version: 3.0.0-dev.1797681710-c792602b4
     '@discordjs/ws':
-      specifier: 3.0.0-dev.1797508895-727eb107e
-      version: 3.0.0-dev.1797508895-727eb107e
+      specifier: 3.0.0-dev.1797681710-c792602b4
+      version: 3.0.0-dev.1797681710-c792602b4
     '@hono/node-server':
       specifier: ^2.1.11
       version: 2.1.11
@@ -338,16 +338,16 @@ importers:
         version: 3.1181.0
       '@discordjs/collection':
         specifier: 'catalog:'
-        version: 2.1.1
+        version: 3.0.0-dev.1797681710-c792602b4
       '@discordjs/core':
         specifier: 'catalog:'
-        version: 3.0.0-dev.1797508895-727eb107e
+        version: 3.0.0-dev.1797681710-c792602b4
       '@discordjs/rest':
         specifier: 'catalog:'
-        version: 3.0.0-dev.1797508895-727eb107e
+        version: 3.0.0-dev.1797681710-c792602b4
       '@discordjs/ws':
         specifier: 'catalog:'
-        version: 3.0.0-dev.1797508895-727eb107e
+        version: 3.0.0-dev.1797681710-c792602b4
       '@hono/node-server':
         specifier: 'catalog:'
         version: 2.1.11(hono@4.13.23)
@@ -435,13 +435,13 @@ importers:
     dependencies:
       '@discordjs/core':
         specifier: 'catalog:'
-        version: 3.0.0-dev.1797508895-727eb107e
+        version: 3.0.0-dev.1797681710-c792602b4
       '@discordjs/rest':
         specifier: 'catalog:'
-        version: 3.0.0-dev.1797508895-727eb107e
+        version: 3.0.0-dev.1797681710-c792602b4
       '@discordjs/ws':
         specifier: 'catalog:'
-        version: 3.0.0-dev.1797508895-727eb107e
+        version: 3.0.0-dev.1797681710-c792602b4
       '@thatskyapplication/utility':
         specifier: workspace:^
         version: link:../../../packages/utility
@@ -478,10 +478,10 @@ importers:
         version: 2.5.0
       '@discordjs/core':
         specifier: 'catalog:'
-        version: 3.0.0-dev.1797508895-727eb107e
+        version: 3.0.0-dev.1797681710-c792602b4
       '@discordjs/rest':
         specifier: 'catalog:'
-        version: 3.0.0-dev.1797508895-727eb107e
+        version: 3.0.0-dev.1797681710-c792602b4
       '@hono/node-server':
         specifier: 'catalog:'
         version: 2.1.11(hono@4.13.23)
@@ -590,10 +590,10 @@ importers:
     dependencies:
       '@discordjs/core':
         specifier: 'catalog:'
-        version: 3.0.0-dev.1797508895-727eb107e
+        version: 3.0.0-dev.1797681710-c792602b4
       '@discordjs/rest':
         specifier: 'catalog:'
-        version: 3.0.0-dev.1797508895-727eb107e
+        version: 3.0.0-dev.1797681710-c792602b4
       '@sentry/node':
         specifier: 'catalog:'
         version: 11.21.0
@@ -700,10 +700,10 @@ importers:
         version: 0.32.10
       '@discordjs/core':
         specifier: 'catalog:'
-        version: 3.0.0-dev.1797508895-727eb107e
+        version: 3.0.0-dev.1797681710-c792602b4
       '@discordjs/rest':
         specifier: 'catalog:'
-        version: 3.0.0-dev.1797508895-727eb107e
+        version: 3.0.0-dev.1797681710-c792602b4
       '@sentry/node':
         specifier: 'catalog:'
         version: 11.21.0
@@ -798,10 +798,10 @@ importers:
         version: 1.9.0(@types/react@19.3.3)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
       '@discordjs/core':
         specifier: 'catalog:'
-        version: 3.0.0-dev.1797508895-727eb107e
+        version: 3.0.0-dev.1797681710-c792602b4
       '@discordjs/rest':
         specifier: 'catalog:'
-        version: 3.0.0-dev.1797508895-727eb107e
+        version: 3.0.0-dev.1797681710-c792602b4
       '@icons-pack/react-simple-icons':
         specifier: 'catalog:'
         version: 10.2.0(react@19.3.1)
@@ -995,7 +995,7 @@ importers:
     dependencies:
       '@discordjs/collection':
         specifier: 'catalog:'
-        version: 2.1.1
+        version: 3.0.0-dev.1797681710-c792602b4
       discord-api-types:
         specifier: 'catalog:'
         version: 0.38.64
@@ -1514,28 +1514,24 @@ packages:
   '@discord/embedded-app-sdk@2.5.0':
     resolution: {integrity: sha512-FNoe5PbSkoKEbqPubaBmq6tlEMOftMjR3gu55YrdrrKmBfKKM4i9P/Z+Zxl0RZdJcKviBwVcTyYMMPM/aGex/w==}
 
-  '@discordjs/collection@2.1.1':
-    resolution: {integrity: sha512-LiSusze9Tc7qF03sLCujF5iZp7K+vRNEDBZ86FT9aQAv3vxMLihUvKvpsCWiQ2DJq1tVckopKm1rxomgNUc9hg==}
-    engines: {node: '>=18'}
-
-  '@discordjs/collection@3.0.0-dev.1797508895-727eb107e':
-    resolution: {integrity: sha512-K/v9LGQNPF7yLFJvRdg385iiZe2SNgdy+fcLL9077BY+bpZGqYESpJlKUoPKarUbjHyYC8Vd7//I8kLHhaJo+Q==}
+  '@discordjs/collection@3.0.0-dev.1797681710-c792602b4':
+    resolution: {integrity: sha512-jJWKlmrbDY7JtKH/IoTV/zobgSl8NpgNlZCXUcQhDE0FNqdgRtqgWk7EG9yaeOEJqwd+W8vbfCGEAa0Qcj1BYQ==}
     engines: {node: '>=24.17.0'}
 
-  '@discordjs/core@3.0.0-dev.1797508895-727eb107e':
-    resolution: {integrity: sha512-y6daos4QDnRnGmILVXdLN358xebhDY41zJ6+aCn+wZ115J622QJapPwl0FQKKGNt620F9VG/gr7X0gXfhsaBnw==}
+  '@discordjs/core@3.0.0-dev.1797681710-c792602b4':
+    resolution: {integrity: sha512-TUG92Kp64bRpyUIVYtRNyJQiB0rQczCTlkC/Kn/2wtbMPOvkDni4fJhm8Y/5GkEESHB8XCI8mO9EcXhgxanLJQ==}
     engines: {node: '>=24.17.0'}
 
-  '@discordjs/rest@3.0.0-dev.1797508895-727eb107e':
-    resolution: {integrity: sha512-OmZ0Nov4/qgNzHRdwweYLxaq5F+tBqkc854Ghdrpe60N60cHQPBlqX+t8UipnI2ohQxXWnnaHRmv+rlgUQQsSA==}
+  '@discordjs/rest@3.0.0-dev.1797681710-c792602b4':
+    resolution: {integrity: sha512-iqhNj47apZ31kWlNczlMXcvkQhnAZLkDvVhKEz3U9WjRrN79zQz0AbNzkmj/RllbltYq9QkqtC/6823tVMUKww==}
     engines: {node: '>=24.17.0'}
 
-  '@discordjs/util@2.0.0-dev.1797508895-727eb107e':
-    resolution: {integrity: sha512-zzBaIjVC7qpaW24WcgRBR8xRsXVR29RThb8CX/3gZLOM/TvaTzbtuG1KJuXbsdFVv/oH7qSuu1KjxNT0gVOnCg==}
+  '@discordjs/util@2.0.0-dev.1797681710-c792602b4':
+    resolution: {integrity: sha512-f2MPZ38uvQpr6BTxrf9qsU0+/ePzIgpqi29lOdbbOPVpyfzyMONzdlJT7uKtXCN+0F9A8sj0AjiJLVPtJdq/mQ==}
     engines: {node: '>=24.17.0'}
 
-  '@discordjs/ws@3.0.0-dev.1797508895-727eb107e':
-    resolution: {integrity: sha512-I25oLyowjvX3gTaKSoRLkzXDPcxqx56V8PQTKe8HisNa2r1eYtGW1kISlIQhMlDS4Egebc0eL56fCYgvBAhWLg==}
+  '@discordjs/ws@3.0.0-dev.1797681710-c792602b4':
+    resolution: {integrity: sha512-kw5p1OA8CCA9RZaeNiBPGFHpLR2u2+SSGSRFvQeQ1712g8tlfE9HyJ2/8Rt2vz1NRfm+hUPoGmvi8w8hz7NvDw==}
     engines: {node: '>=24.17.0'}
 
   '@drizzle-team/brocli@0.12.1':
@@ -6951,15 +6947,13 @@ snapshots:
       uuid: 11.1.1
       zod: 3.25.76
 
-  '@discordjs/collection@2.1.1': {}
+  '@discordjs/collection@3.0.0-dev.1797681710-c792602b4': {}
 
-  '@discordjs/collection@3.0.0-dev.1797508895-727eb107e': {}
-
-  '@discordjs/core@3.0.0-dev.1797508895-727eb107e':
+  '@discordjs/core@3.0.0-dev.1797681710-c792602b4':
     dependencies:
-      '@discordjs/rest': 3.0.0-dev.1797508895-727eb107e
-      '@discordjs/util': 2.0.0-dev.1797508895-727eb107e
-      '@discordjs/ws': 3.0.0-dev.1797508895-727eb107e
+      '@discordjs/rest': 3.0.0-dev.1797681710-c792602b4
+      '@discordjs/util': 2.0.0-dev.1797681710-c792602b4
+      '@discordjs/ws': 3.0.0-dev.1797681710-c792602b4
       '@sapphire/snowflake': 4.0.0
       '@vladfrangu/async_event_emitter': 2.4.7
       discord-api-types: 0.38.64
@@ -6967,10 +6961,10 @@ snapshots:
       - bufferutil
       - utf-8-validate
 
-  '@discordjs/rest@3.0.0-dev.1797508895-727eb107e':
+  '@discordjs/rest@3.0.0-dev.1797681710-c792602b4':
     dependencies:
-      '@discordjs/collection': 3.0.0-dev.1797508895-727eb107e
-      '@discordjs/util': 2.0.0-dev.1797508895-727eb107e
+      '@discordjs/collection': 3.0.0-dev.1797681710-c792602b4
+      '@discordjs/util': 2.0.0-dev.1797681710-c792602b4
       '@sapphire/async-queue': 2.0.0
       '@sapphire/snowflake': 4.0.0
       '@vladfrangu/async_event_emitter': 2.4.7
@@ -6980,14 +6974,14 @@ snapshots:
       undici: 8.14.0
       uuid: 14.0.3
 
-  '@discordjs/util@2.0.0-dev.1797508895-727eb107e':
+  '@discordjs/util@2.0.0-dev.1797681710-c792602b4':
     dependencies:
       discord-api-types: 0.38.64
 
-  '@discordjs/ws@3.0.0-dev.1797508895-727eb107e':
+  '@discordjs/ws@3.0.0-dev.1797681710-c792602b4':
     dependencies:
-      '@discordjs/collection': 3.0.0-dev.1797508895-727eb107e
-      '@discordjs/util': 2.0.0-dev.1797508895-727eb107e
+      '@discordjs/collection': 3.0.0-dev.1797681710-c792602b4
+      '@discordjs/util': 2.0.0-dev.1797681710-c792602b4
       '@sapphire/async-queue': 2.0.0
       '@types/ws': 8.18.2
       '@vladfrangu/async_event_emitter': 2.4.7
