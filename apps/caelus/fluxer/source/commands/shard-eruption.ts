@@ -1,4 +1,4 @@
-import { epochSeconds, shardEruption, skyNow } from "@thatskyapplication/utility";
+import { enGB, epochSeconds, shardEruption, skyNow } from "@thatskyapplication/utility";
 import { client } from "../fluxer.js";
 import type { Command } from "./index.js";
 
@@ -32,8 +32,11 @@ export default {
 			? `${shard.reward} Ascended Candle${shard.reward === 1 ? "" : "s"}`
 			: `${shard.reward} Light`;
 
+		const memory =
+			shard.memory === null ? "" : ` | ${enGB.general["shard-memories"][shard.memory]}`;
+
 		await client.api.channels.createMessage(data.channel_id, {
-			content: `**${shard.strong ? "Strong" : "Regular"} Shard** in ${shard.realm} (${shard.area})\nReward: ${reward}\n${timestamps}`,
+			content: `**${shard.strong ? "Strong" : "Regular"} Shard** in ${shard.realm} (${shard.area})\nReward: ${reward}${memory}\n${timestamps}`,
 			message_reference: {
 				message_id: data.id,
 				channel_id: data.channel_id,

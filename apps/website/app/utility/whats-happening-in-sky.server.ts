@@ -701,6 +701,7 @@ function buildToday(
 				realm: shard.realm,
 				area: shard.area,
 			}),
+			memory: shard.memory === null ? null : t(`shard-memories.${shard.memory}`, { ns: "general" }),
 			reward: shard.reward,
 			strong: shard.strong,
 			timestamps: shardEruptionTimestampLabels(shard.timestamps, preferences),

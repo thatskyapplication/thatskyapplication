@@ -642,11 +642,19 @@ export function DailyGuidesCard({
 												area: shard.area,
 											})}
 										</button>
-										<div className="flex items-center gap-2">
+										<div className="flex items-center gap-1">
 											<span className="text-sm text-gray-700 dark:text-gray-300">
 												{shard.reward}
 											</span>
 											<ShardRewardIcon strong={shard.strong} />
+											{shard.memory !== null && (
+												<>
+													<span className="mx-1 text-sm text-gray-700 dark:text-gray-300">|</span>
+													<span className="text-sm text-gray-700 dark:text-gray-300">
+														{t(`shard-memories.${shard.memory}`, { ns: "general" })}
+													</span>
+												</>
+											)}
 										</div>
 									</div>
 									<div className="text-right">
@@ -676,9 +684,17 @@ export function DailyGuidesCard({
 											area: shard.area,
 										})}
 									</button>
-									<div className="flex items-center gap-2">
+									<div className="flex items-center gap-1">
 										<span className="text-sm text-gray-700 dark:text-gray-300">{shard.reward}</span>
 										<ShardRewardIcon strong={shard.strong} />
+										{shard.memory !== null && (
+											<>
+												<span className="mx-1 text-sm text-gray-700 dark:text-gray-300">|</span>
+												<span className="text-sm text-gray-700 dark:text-gray-300">
+													{t(`shard-memories.${shard.memory}`, { ns: "general" })}
+												</span>
+											</>
+										)}
 									</div>
 									<ShardEruptionTimestamps
 										className="justify-start gap-y-1"

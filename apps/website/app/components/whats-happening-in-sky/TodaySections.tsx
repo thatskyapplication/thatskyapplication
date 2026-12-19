@@ -67,6 +67,12 @@ export function TodaySections({
 								<span className="inline-flex items-center gap-1">
 									{shard.reward}
 									<ShardRewardIcon strong={shard.strong} />
+									{shard.memory !== null && (
+										<>
+											<span>|</span>
+											<span>{shard.memory}</span>
+										</>
+									)}
 								</span>
 							</div>
 							<ShardEruptionTimestamps

@@ -265,6 +265,14 @@ function ShardEruptionCard({
 					<div className="inline-flex items-center">
 						<span className="text-sm">{shard.reward}</span>
 						<ShardRewardIcon className="ml-1" strong={shard.strong} />
+						{shard.memory !== null && (
+							<>
+								<span className="mx-1 text-sm">|</span>
+								<span className="text-sm">
+									{t(`shard-memories.${shard.memory}`, { ns: "general" })}
+								</span>
+							</>
+						)}
 					</div>
 					<ShardEruptionTimestamps
 						currentUnix={currentUnix}

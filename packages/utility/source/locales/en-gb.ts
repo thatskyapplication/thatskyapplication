@@ -13,6 +13,7 @@ import { NotificationType, type NotificationTypes } from "../notifications.js";
 import { PlatformId, type PlatformIds } from "../platforms.js";
 import { ScheduleType, type ScheduleTypes } from "../schedule.js";
 import { SeasonId, type SeasonIds } from "../season.js";
+import { ShardMemory, type ShardMemories } from "../shard-eruption.js";
 import {
 	SkyProfileEditType,
 	type SkyProfileEditTypes,
@@ -2230,6 +2231,14 @@ export default {
 		today: "Today",
 		"this-week": "This week",
 		"shard-eruption": "Shard eruption",
+		"shard-memories": {
+			[ShardMemory.Jellyfish]: "Jellyfish",
+			[ShardMemory.Crab]: "Crab",
+			[ShardMemory.Manta]: "Manta",
+			[ShardMemory.DarkDragon]: "Dark dragon",
+			[ShardMemory.Whale]: "Whale",
+			[ShardMemory.Elder]: "Elder",
+		} satisfies Record<ShardMemories, string>,
 		donate: "Donate",
 		wiki: "Wiki",
 		"web-store": "Web store",

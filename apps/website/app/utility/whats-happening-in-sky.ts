@@ -99,6 +99,7 @@ export interface TodayView {
 	questsToggle: ChecklistToggleData | undefined;
 	shard: {
 		label: string;
+		memory: string | null;
 		reward: number;
 		strong: boolean;
 		timestamps: readonly {

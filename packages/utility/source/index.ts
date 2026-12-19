@@ -349,6 +349,8 @@ export {
 	shardEruptionTimestampsString,
 	SHARD_ERUPTION_SCHEDULE_START_DATE,
 	SHARD_ERUPTION_START_DATE,
+	ShardMemory,
+	type ShardMemories,
 } from "./shard-eruption.js";
 export {
 	fetchSkyProfileWithFlags,

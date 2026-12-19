@@ -13,6 +13,7 @@ import type { MessageFormatting } from "./types/index.js";
 
 const SHARD_STRONG_COLOUR = 0xff4158 as const;
 const SHARD_REGULAR_COLOUR = 0x66798a as const;
+const SHARD_ERUPTION_MEMORY_TRIGGER_ID = 2105409675 as const;
 
 function resolveShardEruptionAreaURL(area: AreaName) {
 	return `${CDN_URL}/daily_guides/shard_eruptions/${area.toLowerCase().replaceAll(" ", "_")}.avif`;
@@ -20,6 +21,7 @@ function resolveShardEruptionAreaURL(area: AreaName) {
 
 export const SHARD_ERUPTION_START_DATE = skyDate(2022, 7, 11);
 export const SHARD_ERUPTION_SCHEDULE_START_DATE = skyDate(2022, 10, 1);
+const SHARD_ERUPTION_MEMORY_START_DATE = skyDate(2025, 1, 16);
 
 const SHARD_ERUPTION_REWARDS = {
 	[AreaName.ButterflyFields]: 200,
@@ -201,6 +203,18 @@ const SHARD_ERUPTION_RELOCATIONS: Readonly<Record<string, ShardEruptionArea>> = 
 	"2026-08-17": AreaName.ForgottenArk,
 };
 
+export const ShardMemory = {
+	Jellyfish: 0,
+	Crab: 1,
+	Manta: 2,
+	DarkDragon: 3,
+	Whale: 4,
+	Elder: 5,
+} as const satisfies Readonly<Record<string, number>>;
+
+const SHARD_MEMORY_VALUES = Object.values(ShardMemory);
+export type ShardMemories = (typeof SHARD_MEMORY_VALUES)[number];
+
 interface ShardEruptionTimestampsData {
 	start: Temporal.ZonedDateTime;
 	end: Temporal.ZonedDateTime;
@@ -211,6 +225,7 @@ export interface ShardEruptionData {
 	area: AreaName;
 	strong: boolean;
 	reward: number;
+	memory: ShardMemories | null;
 	timestamps: readonly ShardEruptionTimestampsData[];
 	infographic: {
 		url: string;
@@ -385,6 +400,7 @@ function shatteringShardEruption(date: Temporal.ZonedDateTime): ShardEruptionDat
 		area: data.area,
 		strong: data.strong ?? date.dayOfWeek >= 5,
 		reward: data.reward,
+		memory: null,
 		infographic: {
 			url: resolveShardEruptionAreaURL(data.area),
 			acknowledgement: "Clement",
@@ -394,6 +410,15 @@ function shatteringShardEruption(date: Temporal.ZonedDateTime): ShardEruptionDat
 			end: start.add(duration),
 		})),
 	};
+}
+
+function shardEruptionMemory(date: Temporal.ZonedDateTime) {
+	const seed = Math.round(epochSeconds(date) / 86_400) * 1_000 + SHARD_ERUPTION_MEMORY_TRIGGER_ID;
+	const noise = ((seed & 0xffff) << 13) ^ seed;
+	const hash = (Math.imul(Math.imul(noise, 15_731) + 789_221, noise) + 1_376_312_589) & 0x7fffffff;
+	const random = Math.fround(1 - Math.fround(hash) / 2 ** 31);
+	const index = Math.trunc(Math.fround(random * (SHARD_MEMORY_VALUES.length + 1) - 1));
+	return SHARD_MEMORY_VALUES[index] ?? null;
 }
 
 export function shardEruption(input: Temporal.ZonedDateTime): ShardEruptionData | null {
@@ -450,6 +475,10 @@ export function shardEruption(input: Temporal.ZonedDateTime): ShardEruptionData 
 		area,
 		strong,
 		reward: SHARD_ERUPTION_REWARDS[area],
+		memory:
+			strong && Temporal.ZonedDateTime.compare(date, SHARD_ERUPTION_MEMORY_START_DATE) >= 0
+				? shardEruptionMemory(date)
+				: null,
 		timestamps,
 		infographic: {
 			url: resolveShardEruptionAreaURL(area),
@@ -459,7 +488,7 @@ export function shardEruption(input: Temporal.ZonedDateTime): ShardEruptionData 
 }
 
 export function shardEruptionInformationString(
-	{ realm, area, strong, reward, infographic }: ShardEruptionData,
+	{ realm, area, strong, reward, memory, infographic }: ShardEruptionData,
 	{ emojis, locale, t }: MessageFormatting,
 ) {
 	const { MISCELLANEOUS_EMOJIS } = emojis;
@@ -478,7 +507,7 @@ export function shardEruptionInformationString(
 					amount: reward.toLocaleString(locale),
 				})
 			: `${reward.toLocaleString(locale)} ${formatEmoji(MISCELLANEOUS_EMOJIS.Light)}`
-	}`;
+	}${memory === null ? "" : ` | ${t(`shard-memories.${memory}`, { lng: locale, ns: "general" })}`}`;
 }
 
 interface ShardEruptionTimestampStringOptions {
