@@ -84,7 +84,7 @@ import { history } from "../features/heart.js";
 import {
 	meHandleCustomiseMeButton,
 	meHandleCustomiseMeModal,
-	meHandleDeleteButton,
+	meHandleDelete,
 } from "../features/me.js";
 import {
 	displayNotificationType,
@@ -153,9 +153,11 @@ import {
 	isDMButton,
 	isGuildButton,
 	isGuildChannelSelectMenu,
+	isGuildMenuActionItem,
 	isGuildModalSubmit,
 	isGuildRoleSelectMenu,
 	isGuildStringSelectMenu,
+	isMenuActionItem,
 	isModalSubmit,
 	isStringSelectMenu,
 	isUserContextMenuCommand,
@@ -843,16 +845,6 @@ export default {
 					return;
 				}
 
-				if (id === CustomId.SkyProfileExplorerProfileReport) {
-					await skyProfileReport(data);
-					return;
-				}
-
-				if (id === CustomId.SkyProfileExplorerLikesProfileReport) {
-					await skyProfileReport(data, true);
-					return;
-				}
-
 				if (id === CustomId.SkyProfileExplorerConfirmReport) {
 					await skyProfileReportModalPrompt(data);
 					return;
@@ -920,21 +912,6 @@ export default {
 						return;
 					}
 
-					if (id === CustomId.MeDeleteBio) {
-						await meHandleDeleteButton(data, { bio: null });
-						return;
-					}
-
-					if (id === CustomId.MeDeleteAvatar) {
-						await meHandleDeleteButton(data, { avatar: null });
-						return;
-					}
-
-					if (id === CustomId.MeDeleteBanner) {
-						await meHandleDeleteButton(data, { banner: null });
-						return;
-					}
-
 					if (id === CustomId.NotificationsViewSetup) {
 						const guild = GUILD_CACHE.get(data.guild_id);
 
@@ -998,6 +975,47 @@ export default {
 					: errorResponseV2(data.locale),
 			);
 
+			return;
+		}
+
+		if (isMenuActionItem(data)) {
+			pino.info(data, `Menu action item: ${data.data.custom_id}`);
+			const [id] = data.data.custom_id.split("§") as [string, ...string[]];
+
+			try {
+				if (id === CustomId.SkyProfileExplorerProfileReport) {
+					await skyProfileReport(data);
+					return;
+				}
+
+				if (id === CustomId.SkyProfileExplorerLikesProfileReport) {
+					await skyProfileReport(data, true);
+					return;
+				}
+
+				if (isGuildMenuActionItem(data)) {
+					if (id === CustomId.MeDeleteBio) {
+						await meHandleDelete(data, { bio: null });
+						return;
+					}
+
+					if (id === CustomId.MeDeleteAvatar) {
+						await meHandleDelete(data, { avatar: null });
+						return;
+					}
+
+					if (id === CustomId.MeDeleteBanner) {
+						await meHandleDelete(data, { banner: null });
+						return;
+					}
+				}
+			} catch (error) {
+				void recoverInteractionError(data, error);
+				return;
+			}
+
+			pino.warn(data, "Received an unknown menu action item interaction.");
+			await api.interactions.updateMessage(data.id, data.token, errorResponseV2(data.locale));
 			return;
 		}
 

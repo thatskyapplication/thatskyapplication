@@ -7,6 +7,7 @@ import {
 	type APIGuildInteractionWrapper,
 	type APIInteraction,
 	type APIMessageComponentButtonInteraction,
+	type APIMessageComponentMenuActionItemInteraction,
 	type APIMessageComponentSelectMenuInteraction,
 	type APIMessageTopLevelComponent,
 	type APIModalSubmitGuildInteraction,
@@ -124,6 +125,21 @@ export function isGuildButton(
 	interaction: APIInteraction,
 ): interaction is APIGuildInteractionWrapper<APIMessageComponentButtonInteraction> {
 	return isButton(interaction) && "guild_id" in interaction;
+}
+
+export function isMenuActionItem(
+	interaction: APIInteraction,
+): interaction is APIMessageComponentMenuActionItemInteraction {
+	return (
+		interaction.type === InteractionType.MessageComponent &&
+		interaction.data.component_type === ComponentType.MenuActionItem
+	);
+}
+
+export function isGuildMenuActionItem(
+	interaction: APIInteraction,
+): interaction is APIGuildInteractionWrapper<APIMessageComponentMenuActionItemInteraction> {
+	return isMenuActionItem(interaction) && "guild_id" in interaction;
 }
 
 export function isStringSelectMenu(

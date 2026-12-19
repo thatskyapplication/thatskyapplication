@@ -3,10 +3,12 @@ import {
 	type APIComponentInContainer,
 	type APIGuildInteractionWrapper,
 	type APIMessageComponentButtonInteraction,
+	type APIMessageComponentMenuActionItemInteraction,
 	type APIMessageTopLevelComponent,
 	type APIModalSubmitGuildInteraction,
 	ButtonStyle,
 	ComponentType,
+	MenuActionItemStyle,
 	MessageFlags,
 	RESTJSONErrorCodes,
 	type RESTPatchAPICurrentGuildMemberJSONBody,
@@ -40,7 +42,7 @@ interface MeOverviewOptions {
 export async function meOverview(
 	interaction:
 		| APIChatInputApplicationCommandGuildInteraction
-		| APIGuildInteractionWrapper<APIMessageComponentButtonInteraction>
+		| APIGuildInteractionWrapper<APIMessageComponentMenuActionItemInteraction>
 		| APIModalSubmitGuildInteraction,
 	{ editReply, updateMessage, updating, rateLimit }: MeOverviewOptions = {},
 ) {
@@ -95,34 +97,38 @@ export async function meOverview(
 						emoji: MISCELLANEOUS_EMOJIS.Edit,
 						disabled: updating === true,
 					},
-				],
-			},
-			{
-				type: ComponentType.ActionRow,
-				components: [
 					{
-						type: ComponentType.Button,
-						style: ButtonStyle.Danger,
-						custom_id: CustomId.MeDeleteBio,
-						label: t("me.delete-bio-button-label", { lng: locale, ns: "features" }),
-						emoji: MISCELLANEOUS_EMOJIS.Trash,
-						disabled: updating === true,
-					},
-					{
-						type: ComponentType.Button,
-						style: ButtonStyle.Danger,
-						custom_id: CustomId.MeDeleteAvatar,
-						label: t("me.delete-avatar-button-label", { lng: locale, ns: "features" }),
-						emoji: MISCELLANEOUS_EMOJIS.Trash,
-						disabled: updating === true,
-					},
-					{
-						type: ComponentType.Button,
-						style: ButtonStyle.Danger,
-						custom_id: CustomId.MeDeleteBanner,
-						label: t("me.delete-banner-button-label", { lng: locale, ns: "features" }),
-						emoji: MISCELLANEOUS_EMOJIS.Trash,
-						disabled: updating === true,
+						type: ComponentType.OverflowMenu,
+						groups: [
+							{
+								components: [
+									{
+										type: ComponentType.MenuActionItem,
+										style: MenuActionItemStyle.Danger,
+										custom_id: CustomId.MeDeleteBio,
+										label: t("me.delete-bio-button-label", { lng: locale, ns: "features" }),
+										emoji: MISCELLANEOUS_EMOJIS.Trash,
+										disabled: updating === true,
+									},
+									{
+										type: ComponentType.MenuActionItem,
+										style: MenuActionItemStyle.Danger,
+										custom_id: CustomId.MeDeleteAvatar,
+										label: t("me.delete-avatar-button-label", { lng: locale, ns: "features" }),
+										emoji: MISCELLANEOUS_EMOJIS.Trash,
+										disabled: updating === true,
+									},
+									{
+										type: ComponentType.MenuActionItem,
+										style: MenuActionItemStyle.Danger,
+										custom_id: CustomId.MeDeleteBanner,
+										label: t("me.delete-banner-button-label", { lng: locale, ns: "features" }),
+										emoji: MISCELLANEOUS_EMOJIS.Trash,
+										disabled: updating === true,
+									},
+								],
+							},
+						],
 					},
 				],
 			},
@@ -284,8 +290,8 @@ export async function meHandleCustomiseMeModal(interaction: APIModalSubmitGuildI
 	await meOverview(interaction, { editReply: true });
 }
 
-export async function meHandleDeleteButton(
-	interaction: APIGuildInteractionWrapper<APIMessageComponentButtonInteraction>,
+export async function meHandleDelete(
+	interaction: APIGuildInteractionWrapper<APIMessageComponentMenuActionItemInteraction>,
 	options: RESTPatchAPICurrentGuildMemberJSONBody,
 ) {
 	await client.api.users.editCurrentGuildMember(interaction.guild_id, options);

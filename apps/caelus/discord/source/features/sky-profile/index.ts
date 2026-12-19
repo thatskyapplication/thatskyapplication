@@ -7,6 +7,7 @@ import {
 	type APIChatInputApplicationCommandInteraction,
 	type APIComponentInContainer,
 	type APIMessageComponentButtonInteraction,
+	type APIMessageComponentMenuActionItemInteraction,
 	type APIMessageComponentSelectMenuInteraction,
 	type APIMessageTopLevelComponent,
 	type APIModalSubmitInteraction,
@@ -20,6 +21,7 @@ import {
 	type InteractionsAPI,
 	InteractionType,
 	type Locale,
+	MenuActionItemStyle,
 	MessageFlags,
 	SeparatorSpacingSize,
 	type Snowflake,
@@ -1021,15 +1023,24 @@ export async function skyProfileExploreProfile(
 								style: ButtonStyle.Secondary,
 							},
 							{
-								type: ComponentType.Button,
-								custom_id: `${CustomId.SkyProfileExplorerProfileReport}§${userId}`,
-								disabled: ownSkyProfile,
-								emoji: MISCELLANEOUS_EMOJIS.Report,
-								label: t("sky-profile.report", {
-									lng: locale,
-									ns: "features",
-								}),
-								style: ButtonStyle.Secondary,
+								type: ComponentType.OverflowMenu,
+								groups: [
+									{
+										components: [
+											{
+												type: ComponentType.MenuActionItem,
+												custom_id: `${CustomId.SkyProfileExplorerProfileReport}§${userId}`,
+												disabled: ownSkyProfile,
+												emoji: MISCELLANEOUS_EMOJIS.Report,
+												label: t("sky-profile.report", {
+													lng: locale,
+													ns: "features",
+												}),
+												style: MenuActionItemStyle.Default,
+											},
+										],
+									},
+								],
 							},
 						],
 					},
@@ -1307,15 +1318,24 @@ export async function skyProfileExploreLikedProfile(
 								style: ButtonStyle.Secondary,
 							},
 							{
-								type: ComponentType.Button,
-								custom_id: `${CustomId.SkyProfileExplorerLikesProfileReport}§${userId}`,
-								disabled: ownSkyProfile,
-								emoji: MISCELLANEOUS_EMOJIS.Report,
-								label: t("sky-profile.report", {
-									lng: locale,
-									ns: "features",
-								}),
-								style: ButtonStyle.Secondary,
+								type: ComponentType.OverflowMenu,
+								groups: [
+									{
+										components: [
+											{
+												type: ComponentType.MenuActionItem,
+												custom_id: `${CustomId.SkyProfileExplorerLikesProfileReport}§${userId}`,
+												disabled: ownSkyProfile,
+												emoji: MISCELLANEOUS_EMOJIS.Report,
+												label: t("sky-profile.report", {
+													lng: locale,
+													ns: "features",
+												}),
+												style: MenuActionItemStyle.Default,
+											},
+										],
+									},
+								],
 							},
 						],
 					},
@@ -1387,7 +1407,7 @@ export async function skyProfileLike(
 }
 
 export async function skyProfileReport(
-	interaction: APIMessageComponentButtonInteraction,
+	interaction: APIMessageComponentMenuActionItemInteraction,
 	fromLike = false,
 ) {
 	const { locale } = interaction;
@@ -2320,6 +2340,7 @@ async function skyProfileComponents(
 	interaction:
 		| APIChatInputApplicationCommandInteraction
 		| APIMessageComponentButtonInteraction
+		| APIMessageComponentMenuActionItemInteraction
 		| APIMessageComponentSelectMenuInteraction
 		| APIModalSubmitInteraction
 		| APIUserApplicationCommandInteraction,
