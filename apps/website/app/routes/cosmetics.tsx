@@ -8,7 +8,7 @@ import {
 } from "@discordjs/core/http-only";
 import { clsx } from "clsx";
 import { parseCookie } from "cookie";
-import type { TFunction } from "i18next";
+import type { i18n as I18n, TFunction } from "i18next";
 import { useCallback, useEffect, useMemo, useState, useSyncExternalStore } from "react";
 import { useTranslation } from "react-i18next";
 import {
@@ -25,6 +25,7 @@ import {
 	type Emoji,
 	formatEmoji,
 	formatEmojiURL,
+	itemName,
 	resolveCostToString,
 	skyNow,
 	TIME_ZONE,
@@ -57,7 +58,7 @@ import {
 	fitsDiscordComponentEmbed,
 	linkTextDisplay,
 } from "~/utility/discord-component-embed.server.js";
-import { EMOJIS, MISCELLANEOUS_EMOJIS } from "~/utility/emojis.js";
+import { CosmeticToEmoji, EMOJIS, MISCELLANEOUS_EMOJIS } from "~/utility/emojis.js";
 import { hexColour } from "~/utility/functions.js";
 import { PAGE_TITLE_CLASS, SWITCH_CLASS, SWITCH_THUMB_CLASS } from "~/utility/styles.js";
 import type { Route } from "./+types/cosmetics.js";
@@ -79,7 +80,8 @@ function cosmeticParameterTarget(searchParams: URLSearchParams, now: Temporal.Zo
 
 export const loader = async ({ context, request, url }: Route.LoaderArgs) => {
 	const locale = getLocale(context);
-	const t = getInstance(context).getFixedT(locale);
+	const i18n = getInstance(context);
+	const t = i18n.getFixedT(locale);
 	const pageTitle = t("cosmetics.title", { ns: "features" });
 	const now = skyNow();
 	const cosmeticTarget = cosmeticParameterTarget(url.searchParams, now);
@@ -89,7 +91,7 @@ export const loader = async ({ context, request, url }: Route.LoaderArgs) => {
 	}
 
 	const cosmeticCard = cosmeticTarget
-		? cosmeticContainer({ locale, now, t, tile: cosmeticTarget.tile })
+		? cosmeticContainer({ i18n, locale, now, t, tile: cosmeticTarget.tile })
 		: null;
 
 	const discordComponentEmbed =
@@ -195,6 +197,7 @@ interface CosmeticSearchEntry {
 }
 
 interface CosmeticContainerOptions {
+	i18n: I18n;
 	locale: string;
 	now: Temporal.ZonedDateTime;
 	t: TFunction;
@@ -202,17 +205,37 @@ interface CosmeticContainerOptions {
 }
 
 function cosmeticContainer({
+	i18n,
 	locale,
 	now,
 	t,
 	tile,
 }: CosmeticContainerOptions): APIComponentEmbedContainer {
-	const sources = cosmeticSources(releasedCosmetics(now).catalogue.get(tile.cosmetic), t);
+	const entry = releasedCosmetics(now).catalogue.get(tile.cosmetic);
+	const sources = cosmeticSources(entry, t);
+	const pack = entry?.sources.find(({ item }) => item.cosmetics.length > 1)?.item;
 	const thumbnail = {
 		type: ComponentType.Thumbnail,
 		media: { url: formatEmojiURL(tile.emoji.id) },
 	} as const;
+	const cosmeticLines = [];
 	const components: APIComponentInEmbedContainer[] = [];
+
+	if (entry?.nameKeys) {
+		cosmeticLines.push(`**${cosmeticName(entry.nameKeys, i18n, t)}**`);
+	}
+
+	if (pack) {
+		const packEmojis = pack.cosmetics
+			.filter((cosmetic) => cosmetic !== tile.cosmetic)
+			.map((cosmetic) =>
+				formatEmoji(CosmeticToEmoji[cosmetic] ?? MISCELLANEOUS_EMOJIS.QuestionMark),
+			);
+
+		cosmeticLines.push(
+			`${t("cosmetics.part-of", { ns: "features", name: itemName(pack, t) })} ${packEmojis.join(" ")}`,
+		);
+	}
 
 	if (sources.length === 0) {
 		components.push({
@@ -227,6 +250,10 @@ function cosmeticContainer({
 	for (const [index, source] of sources.entries()) {
 		const heading = source.type === CatalogueSearchType.Spirit ? source.detail : source.name;
 		const lines = [source.emoji ? `## ${formatEmoji(source.emoji)} ${heading}` : `## ${heading}`];
+
+		if (index === 0) {
+			lines.push(...cosmeticLines);
+		}
 
 		if (source.type === CatalogueSearchType.Spirit) {
 			lines.push(source.name);

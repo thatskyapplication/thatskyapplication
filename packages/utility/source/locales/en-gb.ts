@@ -2728,6 +2728,7 @@ export default {
 			"description-short": "Browse all cosmetics.",
 			"highlight-owned": "Highlight what I own",
 			"no-source": "No source.",
+			"part-of": "Part of {{name}}",
 			source_one: "Source",
 			source_other: "Sources",
 			"search-placeholder": "Search cosmetics…",
