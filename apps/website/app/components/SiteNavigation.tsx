@@ -73,18 +73,18 @@ function UserMenu({ user, userDisplayName, userIconURL }: UserMenuProps) {
 
 	return (
 		<Menu.Root modal={false}>
-			<Menu.Trigger className="flex items-center gap-3 rounded-lg p-2 transition-colors hover:bg-gray-100 dark:hover:bg-gray-800">
+			<Menu.Trigger className="flex min-w-0 items-center gap-3 rounded-lg p-2 transition-colors hover:bg-gray-100 dark:hover:bg-gray-800">
 				<div
 					aria-hidden="true"
-					className="h-8 w-8 rounded-full bg-cover bg-center"
+					className="h-8 w-8 shrink-0 rounded-full bg-cover bg-center"
 					style={{ backgroundImage: `url(${imageURL})` }}
 				/>
-				<div className="hidden flex-col sm:flex">
-					<span className="text-sm font-medium text-gray-900 dark:text-gray-100">
+				<div className="hidden min-w-0 flex-col sm:flex">
+					<span className="truncate text-sm font-medium text-gray-900 dark:text-gray-100">
 						{userDisplayName}
 					</span>
 				</div>
-				<ChevronDown className="h-4 w-4 text-gray-600 transition-transform data-popup-open:rotate-180 dark:text-gray-400" />
+				<ChevronDown className="h-4 w-4 shrink-0 text-gray-600 transition-transform data-popup-open:rotate-180 dark:text-gray-400" />
 			</Menu.Trigger>
 			<Menu.Portal>
 				<Menu.Positioner
@@ -286,10 +286,10 @@ function MobileMenu({ onClose, user, userDisplayName, userIconURL }: MobileMenuP
 								<div className="mb-3 flex items-center gap-3">
 									<div
 										aria-hidden="true"
-										className="h-8 w-8 rounded-full bg-cover bg-center"
+										className="h-8 w-8 shrink-0 rounded-full bg-cover bg-center"
 										style={{ backgroundImage: `url(${imageURL})` }}
 									/>
-									<span className="font-medium text-gray-900 dark:text-gray-100">
+									<span className="min-w-0 truncate font-medium text-gray-900 dark:text-gray-100">
 										{userDisplayName ?? user.username}
 									</span>
 								</div>
@@ -490,8 +490,8 @@ function SiteTopBarContent({ user, userDisplayName, userIconURL }: SiteTopBarPro
 								isCaelusActive={location.pathname.startsWith("/caelus")}
 							/>
 						</div>
-						<div className="flex items-center gap-4">
-							<div className="hidden md:flex">
+						<div className="flex min-w-0 items-center gap-4">
+							<div className="hidden min-w-0 md:flex">
 								{user ? (
 									<UserMenu
 										user={user}
