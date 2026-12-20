@@ -18,7 +18,7 @@ import {
 	useRevalidator,
 	useRouteLoaderData,
 } from "react-router";
-import { CDN, WEBSITE_URL } from "@thatskyapplication/utility";
+import { CDN, skyNow, WEBSITE_URL } from "@thatskyapplication/utility";
 import ConditionalLayout from "~/components/ConditionalLayout";
 import { ErrorPageButtons } from "~/components/ErrorPageButtons.js";
 import { CentredSitePage } from "~/components/PageLayout";
@@ -47,6 +47,7 @@ import {
 	TIME_ZONE_COOKIE_NAME,
 } from "~/utility/time-zone";
 import { resolvePreferredTimeZone } from "~/utility/time-zone.server";
+import { wordSearchAvailable } from "~/utility/word-search.js";
 import type { Route } from "./+types/root.js";
 
 export const middleware = [sessionMiddleware, i18nextMiddleware];
@@ -229,6 +230,7 @@ export async function loader({ context, request, url }: Route.LoaderArgs) {
 		user,
 		userDisplayName,
 		userIconURL,
+		wordSearchAvailable: wordSearchAvailable(skyNow()),
 	};
 }
 

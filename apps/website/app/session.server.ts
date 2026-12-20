@@ -10,6 +10,7 @@ interface SessionData {
 	crowdin_authorised?: boolean;
 	crowdin_user?: CrowdinUser;
 	discord_crowdin_auth_error?: string;
+	word_search_started_at?: number;
 }
 
 interface FlashData {

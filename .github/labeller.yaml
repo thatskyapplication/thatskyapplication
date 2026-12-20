@@ -175,3 +175,10 @@ f:surveys:
 f:welcome:
   - changed-files:
       - any-glob-to-any-file: apps/caelus/discord/source/features/welcome.ts
+f:word-search:
+  - changed-files:
+      - any-glob-to-any-file:
+          - apps/website/app/components/word-search/**/*
+          - apps/website/app/hooks/use-word-search-*.ts
+          - apps/website/app/routes/word-search.tsx
+          - apps/website/app/utility/word-search.ts

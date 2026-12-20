@@ -45,9 +45,11 @@ function ShareButtonImplementation({
 	async function share() {
 		const absoluteURL = new URL(href, window.location.origin).toString();
 		const shareData: ShareData = { title: shareTitle, url: absoluteURL };
+		let clipboardText = absoluteURL;
 
 		if (shareText !== undefined) {
 			shareData.text = shareText;
+			clipboardText = `${shareText}\n${absoluteURL}`;
 		}
 
 		setStatus("pending");
@@ -73,7 +75,7 @@ function ShareButtonImplementation({
 		}
 
 		try {
-			await writeToClipboard(absoluteURL);
+			await writeToClipboard(clipboardText);
 			setStatus("copied");
 		} catch (error) {
 			captureException(error);

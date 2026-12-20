@@ -17,6 +17,7 @@ export const PUBLIC_PATHS = [
 	"/spirits",
 	"/thatskylink",
 	"/whats-happening-in-sky",
+	"/word-search",
 ] as const;
 export const APPLICATION_NAME = "Caelus" as const;
 export const APPLICATION_COLOUR = 0xa5b5f1 as const;

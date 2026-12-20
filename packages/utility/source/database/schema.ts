@@ -265,6 +265,7 @@ export interface SurveyUpsells {
 }
 
 export interface Users {
+  achievements: Generated<number[]>;
   artist: boolean | null;
   crowdin_user_id: number | null;
   discord_user_id: string;
