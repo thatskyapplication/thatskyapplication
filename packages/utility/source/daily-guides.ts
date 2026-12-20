@@ -214,7 +214,7 @@ export const DailyQuest = {
 	MeetUpWithHideNSeekPioneerInBoneyard: 191,
 	MeetUpWithHideNSeekPioneerInElevatedClearing: 192,
 	MeetUpWithBumblingBoatswainInForgottenArk: 193,
-	MeetUpWithHideNSeekPioneerInHiddenForest: 194,
+	MeetUpWithHideNSeekPioneerInForestCourtyard: 194,
 	MeetUpWithCacklingCannoneerInForgottenArk: 195,
 	MeetUpWithApologeticLumberjackInBoneyard: 196,
 	MeetUpWithCeasingCommodoreInForgottenArk: 197,
@@ -420,9 +420,9 @@ export const DailyQuestToMeetUp: Readonly<Partial<Record<DailyQuests, MeetUpWith
 		spirit: SpiritId.BumblingBoatswain,
 		location: AreaName.ForgottenArk,
 	},
-	[DailyQuest.MeetUpWithHideNSeekPioneerInHiddenForest]: {
+	[DailyQuest.MeetUpWithHideNSeekPioneerInForestCourtyard]: {
 		spirit: SpiritId.HideNSeekPioneer,
-		location: RealmName.HiddenForest,
+		location: AreaName.ForestCourtyard,
 	},
 	[DailyQuest.MeetUpWithCacklingCannoneerInForgottenArk]: {
 		spirit: SpiritId.CacklingCannoneer,
@@ -958,7 +958,7 @@ export const DailyQuestToInfographicURL = {
 	[DailyQuest.MeetUpWithHideNSeekPioneerInBoneyard]: null,
 	[DailyQuest.MeetUpWithHideNSeekPioneerInElevatedClearing]: null,
 	[DailyQuest.MeetUpWithBumblingBoatswainInForgottenArk]: null,
-	[DailyQuest.MeetUpWithHideNSeekPioneerInHiddenForest]: null,
+	[DailyQuest.MeetUpWithHideNSeekPioneerInForestCourtyard]: null,
 	[DailyQuest.MeetUpWithCacklingCannoneerInForgottenArk]: null,
 	[DailyQuest.MeetUpWithApologeticLumberjackInBoneyard]: null,
 	[DailyQuest.MeetUpWithCeasingCommodoreInForgottenArk]: null,
@@ -1293,7 +1293,7 @@ export const DailyQuestToAcknowledgement = {
 	[DailyQuest.MeetUpWithHideNSeekPioneerInBoneyard]: null,
 	[DailyQuest.MeetUpWithHideNSeekPioneerInElevatedClearing]: null,
 	[DailyQuest.MeetUpWithBumblingBoatswainInForgottenArk]: null,
-	[DailyQuest.MeetUpWithHideNSeekPioneerInHiddenForest]: null,
+	[DailyQuest.MeetUpWithHideNSeekPioneerInForestCourtyard]: null,
 	[DailyQuest.MeetUpWithCacklingCannoneerInForgottenArk]: null,
 	[DailyQuest.MeetUpWithApologeticLumberjackInBoneyard]: null,
 	[DailyQuest.MeetUpWithCeasingCommodoreInForgottenArk]: null,
