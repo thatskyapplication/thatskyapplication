@@ -147,7 +147,7 @@ const CROSSWORD_DEFINITIONS = [
 			},
 			{
 				answer: "Onion Sky",
-				clue: "Controversial Best Cosplay winner at the 2026 Creator Awards",
+				clue: "Best Cosplay winner at the 2026 Creator Awards",
 				column: 8,
 				direction: "across",
 				row: 7,
