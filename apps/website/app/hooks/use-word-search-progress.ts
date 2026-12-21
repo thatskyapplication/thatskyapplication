@@ -45,6 +45,8 @@ export function useWordSearchProgress() {
 		const next = new Set([...found, ...storedProgress(), label]);
 		setFound(next);
 		saveProgress(next);
+
+		return next.size === WORD_SEARCH_WORDS.length;
 	}
 
 	return [found, find] as const;

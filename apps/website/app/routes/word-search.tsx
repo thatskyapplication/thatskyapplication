@@ -12,6 +12,7 @@ import { WEBSITE_COLOUR, WEBSITE_ICON_URL } from "~/utility/constants";
 import { cardContainer } from "~/utility/discord-component-embed.server.js";
 import { hexColour } from "~/utility/functions.js";
 import { NOTE_CLASS, PAGE_TITLE_CLASS } from "~/utility/styles.js";
+import { throwWordSearchConfetti } from "~/utility/word-search-confetti.js";
 import {
 	WORD_SEARCH_DESCRIPTION,
 	WORD_SEARCH_TITLE,
@@ -141,6 +142,12 @@ export default function WordSearch({ loaderData }: Route.ComponentProps) {
 		signedIn && found.size === WORD_SEARCH_WORDS.length && !loaderData.completionRecorded,
 	);
 
+	function handleFind(label: string) {
+		if (find(label)) {
+			void throwWordSearchConfetti();
+		}
+	}
+
 	return (
 		<SitePage>
 			<div className="mx-auto flex w-full max-w-5xl flex-col gap-6">
@@ -150,7 +157,7 @@ export default function WordSearch({ loaderData }: Route.ComponentProps) {
 					<p className={NOTE_CLASS}>{WORD_SEARCH_INSTRUCTIONS}</p>
 				</div>
 				<div className="flex flex-col items-center gap-6 lg:flex-row lg:items-start">
-					<WordSearchGrid found={found} onFind={find} />
+					<WordSearchGrid found={found} onFind={handleFind} />
 					<WordSearchWordList found={found} signedIn={signedIn} />
 				</div>
 			</div>

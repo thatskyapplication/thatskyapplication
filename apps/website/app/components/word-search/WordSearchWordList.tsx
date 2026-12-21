@@ -31,8 +31,20 @@ interface WordSearchWordListProps {
 export function WordSearchWordList({ found, signedIn }: WordSearchWordListProps) {
 	const completed = found.size === WORD_SEARCH_WORDS.length;
 
+	const status = completed ? (
+		<div className="flex items-center gap-2 text-xl font-extrabold tracking-tight text-gray-900 sm:text-2xl dark:text-white">
+			You found them all!
+			<EmojiIcon className="h-7 w-7 shrink-0 sm:h-8 sm:w-8" emoji={EMOTE_EMOJIS.Confetti} />
+		</div>
+	) : (
+		<p className="text-sm font-medium text-gray-700 dark:text-gray-300">
+			Found: {found.size}/{WORD_SEARCH_WORDS.length}
+		</p>
+	);
+
 	return (
 		<div className="flex w-full flex-col gap-4 lg:max-w-xs lg:self-stretch">
+			<div className="lg:hidden">{status}</div>
 			{WORD_SEARCH_GROUPS.map(({ heading, words }) => (
 				<section className="flex flex-col gap-2" key={heading}>
 					<h2 className={SUBSECTION_HEADING_CLASS}>{heading}</h2>
@@ -56,16 +68,7 @@ export function WordSearchWordList({ found, signedIn }: WordSearchWordListProps)
 				</section>
 			))}
 			<div className="flex flex-col items-start gap-3 pt-2 lg:mt-auto">
-				{completed ? (
-					<div className="flex items-center gap-2 text-xl font-extrabold tracking-tight text-gray-900 sm:text-2xl dark:text-white">
-						You found them all!
-						<EmojiIcon className="h-7 w-7 shrink-0 sm:h-8 sm:w-8" emoji={EMOTE_EMOJIS.Confetti} />
-					</div>
-				) : (
-					<p className="text-sm font-medium text-gray-700 dark:text-gray-300">
-						Found: {found.size}/{WORD_SEARCH_WORDS.length}
-					</p>
-				)}
+				<div className="max-lg:hidden">{status}</div>
 				<ShareButton
 					appearance="action"
 					href="/word-search"

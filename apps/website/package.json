@@ -24,6 +24,7 @@
 		"@thatskyapplication/friendship-tree-generator": "workspace:^",
 		"@thatskyapplication/sky-links": "workspace:^",
 		"@thatskyapplication/utility": "workspace:^",
+		"@tsparticles/confetti": "^4.6.0",
 		"clsx": "catalog:",
 		"cookie": "^2.0.2",
 		"hono": "catalog:",
