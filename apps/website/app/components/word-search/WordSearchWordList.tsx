@@ -44,7 +44,7 @@ export function WordSearchWordList({ found, signedIn }: WordSearchWordListProps)
 									emoji ? "pl-0.5" : "pl-3",
 									found.has(label)
 										? "border-sky-300 bg-sky-200 text-gray-700 line-through dark:border-sky-700 dark:bg-sky-800 dark:text-gray-200"
-										: "border-gray-300 bg-white text-gray-700 dark:border-gray-600 dark:bg-gray-800 dark:text-gray-300",
+										: "border-gray-300 bg-white text-gray-700 dark:border-gray-600 dark:bg-gray-900 dark:text-gray-300",
 								)}
 								key={label}
 							>
