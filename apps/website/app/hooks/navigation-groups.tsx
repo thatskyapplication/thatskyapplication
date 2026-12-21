@@ -26,7 +26,7 @@ import {
 } from "~/utility/constants";
 import { CROSSWORDS_DESCRIPTION, CROSSWORDS_TITLE } from "~/utility/crosswords.js";
 import { EMOJIS } from "~/utility/emojis.js";
-import { WORD_SEARCH_DESCRIPTION, WORD_SEARCH_TITLE } from "~/utility/word-search.js";
+import { WORD_SEARCHES_DESCRIPTION, WORD_SEARCHES_TITLE } from "~/utility/word-search.js";
 
 export interface NavigationItem {
 	to: string;
@@ -124,10 +124,10 @@ export function useNavigationGroups(): readonly NavigationGroup[] {
 
 	if (wordSearchAvailable) {
 		featureItems.push({
-			to: "/word-search",
-			label: WORD_SEARCH_TITLE,
+			to: "/puzzles/word-searches",
+			label: WORD_SEARCHES_TITLE,
 			icon: <TextSearch className="h-5 w-5" />,
-			description: WORD_SEARCH_DESCRIPTION,
+			description: WORD_SEARCHES_DESCRIPTION,
 		});
 	}
 

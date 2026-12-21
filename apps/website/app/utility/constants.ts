@@ -12,6 +12,8 @@ export const PUBLIC_PATHS = [
 	"/donate",
 	"/puzzles/crosswords",
 	"/puzzles/crosswords/0",
+	"/puzzles/word-searches",
+	"/puzzles/word-searches/0",
 	"/schedule",
 	"/shard-eruptions",
 	"/sky-elder/terms-privacy",
@@ -19,7 +21,6 @@ export const PUBLIC_PATHS = [
 	"/spirits",
 	"/thatskylink",
 	"/whats-happening-in-sky",
-	"/word-search",
 ] as const;
 export const APPLICATION_NAME = "Caelus" as const;
 export const APPLICATION_COLOUR = 0xa5b5f1 as const;

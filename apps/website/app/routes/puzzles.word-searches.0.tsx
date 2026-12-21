@@ -1,5 +1,6 @@
 import { data, useFetcher, useRouteLoaderData } from "react-router";
 import { AchievementId, skyNow, WEBSITE_URL } from "@thatskyapplication/utility";
+import { Breadcrumb } from "~/components/Breadcrumb.js";
 import { SitePage } from "~/components/PageLayout";
 import { WordSearchGrid } from "~/components/word-search/WordSearchGrid.js";
 import { WordSearchWordList } from "~/components/word-search/WordSearchWordList.js";
@@ -17,9 +18,10 @@ import {
 	WORD_SEARCH_DESCRIPTION,
 	WORD_SEARCH_TITLE,
 	WORD_SEARCH_WORDS,
+	WORD_SEARCHES_TITLE,
 	wordSearchAvailable,
 } from "~/utility/word-search.js";
-import type { Route } from "./+types/word-search.js";
+import type { Route } from "./+types/puzzles.word-searches.0.js";
 
 const WORD_SEARCH_INSTRUCTIONS = "Drag across a word, or tap its first and last letters." as const;
 const WORD_SEARCH_MINIMUM_SOLVE_MILLISECONDS = 15_000 as const;
@@ -154,6 +156,10 @@ export default function WordSearch({ loaderData }: Route.ComponentProps) {
 		<SitePage>
 			<div className="mx-auto flex w-full max-w-5xl flex-col gap-6">
 				<div className="flex flex-col gap-2">
+					<Breadcrumb
+						current={WORD_SEARCH_TITLE}
+						trail={[{ label: WORD_SEARCHES_TITLE, to: "/puzzles/word-searches" }]}
+					/>
 					<h1 className={PAGE_TITLE_CLASS}>{WORD_SEARCH_TITLE}</h1>
 					<p className="text-sm text-gray-800 dark:text-gray-200">{WORD_SEARCH_DESCRIPTION}</p>
 					<p className={NOTE_CLASS}>{WORD_SEARCH_INSTRUCTIONS}</p>

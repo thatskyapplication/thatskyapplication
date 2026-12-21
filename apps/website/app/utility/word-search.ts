@@ -24,7 +24,13 @@ const WORD_SEARCH_GRID = [
 	"WZGDSIBJZUENUTROFPIQ",
 ] as const;
 
+export const WORD_SEARCHES_TITLE = "Word searches" as const;
+
+export const WORD_SEARCHES_DESCRIPTION = "How much of Sky can you spot?" as const;
+
 export const WORD_SEARCH_TITLE = "Word search" as const;
+
+export const WORD_SEARCH_PATH = "/puzzles/word-searches/0" as const;
 
 export const WORD_SEARCH_DESCRIPTION =
 	"Find every season and event of 2026 hidden in the grid!" as const;

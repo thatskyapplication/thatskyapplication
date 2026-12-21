@@ -7,6 +7,7 @@ import { EMOTE_EMOJIS } from "~/utility/emojis.js";
 import { SUBSECTION_HEADING_CLASS } from "~/utility/styles.js";
 import {
 	WORD_SEARCH_EVENTS,
+	WORD_SEARCH_PATH,
 	WORD_SEARCH_SEASONS,
 	WORD_SEARCH_TITLE,
 	WORD_SEARCH_WORDS,
@@ -16,7 +17,7 @@ const WORD_SEARCH_INVITATION_SHARE_TEXT =
 	"Can you find every season and event of 2026 hidden in the Sky word search?" as const;
 const WORD_SEARCH_COMPLETED_SHARE_TEXT =
 	"I found every season and event of 2026 hidden in the Sky word search!" as const;
-const WORD_SEARCH_SIGN_IN_URL = `/login?returnTo=${encodeURIComponent("/word-search")}`;
+const WORD_SEARCH_SIGN_IN_URL = `/login?returnTo=${encodeURIComponent(WORD_SEARCH_PATH)}`;
 
 const WORD_SEARCH_GROUPS = [
 	{ heading: "Seasons", words: WORD_SEARCH_SEASONS },
@@ -71,7 +72,7 @@ export function WordSearchWordList({ found, signedIn }: WordSearchWordListProps)
 				<div className="max-lg:hidden">{status}</div>
 				<ShareButton
 					appearance="action"
-					href="/word-search"
+					href={WORD_SEARCH_PATH}
 					shareText={
 						completed ? WORD_SEARCH_COMPLETED_SHARE_TEXT : WORD_SEARCH_INVITATION_SHARE_TEXT
 					}

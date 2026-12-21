@@ -187,5 +187,5 @@ f:word-search:
       - any-glob-to-any-file:
           - apps/website/app/components/word-search/**/*
           - apps/website/app/hooks/use-word-search-*.ts
-          - apps/website/app/routes/word-search.tsx
+          - apps/website/app/routes/puzzles.word-searches.*
           - apps/website/app/utility/word-search.ts
