@@ -817,6 +817,9 @@ importers:
       '@sentry/react-router':
         specifier: ^11.21.0
         version: 11.21.0(@react-router/node@8.5.3(react-router@8.5.3(@types/react-dom@19.3.0(@types/react@19.3.3))(@types/react@19.3.3)(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(typescript@7.0.2))(react-router@8.5.3(@types/react-dom@19.3.0(@types/react@19.3.3))(@types/react@19.3.3)(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(react@19.3.1)
+      '@tanem/react-nprogress':
+        specifier: ^7.1.16
+        version: 7.1.16(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
       '@thatskyapplication/friendship-tree-generator':
         specifier: workspace:^
         version: link:../../packages/friendship-tree-generator
@@ -3463,6 +3466,12 @@ packages:
     resolution: {integrity: sha512-BCNiY0a1ZjdOHVqw7kyb7U72BwfMF3dfUuN+tQsLWky/J5JOI/r7abibglXfygrZhVO/3u3V+E25kkKTeMkXaQ==}
     peerDependencies:
       vite: ^5.2.0 || ^6 || ^7 || ^8
+
+  '@tanem/react-nprogress@7.1.16':
+    resolution: {integrity: sha512-u9HNC7sxYzJHa9glhueBMh9wrDKunFFER7fDRQjN5J3FR6Ho9yWnG180f0opAqgVi/2P0Q4pTLRUJVcI/IQMQQ==}
+    peerDependencies:
+      react: ^16.8.0 || ^17.0.0 || ^18.0.0 || ^19.0.0
+      react-dom: ^16.8.0 || ^17.0.0 || ^18.0.0 || ^19.0.0
 
   '@tokenizer/inflate@0.4.1':
     resolution: {integrity: sha512-2mAv+8pkG6GIZiF1kNg1jAjh27IDxEPKwdGul3snfztFerfPGI1LjDezZp3i7BElXompqEtPmoPx6c2wgtWsOA==}
@@ -8489,6 +8498,11 @@ snapshots:
       '@tailwindcss/oxide': 4.3.5
       tailwindcss: 4.3.5
       vite: 8.4.0(@types/node@26.6.11)(esbuild@0.28.2)(jiti@2.7.0)(tsx@4.23.15)(yaml@2.9.1)
+
+  '@tanem/react-nprogress@7.1.16(react-dom@19.3.1(react@19.3.1))(react@19.3.1)':
+    dependencies:
+      react: 19.3.1
+      react-dom: 19.3.1(react@19.3.1)
 
   '@tokenizer/inflate@0.4.1(supports-color@8.1.1)':
     dependencies:

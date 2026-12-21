@@ -21,6 +21,7 @@ import {
 import { CDN, skyNow, WEBSITE_URL } from "@thatskyapplication/utility";
 import ConditionalLayout from "~/components/ConditionalLayout";
 import { ErrorPageButtons } from "~/components/ErrorPageButtons.js";
+import { NavigationProgress } from "~/components/NavigationProgress";
 import { CentredSitePage } from "~/components/PageLayout";
 import { SurveyBanner } from "~/components/surveys/SurveyBanner";
 import { CDN_URL } from "~/config.server";
@@ -175,6 +176,7 @@ export function Layout({ children }: { children: React.ReactNode }) {
 					suppressHydrationWarning
 					type="application/json"
 				/>
+				<NavigationProgress />
 				<ScrollRestoration />
 				<Scripts />
 			</body>

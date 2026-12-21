@@ -21,6 +21,7 @@
 		"@react-router/node": "^8.5.3",
 		"@sentry/profiling-node": "catalog:",
 		"@sentry/react-router": "^11.21.0",
+		"@tanem/react-nprogress": "^7.1.16",
 		"@thatskyapplication/friendship-tree-generator": "workspace:^",
 		"@thatskyapplication/sky-links": "workspace:^",
 		"@thatskyapplication/utility": "workspace:^",
