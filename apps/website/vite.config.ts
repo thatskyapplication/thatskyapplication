@@ -27,6 +27,27 @@ export default defineConfig((config) => ({
 		reactRouterHonoServer(),
 		tailwindcss(),
 		reactRouter(),
+		{
+			name: "tsparticles-in-one-chunk",
+			apply: "build",
+			configEnvironment(name) {
+				if (name !== "client") {
+					return null;
+				}
+
+				return {
+					build: {
+						rolldownOptions: {
+							output: {
+								codeSplitting: {
+									groups: [{ name: "tsparticles", test: /node_modules[\\/]@tsparticles[\\/]/ }],
+								},
+							},
+						},
+					},
+				};
+			},
+		},
 		sentryReactRouter(
 			{
 				org: "thatskyapplication",
