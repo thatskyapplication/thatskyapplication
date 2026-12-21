@@ -28,7 +28,9 @@ export const WORD_SEARCHES_TITLE = "Word searches" as const;
 
 export const WORD_SEARCHES_DESCRIPTION = "How much of Sky can you spot?" as const;
 
-export const WORD_SEARCH_TITLE = "Word search" as const;
+export const WORD_SEARCH_TITLE = "2026 in Sky" as const;
+
+export const WORD_SEARCH_DOCUMENT_TITLE = `${WORD_SEARCH_TITLE} word search` as const;
 
 export const WORD_SEARCH_PATH = "/puzzles/word-searches/0" as const;
 

@@ -6,10 +6,10 @@ import { ShareButton } from "~/components/ShareButton.js";
 import { EMOTE_EMOJIS } from "~/utility/emojis.js";
 import { SUBSECTION_HEADING_CLASS } from "~/utility/styles.js";
 import {
+	WORD_SEARCH_DOCUMENT_TITLE,
 	WORD_SEARCH_EVENTS,
 	WORD_SEARCH_PATH,
 	WORD_SEARCH_SEASONS,
-	WORD_SEARCH_TITLE,
 	WORD_SEARCH_WORDS,
 } from "~/utility/word-search.js";
 
@@ -76,7 +76,7 @@ export function WordSearchWordList({ found, signedIn }: WordSearchWordListProps)
 					shareText={
 						completed ? WORD_SEARCH_COMPLETED_SHARE_TEXT : WORD_SEARCH_INVITATION_SHARE_TEXT
 					}
-					shareTitle={WORD_SEARCH_TITLE}
+					shareTitle={WORD_SEARCH_DOCUMENT_TITLE}
 				/>
 				{signedIn ? null : (
 					<ActionLink to={WORD_SEARCH_SIGN_IN_URL} variant="secondary">

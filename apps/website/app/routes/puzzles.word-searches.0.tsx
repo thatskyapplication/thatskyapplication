@@ -16,6 +16,7 @@ import { hexColour } from "~/utility/functions.js";
 import { NOTE_CLASS, PAGE_TITLE_CLASS } from "~/utility/styles.js";
 import {
 	WORD_SEARCH_DESCRIPTION,
+	WORD_SEARCH_DOCUMENT_TITLE,
 	WORD_SEARCH_TITLE,
 	WORD_SEARCH_WORDS,
 	WORD_SEARCHES_TITLE,
@@ -47,7 +48,7 @@ export const loader = async ({ context, url }: Route.LoaderArgs) => {
 		colour: WEBSITE_COLOUR,
 		description: WORD_SEARCH_DESCRIPTION,
 		icon: WEBSITE_ICON_URL,
-		title: WORD_SEARCH_TITLE,
+		title: WORD_SEARCH_DOCUMENT_TITLE,
 		url: new URL(url.pathname, WEBSITE_URL).href,
 	});
 
@@ -120,17 +121,17 @@ export const meta: Route.MetaFunction = ({ location }) => {
 		{ charSet: "utf-8" },
 		{ name: "viewport", content: "width=device-width, initial-scale=1" },
 		{ name: "robots", content: "index, follow" },
-		{ title: WORD_SEARCH_TITLE },
+		{ title: WORD_SEARCH_DOCUMENT_TITLE },
 		{ name: "description", content: WORD_SEARCH_DESCRIPTION },
 		{ name: "theme-color", content: hexColour(WEBSITE_COLOUR) },
-		{ property: "og:title", content: WORD_SEARCH_TITLE },
+		{ property: "og:title", content: WORD_SEARCH_DOCUMENT_TITLE },
 		{ property: "og:description", content: WORD_SEARCH_DESCRIPTION },
 		{ property: "og:type", content: "website" },
 		{ property: "og:site_name", content: "thatskyapplication" },
 		{ property: "og:image", content: WEBSITE_ICON_URL },
 		{ property: "og:url", content: url },
 		{ name: "twitter:card", content: "summary" },
-		{ name: "twitter:title", content: WORD_SEARCH_TITLE },
+		{ name: "twitter:title", content: WORD_SEARCH_DOCUMENT_TITLE },
 		{ name: "twitter:description", content: WORD_SEARCH_DESCRIPTION },
 		{ tagName: "link", rel: "canonical", href: url },
 	];
