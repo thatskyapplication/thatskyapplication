@@ -10,6 +10,8 @@ export const PUBLIC_PATHS = [
 	"/cosmetics",
 	"/daily-guides",
 	"/donate",
+	"/puzzles/crosswords",
+	"/puzzles/crosswords/0",
 	"/schedule",
 	"/shard-eruptions",
 	"/sky-elder/terms-privacy",

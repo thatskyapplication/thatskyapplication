@@ -7,6 +7,7 @@ import {
 	CheckSquare,
 	Clock,
 	ExternalLinkIcon,
+	Grid3x3,
 	History,
 	Hourglass,
 	LinkIcon,
@@ -23,6 +24,7 @@ import {
 	INVITE_APPLICATION_URL,
 	INVITE_SUPPORT_SERVER_URL,
 } from "~/utility/constants";
+import { CROSSWORDS_DESCRIPTION, CROSSWORDS_TITLE } from "~/utility/crosswords.js";
 import { EMOJIS } from "~/utility/emojis.js";
 import { WORD_SEARCH_DESCRIPTION, WORD_SEARCH_TITLE } from "~/utility/word-search.js";
 
@@ -69,6 +71,12 @@ export function useNavigationGroups(): readonly NavigationGroup[] {
 			label: t("cosmetics.title", { ns: "features" }),
 			icon: <EmojiIcon className="h-5 w-5" emoji={EMOJIS.OUTFIT_EMOJIS.Outfit01} />,
 			description: t("cosmetics.description-short", { ns: "features" }),
+		},
+		{
+			to: "/puzzles/crosswords",
+			label: CROSSWORDS_TITLE,
+			icon: <Grid3x3 className="h-5 w-5" />,
+			description: CROSSWORDS_DESCRIPTION,
 		},
 		{
 			to: "/daily-guides",

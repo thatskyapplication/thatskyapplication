@@ -1,18 +1,18 @@
-import { data, useRouteLoaderData } from "react-router";
+import { data, useFetcher, useRouteLoaderData } from "react-router";
 import { AchievementId, skyNow, WEBSITE_URL } from "@thatskyapplication/utility";
 import { SitePage } from "~/components/PageLayout";
 import { WordSearchGrid } from "~/components/word-search/WordSearchGrid.js";
 import { WordSearchWordList } from "~/components/word-search/WordSearchWordList.js";
 import database from "~/database.server";
-import { useWordSearchCompletionReport } from "~/hooks/use-word-search-completion-report.js";
+import { usePuzzleCompletionReport } from "~/hooks/use-puzzle-completion-report.js";
 import { useWordSearchProgress } from "~/hooks/use-word-search-progress.js";
 import { getRequestSession } from "~/middleware/session";
 import type { loader as rootLoader } from "~/root";
+import { throwConfetti } from "~/utility/confetti.js";
 import { WEBSITE_COLOUR, WEBSITE_ICON_URL } from "~/utility/constants";
 import { cardContainer } from "~/utility/discord-component-embed.server.js";
 import { hexColour } from "~/utility/functions.js";
 import { NOTE_CLASS, PAGE_TITLE_CLASS } from "~/utility/styles.js";
-import { throwWordSearchConfetti } from "~/utility/word-search-confetti.js";
 import {
 	WORD_SEARCH_DESCRIPTION,
 	WORD_SEARCH_TITLE,
@@ -137,14 +137,16 @@ export const meta: Route.MetaFunction = ({ location }) => {
 export default function WordSearch({ loaderData }: Route.ComponentProps) {
 	const [found, find] = useWordSearchProgress();
 	const signedIn = Boolean(useRouteLoaderData<typeof rootLoader>("root")?.user);
+	const completionReportFetcher = useFetcher<typeof clientAction>();
 
-	useWordSearchCompletionReport(
+	usePuzzleCompletionReport(
+		completionReportFetcher,
 		signedIn && found.size === WORD_SEARCH_WORDS.length && !loaderData.completionRecorded,
 	);
 
 	function handleFind(label: string) {
 		if (find(label)) {
-			void throwWordSearchConfetti();
+			void throwConfetti();
 		}
 	}
 

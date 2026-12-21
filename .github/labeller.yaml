@@ -120,6 +120,13 @@ f:heart:
 f:me:
   - changed-files:
       - any-glob-to-any-file: apps/caelus/discord/source/features/me.ts
+f:puzzle:
+  - changed-files:
+      - any-glob-to-any-file:
+          - apps/website/app/**/*crossword*
+          - apps/website/app/**/*puzzle*
+          - apps/website/app/components/crosswords/**/*
+          - apps/website/app/utility/confetti.ts
 f:schedule:
   - changed-files:
       - any-glob-to-any-file:

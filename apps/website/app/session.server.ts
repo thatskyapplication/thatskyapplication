@@ -11,6 +11,7 @@ interface SessionData {
 	crowdin_user?: CrowdinUser;
 	discord_crowdin_auth_error?: string;
 	word_search_started_at?: number;
+	crossword_started_at?: Record<string, number>;
 }
 
 interface FlashData {

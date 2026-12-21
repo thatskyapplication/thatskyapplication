@@ -1,34 +1,36 @@
 import { confetti } from "@tsparticles/confetti";
 
-const WORD_SEARCH_CONFETTI_REFERENCE_HEIGHT = 800 as const;
-const WORD_SEARCH_CONFETTI_DURATION_MILLISECONDS = 5000 as const;
+const CONFETTI_REFERENCE_HEIGHT = 800 as const;
+const CONFETTI_DURATION_MILLISECONDS = 5000 as const;
 
-const WORD_SEARCH_CONFETTI_COLOURS = {
+const CONFETTI_COLOURS = {
 	dark: ["#ffe4ec", "#7a7aff", "#ffe4ec", "#7a7aff", "#6bb8ff"],
 	light: ["#f59bbb", "#5c5cff", "#f59bbb", "#5c5cff", "#3d9cf5"],
 } as const satisfies Readonly<Record<"dark" | "light", readonly string[]>>;
 
-const WORD_SEARCH_CONFETTI_LAYERS = [
+const CONFETTI_LAYERS = [
 	{ count: 100, scalar: 0.8 },
 	{ count: 100, scalar: 1.1 },
 	{ count: 50, scalar: 1.4 },
 ] as const;
 
-export async function throwWordSearchConfetti() {
+let confettiDestroyTimeout: ReturnType<typeof setTimeout> | undefined;
+
+export async function throwConfetti() {
 	if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
 		return;
 	}
 
-	const scale = window.innerHeight / WORD_SEARCH_CONFETTI_REFERENCE_HEIGHT;
+	const scale = window.innerHeight / CONFETTI_REFERENCE_HEIGHT;
 
 	const colours = [
-		...WORD_SEARCH_CONFETTI_COLOURS[
+		...CONFETTI_COLOURS[
 			window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light"
 		],
 	];
 
 	const [container] = await Promise.all(
-		WORD_SEARCH_CONFETTI_LAYERS.map(({ count, scalar }) =>
+		CONFETTI_LAYERS.map(({ count, scalar }) =>
 			confetti({
 				angle: 90,
 				colors: colours,
@@ -45,5 +47,6 @@ export async function throwWordSearchConfetti() {
 		),
 	);
 
-	setTimeout(() => container?.destroy(), WORD_SEARCH_CONFETTI_DURATION_MILLISECONDS);
+	clearTimeout(confettiDestroyTimeout);
+	confettiDestroyTimeout = setTimeout(() => container?.destroy(), CONFETTI_DURATION_MILLISECONDS);
 }
