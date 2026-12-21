@@ -8,13 +8,9 @@ import { WEBSITE_COLOUR, WEBSITE_ICON_URL } from "~/utility/constants.js";
 import { CROSSWORDS_TITLE } from "~/utility/crosswords.js";
 import { cardContainer } from "~/utility/discord-component-embed.server.js";
 import { hexColour } from "~/utility/functions.js";
+import { PUZZLES_DESCRIPTION, PUZZLES_TITLE } from "~/utility/puzzles.js";
 import { WORD_SEARCHES_TITLE } from "~/utility/word-search.js";
 import type { Route } from "./+types/puzzles._index.js";
-
-const PUZZLES_TITLE = "Puzzles" as const;
-
-const PUZZLES_DESCRIPTION =
-	"This is the puzzles area. Puzzled about where to start? Pick a puzzle below. It might unpuzzle you, or puzzle you even more." as const;
 
 export const loader = ({ url }: Route.LoaderArgs) => {
 	const discordComponentEmbed = cardContainer({

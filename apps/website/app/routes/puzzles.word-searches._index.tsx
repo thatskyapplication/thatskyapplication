@@ -1,10 +1,12 @@
 import { TextSearch } from "lucide-react";
 import { data, Link } from "react-router";
 import { skyNow, WEBSITE_URL } from "@thatskyapplication/utility";
+import { Breadcrumb } from "~/components/Breadcrumb.js";
 import { SitePage } from "~/components/PageLayout";
 import { WEBSITE_COLOUR, WEBSITE_ICON_URL } from "~/utility/constants";
 import { cardContainer } from "~/utility/discord-component-embed.server.js";
 import { hexColour } from "~/utility/functions.js";
+import { PUZZLES_TITLE } from "~/utility/puzzles.js";
 import { PAGE_TITLE_CLASS, SECTION_HEADING_CLASS } from "~/utility/styles.js";
 import {
 	WORD_SEARCH_DESCRIPTION,
@@ -60,6 +62,10 @@ export default function WordSearches() {
 		<SitePage>
 			<div className="mx-auto flex w-full max-w-3xl flex-col gap-6">
 				<div className="flex flex-col gap-2">
+					<Breadcrumb
+						current={WORD_SEARCHES_TITLE}
+						trail={[{ label: PUZZLES_TITLE, to: "/puzzles" }]}
+					/>
 					<h1 className={PAGE_TITLE_CLASS}>{WORD_SEARCHES_TITLE}</h1>
 					<p className="text-sm text-gray-800 dark:text-gray-200">{WORD_SEARCHES_DESCRIPTION}</p>
 				</div>

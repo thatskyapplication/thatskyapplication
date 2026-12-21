@@ -13,6 +13,7 @@ import { throwConfetti } from "~/utility/confetti.js";
 import { WEBSITE_COLOUR, WEBSITE_ICON_URL } from "~/utility/constants";
 import { cardContainer } from "~/utility/discord-component-embed.server.js";
 import { hexColour } from "~/utility/functions.js";
+import { PUZZLES_TITLE } from "~/utility/puzzles.js";
 import { NOTE_CLASS, PAGE_TITLE_CLASS } from "~/utility/styles.js";
 import {
 	WORD_SEARCH_DESCRIPTION,
@@ -159,7 +160,10 @@ export default function WordSearch({ loaderData }: Route.ComponentProps) {
 				<div className="flex flex-col gap-2">
 					<Breadcrumb
 						current={WORD_SEARCH_TITLE}
-						trail={[{ label: WORD_SEARCHES_TITLE, to: "/puzzles/word-searches" }]}
+						trail={[
+							{ label: PUZZLES_TITLE, to: "/puzzles" },
+							{ label: WORD_SEARCHES_TITLE, to: "/puzzles/word-searches" },
+						]}
 					/>
 					<h1 className={PAGE_TITLE_CLASS}>{WORD_SEARCH_TITLE}</h1>
 					<p className="text-sm text-gray-800 dark:text-gray-200">{WORD_SEARCH_DESCRIPTION}</p>

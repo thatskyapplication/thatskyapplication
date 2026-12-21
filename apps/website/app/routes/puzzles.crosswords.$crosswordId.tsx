@@ -19,6 +19,7 @@ import {
 } from "~/utility/crosswords.js";
 import { cardContainer } from "~/utility/discord-component-embed.server.js";
 import { hexColour } from "~/utility/functions.js";
+import { PUZZLES_TITLE } from "~/utility/puzzles.js";
 import { NOTE_CLASS, PAGE_TITLE_CLASS } from "~/utility/styles.js";
 import type { Route } from "./+types/puzzles.crosswords.$crosswordId.js";
 
@@ -188,7 +189,10 @@ function CrosswordPage({ loaderData }: Pick<Route.ComponentProps, "loaderData">)
 				<div className="flex flex-col gap-2">
 					<Breadcrumb
 						current={crossword.title}
-						trail={[{ label: CROSSWORDS_TITLE, to: "/puzzles/crosswords" }]}
+						trail={[
+							{ label: PUZZLES_TITLE, to: "/puzzles" },
+							{ label: CROSSWORDS_TITLE, to: "/puzzles/crosswords" },
+						]}
 					/>
 					<h1 className={PAGE_TITLE_CLASS}>{crossword.title}</h1>
 					<p className="text-sm text-gray-800 dark:text-gray-200">{crossword.description}</p>

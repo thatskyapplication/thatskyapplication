@@ -1,6 +1,7 @@
 import { Grid3x3 } from "lucide-react";
 import { Link } from "react-router";
 import { WEBSITE_URL } from "@thatskyapplication/utility";
+import { Breadcrumb } from "~/components/Breadcrumb.js";
 import { SitePage } from "~/components/PageLayout";
 import { WEBSITE_COLOUR, WEBSITE_ICON_URL } from "~/utility/constants";
 import {
@@ -11,6 +12,7 @@ import {
 } from "~/utility/crosswords.js";
 import { cardContainer } from "~/utility/discord-component-embed.server.js";
 import { hexColour } from "~/utility/functions.js";
+import { PUZZLES_TITLE } from "~/utility/puzzles.js";
 import { PAGE_TITLE_CLASS, SECTION_HEADING_CLASS } from "~/utility/styles.js";
 import type { Route } from "./+types/puzzles.crosswords._index.js";
 
@@ -54,6 +56,10 @@ export default function Crosswords() {
 		<SitePage>
 			<div className="mx-auto flex w-full max-w-3xl flex-col gap-6">
 				<div className="flex flex-col gap-2">
+					<Breadcrumb
+						current={CROSSWORDS_TITLE}
+						trail={[{ label: PUZZLES_TITLE, to: "/puzzles" }]}
+					/>
 					<h1 className={PAGE_TITLE_CLASS}>{CROSSWORDS_TITLE}</h1>
 					<p className="text-sm text-gray-800 dark:text-gray-200">{CROSSWORDS_DESCRIPTION}</p>
 				</div>
