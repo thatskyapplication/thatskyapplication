@@ -52,6 +52,7 @@ catalogPrune: true
 allowBuilds:
   "@sentry/node-cpu-profiler": false
   "@sentry/node-native-stacktrace": false
+  "@tsparticles/engine": false
   esbuild: true
   protobufjs: true
   sharp: true
