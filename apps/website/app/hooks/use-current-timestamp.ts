@@ -10,7 +10,7 @@ function nextDayTimestamp(timestamp: number, timeZone: string) {
 	).epochMilliseconds;
 }
 
-export function useCurrentTimestamp(initialTimestamp: number) {
+export function useCurrentTimestamp(initialTimestamp: number, transitions?: readonly number[]) {
 	const [currentTimestamp, setCurrentTimestamp] = useState(initialTimestamp);
 
 	useEffect(() => {
@@ -18,13 +18,23 @@ export function useCurrentTimestamp(initialTimestamp: number) {
 
 		const updateTimestamp = () => setCurrentTimestamp(Date.now());
 
-		const scheduleNextUpdate = () => {
+		const scheduleNextUpdate = (immediate = false) => {
+			const now = Date.now();
+			const untilNextMinute = 60_000 - (now % 60_000);
+			const transition = transitions?.find((timestamp) => timestamp > now);
+			const remaining = transition === undefined ? Infinity : transition - now;
+			// Wake at the start of the final minute, even for off-minute transitions.
+			const delay = Math.min(
+				untilNextMinute,
+				remaining <= 60_000 ? Math.min(1000, remaining) : remaining - 60_000,
+			);
+
 			timeout = setTimeout(
 				() => {
 					updateTimestamp();
 					scheduleNextUpdate();
 				},
-				60_000 - (Date.now() % 60_000),
+				immediate ? 0 : delay,
 			);
 		};
 
@@ -34,7 +44,12 @@ export function useCurrentTimestamp(initialTimestamp: number) {
 			}
 		};
 
-		scheduleNextUpdate();
+		// Keep the server clock for hydration, then catch up on any missed minute or transition.
+		const now = Date.now();
+		const missedUpdate =
+			Math.floor(now / 60_000) > Math.floor(initialTimestamp / 60_000) ||
+			transitions?.some((time) => time > initialTimestamp && time <= now);
+		scheduleNextUpdate(missedUpdate);
 		window.addEventListener("focus", updateTimestamp);
 		document.addEventListener("visibilitychange", handleVisibilityChange);
 
@@ -46,7 +61,7 @@ export function useCurrentTimestamp(initialTimestamp: number) {
 			window.removeEventListener("focus", updateTimestamp);
 			document.removeEventListener("visibilitychange", handleVisibilityChange);
 		};
-	}, []);
+	}, [initialTimestamp, transitions]);
 
 	return Math.max(currentTimestamp, initialTimestamp);
 }

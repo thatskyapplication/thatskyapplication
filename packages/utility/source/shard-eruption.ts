@@ -213,7 +213,7 @@ export const ShardMemory = {
 	Elder: 5,
 } as const satisfies Readonly<Record<string, number>>;
 
-const SHARD_MEMORY_VALUES = Object.values(ShardMemory);
+export const SHARD_MEMORY_VALUES = Object.values(ShardMemory);
 export type ShardMemories = (typeof SHARD_MEMORY_VALUES)[number];
 
 interface ShardEruptionTimestampsData {

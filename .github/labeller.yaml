@@ -141,13 +141,12 @@ f:shard-eruption:
       - any-glob-to-any-file:
           - apps/caelus/discord/source/commands/chat-inputs/shard-eruption.ts
           - apps/caelus/discord/source/features/shard-eruption.ts
-          - apps/caelus/discord/source/utility/shard-eruption.ts
           - apps/caelus/fluxer/source/commands/shard-eruption.ts
+          - apps/website/app/components/shard-eruptions/**/*
           - apps/website/app/components/ShardEruptionScheduleChangeBanner.tsx
-          - apps/website/app/components/ShardEruptionTimestamp.tsx
+          - apps/website/app/components/ShardEruptionTimestamps.tsx
           - apps/website/app/routes/shard-eruptions.tsx
-          - apps/website/app/utility/shard-eruption-schedule-change.server.ts
-          - apps/website/app/utility/shard-eruption-schedule-change.ts
+          - apps/website/app/utility/shard-eruption*.ts
           - packages/utility/__tests__/shard-eruption.test.ts
           - packages/utility/source/shard-eruption.ts
 f:sky-profile:

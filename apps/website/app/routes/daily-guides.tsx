@@ -132,9 +132,7 @@ export const loader = async ({ request, context, url }: Route.LoaderArgs) => {
 	const upcomingUpdate = upcomingPatchNote(date.toString());
 	const shardEruptionURL = new URL("/shard-eruptions", WEBSITE_URL);
 
-	if (!card.isToday) {
-		shardEruptionURL.searchParams.set("date", date.toString());
-	}
+	shardEruptionURL.searchParams.set("date", date.toString());
 
 	const { container } = dailyGuidesContainer(
 		{
