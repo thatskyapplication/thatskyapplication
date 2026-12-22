@@ -1,58 +1,60 @@
-import { clsx } from "clsx";
-import { type Ref, useEffect, useRef, useState } from "react";
+import { useEffect, useRef } from "react";
 import { useTranslation } from "react-i18next";
-import { Link, redirect, useLocation } from "react-router";
+import {
+	Link,
+	redirect,
+	useLocation,
+	useNavigate,
+	useNavigation,
+	useNavigationType,
+	useRevalidator,
+	useSearchParams,
+} from "react-router";
 import {
 	clampPlainDate,
-	epochSeconds,
-	formatEmojiURL,
 	parsePlainDate,
 	resolveShardEruptionMaximumDate,
-	type ShardEruptionData,
-	shardEruption,
 	shardEruptionContainer,
 	SHARD_ERUPTION_START_DATE,
 	skyNow,
 	TIME_ZONE,
 	WEBSITE_URL,
 } from "@thatskyapplication/utility";
-import { DatePicker } from "~/components/DatePicker";
-import { InfographicPreview, type SelectedInfographic } from "~/components/InfographicPreview";
-import { SitePage } from "~/components/PageLayout";
-import Pagination from "~/components/Pagination.js";
-import { ShardEruptionScheduleChangeBanner } from "~/components/ShardEruptionScheduleChangeBanner";
-import { ShardEruptionTimestamps } from "~/components/ShardEruptionTimestamps.js";
-import { ShardRewardIcon } from "~/components/ShardRewardIcon.js";
+import { DatePicker } from "~/components/DatePicker.js";
+import { ExternalLink } from "~/components/ExternalLink.js";
+import { SitePage } from "~/components/PageLayout.js";
+import { ShardAgenda } from "~/components/shard-eruptions/ShardAgenda.js";
+import { ShardDetail } from "~/components/shard-eruptions/ShardDetail.js";
+import { ShardEmpty } from "~/components/shard-eruptions/ShardEmpty.js";
+import { ShardFilters } from "~/components/shard-eruptions/ShardFilters.js";
+import { ShardRange } from "~/components/shard-eruptions/ShardRange.js";
 import { SkeletonText } from "~/components/SkeletonText.js";
+import { TimeTopBar } from "~/components/TimeTopBar.js";
 import { useCurrentTimestamp, useSkyDailyResetRevalidator } from "~/hooks/use-current-timestamp.js";
 import { getInstance, getLocale } from "~/middleware/i18next.js";
-import { SHARD_ERUPTION_DESCRIPTION, WEBSITE_COLOUR, WEBSITE_ICON_URL } from "~/utility/constants";
-import { EMOJIS, MISCELLANEOUS_EMOJIS } from "~/utility/emojis.js";
+import {
+	SHARD_ERUPTION_DESCRIPTION,
+	WEBSITE_COLOUR,
+	WEBSITE_ICON_URL,
+} from "~/utility/constants.js";
+import { EMOJIS } from "~/utility/emojis.js";
 import { hexColour } from "~/utility/functions.js";
 import { firstDayOfWeek } from "~/utility/locale.js";
-import { isShardEruptionScheduleChangeDismissed } from "~/utility/shard-eruption-schedule-change.server";
-import { DATE_NAVIGATION_CLASS } from "~/utility/styles.js";
-import { shardEruptionTimestampLabels } from "~/utility/time.js";
-import { getTimePreferences } from "~/utility/time.server";
+import { SHARD_ERUPTION_SCHEDULE_CHANGE_URL } from "~/utility/shard-eruption-schedule-change.js";
+import {
+	parseShardFilters,
+	type ShardFilters as Filters,
+	shardPath,
+	shardView,
+} from "~/utility/shard-eruptions.js";
+import { shardPage, shardSchedule } from "~/utility/shard-eruptions.server.js";
+import { DATE_NAVIGATION_CLASS, PAGE_TITLE_CLASS } from "~/utility/styles.js";
+import { getBrowserTimeZone } from "~/utility/time-zone.js";
+import { formatClockTimes } from "~/utility/time.js";
+import { getTimePreferences } from "~/utility/time.server.js";
 import type { Route } from "./+types/shard-eruptions.js";
 
-type ShardEruptionCardProps = {
-	selected: boolean;
-	shard:
-		| (Omit<ShardEruptionData, "timestamps"> & {
-				timestamps: {
-					start: { unix: number; format: string };
-					end: { unix: number; format: string };
-					weekday: string | null;
-				}[];
-		  })
-		| null;
-	timeZoneEstimated: boolean;
-	todayFormat: string;
-	currentUnix: number;
-	onPreview: (imageURL: string, acknowledgement: string | null) => void;
-	ref: Ref<HTMLDivElement>;
-};
+const SCHEDULE_CHANGE_VERSION = "35.5" as const;
 
 export const meta = ({ loaderData, location }: Route.MetaArgs) => {
 	const url = String(new URL(location.pathname, WEBSITE_URL));
@@ -79,340 +81,288 @@ export const meta = ({ loaderData, location }: Route.MetaArgs) => {
 };
 
 export const loader = ({ request, context, url }: Route.LoaderArgs) => {
+	const now = skyNow();
+	const today = now.toPlainDate();
+	const minimum = SHARD_ERUPTION_START_DATE.toPlainDate();
+	const maximum = resolveShardEruptionMaximumDate(today);
+	const minimumOffset = minimum.since(today).days;
+	const maximumOffset = maximum.since(today).days;
+	const minimumPage = shardPage(minimumOffset);
+	const maximumPage = shardPage(maximumOffset);
 	const pageParameter = url.searchParams.get("page");
 	const dateParameter = url.searchParams.get("date");
-	const todayParameter = url.searchParams.get("today");
-	const now = skyNow();
-	const today = now.startOfDay();
-	const startDate = SHARD_ERUPTION_START_DATE.toPlainDate();
-	const maximumDate = resolveShardEruptionMaximumDate(today.toPlainDate());
-	const startDaysOffset = startDate.since(today.toPlainDate()).days;
-	const maximumDaysOffset = maximumDate.since(today.toPlainDate()).days;
-	const minimumPage =
-		startDaysOffset > 0 ? Math.floor((startDaysOffset - 1) / 30) : Math.floor(startDaysOffset / 30);
-	const maximumPage = Math.floor((maximumDaysOffset - 1) / 30);
-	const jumpingToPage = Boolean(pageParameter);
-	let dateSelection: { date: Temporal.PlainDate; page: number } | null = null;
-	let selectedDate: Temporal.PlainDate | null = null;
-	let selectedPage: number | null = null;
+	const jumpToToday = url.searchParams.get("today") === "1";
+	let selected: Temporal.PlainDate | null = null;
 
-	if (todayParameter !== "1" && dateParameter !== null) {
-		const targetDate = parsePlainDate(dateParameter);
+	if (!pageParameter && jumpToToday) {
+		selected = today;
+	} else if (!pageParameter && dateParameter !== null) {
+		const date = parsePlainDate(dateParameter);
 
-		if (targetDate === null) {
+		if (date === null) {
 			url.searchParams.delete("date");
 			throw redirect(`${url.pathname}${url.search}`);
 		}
 
-		const clampedDate = clampPlainDate(targetDate, startDate, maximumDate);
-
-		if (!clampedDate.equals(targetDate)) {
-			url.searchParams.set("date", clampedDate.toString());
+		selected = clampPlainDate(date, minimum, maximum);
+		if (!selected.equals(date)) {
+			url.searchParams.set("date", selected.toString());
 			throw redirect(`${url.pathname}${url.search}`);
 		}
-
-		const daysOffset = targetDate.since(today.toPlainDate()).days;
-
-		dateSelection = {
-			date: targetDate,
-			page: daysOffset > 0 ? Math.floor((daysOffset - 1) / 30) : Math.floor(daysOffset / 30),
-		};
 	}
 
-	if (!jumpingToPage) {
-		if (todayParameter === "1") {
-			selectedDate = today.toPlainDate();
-		} else if (dateSelection !== null) {
-			selectedDate = dateSelection.date;
-			selectedPage = dateSelection.page;
-		}
-	}
-
-	const shards = [];
-	const { locale, timeZone, timeZoneEstimated, hour12 } = getTimePreferences(request, context);
-	let page = selectedPage ?? (pageParameter ? Number(pageParameter) : 0);
-
-	if (!Number.isInteger(page)) {
-		page = 0;
-	}
-
-	page = Math.max(minimumPage, Math.min(maximumPage, page));
-
-	const amount = page === 0 ? 31 : 30;
-	const pageStartIndex = page * amount + (page <= 0 ? 0 : 1);
-	const startIndex = Math.max(pageStartIndex, startDaysOffset);
-	const endIndex = Math.min(pageStartIndex + amount, maximumDaysOffset + 1);
-
-	for (let index = startIndex; index < endIndex; index++) {
-		const date = today.add({ days: index });
-		const shard = shardEruption(date);
-
-		const todayFormat = new Intl.DateTimeFormat(locale, {
-			timeZone: TIME_ZONE,
-			dateStyle: "full",
-		}).format(date.epochMilliseconds);
-
-		shards.push({
-			date: date.toPlainDate().toString(),
-			shard: shard
-				? {
-						...shard,
-						timestamps: shardEruptionTimestampLabels(shard.timestamps, {
-							locale,
-							timeZone,
-							hour12,
-						}),
-					}
-				: null,
-			todayFormat,
-		});
-	}
-
+	const requested = selected ? shardPage(selected.since(today).days) : Number(pageParameter);
+	const page = Number.isInteger(requested)
+		? Math.max(minimumPage, Math.min(maximumPage, requested))
+		: 0;
+	const preferences = getTimePreferences(request, context);
+	const { locale } = preferences;
 	const t = getInstance(context).getFixedT(getLocale(context));
-	const previewURL = new URL(url.pathname, WEBSITE_URL);
-
-	if (selectedDate !== null && todayParameter !== "1") {
-		previewURL.searchParams.set("date", selectedDate.toString());
-	}
+	const selectedDate = selected?.toString() ?? null;
+	const schedule = {
+		...shardSchedule(now, page, minimumOffset, maximumOffset, preferences, t),
+		page,
+	};
+	const filters = parseShardFilters(url.searchParams);
+	const { detail } = shardView(schedule, selectedDate, filters, now.epochMilliseconds);
 
 	return {
-		anchorDate: (selectedDate ?? today.add({ days: startIndex }).toPlainDate()).toString(),
-		currentUnix: epochSeconds(now),
-		discordComponentEmbed: shardEruptionContainer(
-			{
-				date: selectedDate?.toZonedDateTime(TIME_ZONE) ?? now,
-				emojis: EMOJIS,
-				link: previewURL.href,
-				locale,
-				now,
-				t,
-			},
-			{ bold: false },
-		),
-		locale,
-		maximumDate: maximumDate.toString(),
+		...preferences,
+		...schedule,
+		discordComponentEmbed: detail
+			? shardEruptionContainer(
+					{
+						date: Temporal.PlainDate.from(detail.date).toZonedDateTime(TIME_ZONE),
+						emojis: EMOJIS,
+						link: new URL(shardPath({ date: detail.date }, filters), WEBSITE_URL).href,
+						locale,
+						now,
+						t,
+					},
+					{ bold: false },
+				)
+			: null,
+		initialTimestamp: now.epochMilliseconds,
+		initialClocks: formatClockTimes(now.epochMilliseconds, preferences),
+		maximumDate: maximum.toString(),
 		maximumPage,
-		minimumDate: startDate.toString(),
+		minimumDate: minimum.toString(),
 		minimumPage,
-		page,
-		scheduleChangeDismissed: isShardEruptionScheduleChangeDismissed(request),
-		selectedDate: selectedDate?.toString() ?? null,
-		shards,
-		timeZoneEstimated,
+		selectedDate,
 		title: t("shard-eruption.name-plural", { ns: "features" }),
-		todayDate: today.toPlainDate().toString(),
+		todayDate: today.toString(),
 		weekStartsOn: firstDayOfWeek(locale),
 	};
 };
 
-function ShardEruptionCard({
-	selected,
-	shard,
-	timeZoneEstimated,
-	todayFormat,
-	currentUnix,
-	onPreview,
-	ref,
-}: ShardEruptionCardProps) {
-	const { t } = useTranslation();
-	const realmArea = shard
-		? t("shard-eruption.realm-area", {
-				ns: "features",
-				realm: shard.realm,
-				area: shard.area,
-			})
-		: null;
+function observeShardPanel(panel: HTMLDivElement | null) {
+	if (!panel) {
+		return;
+	}
 
-	return (
-		<div
-			aria-current={selected ? "date" : undefined}
-			className={clsx(
-				"flex min-h-48 w-full max-w-sm flex-col items-center rounded-lg border p-6 text-center shadow-sm",
-				shard?.strong
-					? "border-red-400 bg-red-300 hover:bg-red-300/70 dark:border-red-900 dark:bg-red-950/50 dark:hover:bg-red-950/40"
-					: "border-gray-200 bg-gray-100 hover:bg-gray-100/50 dark:border-gray-700 dark:bg-gray-900 dark:hover:bg-gray-900/50",
-				selected &&
-					"relative z-10 ring-2 ring-blue-500 ring-offset-2 [--shard-eruption-pulse:var(--color-blue-500)] focus:outline-hidden dark:ring-blue-300 dark:ring-offset-gray-950 dark:[--shard-eruption-pulse:var(--color-blue-300)]",
-			)}
-			ref={ref}
-			tabIndex={selected ? -1 : undefined}
-		>
-			<div className="flex flex-row items-center justify-center">
-				{shard && (
-					<div
-						aria-label={`${shard.strong ? "Strong" : "Regular"} shard eruption icon.`}
-						className="discord-emoji mr-1 h-5 w-5"
-						role="img"
-						style={{
-							backgroundImage: `url(${formatEmojiURL(shard.strong ? MISCELLANEOUS_EMOJIS.ShardStrong.id : MISCELLANEOUS_EMOJIS.ShardRegular.id)})`,
-						}}
-					/>
-				)}
-				<h2 className="text-lg font-semibold">
-					{timeZoneEstimated ? <SkeletonText>{todayFormat}</SkeletonText> : todayFormat}
-				</h2>
-			</div>
-			{shard ? (
-				<>
-					<button
-						className="regular-link inline-flex items-center text-sm"
-						onClick={() => onPreview(shard.infographic.url, shard.infographic.acknowledgement)}
-						type="button"
-					>
-						{realmArea}
-					</button>
-					<div className="inline-flex items-center">
-						<span className="text-sm">{shard.reward}</span>
-						<ShardRewardIcon className="ml-1" strong={shard.strong} />
-						{shard.memory !== null && (
-							<>
-								<span className="mx-1 text-sm">|</span>
-								<span className="text-sm">
-									{t(`shard-memories.${shard.memory}`, { ns: "general" })}
-								</span>
-							</>
-						)}
-					</div>
-					<ShardEruptionTimestamps
-						currentUnix={currentUnix}
-						timeZoneEstimated={timeZoneEstimated}
-						timestamps={shard.timestamps}
-						variant="shard-eruption"
-					/>
-				</>
-			) : (
-				<p className="my-4 pt-6">{t("none", { ns: "general" })}</p>
-			)}
-		</div>
-	);
+	const update = () => {
+		const top = Number.parseFloat(getComputedStyle(panel).top);
+		panel.toggleAttribute("data-sticky", top + panel.offsetHeight <= window.innerHeight);
+	};
+
+	const observer = new ResizeObserver(update);
+	observer.observe(panel);
+	window.addEventListener("resize", update);
+	return () => {
+		observer.disconnect();
+		window.removeEventListener("resize", update);
+	};
 }
 
-export default function ShardEruption({ loaderData }: Route.ComponentProps) {
+export default function ShardEruptions({ loaderData }: Route.ComponentProps) {
 	const {
-		anchorDate,
-		currentUnix: initialUnix,
+		days,
+		hour12,
+		initialClocks,
+		initialRelative,
+		initialTimestamp,
 		locale,
 		maximumDate,
 		maximumPage,
 		minimumDate,
 		minimumPage,
 		page,
-		scheduleChangeDismissed,
+		range,
 		selectedDate,
-		shards,
+		timeZone,
 		timeZoneEstimated,
+		title,
 		todayDate,
+		transitions,
 		weekStartsOn,
 	} = loaderData;
 	const { t } = useTranslation();
-	const { key: locationKey } = useLocation();
-	const [selectedInfographic, setSelectedInfographic] = useState<SelectedInfographic | null>(null);
-	const selectedCardRef = useRef<HTMLDivElement>(null);
-	const initialTimestamp = initialUnix * 1000;
-	const currentTimestamp = useCurrentTimestamp(initialTimestamp);
-	useSkyDailyResetRevalidator(currentTimestamp, initialTimestamp);
-	const currentUnix = Math.floor(currentTimestamp / 1000);
+	const changesLabel = t("shard-eruption.schedule-changes", {
+		ns: "features",
+		version: SCHEDULE_CHANGE_VERSION,
+	});
+	const navigate = useNavigate();
+	const { key, pathname } = useLocation();
+	const navigationType = useNavigationType();
+	const navigation = useNavigation();
+	const revalidator = useRevalidator();
+	const [searchParams] = useSearchParams();
+	const params =
+		navigation.location?.pathname === pathname
+			? new URLSearchParams(navigation.location.search)
+			: searchParams;
+	const filters = parseShardFilters(params);
+	const hasSelectedDate = selectedDate !== null;
+	const detailRef = useRef<HTMLElement>(null);
+	const historyFocus = useRef(new Map<string, string>());
+	const now = useCurrentTimestamp(initialTimestamp, transitions);
+	useSkyDailyResetRevalidator(now, initialTimestamp);
+
+	const initial = now === initialTimestamp;
+	const clocks = initial ? initialClocks : formatClockTimes(now, { locale, timeZone, hour12 });
+	const { automatic, detail, outsideFilters, outsideRange, visible } = shardView(
+		loaderData,
+		params.has("date") || params.has("today") ? selectedDate : null,
+		filters,
+		now,
+	);
+	const rangeProps = { page, minimumPage, maximumPage, range, filters };
+	const changeFilters = (nextFilters: Filters) => {
+		void navigate(shardPath({ page }, nextFilters), {
+			// A filter navigation cancels an in-flight time zone or daily reset refresh.
+			defaultShouldRevalidate:
+				hasSelectedDate ||
+				revalidator.state === "loading" ||
+				timeZoneEstimated ||
+				timeZone !== getBrowserTimeZone(),
+			preventScrollReset: true,
+			replace: true,
+		});
+	};
+	const dateURL = (date: string) =>
+		shardPath(date === todayDate ? { today: true } : { date }, filters);
 
 	useEffect(() => {
-		const card = selectedCardRef.current;
-
-		if (card === null) {
+		const id = historyFocus.current.get(key);
+		if (navigationType !== "POP" || !id) {
 			return;
 		}
 
-		const { bottom, top } = card.getBoundingClientRect();
+		// Let the map dialogue restore focus before returning to the saved row or detail.
+		const frame = requestAnimationFrame(() => {
+			document.getElementById(id)?.focus({ preventScroll: true });
+		});
+		return () => cancelAnimationFrame(frame);
+	}, [key, navigationType]);
 
-		const obscuredHeight =
+	useEffect(() => {
+		const panel = detailRef.current;
+		if (!hasSelectedDate || !panel || navigationType === "POP") {
+			return;
+		}
+
+		const topBar =
 			Number.parseFloat(
 				getComputedStyle(document.documentElement).getPropertyValue("--site-top-bar-height"),
 			) || 0;
-
-		if (top < obscuredHeight || bottom > window.innerHeight) {
-			card.scrollIntoView({ block: "center" });
+		const { top, bottom } = panel.getBoundingClientRect();
+		if (top < topBar || top > window.innerHeight / 2 || bottom > window.innerHeight) {
+			window.scrollTo({ top: 0 });
 		}
-
-		card.focus({ preventScroll: true });
-
-		const animation = card.animate(
-			[
-				{ outline: "2px solid var(--shard-eruption-pulse)", outlineOffset: "6px" },
-				{ outline: "2px solid transparent", outlineOffset: "6px" },
-			],
-			{ duration: 450, easing: "ease-out", iterations: 2 },
-		);
-
-		return () => animation.cancel();
-	}, [locationKey]);
-
-	const shardCards = shards.map((shard) => (
-		<ShardEruptionCard
-			currentUnix={currentUnix}
-			key={shard.date}
-			onPreview={(imageURL, acknowledgement) =>
-				setSelectedInfographic({ acknowledgement, imageURL })
-			}
-			ref={shard.date === selectedDate ? selectedCardRef : null}
-			selected={shard.date === selectedDate}
-			shard={shard.shard}
-			timeZoneEstimated={timeZoneEstimated}
-			todayFormat={shard.todayFormat}
-		/>
-	));
-
-	const [firstShard, ...restShards] = shardCards;
+		historyFocus.current.set(key, panel.id);
+		panel.focus({ preventScroll: true });
+	}, [key, navigationType, hasSelectedDate]);
 
 	return (
 		<SitePage>
-			<div className="flex flex-col items-center justify-center">
-				<ShardEruptionScheduleChangeBanner
-					className="mb-4 w-full max-w-2xl"
-					initialDismissed={scheduleChangeDismissed}
-				/>
-				<div className="mb-4 flex w-full justify-center gap-2">
-					<Link className={DATE_NAVIGATION_CLASS} to="?today=1">
-						{t("today", { ns: "general" })}
-					</Link>
-					<DatePicker
-						anchorDate={anchorDate}
-						className={DATE_NAVIGATION_CLASS}
-						getDateURL={(date) => (date === todayDate ? "?today=1" : `?date=${date}`)}
-						label={t("jump-to-date", { ns: "general" })}
-						locale={locale}
-						maximumDate={maximumDate}
-						minimumDate={minimumDate}
-						todayDate={todayDate}
-						weekStartsOn={weekStartsOn}
-					/>
-				</div>
-				<div className="flex-wrap">
-					{page === 0 ? (
-						<>
-							<div className="mb-2 flex w-full justify-center">{firstShard}</div>
-							<div className="flex w-full max-w-full flex-wrap justify-center gap-2">
-								{restShards}
-							</div>
-						</>
-					) : (
-						<div className="flex w-full max-w-full flex-wrap justify-center gap-2">
-							{shardCards}
-						</div>
-					)}
-					<Pagination
-						currentPage={page}
-						excludeSearchParameters={["date", "today"]}
-						maximumPage={maximumPage}
-						minimumPage={minimumPage}
-					/>
+			<div className="mx-auto flex w-full max-w-6xl flex-col gap-4 lg:gap-6">
+				<header className="flex flex-wrap items-center justify-between gap-2">
+					<h1 className={`${PAGE_TITLE_CLASS} max-[24rem]:text-xl`}>{title}</h1>
+					<div className="ms-auto flex items-center gap-2 max-sm:gap-1.5">
+						<ExternalLink
+							aria-label={changesLabel}
+							className={`${DATE_NAVIGATION_CLASS} max-sm:gap-1 max-sm:px-2`}
+							href={SHARD_ERUPTION_SCHEDULE_CHANGE_URL}
+							icon
+							iconClassName="size-3.5 shrink-0"
+							title={changesLabel}
+						>
+							<span className="max-[30rem]:hidden">{changesLabel}</span>
+							<span className="min-[30rem]:hidden">{SCHEDULE_CHANGE_VERSION}</span>
+						</ExternalLink>
+						<Link className={`${DATE_NAVIGATION_CLASS} max-sm:px-2`} to={dateURL(todayDate)}>
+							{t("today", { ns: "general" })}
+						</Link>
+						<DatePicker
+							anchorDate={selectedDate ?? days[0]!.date}
+							className={`${DATE_NAVIGATION_CLASS} max-sm:px-2 max-sm:[&>span]:hidden`}
+							getDateURL={dateURL}
+							label={t("jump-to-date", { ns: "general" })}
+							locale={locale}
+							maximumDate={maximumDate}
+							minimumDate={minimumDate}
+							monthOpensDays
+							todayDate={todayDate}
+							weekStartsOn={weekStartsOn}
+						/>
+					</div>
+				</header>
+				<div className="grid items-start gap-5 lg:grid-cols-[minmax(0,2fr)_minmax(0,3fr)] lg:gap-7">
+					<div
+						className="flex min-w-0 flex-col gap-3 lg:top-[calc(var(--site-top-bar-height,0px)+0.5rem)] lg:data-sticky:sticky"
+						ref={observeShardPanel}
+					>
+						<TimeTopBar
+							compact
+							localTime={
+								timeZoneEstimated ? (
+									<SkeletonText>{clocks.localTime}</SkeletonText>
+								) : (
+									clocks.localTime
+								)
+							}
+							skyTime={clocks.skyTime}
+						/>
+						{detail ? (
+							<ShardDetail
+								automatic={automatic}
+								day={detail}
+								filters={filters}
+								initialRelative={initial ? initialRelative : null}
+								locale={locale}
+								now={now}
+								outsideFilters={outsideFilters}
+								outsideRange={outsideRange}
+								ref={detailRef}
+								timeZone={timeZone}
+								timeZoneEstimated={timeZoneEstimated}
+							/>
+						) : (
+							<ShardEmpty filters={filters} onChange={changeFilters} />
+						)}
+					</div>
+					<section
+						aria-label={t("schedule.name", { ns: "features" })}
+						className="flex min-w-0 flex-col gap-3"
+					>
+						<ShardRange {...rangeProps} />
+						<ShardFilters filters={filters} onChange={changeFilters} />
+						{visible.length > 0 ? (
+							<ShardAgenda
+								days={visible}
+								filters={filters}
+								focusDate={detail?.date}
+								onSelect={(id) => {
+									historyFocus.current.set(key, id);
+								}}
+							/>
+						) : (
+							detail && <ShardEmpty filters={filters} onChange={changeFilters} />
+						)}
+						{visible.length > 7 && <ShardRange {...rangeProps} />}
+					</section>
 				</div>
 			</div>
-			{selectedInfographic && (
-				<InfographicPreview
-					acknowledgement={selectedInfographic.acknowledgement}
-					imageURL={selectedInfographic.imageURL}
-					onClose={() => setSelectedInfographic(null)}
-					title={t("infographic", { ns: "general" })}
-				/>
-			)}
 		</SitePage>
 	);
 }

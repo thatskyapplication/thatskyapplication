@@ -47,7 +47,7 @@ export function TodaySections({
 			</section>
 			<section className={WHATS_HAPPENING_IN_SKY_CARD_CLASS}>
 				<h2 className={SECTION_HEADING_CLASS}>
-					<Link className={ICON_LINK_CLASS} to="/shard-eruptions">
+					<Link className={ICON_LINK_CLASS} to="/shard-eruptions?today=1">
 						{t("shard-eruption.name-plural", { ns: "features" })}
 						<ArrowRightIcon className="h-4 w-4" />
 					</Link>
@@ -80,7 +80,6 @@ export function TodaySections({
 								currentUnix={Math.floor(currentTimestamp / 1_000)}
 								timeZoneEstimated={timeZoneEstimated}
 								timestamps={shard.timestamps}
-								variant="daily-guides"
 							/>
 						</div>
 						{shard.toggle && <ChecklistToggle toggle={shard.toggle} />}

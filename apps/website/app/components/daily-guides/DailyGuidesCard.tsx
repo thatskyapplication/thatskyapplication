@@ -614,10 +614,7 @@ export function DailyGuidesCard({
 							<h2 className="text-sm font-semibold text-gray-900 dark:text-white">
 								{t("shard-eruption", { ns: "general" })}
 							</h2>
-							<Link
-								className={SECTION_LINK_CLASS}
-								to={isToday ? "/shard-eruptions" : `/shard-eruptions?date=${date}`}
-							>
+							<Link className={SECTION_LINK_CLASS} to={`/shard-eruptions?date=${date}`}>
 								{t("more", { ns: "general" })}
 								<ArrowRightIcon className="h-3 w-3" />
 							</Link>
@@ -666,7 +663,6 @@ export function DailyGuidesCard({
 											currentUnix={currentUnix}
 											timeZoneEstimated={timeZoneEstimated}
 											timestamps={shard.timestamps}
-											variant="daily-guides"
 										/>
 									</div>
 								</div>
@@ -701,7 +697,6 @@ export function DailyGuidesCard({
 										currentUnix={currentUnix}
 										timeZoneEstimated={timeZoneEstimated}
 										timestamps={shard.timestamps}
-										variant="daily-guides"
 									/>
 								</div>
 							</div>

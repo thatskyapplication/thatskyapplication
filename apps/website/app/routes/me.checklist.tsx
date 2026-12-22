@@ -609,7 +609,7 @@ export default function Checklist({ loaderData }: Route.ComponentProps) {
 											</div>
 										</div>
 									</button>
-									<Link className={VIEW_LINK_CLASS} to="/shard-eruptions">
+									<Link className={VIEW_LINK_CLASS} to="/shard-eruptions?today=1">
 										{t("view", { ns: "general" })}
 									</Link>
 								</div>

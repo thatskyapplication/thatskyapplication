@@ -166,7 +166,7 @@ function todayData(
 	const container = shardEruptionContainer({
 		date,
 		emojis: EMOJIS,
-		link: SHARD_ERUPTION_URL,
+		link: `${SHARD_ERUPTION_URL}?date=${date.toPlainDate().toString()}`,
 		locale,
 		now,
 		t: getFixedT(locale),

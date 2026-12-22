@@ -351,6 +351,7 @@ export {
 	shardEruptionTimestampsString,
 	SHARD_ERUPTION_SCHEDULE_START_DATE,
 	SHARD_ERUPTION_START_DATE,
+	SHARD_MEMORY_VALUES,
 	ShardMemory,
 	type ShardMemories,
 } from "./shard-eruption.js";

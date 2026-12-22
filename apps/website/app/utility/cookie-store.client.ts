@@ -15,18 +15,17 @@ function setDocumentCookie({
 		cookie += `; Max-Age=${maxAge}`;
 	}
 
-	// Check for local development too.
 	if (window.location.protocol === "https:") {
 		cookie += "; Secure";
 	}
 
-	// Legacy fallback for browsers without the Cookie Store API.
 	// oxlint-disable-next-line unicorn/no-document-cookie
 	document.cookie = cookie;
 }
 
 export async function cookieStoreSet(options: CookieInitWithLegacy) {
-	if (!("cookieStore" in window)) {
+	// WebKit accepts secure Cookie Store writes on localhost but omits them over HTTP.
+	if (window.location.protocol !== "https:" || !("cookieStore" in window)) {
 		setDocumentCookie(options);
 		return;
 	}
