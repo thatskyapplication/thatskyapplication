@@ -33,7 +33,7 @@
 	},
 	"permissions": {
 		"http": {
-			"domains": ["discord.com", "canary.discord.com", "ptb.discord.com"]
+			"domains": ["discord.com", "canary.discord.com", "ptb.discord.com", "v.redd.it"]
 		},
 		"reddit": {
 			"scope": "user"

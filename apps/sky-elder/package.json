@@ -16,6 +16,7 @@
 		"@thatskyapplication/utility": "workspace:^",
 		"discord-api-types": "catalog:",
 		"hono": "catalog:",
+		"mediabunny": "^1.66.8",
 		"obscenity": "^0.4.6"
 	},
 	"devDependencies": {
@@ -25,6 +26,7 @@
 		"oxfmt": "catalog:",
 		"oxlint": "catalog:",
 		"oxlint-tsgolint": "catalog:",
+		"tsx": "catalog:",
 		"typescript": "catalog:typescript6",
 		"vite": "catalog:"
 	}
