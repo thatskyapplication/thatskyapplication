@@ -2,7 +2,6 @@ import { GatewayDispatchEvents } from "@discordjs/core";
 import { GUILD_CACHE } from "../caches/guilds.js";
 import database from "../database.js";
 import { client } from "../discord.js";
-import { memberLogSendJoinLeave } from "../features/member-log.js";
 import { sendWelcomeMessage } from "../features/welcome.js";
 import pino from "../pino.js";
 import {
@@ -21,12 +20,6 @@ export default {
 		const guild = GUILD_CACHE.get(data.guild_id);
 
 		if (guild) {
-			guild.memberCount++;
-
-			if (guild.id === SUPPORT_SERVER_GUILD_ID) {
-				await memberLogSendJoinLeave({ guild, member: data });
-			}
-
 			if (!data.user.bot) {
 				const welcomePacket = await database
 					.selectFrom("welcome")

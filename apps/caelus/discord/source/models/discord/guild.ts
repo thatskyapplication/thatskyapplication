@@ -44,8 +44,6 @@ export class Guild {
 
 	public unavailable: boolean;
 
-	public memberCount: number;
-
 	public me?: GuildMember;
 
 	public readonly channels: Collection<Snowflake, GuildChannel>;
@@ -71,7 +69,6 @@ export class Guild {
 		}
 
 		this.unavailable = data.unavailable ?? false;
-		this.memberCount = data.member_count;
 
 		this.channels = data.channels.reduce(
 			(channels, channel) => channels.set(channel.id, { ...channel, guild_id: data.id }),
