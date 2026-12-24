@@ -5,6 +5,7 @@ export const EXCLUDE_TOP_BAR_AND_FOOTER = ["/"] as const;
 export const PUBLIC_PATHS = [
 	"/",
 	"/acknowledgements",
+	"/caelus",
 	"/caelus/terms-privacy",
 	"/calendar",
 	"/cosmetics",

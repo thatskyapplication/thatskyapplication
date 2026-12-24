@@ -297,7 +297,7 @@ export default function Index() {
 	] as const;
 
 	return (
-		<div className="relative h-svh w-full overflow-hidden bg-[#04060f] text-white">
+		<div className="relative min-h-[42rem] w-full flex-1 overflow-hidden bg-[#04060f] text-white sm:min-h-[45rem]">
 			<div
 				aria-hidden
 				className="absolute inset-0"

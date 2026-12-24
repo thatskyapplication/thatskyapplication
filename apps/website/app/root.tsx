@@ -18,7 +18,7 @@ import {
 	useRevalidator,
 	useRouteLoaderData,
 } from "react-router";
-import { CDN, skyNow, WEBSITE_URL } from "@thatskyapplication/utility";
+import { CDN, skyDate, skyNow, WEBSITE_URL } from "@thatskyapplication/utility";
 import ConditionalLayout from "~/components/ConditionalLayout";
 import { ErrorPageButtons } from "~/components/ErrorPageButtons.js";
 import { NavigationProgress } from "~/components/NavigationProgress";
@@ -38,6 +38,7 @@ import {
 	WEBSITE_NAME,
 } from "~/utility/constants";
 import { cookieStoreSet } from "~/utility/cookie-store.client";
+import { crosswordById, crosswordPath } from "~/utility/crosswords.js";
 import { discordComponentEmbedPayload } from "~/utility/discord-component-embed";
 import { hexColour } from "~/utility/functions.js";
 import { SURVEY_BANNER_PATHS } from "~/utility/surveys.js";
@@ -48,7 +49,7 @@ import {
 	TIME_ZONE_COOKIE_NAME,
 } from "~/utility/time-zone";
 import { resolvePreferredTimeZone } from "~/utility/time-zone.server";
-import { wordSearchAvailable } from "~/utility/word-search.js";
+import { WORD_SEARCH_PATH, wordSearchAvailable } from "~/utility/word-search.js";
 import type { Route } from "./+types/root.js";
 
 export const middleware = [sessionMiddleware, i18nextMiddleware];
@@ -222,17 +223,30 @@ export async function loader({ context, request, url }: Route.LoaderArgs) {
 	const userIconURL =
 		user && skyProfile?.icon ? cdn.skyProfileIconURL(user.id, skyProfile.icon) : null;
 
+	const now = skyNow();
+	const showWordSearch = wordSearchAvailable(now);
+	const puzzlesBannerEnd = skyDate(2027, 1, 1).epochMilliseconds;
+	const puzzlesBanner =
+		showWordSearch && !surveyBanner && now.epochMilliseconds < puzzlesBannerEnd
+			? {
+					endsAt: puzzlesBannerEnd,
+					crossword: crosswordPath(crosswordById(0)),
+					wordSearch: WORD_SEARCH_PATH,
+				}
+			: null;
+
 	return {
 		bareLayout,
 		cdnURL: CDN_URL,
 		locale,
+		puzzlesBanner,
 		...resolvePreferredTimeZone(request),
 		skyProfileName: skyProfileName ?? null,
 		surveyBanner,
 		user,
 		userDisplayName,
 		userIconURL,
-		wordSearchAvailable: wordSearchAvailable(skyNow()),
+		wordSearchAvailable: showWordSearch,
 	};
 }
 
