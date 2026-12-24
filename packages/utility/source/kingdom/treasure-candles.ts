@@ -306,6 +306,11 @@ export const TREASURE_CANDLES_DOUBLE_CONFIGURATIONS = [
 			[RealmName.GoldenWasteland]: [3, 2, 1],
 		},
 	},
+	{
+		start: skyDate(2027, 1, 1),
+		end: skyDate(2027, 1, 2),
+		rotation: TREASURE_CANDLES_DOUBLE_ROTATION,
+	},
 ] as const satisfies readonly TreasureCandlesConfiguration[];
 
 function treasureCandleURL(realmName: ValidRealmName, index: number) {
