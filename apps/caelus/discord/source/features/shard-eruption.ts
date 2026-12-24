@@ -40,16 +40,17 @@ function generateShardEruptionSelectMenuOptions(
 	const options = [];
 	const maximumIndex = MAXIMUM_STRING_SELECT_MENU_OPTIONS_LIMIT + indexStart;
 
-	// https://github.com/discord/discord-api-docs/issues/7310
-	const dateStyle = locale === Locale.Thai ? "long" : "full";
-
 	for (let index = indexStart; index < maximumIndex; index++) {
 		const optionDate = date.add({ days: index });
 		const shard = shardEruption(optionDate);
 
+		// https://github.com/discord/discord-api-docs/issues/7310
 		const dateString = Intl.DateTimeFormat(locale, {
 			timeZone: TIME_ZONE,
-			dateStyle,
+			weekday: "short",
+			day: "numeric",
+			month: "short",
+			year: "numeric",
 		}).format(optionDate.epochMilliseconds);
 
 		const stringSelectMenuOption: APISelectMenuOption = {
