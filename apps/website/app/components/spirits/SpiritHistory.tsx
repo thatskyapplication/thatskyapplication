@@ -13,7 +13,7 @@ import {
 import { CostList } from "~/components/catalogue/CostList.js";
 import { FriendshipTreeToggle } from "~/components/catalogue/FriendshipTreeToggle.js";
 import { EmojiIcon } from "~/components/EmojiIcon.js";
-import { CoinsIcon, HourglassIcon } from "~/components/InterfaceIcons.js";
+import { CurrencyTrioIcon, ReturningStarIcon } from "~/components/InterfaceIcons.js";
 import Pagination from "~/components/Pagination.js";
 import { SkeletonText } from "~/components/SkeletonText.js";
 import { CalendarIcon } from "~/components/SkyIcons.js";
@@ -32,12 +32,12 @@ import { UnreturnedSpiritsToggle } from "./UnreturnedSpiritsToggle.js";
 import { VisitNumber } from "./VisitNumber.js";
 
 const ORDER_LINK_CLASS =
-	"flex min-w-0 flex-1 flex-col items-center justify-center gap-1 rounded-md px-2 py-2 text-center text-xs font-medium wrap-anywhere transition-colors sm:flex-row sm:gap-2 sm:px-3 sm:text-sm" as const;
+	"flex min-w-0 flex-1 flex-col items-center gap-1 rounded-md px-2 py-2 text-center text-xs font-medium wrap-anywhere transition-colors sm:flex-row sm:justify-center sm:gap-2 sm:px-3 sm:text-sm" as const;
 
 const SPIRITS_HISTORY_ORDER_ICONS = {
 	[SpiritsHistoryOrderType.Natural]: CalendarIcon,
-	[SpiritsHistoryOrderType.Rarity]: HourglassIcon,
-	[SpiritsHistoryOrderType.Cost]: CoinsIcon,
+	[SpiritsHistoryOrderType.Rarity]: ReturningStarIcon,
+	[SpiritsHistoryOrderType.Cost]: CurrencyTrioIcon,
 } as const satisfies Readonly<Record<SpiritsHistoryOrderTypes, SkyIcon>>;
 
 function SpiritHistoryEntry({
