@@ -1,8 +1,8 @@
 import { clsx } from "clsx";
-import { Check } from "lucide-react";
 import { useEffect, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { SUCCESS_BANNER_CLASS } from "~/utility/styles.js";
+import { CheckIcon } from "./InterfaceIcons.js";
 
 const SAVE_CONFIRMATION_DURATION = 3000 as const;
 
@@ -42,7 +42,7 @@ export function SaveConfirmation({ isSaving, showSuccess }: SaveStatusProps) {
 
 	return showSuccess && !isSaving ? (
 		<div aria-hidden="true" className={clsx(SUCCESS_BANNER_CLASS, "mt-3")}>
-			<Check className="h-5 w-5" />
+			<CheckIcon className="h-5 w-5" />
 			<span>{t("saved", { ns: "general" })}</span>
 		</div>
 	) : null;

@@ -1,8 +1,8 @@
 import { clsx } from "clsx";
-import { Plus } from "lucide-react";
 import { data, Form, Link, redirect } from "react-router";
 import { ActionButton } from "~/components/ActionButton.js";
 import { Breadcrumb } from "~/components/Breadcrumb";
+import { PlusIcon } from "~/components/InterfaceIcons.js";
 import { SitePage } from "~/components/PageLayout";
 import { SurveyDates } from "~/components/surveys/SurveyDates.js";
 import { SurveyStateBadge } from "~/components/surveys/SurveyStateBadge.js";
@@ -174,7 +174,7 @@ export default function AdminSurveys({ actionData, loaderData }: Route.Component
 							type="submit"
 							variant="primary"
 						>
-							<Plus className="h-4 w-4" />
+							<PlusIcon className="h-4 w-4" />
 							<span>{isCreating ? "Creating..." : "Create survey"}</span>
 						</ActionButton>
 					</Form>

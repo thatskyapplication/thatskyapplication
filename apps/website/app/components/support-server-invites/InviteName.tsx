@@ -1,7 +1,7 @@
 import { clsx } from "clsx";
-import { Check, Pencil, X } from "lucide-react";
 import { useRef, useState } from "react";
 import { useFetcher } from "react-router";
+import { CheckIcon, PencilIcon, CloseIcon } from "~/components/InterfaceIcons.js";
 import type { action } from "~/routes/admin.support-server-invites.js";
 import { PASSWORD_MANAGER_IGNORE_ATTRIBUTES } from "~/utility/password-manager.js";
 import { textFieldClass } from "~/utility/styles.js";
@@ -45,7 +45,7 @@ export function InviteName({ code, name }: { code: string; name: string }) {
 					}}
 					type="button"
 				>
-					<Pencil className="h-3.5 w-3.5" />
+					<PencilIcon className="h-3.5 w-3.5" />
 				</button>
 				<span className="sr-only" role="status">
 					{announcement}
@@ -86,7 +86,7 @@ export function InviteName({ code, name }: { code: string; name: string }) {
 					disabled={isSaving}
 					type="submit"
 				>
-					<Check className="h-4 w-4" />
+					<CheckIcon className="h-4 w-4" />
 				</button>
 				<button
 					aria-label={`Stop editing the name for ${code}.`}
@@ -94,7 +94,7 @@ export function InviteName({ code, name }: { code: string; name: string }) {
 					onClick={() => setEditing(false)}
 					type="button"
 				>
-					<X className="h-4 w-4" />
+					<CloseIcon className="h-4 w-4" />
 				</button>
 			</div>
 			{error && (

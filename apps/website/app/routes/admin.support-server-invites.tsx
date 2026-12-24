@@ -5,12 +5,12 @@ import {
 } from "@discordjs/core/http-only";
 import { DiscordAPIError } from "@discordjs/rest";
 import { clsx } from "clsx";
-import { Check, Plus, TriangleAlert } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 import { data, Form } from "react-router";
 import type { Packet } from "@thatskyapplication/utility";
 import { ActionButton } from "~/components/ActionButton.js";
 import { Breadcrumb } from "~/components/Breadcrumb";
+import { CheckIcon, PlusIcon, WarningIcon } from "~/components/InterfaceIcons.js";
 import { SitePage } from "~/components/PageLayout";
 import Select from "~/components/Select";
 import {
@@ -500,7 +500,7 @@ export default function AdminSupportServerInvites({
 							"flex items-start gap-2 text-sm text-amber-800 dark:text-amber-200",
 						)}
 					>
-						<TriangleAlert className="h-5 w-5 shrink-0" />
+						<WarningIcon className="h-5 w-5 shrink-0" />
 						<p>Lacking manage server.</p>
 					</div>
 				) : (
@@ -655,13 +655,13 @@ export default function AdminSupportServerInvites({
 										type="submit"
 										variant="primary"
 									>
-										<Plus className="h-4 w-4" />
+										<PlusIcon className="h-4 w-4" />
 										<span>{isCreating ? "Creating..." : "Create invite"}</span>
 									</ActionButton>
 
 									{createResult?.ok === true ? (
 										<div className={SUCCESS_BANNER_CLASS}>
-											<Check className="h-5 w-5 shrink-0 self-start" />
+											<CheckIcon className="h-5 w-5 shrink-0 self-start" />
 											<div className="flex flex-col leading-tight">
 												<p>
 													{createResult.invite.reused ? "Reused" : "Created"}{" "}

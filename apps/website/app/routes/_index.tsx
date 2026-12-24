@@ -2,24 +2,24 @@ import { ComponentType } from "@discordjs/core/http-only";
 import { SiCrowdin, SiDiscord, SiGithub } from "@icons-pack/react-simple-icons";
 import { clsx } from "clsx";
 import type { TFunction } from "i18next";
-import {
-	AlarmClock,
-	BookOpenCheck,
-	Bot,
-	CalendarDays,
-	CheckSquare,
-	Clock,
-	HandHeart,
-	History,
-	Hourglass,
-	Users,
-	Zap,
-} from "lucide-react";
 import { Fragment } from "react";
 import { useTranslation } from "react-i18next";
 import { Link } from "react-router";
 import { CROWDIN_URL, WEBSITE_URL } from "@thatskyapplication/utility";
-import { EmojiIcon } from "~/components/EmojiIcon.js";
+import {
+	CaelusIcon,
+	CalendarIcon,
+	CatalogueIcon,
+	ChecklistIcon,
+	CosmeticsIcon,
+	DailyGuidesIcon,
+	DonateIcon,
+	ScheduleIcon,
+	ShardEruptionsIcon,
+	SkyProfilesIcon,
+	SpiritsIcon,
+	WhatsHappeningInSkyIcon,
+} from "~/components/SkyIcons.js";
 import { getInstance, getLocale } from "~/middleware/i18next.js";
 import {
 	APPLICATION_NAME,
@@ -31,7 +31,6 @@ import {
 	WEBSITE_NAME,
 } from "~/utility/constants";
 import { cardContainer, linkTextDisplay } from "~/utility/discord-component-embed.server.js";
-import { EMOJIS } from "~/utility/emojis.js";
 import type { Route } from "./+types/_index.js";
 
 const HUB = { x: 50, y: 46 } as const;
@@ -162,10 +161,6 @@ const SOCIAL_LINKS = [
 const FOOTER_LINK_CLASS =
 	"underline-offset-2 transition hover:text-sky-100 hover:underline" as const;
 
-function CosmeticsIcon({ className }: { className: string }) {
-	return <EmojiIcon className={className} emoji={EMOJIS.OUTFIT_EMOJIS.Outfit01} />;
-}
-
 function constellationNodes(t: TFunction) {
 	return [
 		{
@@ -174,7 +169,7 @@ function constellationNodes(t: TFunction) {
 			to: "/caelus",
 			label: APPLICATION_NAME,
 			description: t("navigation.caelus-constellation-description", { ns: "general" }),
-			Icon: Bot,
+			Icon: CaelusIcon,
 		},
 		{
 			...NODE_POSITIONS.checklist,
@@ -182,7 +177,7 @@ function constellationNodes(t: TFunction) {
 			to: "/me/checklist",
 			label: t("checklist.title", { ns: "features" }),
 			description: t("checklist.description-short", { ns: "features" }),
-			Icon: CheckSquare,
+			Icon: ChecklistIcon,
 		},
 		{
 			...NODE_POSITIONS.catalogue,
@@ -190,7 +185,7 @@ function constellationNodes(t: TFunction) {
 			to: "/me/catalogue",
 			label: t("catalogue.main-title", { ns: "features" }),
 			description: t("catalogue.description-short", { ns: "features" }),
-			Icon: BookOpenCheck,
+			Icon: CatalogueIcon,
 		},
 		{
 			...NODE_POSITIONS.cosmetics,
@@ -206,7 +201,7 @@ function constellationNodes(t: TFunction) {
 			to: "/schedule",
 			label: t("schedule.name", { ns: "features" }),
 			description: t("schedule.description-short", { ns: "features" }),
-			Icon: AlarmClock,
+			Icon: ScheduleIcon,
 		},
 		{
 			...NODE_POSITIONS.dailyGuides,
@@ -214,7 +209,7 @@ function constellationNodes(t: TFunction) {
 			to: "/daily-guides",
 			label: t("daily-guides.name", { ns: "features" }),
 			description: t("daily-guides.description-short", { ns: "features" }),
-			Icon: Clock,
+			Icon: DailyGuidesIcon,
 		},
 		{
 			...NODE_POSITIONS.shardEruption,
@@ -222,7 +217,7 @@ function constellationNodes(t: TFunction) {
 			to: "/shard-eruptions",
 			label: t("shard-eruption.name-plural", { ns: "features" }),
 			description: t("shard-eruption.description-short", { ns: "features" }),
-			Icon: Zap,
+			Icon: ShardEruptionsIcon,
 		},
 		{
 			...NODE_POSITIONS.skyProfile,
@@ -230,7 +225,7 @@ function constellationNodes(t: TFunction) {
 			to: "/sky-profiles",
 			label: t("sky-profile.name-plural", { ns: "features" }),
 			description: t("sky-profile.description-short", { ns: "features" }),
-			Icon: Users,
+			Icon: SkyProfilesIcon,
 		},
 		{
 			...NODE_POSITIONS.calendar,
@@ -238,7 +233,7 @@ function constellationNodes(t: TFunction) {
 			to: "/calendar",
 			label: t("calendar.name", { ns: "features" }),
 			description: t("calendar.description-short", { ns: "features" }),
-			Icon: CalendarDays,
+			Icon: CalendarIcon,
 		},
 		{
 			...NODE_POSITIONS.spirits,
@@ -246,7 +241,7 @@ function constellationNodes(t: TFunction) {
 			to: "/spirits",
 			label: t("spirit-plural", { ns: "general" }),
 			description: t("spirits.description-short", { ns: "features" }),
-			Icon: History,
+			Icon: SpiritsIcon,
 		},
 		{
 			...NODE_POSITIONS.whatsHappeningInSky,
@@ -254,7 +249,7 @@ function constellationNodes(t: TFunction) {
 			to: "/whats-happening-in-sky",
 			label: t("whats-happening-in-sky.name", { ns: "features" }),
 			description: t("whats-happening-in-sky.description-short", { ns: "features" }),
-			Icon: Hourglass,
+			Icon: WhatsHappeningInSkyIcon,
 		},
 	];
 }
@@ -423,7 +418,7 @@ export default function Index() {
 					}}
 				/>
 
-				<div className="pointer-events-none absolute inset-0">
+				<div className="pointer-events-none absolute inset-0 z-1">
 					{nodes.map((node) => (
 						<Link
 							aria-label={`${node.label}. ${node.description}`}
@@ -443,10 +438,7 @@ export default function Index() {
 								aria-hidden
 								className="absolute inset-[6%] scale-90 rounded-full border border-sky-100/70 opacity-0 shadow-[0_0_18px_rgba(165,181,241,0.5)] transition duration-300 group-hover:scale-100 group-hover:opacity-100 group-focus-visible:scale-100 group-focus-visible:opacity-100"
 							/>
-							<node.Icon
-								className="relative h-5 w-5 text-sky-100/90 drop-shadow-[0_0_8px_rgba(165,181,241,0.55)] transition duration-300 group-hover:text-white sm:h-6 sm:w-6"
-								strokeWidth={1.5}
-							/>
+							<node.Icon className="relative h-6 w-6 text-sky-100/90 drop-shadow-[0_0_8px_rgba(165,181,241,0.55)] transition duration-300 group-hover:text-white sm:h-8 sm:w-8" />
 							<span className="pointer-events-none absolute top-full left-1/2 flex -translate-x-1/2 flex-col items-center pt-2">
 								<span
 									className="text-xs font-medium tracking-wide whitespace-nowrap text-sky-100/80 transition-colors duration-300 group-hover:text-white sm:text-sm"
@@ -513,7 +505,7 @@ export default function Index() {
 						className="inline-flex items-center gap-2 rounded-lg border border-pink-300 bg-pink-500 px-4 py-2 text-sm font-medium text-white shadow-sm transition-colors hover:border-pink-200 hover:bg-pink-600"
 						to="/donate"
 					>
-						<HandHeart className="h-4 w-4 text-pink-100" />
+						<DonateIcon className="h-4 w-4 text-pink-100" />
 						{t("donate", { ns: "general" })}
 					</Link>
 				</div>

@@ -1,5 +1,4 @@
 import { clsx } from "clsx";
-import { AlertTriangle } from "lucide-react";
 import { useTranslation } from "react-i18next";
 import {
 	spiritNotReturnedTranslationKey,
@@ -7,6 +6,7 @@ import {
 	TIME_ZONE,
 	visitsForSpirit,
 } from "@thatskyapplication/utility";
+import { WarningIcon } from "~/components/InterfaceIcons.js";
 import { SkeletonText } from "~/components/SkeletonText.js";
 import { formatRelativeTime } from "~/utility/relative-time.js";
 import { WARNING_BANNER_CLASS } from "~/utility/styles.js";
@@ -157,7 +157,7 @@ export function SpiritVisits({
 		<>
 			{notYetReturnedKey ? (
 				<div className={clsx(WARNING_BANNER_CLASS, "flex items-center gap-3")}>
-					<AlertTriangle
+					<WarningIcon
 						aria-hidden="true"
 						className="h-5 w-5 shrink-0 text-amber-600 dark:text-amber-400"
 					/>

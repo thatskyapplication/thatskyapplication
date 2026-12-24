@@ -202,8 +202,8 @@ catalogs:
       specifier: ^2.1.11
       version: 2.1.11
     '@icons-pack/react-simple-icons':
-      specifier: 10.2.0
-      version: 10.2.0
+      specifier: 13.16.0
+      version: 13.16.0
     '@sentry/node':
       specifier: ^11.21.0
       version: 11.21.0
@@ -252,9 +252,6 @@ catalogs:
     kysely:
       specifier: ^0.29.9
       version: 0.29.9
-    lucide-react:
-      specifier: ^1.84.0
-      version: 1.84.0
     oxfmt:
       specifier: 0.81.0
       version: 0.81.0
@@ -310,6 +307,9 @@ catalogs:
     typescript:
       specifier: npm:@typescript/typescript6@^6.0.2
       version: 6.0.2
+
+patchedDependencies:
+  '@icons-pack/react-simple-icons@13.16.0': 3604b699ad7dd050f9e922f7804ce452b22f6c4fc3e14fd0ed9803b10a01437d
 
 importers:
 
@@ -487,7 +487,7 @@ importers:
         version: 2.1.11(hono@4.13.23)
       '@icons-pack/react-simple-icons':
         specifier: 'catalog:'
-        version: 10.2.0(react@19.3.1)
+        version: 13.16.0(patch_hash=3604b699ad7dd050f9e922f7804ce452b22f6c4fc3e14fd0ed9803b10a01437d)(react@19.3.1)
       '@sentry/browser':
         specifier: ^11.21.0
         version: 11.21.0
@@ -515,9 +515,6 @@ importers:
       kysely:
         specifier: 'catalog:'
         version: 0.29.9
-      lucide-react:
-        specifier: 'catalog:'
-        version: 1.84.0(@types/react@19.3.3)(react@19.3.1)
       pg:
         specifier: 'catalog:'
         version: 8.23.1
@@ -810,7 +807,7 @@ importers:
         version: 3.0.0-dev.1797681710-c792602b4
       '@icons-pack/react-simple-icons':
         specifier: 'catalog:'
-        version: 10.2.0(react@19.3.1)
+        version: 13.16.0(patch_hash=3604b699ad7dd050f9e922f7804ce452b22f6c4fc3e14fd0ed9803b10a01437d)(react@19.3.1)
       '@react-router/fs-routes':
         specifier: ^8.5.3
         version: 8.5.3(@react-router/dev@8.5.3(react-router@8.5.3(@types/react-dom@19.3.0(@types/react@19.3.3))(@types/react@19.3.3)(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(supports-color@10.2.2)(typescript@7.0.2)(vite@8.4.0(@types/node@26.6.11)(esbuild@0.28.2)(jiti@2.7.0)(tsx@4.23.15)(yaml@2.9.1))(wrangler@4.169.1(@types/node@26.6.11)))(typescript@7.0.2)
@@ -856,9 +853,6 @@ importers:
       kysely:
         specifier: 'catalog:'
         version: 0.29.9
-      lucide-react:
-        specifier: 'catalog:'
-        version: 1.84.0(@types/react@19.3.3)(react@19.3.1)
       p-queue:
         specifier: 'catalog:'
         version: 10.0.0
@@ -1913,8 +1907,8 @@ packages:
       wrangler:
         optional: true
 
-  '@icons-pack/react-simple-icons@10.2.0':
-    resolution: {integrity: sha512-QDUxup8D3GdIIzwGpxQs6bjeFV5mJes25qqf4aqP/PaBYQNCar7AiyD8C14636TosCG0A/QqAUwm/Hviep4d4g==}
+  '@icons-pack/react-simple-icons@13.16.0':
+    resolution: {integrity: sha512-LOs+OW7CawzA+P6btA2XUQI4vWfAZ17t1b8GoPJjRXCHZN0cVuWJSvMdWjQZzgdgDl/PYJ0NTeGxUwnAmoLpuw==}
     peerDependencies:
       react: ^16.13 || ^17 || ^18 || ^19
 
@@ -5041,15 +5035,6 @@ packages:
   lru-cache@5.1.1:
     resolution: {integrity: sha512-KpNARQA3Iwv+jTA0utUVVbrh+Jlrr1Fv0e56GGzAFOXN7dk/FviaDW8LHmK52DlcH4WP2n6gI8vN1aesBFgo9w==}
 
-  lucide-react@1.84.0:
-    resolution: {integrity: sha512-kTIK/SVxMHW/d7hpjgleufRON3s6iWOvv7w9C8AeGQDYM4tDyWp58xltDHzlh7+x2uydNevrr7FgiAv0/dynLA==}
-    peerDependencies:
-      '@types/react': '*'
-      react: ^16.5.1 || ^17.0.0 || ^18.0.0 || ^19.0.0
-    peerDependenciesMeta:
-      '@types/react':
-        optional: true
-
   magic-bytes.js@1.13.1:
     resolution: {integrity: sha512-x5sn4UX2k5gCWlcfmoFwG4TPie8+dctESyqOBdhB5p6MsgWXdBKGmt9nXPObj/JI50TTL928lc5Yt1WntMn1bw==}
 
@@ -7379,7 +7364,7 @@ snapshots:
     optionalDependencies:
       wrangler: 4.169.1(@types/node@26.6.11)
 
-  '@icons-pack/react-simple-icons@10.2.0(react@19.3.1)':
+  '@icons-pack/react-simple-icons@13.16.0(patch_hash=3604b699ad7dd050f9e922f7804ce452b22f6c4fc3e14fd0ed9803b10a01437d)(react@19.3.1)':
     dependencies:
       react: 19.3.1
 
@@ -9960,12 +9945,6 @@ snapshots:
   lru-cache@5.1.1:
     dependencies:
       yallist: 3.1.1
-
-  lucide-react@1.84.0(@types/react@19.3.3)(react@19.3.1):
-    dependencies:
-      react: 19.3.1
-    optionalDependencies:
-      '@types/react': 19.3.3
 
   magic-bytes.js@1.13.1: {}
 

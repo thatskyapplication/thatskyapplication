@@ -107,6 +107,7 @@ import {
 	MISCELLANEOUS_EMOJIS,
 	PlatformIdToEmoji,
 	SeasonIdToSeasonalEmoji,
+	SkyProfileEditTypeToEmoji,
 	SkyProfilePersonalityToEmoji,
 } from "../../utility/emojis.js";
 import {
@@ -165,6 +166,21 @@ export function isSkyProfileMissingNameSource(
 	value: number,
 ): value is SkyProfileMissingNameSources {
 	return SKY_PROFILE_MISSING_NAME_SOURCE_VALUES.includes(value as SkyProfileMissingNameSources);
+}
+
+function skyProfileFieldOption(type: SkyProfileEditTypes, locale: Locale): APISelectMenuOption {
+	const option: APISelectMenuOption = {
+		label: t(SkyProfileEditTypeToLocaleKey[type], { lng: locale }),
+		value: type.toString(),
+	};
+
+	const emoji = SkyProfileEditTypeToEmoji[type];
+
+	if (emoji) {
+		option.emoji = emoji;
+	}
+
+	return option;
 }
 
 function generateProfileExplorerSelectMenuOptions(
@@ -593,14 +609,16 @@ export async function skyProfileShowEdit(
 				custom_id: CustomId.SkyProfileEdit,
 				max_values: 1,
 				min_values: 1,
-				options: SKY_PROFILE_EDIT_TYPE_WITHOUT_AUTOCOMPLETE_VALUES.map((skyProfileEditType) => ({
-					description: t(`sky-profile.edit-type-description.${skyProfileEditType}`, {
+				options: SKY_PROFILE_EDIT_TYPE_WITHOUT_AUTOCOMPLETE_VALUES.map((type) => {
+					const option = skyProfileFieldOption(type, locale);
+
+					option.description = t(`sky-profile.edit-type-description.${type}`, {
 						lng: locale,
 						ns: "features",
-					}),
-					label: t(SkyProfileEditTypeToLocaleKey[skyProfileEditType], { lng: locale }),
-					value: skyProfileEditType.toString(),
-				})),
+					});
+
+					return option;
+				}),
 				placeholder: t("sky-profile.edit-placeholder", { lng: locale, ns: "features" }),
 			},
 		],
@@ -833,7 +851,7 @@ export async function skyProfileExplore(
 				type: ComponentType.Button,
 				custom_id: `${CustomId.SkyProfileExplorerBack}§${page - 1}`,
 				disabled: !hasPreviousPage,
-				emoji: { name: "⬅️" },
+				emoji: MISCELLANEOUS_EMOJIS.ChevronLeft,
 				label: t("navigation-back", { lng: locale, ns: "general" }),
 				style: ButtonStyle.Secondary,
 			},
@@ -841,7 +859,7 @@ export async function skyProfileExplore(
 				type: ComponentType.Button,
 				custom_id: `${CustomId.SkyProfileExplorerNext}§${page + 1}`,
 				disabled: !hasNextPage,
-				emoji: { name: "➡️" },
+				emoji: MISCELLANEOUS_EMOJIS.ChevronRight,
 				label: t("navigation-next", { lng: locale, ns: "general" }),
 				style: ButtonStyle.Secondary,
 			},
@@ -849,7 +867,7 @@ export async function skyProfileExplore(
 				type: ComponentType.Button,
 				custom_id: `${CustomId.SkyProfileExplorerViewLikes}§1`,
 				disabled: skyProfileLikesPackets.length === 0,
-				emoji: { name: "🌐" },
+				emoji: MISCELLANEOUS_EMOJIS.Globe,
 				label: t("sky-profile.explore-likes-button", { lng: locale, ns: "features" }),
 				style: ButtonStyle.Secondary,
 			},
@@ -984,7 +1002,7 @@ export async function skyProfileExploreProfile(
 								type: ComponentType.Button,
 								custom_id: `${CustomId.SkyProfileExplorerProfileBack}§${previous?.user_id}`,
 								disabled: !previous,
-								emoji: { name: "⬅️" },
+								emoji: MISCELLANEOUS_EMOJIS.ChevronLeft,
 								label: t("navigation-back", { lng: locale, ns: "general" }),
 								style: ButtonStyle.Secondary,
 							},
@@ -992,7 +1010,7 @@ export async function skyProfileExploreProfile(
 								type: ComponentType.Button,
 								custom_id: `${CustomId.SkyProfileExplorerProfileNext}§${next?.user_id}`,
 								disabled: !next,
-								emoji: { name: "➡️" },
+								emoji: MISCELLANEOUS_EMOJIS.ChevronRight,
 								label: t("navigation-next", { lng: locale, ns: "general" }),
 								style: ButtonStyle.Secondary,
 							},
@@ -1015,7 +1033,7 @@ export async function skyProfileExploreProfile(
 							{
 								type: ComponentType.Button,
 								custom_id: `${CustomId.SkyProfileViewExplorer}§1`,
-								emoji: { name: "🌐" },
+								emoji: MISCELLANEOUS_EMOJIS.Globe,
 								label: t("sky-profile.explore-profile-explore-button", {
 									lng: locale,
 									ns: "features",
@@ -1031,7 +1049,7 @@ export async function skyProfileExploreProfile(
 												type: ComponentType.MenuActionItem,
 												custom_id: `${CustomId.SkyProfileExplorerProfileReport}§${userId}`,
 												disabled: ownSkyProfile,
-												emoji: MISCELLANEOUS_EMOJIS.Report,
+												emoji: MISCELLANEOUS_EMOJIS.SkyProfileReports,
 												label: t("sky-profile.report", {
 													lng: locale,
 													ns: "features",
@@ -1174,7 +1192,7 @@ export async function skyProfileExploreLikes(
 				type: ComponentType.Button,
 				custom_id: `${CustomId.SkyProfileExplorerLikesBack}§${page - 1}`,
 				disabled: !hasPreviousPage,
-				emoji: { name: "⬅️" },
+				emoji: MISCELLANEOUS_EMOJIS.ChevronLeft,
 				label: t("navigation-back", { lng: locale, ns: "general" }),
 				style: ButtonStyle.Secondary,
 			},
@@ -1182,14 +1200,14 @@ export async function skyProfileExploreLikes(
 				type: ComponentType.Button,
 				custom_id: `${CustomId.SkyProfileExplorerLikesNext}§${page + 1}`,
 				disabled: !hasNextPage,
-				emoji: { name: "➡️" },
+				emoji: MISCELLANEOUS_EMOJIS.ChevronRight,
 				label: t("navigation-next", { lng: locale, ns: "general" }),
 				style: ButtonStyle.Secondary,
 			},
 			{
 				type: ComponentType.Button,
 				custom_id: `${CustomId.SkyProfileViewExplorer}§1`,
-				emoji: { name: "🌐" },
+				emoji: MISCELLANEOUS_EMOJIS.Globe,
 				label: t("sky-profile.explore-profile-explore-button", { lng: locale, ns: "features" }),
 				style: ButtonStyle.Secondary,
 			},
@@ -1282,7 +1300,7 @@ export async function skyProfileExploreLikedProfile(
 								type: ComponentType.Button,
 								custom_id: `${CustomId.SkyProfileExplorerLikesProfileBack}§${previous?.user_id}`,
 								disabled: !previous,
-								emoji: { name: "⬅️" },
+								emoji: MISCELLANEOUS_EMOJIS.ChevronLeft,
 								label: t("navigation-back", { lng: locale, ns: "general" }),
 								style: ButtonStyle.Secondary,
 							},
@@ -1290,7 +1308,7 @@ export async function skyProfileExploreLikedProfile(
 								type: ComponentType.Button,
 								custom_id: `${CustomId.SkyProfileExplorerLikesProfileNext}§${next?.user_id}`,
 								disabled: !next,
-								emoji: { name: "➡️" },
+								emoji: MISCELLANEOUS_EMOJIS.ChevronRight,
 								label: t("navigation-next", { lng: locale, ns: "general" }),
 								style: ButtonStyle.Secondary,
 							},
@@ -1313,7 +1331,7 @@ export async function skyProfileExploreLikedProfile(
 							{
 								type: ComponentType.Button,
 								custom_id: `${CustomId.SkyProfileExplorerViewLikes}§1`,
-								emoji: { name: "🌐" },
+								emoji: MISCELLANEOUS_EMOJIS.Globe,
 								label: t("sky-profile.explore-likes-button", { lng: locale, ns: "features" }),
 								style: ButtonStyle.Secondary,
 							},
@@ -1326,7 +1344,7 @@ export async function skyProfileExploreLikedProfile(
 												type: ComponentType.MenuActionItem,
 												custom_id: `${CustomId.SkyProfileExplorerLikesProfileReport}§${userId}`,
 												disabled: ownSkyProfile,
-												emoji: MISCELLANEOUS_EMOJIS.Report,
+												emoji: MISCELLANEOUS_EMOJIS.SkyProfileReports,
 												label: t("sky-profile.report", {
 													lng: locale,
 													ns: "features",
@@ -1439,14 +1457,14 @@ export async function skyProfileReport(
 							{
 								type: ComponentType.Button,
 								custom_id: `${fromLike ? CustomId.SkyProfileExplorerLikesViewProfile : CustomId.SkyProfileExplorerViewProfile}§${userId}`,
-								emoji: { name: "⬅️" },
+								emoji: MISCELLANEOUS_EMOJIS.ArrowLeft,
 								label: t("navigation-back", { lng: locale, ns: "general" }),
 								style: ButtonStyle.Secondary,
 							},
 							{
 								type: ComponentType.Button,
 								custom_id: `${CustomId.SkyProfileExplorerConfirmReport}§${userId}`,
-								emoji: MISCELLANEOUS_EMOJIS.Report,
+								emoji: MISCELLANEOUS_EMOJIS.SkyProfileReports,
 								label: t("sky-profile.report", { lng: locale, ns: "features" }),
 								style: ButtonStyle.Danger,
 							},
@@ -1792,7 +1810,7 @@ async function skyProfileShowWingedLightSelectMenu(
 							{
 								type: ComponentType.Button,
 								custom_id: CustomId.SkyProfileViewEdit,
-								emoji: { name: "⏮️" },
+								emoji: MISCELLANEOUS_EMOJIS.ArrowLeft,
 								label: t("navigation-back", { lng: locale, ns: "general" }),
 								style: ButtonStyle.Primary,
 							},
@@ -1935,7 +1953,7 @@ async function skyProfileShowSeasonsSelectMenu(
 			{
 				type: ComponentType.Button,
 				custom_id: CustomId.SkyProfileViewEdit,
-				emoji: { name: "⏮️" },
+				emoji: MISCELLANEOUS_EMOJIS.ArrowLeft,
 				label: t("navigation-back", { lng: locale, ns: "general" }),
 				style: ButtonStyle.Primary,
 			},
@@ -1996,7 +2014,7 @@ async function skyProfileShowPlatformsSelectMenu(
 							{
 								type: ComponentType.Button,
 								custom_id: CustomId.SkyProfileViewEdit,
-								emoji: { name: "⏮️" },
+								emoji: MISCELLANEOUS_EMOJIS.ArrowLeft,
 								label: t("navigation-back", { lng: locale, ns: "general" }),
 								style: ButtonStyle.Primary,
 							},
@@ -2058,7 +2076,7 @@ async function skyProfileShowPersonalitySelectMenu(
 							{
 								type: ComponentType.Button,
 								custom_id: CustomId.SkyProfileViewEdit,
-								emoji: { name: "⏮️" },
+								emoji: MISCELLANEOUS_EMOJIS.ArrowLeft,
 								label: t("navigation-back", { lng: locale, ns: "general" }),
 								style: ButtonStyle.Primary,
 							},
@@ -2307,10 +2325,9 @@ export async function skyProfileShowReset(interaction: APIMessageComponentButton
 								custom_id: CustomId.SkyProfileReset,
 								max_values: SKY_PROFILE_RESET_TYPE_VALUES.length,
 								min_values: 1,
-								options: SKY_PROFILE_RESET_TYPE_VALUES.map((skyProfileResetType) => ({
-									label: t(SkyProfileEditTypeToLocaleKey[skyProfileResetType], { lng: locale }),
-									value: skyProfileResetType.toString(),
-								})),
+								options: SKY_PROFILE_RESET_TYPE_VALUES.map((type) =>
+									skyProfileFieldOption(type, locale),
+								),
 								placeholder: t("sky-profile.reset-string-select-menu-placeholder", {
 									lng: locale,
 									ns: "features",
@@ -2324,7 +2341,7 @@ export async function skyProfileShowReset(interaction: APIMessageComponentButton
 							{
 								type: ComponentType.Button,
 								custom_id: CustomId.SkyProfileViewEdit,
-								emoji: { name: "⏮️" },
+								emoji: MISCELLANEOUS_EMOJIS.ArrowLeft,
 								label: t("navigation-back", { lng: locale, ns: "general" }),
 								style: ButtonStyle.Primary,
 							},

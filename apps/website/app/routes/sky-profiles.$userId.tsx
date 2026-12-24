@@ -1,13 +1,4 @@
 import { clsx } from "clsx";
-import {
-	BookOpenCheck,
-	ChevronLeftIcon,
-	Edit,
-	Globe,
-	MapPinIcon,
-	Trophy,
-	Users,
-} from "lucide-react";
 import type { ReactNode } from "react";
 import { useTranslation } from "react-i18next";
 import {
@@ -41,11 +32,19 @@ import {
 import { ActionLink } from "~/components/ActionButton";
 import { EmojiIcon } from "~/components/EmojiIcon.js";
 import { ExternalLink } from "~/components/ExternalLink";
+import {
+	ChevronLeftIcon,
+	PencilIcon,
+	GlobeIcon,
+	MapPinIcon,
+	TrophyIcon,
+} from "~/components/InterfaceIcons.js";
 import { CentredSitePage, SitePage } from "~/components/PageLayout";
 import { PlatformBadges } from "~/components/PlatformBadges.js";
 import { SeasonEmojiBadges } from "~/components/SeasonEmojiBadges.js";
 import { ShareButton } from "~/components/ShareButton.js";
 import { SkyProfileReportDialogue } from "~/components/sky-profile/SkyProfileReportDialogue.js";
+import { CatalogueIcon, SkyProfilesIcon } from "~/components/SkyIcons.js";
 import SkyProfileHeaderCard from "~/components/SkyProfileHeaderCard";
 import { Toggletip } from "~/components/Toggletip";
 import { CDN_URL } from "~/config.server";
@@ -86,7 +85,7 @@ export function ErrorBoundary({ error }: Route.ErrorBoundaryProps) {
 				<div className="max-w-lg text-center">
 					<div className="mb-8">
 						<div className="mb-6 inline-flex h-24 w-24 items-center justify-center rounded-full border-4 border-gray-300 bg-linear-to-br from-gray-100 to-gray-200 dark:border-gray-600 dark:from-gray-800 dark:to-gray-700">
-							<Users className="h-12 w-12 text-gray-400 dark:text-gray-500" />
+							<SkyProfilesIcon className="h-12 w-12 text-gray-400 dark:text-gray-500" />
 						</div>
 						<h1 className="mb-4 text-3xl font-bold text-gray-900 dark:text-gray-100">
 							Unknown Sky Kid
@@ -367,7 +366,7 @@ function RecognitionBadges({ data }: { data: SkyProfileData }) {
 	if (data.translator) {
 		badges.push({
 			label: "Translator",
-			icon: <Globe className="h-4 w-4" />,
+			icon: <GlobeIcon className="h-4 w-4" />,
 			description: (
 				<ExternalLink
 					className="regular-link"
@@ -540,7 +539,7 @@ export default function SkyProfile({ loaderData }: Route.ComponentProps) {
 					)}
 					{catalogueProgression === null ? null : (
 						<div className="group flex items-center rounded-lg border border-gray-200 bg-gray-100 p-2 shadow-md last:odd:md:col-span-2 dark:border-gray-600 dark:bg-gray-700">
-							<BookOpenCheck className="mr-2 h-6 w-6" />
+							<CatalogueIcon className="mr-2 h-6 w-6" />
 							<div className="flex-1">
 								<p className={NOTE_CLASS}>
 									{t(SkyProfileEditTypeToLocaleKey[SkyProfileEditType.CatalogueProgression])}
@@ -552,7 +551,7 @@ export default function SkyProfile({ loaderData }: Route.ComponentProps) {
 				</div>
 				{guessRank ? (
 					<div className="group mt-4 flex items-center rounded-lg border border-gray-200 bg-gray-100 p-2 shadow-md dark:border-gray-600 dark:bg-gray-700">
-						<Trophy className="mr-2 h-6 w-6" />
+						<TrophyIcon className="mr-2 h-6 w-6" />
 						<div className="flex-1">
 							<p>
 								{t("sky-profile.guess-rank-spirits", { ns: "features" })}{" "}
@@ -590,7 +589,7 @@ export default function SkyProfile({ loaderData }: Route.ComponentProps) {
 					</ActionLink>
 					{isOwner ? (
 						<ActionLink to="/me/sky-profile" variant="neutral">
-							<Edit className="mr-2 h-6 w-6 shrink-0" />
+							<PencilIcon className="mr-2 h-6 w-6 shrink-0" />
 							<span className="truncate">Edit</span>
 						</ActionLink>
 					) : null}

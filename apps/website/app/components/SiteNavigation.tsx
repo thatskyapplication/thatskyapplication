@@ -3,21 +3,6 @@ import { Menu } from "@base-ui/react/menu";
 import { NavigationMenu } from "@base-ui/react/navigation-menu";
 import { SiCrowdin, SiDiscord, SiGithub } from "@icons-pack/react-simple-icons";
 import { clsx } from "clsx";
-import {
-	BookOpenCheck,
-	Bot,
-	CheckSquare,
-	ChevronDown,
-	HandHeart,
-	Heart,
-	LogIn,
-	LogOut,
-	Menu as MenuIcon,
-	Settings as SettingsIcon,
-	User,
-	Users,
-	X,
-} from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { Link, useLocation } from "react-router";
@@ -32,7 +17,24 @@ import { avatarURL } from "~/utility/functions";
 import { MAJOR_HEADING_CLASS, NOTE_CLASS } from "~/utility/styles.js";
 import type { DiscordUser } from "~/utility/types";
 import { DesktopUserContextMenuItem } from "./DesktopUserContextMenuItem";
+import {
+	ChevronDownIcon,
+	LogInIcon,
+	LogOutIcon,
+	MenuIcon,
+	SettingsIcon,
+	CloseIcon,
+} from "./InterfaceIcons.js";
 import { MobileUserContextMenuItem } from "./MobileUserContextMenuItem";
+import {
+	CaelusIcon,
+	CatalogueIcon,
+	ChecklistIcon,
+	DonateIcon,
+	HeartHistoryIcon,
+	MyAreaIcon,
+	SkyProfilesIcon,
+} from "./SkyIcons.js";
 
 const NAVIGATION_TRIGGER_CLASS =
 	"flex items-center gap-2 rounded-lg px-3 py-2 text-sm font-medium transition-colors" as const;
@@ -84,7 +86,7 @@ function UserMenu({ user, userDisplayName, userIconURL }: UserMenuProps) {
 						{userDisplayName}
 					</span>
 				</div>
-				<ChevronDown className="h-4 w-4 shrink-0 text-gray-600 transition-transform data-popup-open:rotate-180 dark:text-gray-400" />
+				<ChevronDownIcon className="h-4 w-4 shrink-0 text-gray-600 transition-transform data-popup-open:rotate-180 dark:text-gray-400" />
 			</Menu.Trigger>
 			<Menu.Portal>
 				<Menu.Positioner
@@ -95,19 +97,19 @@ function UserMenu({ user, userDisplayName, userIconURL }: UserMenuProps) {
 					sideOffset={8}
 				>
 					<Menu.Popup className="max-h-(--available-height) w-48 overflow-y-auto rounded-lg border border-gray-200 bg-white py-1 shadow-lg dark:border-gray-700 dark:bg-gray-900">
-						<DesktopUserContextMenuItem icon={User} to="/me">
+						<DesktopUserContextMenuItem icon={MyAreaIcon} to="/me">
 							{t("my-area", { ns: "general" })}
 						</DesktopUserContextMenuItem>
-						<DesktopUserContextMenuItem icon={Users} to={`/sky-profiles/${user.id}`}>
+						<DesktopUserContextMenuItem icon={SkyProfilesIcon} to={`/sky-profiles/${user.id}`}>
 							{t("sky-profile.name", { ns: "features" })}
 						</DesktopUserContextMenuItem>
-						<DesktopUserContextMenuItem icon={BookOpenCheck} to="/me/catalogue">
+						<DesktopUserContextMenuItem icon={CatalogueIcon} to="/me/catalogue">
 							{t("catalogue.main-title", { ns: "features" })}
 						</DesktopUserContextMenuItem>
-						<DesktopUserContextMenuItem icon={CheckSquare} to="/me/checklist">
+						<DesktopUserContextMenuItem icon={ChecklistIcon} to="/me/checklist">
 							{t("checklist.title", { ns: "features" })}
 						</DesktopUserContextMenuItem>
-						<DesktopUserContextMenuItem icon={Heart} to="/me/heart-history">
+						<DesktopUserContextMenuItem icon={HeartHistoryIcon} to="/me/heart-history">
 							{t("heart.history-title", { ns: "features" })}
 						</DesktopUserContextMenuItem>
 						<DesktopUserContextMenuItem icon={SettingsIcon} to="/me/settings">
@@ -116,7 +118,7 @@ function UserMenu({ user, userDisplayName, userIconURL }: UserMenuProps) {
 						<Menu.Separator className="my-1 border-t border-gray-200 dark:border-gray-700" />
 						<DesktopUserContextMenuItem
 							danger
-							icon={LogOut}
+							icon={LogOutIcon}
 							to={`/logout?returnTo=${encodeURIComponent(currentPath)}`}
 						>
 							{t("log-out", { ns: "general" })}
@@ -138,7 +140,7 @@ function LoginButton() {
 			className="flex items-center gap-2 rounded-lg bg-discord-button px-3 py-2 text-sm font-medium text-white transition-colors hover:bg-blue-700"
 			to={`/login?returnTo=${encodeURIComponent(currentPath)}`}
 		>
-			<LogIn className="h-4 w-4" />
+			<LogInIcon className="h-4 w-4" />
 			<span className="hidden sm:inline">{t("sign-in", { ns: "general" })}</span>
 		</Link>
 	);
@@ -202,7 +204,7 @@ function DesktopNavigation({
 						)}
 						render={<Link to="/caelus" />}
 					>
-						<Bot className="h-5 w-5" />
+						<CaelusIcon className="h-5 w-5" />
 						<span>{APPLICATION_NAME}</span>
 					</NavigationMenu.Link>
 				</NavigationMenu.Item>
@@ -221,7 +223,7 @@ function DesktopNavigation({
 								<NavigationMenu.Icon
 									className={(state) => clsx("transition-transform", state.open && "rotate-180")}
 								>
-									<ChevronDown className="h-4 w-4" />
+									<ChevronDownIcon className="h-4 w-4" />
 								</NavigationMenu.Icon>
 							</NavigationMenu.Trigger>
 							<NavigationMenu.Content className="h-full w-64 py-1">
@@ -277,7 +279,7 @@ function MobileMenu({ onClose, user, userDisplayName, userIconURL }: MobileMenuP
 							aria-label={t("close", { ns: "general" })}
 							className="rounded-lg p-2 transition-colors hover:bg-gray-100 dark:hover:bg-gray-800"
 						>
-							<X className="h-5 w-5" />
+							<CloseIcon className="h-5 w-5" />
 						</Dialog.Close>
 					</div>
 					<div className="flex-1 overflow-y-auto p-4">
@@ -294,31 +296,35 @@ function MobileMenu({ onClose, user, userDisplayName, userIconURL }: MobileMenuP
 									</span>
 								</div>
 								<div className="space-y-2">
-									<MobileUserContextMenuItem icon={User} onClick={onClose} to="/me">
+									<MobileUserContextMenuItem icon={MyAreaIcon} onClick={onClose} to="/me">
 										{t("my-area", { ns: "general" })}
 									</MobileUserContextMenuItem>
 									<MobileUserContextMenuItem
-										icon={Users}
+										icon={SkyProfilesIcon}
 										onClick={onClose}
 										to={`/sky-profiles/${user.id}`}
 									>
 										{t("sky-profile.name", { ns: "features" })}
 									</MobileUserContextMenuItem>
 									<MobileUserContextMenuItem
-										icon={BookOpenCheck}
+										icon={CatalogueIcon}
 										onClick={onClose}
 										to="/me/catalogue"
 									>
 										{t("catalogue.main-title", { ns: "features" })}
 									</MobileUserContextMenuItem>
 									<MobileUserContextMenuItem
-										icon={CheckSquare}
+										icon={ChecklistIcon}
 										onClick={onClose}
 										to="/me/checklist"
 									>
 										{t("checklist.title", { ns: "features" })}
 									</MobileUserContextMenuItem>
-									<MobileUserContextMenuItem icon={Heart} onClick={onClose} to="/me/heart-history">
+									<MobileUserContextMenuItem
+										icon={HeartHistoryIcon}
+										onClick={onClose}
+										to="/me/heart-history"
+									>
 										{t("heart.history-title", { ns: "features" })}
 									</MobileUserContextMenuItem>
 									<MobileUserContextMenuItem
@@ -330,7 +336,7 @@ function MobileMenu({ onClose, user, userDisplayName, userIconURL }: MobileMenuP
 									</MobileUserContextMenuItem>
 									<MobileUserContextMenuItem
 										danger
-										icon={LogOut}
+										icon={LogOutIcon}
 										onClick={onClose}
 										to={`/logout?returnTo=${encodeURIComponent(currentPath)}`}
 									>
@@ -345,7 +351,7 @@ function MobileMenu({ onClose, user, userDisplayName, userIconURL }: MobileMenuP
 									onClick={onClose}
 									to={`/login?returnTo=${encodeURIComponent(currentPath)}`}
 								>
-									<LogIn className="h-4 w-4" />
+									<LogInIcon className="h-4 w-4" />
 									{t("sign-in-with-discord", { ns: "general" })}
 								</Link>
 							</div>
@@ -358,7 +364,7 @@ function MobileMenu({ onClose, user, userDisplayName, userIconURL }: MobileMenuP
 								onClick={onClose}
 								to="/caelus"
 							>
-								<Bot className="h-5 w-5" />
+								<CaelusIcon className="h-5 w-5 shrink-0" />
 								<div>
 									<div className="font-medium">{APPLICATION_NAME}</div>
 									<div className="text-sm text-gray-500 dark:text-gray-400">
@@ -557,7 +563,7 @@ export function SiteFooter() {
 							className="mb-6 inline-flex items-center gap-2 rounded-lg border border-pink-300 bg-pink-500 px-4 py-2 text-sm font-medium text-white shadow-sm transition-colors hover:border-pink-200 hover:bg-pink-600"
 							to="/donate"
 						>
-							<HandHeart className="h-4 w-4 text-pink-100" />
+							<DonateIcon className="h-4 w-4 text-pink-100" />
 							{t("donate", { ns: "general" })}
 						</Link>
 						<div className="flex gap-4">

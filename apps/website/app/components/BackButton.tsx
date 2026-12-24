@@ -1,5 +1,5 @@
-import { ArrowLeft } from "lucide-react";
 import { Link, useNavigate } from "react-router";
+import { ArrowLeftIcon } from "./InterfaceIcons.js";
 
 export function BackButton({
 	label,
@@ -30,7 +30,7 @@ export function BackButton({
 			}}
 			to={to}
 		>
-			<ArrowLeft aria-hidden="true" className="h-4 w-4" />
+			<ArrowLeftIcon aria-hidden="true" className="h-4 w-4" />
 			{label}
 		</Link>
 	);

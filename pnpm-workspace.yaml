@@ -9,7 +9,7 @@ catalog:
   "@discordjs/rest": 3.0.0-dev.1797681710-c792602b4
   "@discordjs/ws": 3.0.0-dev.1797681710-c792602b4
   "@hono/node-server": ^2.1.11
-  "@icons-pack/react-simple-icons": 10.2.0
+  "@icons-pack/react-simple-icons": 13.16.0
   "@sentry/node": ^11.21.0
   "@sentry/node-native": ^11.21.0
   "@sentry/profiling-node": ^11.21.0
@@ -26,7 +26,6 @@ catalog:
   hono: ^4.13.23
   i18next: ^27.2.10
   kysely: ^0.29.9
-  lucide-react: ^1.84.0
   oxfmt: 0.81.0
   oxlint: 1.96.0
   oxlint-tsgolint: 7.0.2009
@@ -67,3 +66,6 @@ minimumReleaseAgeExclude:
 permissions:
   tsdown:
     skills: false
+patchedDependencies:
+  # Keeps Nintendo Switch.
+  "@icons-pack/react-simple-icons@13.16.0": patches/@icons-pack__react-simple-icons@13.16.0.patch

@@ -1,11 +1,11 @@
 import { Field } from "@base-ui/react/field";
 import { Switch } from "@base-ui/react/switch";
-import { LogIn } from "lucide-react";
 import { type SyntheticEvent, useEffect, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { Form, useSearchParams } from "react-router";
 import { ActionButton, ActionLink } from "~/components/ActionButton";
 import { EmojiIcon } from "~/components/EmojiIcon.js";
+import { LogInIcon } from "~/components/InterfaceIcons.js";
 import { SurveyPageHeader } from "~/components/surveys/SurveyPageHeader";
 import { SurveyQuestionField } from "~/components/surveys/SurveyQuestionField";
 import { useIsSaving } from "~/hooks/use-is-saving.js";
@@ -209,7 +209,7 @@ export function SurveyForm({
 						)}
 					</div>
 					<ActionLink to={signInURL} variant="secondary">
-						<LogIn aria-hidden="true" className="h-4 w-4" />
+						<LogInIcon aria-hidden="true" className="h-4 w-4" />
 						{t("sign-in", { ns: "general" })}
 					</ActionLink>
 				</div>

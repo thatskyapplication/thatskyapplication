@@ -1,8 +1,9 @@
-import { ClipboardList, X } from "lucide-react";
 import { useState } from "react";
 import { useTranslation } from "react-i18next";
 import { Link } from "react-router";
 import { EmojiIcon } from "~/components/EmojiIcon.js";
+import { CloseIcon } from "~/components/InterfaceIcons.js";
+import { SurveysIcon } from "~/components/SkyIcons.js";
 import { cookieStoreSet } from "~/utility/cookie-store.client";
 import { MISCELLANEOUS_EMOJIS } from "~/utility/emojis.js";
 import { VIEW_LINK_CLASS } from "~/utility/styles.js";
@@ -33,10 +34,7 @@ export function SurveyBanner({ survey }: { survey: { id: number; title: string }
 	return (
 		<div className="px-4 pt-4">
 			<div className="mx-auto flex w-full max-w-2xl items-center gap-3 rounded-xl border border-blue-200 bg-blue-50 px-4 py-3 dark:border-blue-900 dark:bg-blue-950">
-				<ClipboardList
-					aria-hidden="true"
-					className="h-5 w-5 shrink-0 text-blue-500 dark:text-blue-400"
-				/>
+				<SurveysIcon className="h-5 w-5 shrink-0 text-blue-500 dark:text-blue-400" />
 				<div className="min-w-0 flex-1">
 					<p className="text-sm font-medium wrap-break-word text-blue-900 dark:text-blue-200">
 						{survey.title}
@@ -58,7 +56,7 @@ export function SurveyBanner({ survey }: { survey: { id: number; title: string }
 					onClick={dismiss}
 					type="button"
 				>
-					<X aria-hidden="true" className="h-4 w-4" />
+					<CloseIcon aria-hidden="true" className="h-4 w-4" />
 				</button>
 			</div>
 		</div>

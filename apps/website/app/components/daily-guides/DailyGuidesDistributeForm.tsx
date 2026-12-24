@@ -1,6 +1,6 @@
-import { Check, Send } from "lucide-react";
 import { useFetcher } from "react-router";
 import { ActionButton } from "~/components/ActionButton.js";
+import { CheckIcon, SendIcon } from "~/components/InterfaceIcons.js";
 import type { action } from "~/routes/admin.daily-guides.js";
 import { FORM_ERROR_BANNER_CLASS, SUCCESS_BANNER_CLASS } from "~/utility/styles.js";
 
@@ -14,7 +14,7 @@ export function DailyGuidesDistributeForm() {
 			<input name="intent" type="hidden" value="distribute" />
 
 			<ActionButton className="sm:w-fit" disabled={isDistributing} type="submit" variant="primary">
-				<Send className="h-4 w-4" />
+				<SendIcon className="h-4 w-4" />
 				<span>{isDistributing ? "Distributing..." : "Distribute"}</span>
 			</ActionButton>
 
@@ -22,7 +22,7 @@ export function DailyGuidesDistributeForm() {
 
 			{result?.ok === true && (
 				<div className={SUCCESS_BANNER_CLASS}>
-					<Check className="h-5 w-5 shrink-0" />
+					<CheckIcon className="h-5 w-5 shrink-0" />
 					<p>Distribution started.</p>
 				</div>
 			)}

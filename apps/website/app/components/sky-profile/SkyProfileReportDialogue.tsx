@@ -8,9 +8,8 @@ import {
 	SKY_PROFILE_REPORT_MINIMUM_LENGTH,
 } from "@thatskyapplication/utility";
 import { ActionButton } from "~/components/ActionButton.js";
-import { EmojiIcon } from "~/components/EmojiIcon.js";
+import { SkyProfileReportsIcon } from "~/components/SkyIcons.js";
 import type { action } from "~/routes/sky-profiles.$userId.js";
-import { MISCELLANEOUS_EMOJIS } from "~/utility/emojis.js";
 import { PASSWORD_MANAGER_IGNORE_ATTRIBUTES } from "~/utility/password-manager.js";
 import {
 	characterCountClass,
@@ -45,7 +44,7 @@ export function SkyProfileReportDialogue() {
 			}}
 		>
 			<Dialog.Trigger render={<ActionButton variant="neutral" />}>
-				<EmojiIcon className="mr-2 h-6 w-6 shrink-0" emoji={MISCELLANEOUS_EMOJIS.Report} />
+				<SkyProfileReportsIcon className="mr-2 h-6 w-6 shrink-0" />
 				<span className="truncate">{t("sky-profile.report", { ns: "features" })}</span>
 			</Dialog.Trigger>
 			<Dialog.Portal>

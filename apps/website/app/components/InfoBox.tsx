@@ -1,6 +1,6 @@
 import { clsx } from "clsx";
-import { Info } from "lucide-react";
 import type { ReactNode } from "react";
+import { InfoIcon } from "./InterfaceIcons.js";
 
 export function InfoBox({
 	children,
@@ -16,7 +16,7 @@ export function InfoBox({
 				className,
 			)}
 		>
-			<Info className="mt-0.5 h-4 w-4 shrink-0 text-blue-500 dark:text-blue-400" />
+			<InfoIcon className="mt-0.5 h-4 w-4 shrink-0 text-blue-500 dark:text-blue-400" />
 			<span>{children}</span>
 		</div>
 	);

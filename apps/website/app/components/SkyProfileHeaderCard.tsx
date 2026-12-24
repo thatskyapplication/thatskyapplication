@@ -1,5 +1,5 @@
-import { Edit } from "lucide-react";
 import type { ReactNode } from "react";
+import { PencilIcon } from "./InterfaceIcons.js";
 
 interface SkyProfileHeaderCardProps {
 	bannerURL: string | null;
@@ -45,7 +45,7 @@ export default function SkyProfileHeaderCard({
 						onClick={onBannerUploadClick}
 						type="button"
 					>
-						<Edit className="h-4 w-4" />
+						<PencilIcon className="h-4 w-4" />
 					</button>
 				) : null}
 				{interactiveIcon || iconURL ? (

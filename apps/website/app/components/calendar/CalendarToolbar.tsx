@@ -1,9 +1,9 @@
 import { clsx } from "clsx";
-import { ChevronLeft, ChevronRight } from "lucide-react";
 import { useTranslation } from "react-i18next";
 import { Link } from "react-router";
 import { CalendarSettings } from "~/components/calendar/CalendarSettings";
 import { DatePicker } from "~/components/DatePicker";
+import { ChevronLeftIcon, ChevronRightIcon } from "~/components/InterfaceIcons.js";
 import { SkeletonText } from "~/components/SkeletonText.js";
 import { useCalendarKeyboardNavigation } from "~/hooks/use-calendar-keyboard-navigation";
 import {
@@ -93,7 +93,7 @@ export function CalendarToolbar({
 							disabled
 							type="button"
 						>
-							<ChevronLeft aria-hidden="true" className="h-4 w-4 rtl:rotate-180" />
+							<ChevronLeftIcon aria-hidden="true" className="h-4 w-4 rtl:rotate-180" />
 						</button>
 					) : (
 						<Link
@@ -102,7 +102,7 @@ export function CalendarToolbar({
 							preventScrollReset
 							to={previousPath}
 						>
-							<ChevronLeft aria-hidden="true" className="h-4 w-4 rtl:rotate-180" />
+							<ChevronLeftIcon aria-hidden="true" className="h-4 w-4 rtl:rotate-180" />
 						</Link>
 					)}
 					<Link className={clsx(NAVIGATION_BUTTON_CLASS, "px-3")} preventScrollReset to={todayPath}>
@@ -127,7 +127,7 @@ export function CalendarToolbar({
 							disabled
 							type="button"
 						>
-							<ChevronRight aria-hidden="true" className="h-4 w-4 rtl:rotate-180" />
+							<ChevronRightIcon aria-hidden="true" className="h-4 w-4 rtl:rotate-180" />
 						</button>
 					) : (
 						<Link
@@ -136,7 +136,7 @@ export function CalendarToolbar({
 							preventScrollReset
 							to={nextPath}
 						>
-							<ChevronRight aria-hidden="true" className="h-4 w-4 rtl:rotate-180" />
+							<ChevronRightIcon aria-hidden="true" className="h-4 w-4 rtl:rotate-180" />
 						</Link>
 					)}
 				</div>

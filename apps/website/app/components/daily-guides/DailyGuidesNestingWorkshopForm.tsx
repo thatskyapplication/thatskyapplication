@@ -1,5 +1,4 @@
 import { clsx } from "clsx";
-import { ArrowDown, ArrowUp, Check, X } from "lucide-react";
 import { useState } from "react";
 import { useFetcher } from "react-router";
 import {
@@ -10,6 +9,7 @@ import {
 } from "@thatskyapplication/utility";
 import { ActionButton } from "~/components/ActionButton.js";
 import { EmojiIcon } from "~/components/EmojiIcon.js";
+import { ArrowDownIcon, ArrowUpIcon, CheckIcon, CloseIcon } from "~/components/InterfaceIcons.js";
 import type { action } from "~/routes/admin.daily-guides.js";
 import { FORM_ERROR_BANNER_CLASS, SUCCESS_BANNER_CLASS } from "~/utility/styles.js";
 
@@ -102,7 +102,7 @@ function DailyGuidesNestingWorkshopFields({
 									size="icon"
 									variant="secondary"
 								>
-									<ArrowUp className="h-4 w-4" />
+									<ArrowUpIcon className="h-4 w-4" />
 								</ActionButton>
 								<ActionButton
 									aria-label={`Move ${name} down.`}
@@ -111,7 +111,7 @@ function DailyGuidesNestingWorkshopFields({
 									size="icon"
 									variant="secondary"
 								>
-									<ArrowDown className="h-4 w-4" />
+									<ArrowDownIcon className="h-4 w-4" />
 								</ActionButton>
 								<ActionButton
 									aria-label={`Remove ${name}.`}
@@ -120,7 +120,7 @@ function DailyGuidesNestingWorkshopFields({
 									size="icon"
 									variant="secondary"
 								>
-									<X className="h-4 w-4" />
+									<CloseIcon className="h-4 w-4" />
 								</ActionButton>
 							</li>
 						);
@@ -206,7 +206,7 @@ export function DailyGuidesNestingWorkshopForm({
 
 			{result?.ok === true && (
 				<div className={SUCCESS_BANNER_CLASS}>
-					<Check className="h-5 w-5 shrink-0" />
+					<CheckIcon className="h-5 w-5 shrink-0" />
 					<p>{result.reordered ? "Props reordered." : "Props saved."}</p>
 				</div>
 			)}

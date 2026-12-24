@@ -1,7 +1,7 @@
-import { Check, Pencil, Plus, Save } from "lucide-react";
 import { useRef, useState } from "react";
 import { Form, useNavigation } from "react-router";
 import { ActionButton } from "~/components/ActionButton.js";
+import { CheckIcon, PencilIcon, PlusIcon, SaveIcon } from "~/components/InterfaceIcons.js";
 import { type SurveyEditorPage, SurveyPageEditor } from "~/components/surveys/SurveyPageEditor.js";
 import { SURVEY_DEFAULT_MAXIMUM_LENGTHS } from "~/components/surveys/SurveyQuestionEditor.js";
 import { SurveyQuestionsPreview } from "~/components/surveys/SurveyQuestionsPreview.js";
@@ -187,13 +187,13 @@ export function SurveyEditor({
 						onClick={startEditing}
 						variant="secondary"
 					>
-						<Pencil className="h-4 w-4" />
+						<PencilIcon className="h-4 w-4" />
 						<span>Edit questions</span>
 					</ActionButton>
 
 					{saved && !resultDismissed && (
 						<div className={SUCCESS_BANNER_CLASS}>
-							<Check className="h-5 w-5 shrink-0" />
+							<CheckIcon className="h-5 w-5 shrink-0" />
 							<p>Questions saved.</p>
 						</div>
 					)}
@@ -224,7 +224,7 @@ export function SurveyEditor({
 			))}
 
 			<ActionButton className="sm:w-fit" disabled={saving} onClick={addPage} variant="secondary">
-				<Plus className="h-4 w-4" />
+				<PlusIcon className="h-4 w-4" />
 				<span>Add page</span>
 			</ActionButton>
 
@@ -238,7 +238,7 @@ export function SurveyEditor({
 						type="submit"
 						variant="primary"
 					>
-						<Save className="h-4 w-4" />
+						<SaveIcon className="h-4 w-4" />
 						<span>{saving ? "Saving..." : "Save questions"}</span>
 					</ActionButton>
 

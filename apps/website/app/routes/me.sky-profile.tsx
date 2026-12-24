@@ -1,5 +1,4 @@
 import { clsx } from "clsx";
-import { Check, ExternalLinkIcon } from "lucide-react";
 import { type SyntheticEvent, useMemo } from "react";
 import { useTranslation } from "react-i18next";
 import { data, Form } from "react-router";
@@ -25,6 +24,7 @@ import {
 import { ActionButton, ActionLink } from "~/components/ActionButton";
 import { Breadcrumb } from "~/components/Breadcrumb";
 import { EmojiIcon } from "~/components/EmojiIcon.js";
+import { CheckIcon, ExternalLinkIcon } from "~/components/InterfaceIcons.js";
 import { SitePage } from "~/components/PageLayout";
 import { SaveConfirmation, SaveStatus, useSaveConfirmation } from "~/components/SaveStatus.js";
 import Select from "~/components/Select";
@@ -629,7 +629,7 @@ function MeSkyProfileEditor({ loaderData, actionData, showSuccess }: MeSkyProfil
 																		: "border-gray-300 bg-transparent text-transparent dark:border-gray-500",
 																)}
 															>
-																<Check className="h-3.5 w-3.5" />
+																<CheckIcon className="h-3.5 w-3.5" />
 															</div>
 														</button>
 													);

@@ -1,13 +1,13 @@
 import { Field } from "@base-ui/react/field";
 import { Switch } from "@base-ui/react/switch";
 import { clsx } from "clsx";
-import { AlarmClockOff, Square } from "lucide-react";
 import { useEffect, useState } from "react";
 import { useFetcher } from "react-router";
 import type { FriendshipActionTypes } from "@thatskyapplication/utility";
 import { ExternalLink } from "~/components/ExternalLink.js";
 import { FriendshipActionDeleteButton } from "~/components/friendship-actions/FriendshipActionDeleteButton.js";
 import { InfographicPreview } from "~/components/InfographicPreview.js";
+import { NoTimeIcon, SquareIcon } from "~/components/InterfaceIcons.js";
 import { SkeletonText } from "~/components/SkeletonText.js";
 import { Tooltip } from "~/components/Tooltip.js";
 import { UserChip, type UserChipUser } from "~/components/UserChip.js";
@@ -98,7 +98,7 @@ export function FriendshipActionCard({
 								)}
 								role="img"
 							>
-								<Square aria-hidden="true" className="h-3.5 w-3.5 fill-current" />
+								<SquareIcon aria-hidden="true" className="h-3.5 w-3.5" />
 							</span>
 						</Tooltip>
 						<FriendshipActionDeleteButton asset={asset} name={name} type={type} />
@@ -114,7 +114,7 @@ export function FriendshipActionCard({
 				<div className="mt-auto flex flex-wrap items-center justify-between gap-x-3 gap-y-2 pt-1">
 					<div className="flex flex-wrap items-center gap-x-2 gap-y-1 text-xs text-gray-600 dark:text-gray-400">
 						{createdLabel === null ? (
-							<AlarmClockOff
+							<NoTimeIcon
 								aria-hidden="true"
 								className="h-3.5 w-3.5 text-red-600 dark:text-red-400"
 							/>

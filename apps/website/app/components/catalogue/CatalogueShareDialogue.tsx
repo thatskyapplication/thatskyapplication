@@ -1,9 +1,9 @@
 import { Dialog } from "@base-ui/react/dialog";
 import { clsx } from "clsx";
-import { Share2 } from "lucide-react";
 import type { ReactNode } from "react";
 import { useTranslation } from "react-i18next";
 import { ActionButton } from "~/components/ActionButton.js";
+import { ShareIcon } from "~/components/InterfaceIcons.js";
 import {
 	DIALOGUE_BACKDROP_CLASS,
 	DIALOGUE_POPUP_CLASS,
@@ -33,7 +33,7 @@ export function CatalogueShareDialogue({
 				}
 				render={primary ? <ActionButton size="large" variant="primary" /> : undefined}
 			>
-				<Share2 aria-hidden="true" className="h-4 w-4" />
+				<ShareIcon aria-hidden="true" className="h-4 w-4" />
 				<span>{label ?? title}</span>
 			</Dialog.Trigger>
 			<Dialog.Portal>

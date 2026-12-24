@@ -147,7 +147,7 @@ function backToStartButton(locale: Locale): APIButtonComponentWithCustomId {
 		type: ComponentType.Button,
 		// This custom id must differ to avoid duplicate custom ids.
 		custom_id: CustomId.CatalogueBackToStart,
-		emoji: { name: "⏮️" },
+		emoji: MISCELLANEOUS_EMOJIS.Home,
 		label: t("catalogue.back-to-start-button-label", { lng: locale, ns: "features" }),
 		style: ButtonStyle.Secondary,
 	};
@@ -604,6 +604,7 @@ async function start({
 			{
 				type: ComponentType.Button,
 				custom_id: CustomId.CatalogueViewTotalSpent,
+				emoji: MISCELLANEOUS_EMOJIS.Receipt,
 				label: t("catalogue.total-spent", { lng: locale, ns: "features" }),
 				style: ButtonStyle.Secondary,
 			},
@@ -783,6 +784,9 @@ export async function viewSettings(interaction: APIMessageComponentButtonInterac
 		type: ComponentType.Button,
 		style: catalogue?.show_everything_button ? ButtonStyle.Danger : ButtonStyle.Success,
 		custom_id: `${CustomId.CatalogueSettingsEverything}§${Number(catalogue?.show_everything_button ?? true)}`,
+		emoji: catalogue?.show_everything_button
+			? MISCELLANEOUS_EMOJIS.EyeOff
+			: MISCELLANEOUS_EMOJIS.Eye,
 		label: catalogue?.show_everything_button
 			? t("catalogue.settings-button-label-disable", { lng: locale, ns: "features" })
 			: t("catalogue.settings-button-label-enable", { lng: locale, ns: "features" }),
@@ -1025,7 +1029,7 @@ interface CatalogueTraversalContainerOptions {
 function traversalContainer({
 	locale,
 	navigationBackCustomId,
-	navigationBackEmoji = { name: "⏪" },
+	navigationBackEmoji = MISCELLANEOUS_EMOJIS.ArrowLeft,
 	isInStandardSpirits = false,
 	isInElders = false,
 	isInSeasons = false,
@@ -1517,14 +1521,14 @@ export async function viewSeasons(
 			{
 				type: ComponentType.Button,
 				custom_id: `${CustomId.CatalogueViewSeasons}§${page === 1 ? maximumPage : page - 1}`,
-				emoji: { name: "⬅️" },
+				emoji: MISCELLANEOUS_EMOJIS.ChevronLeft,
 				label: t("catalogue.seasons-previous-seasons", { lng: locale, ns: "features" }),
 				style: ButtonStyle.Secondary,
 			},
 			{
 				type: ComponentType.Button,
 				custom_id: `${CustomId.CatalogueViewSeasons}§${page === maximumPage ? 1 : page + 1}`,
-				emoji: { name: "➡️" },
+				emoji: MISCELLANEOUS_EMOJIS.ChevronRight,
 				label: t("catalogue.seasons-next-seasons", { lng: locale, ns: "features" }),
 				style: ButtonStyle.Secondary,
 			},
@@ -1798,14 +1802,14 @@ export async function viewEvents(
 			{
 				type: ComponentType.Button,
 				custom_id: `${CustomId.CatalogueViewEvents}§${page === 1 ? maximumPage : page - 1}`,
-				emoji: { name: "⬅️" },
+				emoji: MISCELLANEOUS_EMOJIS.ChevronLeft,
 				label: t("catalogue.events-previous-events", { lng: locale, ns: "features" }),
 				style: ButtonStyle.Secondary,
 			},
 			{
 				type: ComponentType.Button,
 				custom_id: `${CustomId.CatalogueViewEvents}§${page === maximumPage ? 1 : page + 1}`,
-				emoji: { name: "➡️" },
+				emoji: MISCELLANEOUS_EMOJIS.ChevronRight,
 				label: t("catalogue.events-next-events", { lng: locale, ns: "features" }),
 				style: ButtonStyle.Secondary,
 			},
@@ -2100,7 +2104,7 @@ async function viewSpirit(
 			type: ComponentType.Button,
 			custom_id: `${CustomId.CatalogueViewSpirit}§${before?.id ?? "before"}`,
 			disabled: !before,
-			emoji: { name: "⬅️" },
+			emoji: MISCELLANEOUS_EMOJIS.ChevronLeft,
 			label: t("catalogue.spirit-previous-spirit", { lng: locale, ns: "features" }),
 			style: ButtonStyle.Secondary,
 		},
@@ -2108,7 +2112,7 @@ async function viewSpirit(
 			type: ComponentType.Button,
 			custom_id: `${CustomId.CatalogueViewSpirit}§${after?.id ?? "after"}`,
 			disabled: !after,
-			emoji: { name: "➡️" },
+			emoji: MISCELLANEOUS_EMOJIS.ChevronRight,
 			label: t("catalogue.spirit-next-spirit", { lng: locale, ns: "features" }),
 			style: ButtonStyle.Secondary,
 		},
@@ -2346,7 +2350,7 @@ async function viewEvent(
 			type: ComponentType.Button,
 			custom_id: `${CustomId.CatalogueViewEvent}§${before?.id}`,
 			disabled: !before,
-			emoji: { name: "⬅️" },
+			emoji: MISCELLANEOUS_EMOJIS.ChevronLeft,
 			label: t("catalogue.event-previous-event", { lng: locale, ns: "features" }),
 			style: ButtonStyle.Secondary,
 		},
@@ -2354,7 +2358,7 @@ async function viewEvent(
 			type: ComponentType.Button,
 			custom_id: `${CustomId.CatalogueViewEvent}§${after?.id}`,
 			disabled: !after,
-			emoji: { name: "➡️" },
+			emoji: MISCELLANEOUS_EMOJIS.ChevronRight,
 			label: t("catalogue.event-next-event", { lng: locale, ns: "features" }),
 			style: ButtonStyle.Secondary,
 		},

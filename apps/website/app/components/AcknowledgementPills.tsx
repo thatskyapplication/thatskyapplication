@@ -12,28 +12,14 @@ import {
 	SiX,
 	SiXHex,
 } from "@icons-pack/react-simple-icons";
-import { clsx } from "clsx";
 import type { ComponentType } from "react";
+import { GlobeIcon } from "./InterfaceIcons.js";
 
 interface AcknowledgementPillBrand {
 	colour: string;
 	foregroundColour?: string;
 	Icon: ComponentType<{ className?: string }>;
 	label: string;
-}
-
-function WebsiteIcon({ className }: { className?: string }) {
-	return (
-		<span
-			aria-hidden="true"
-			className={clsx(
-				className,
-				"inline-flex items-center justify-center text-[0.8rem] leading-none",
-			)}
-		>
-			🌐
-		</span>
-	);
 }
 
 const AcknowledgementPillPlatformToBrand = {
@@ -65,7 +51,7 @@ const AcknowledgementPillPlatformToBrand = {
 	},
 	website: {
 		colour: "#475569",
-		Icon: WebsiteIcon,
+		Icon: GlobeIcon,
 		label: "Website",
 	},
 	x: {

@@ -1,5 +1,5 @@
 import { SiDiscord, SiGithub } from "@icons-pack/react-simple-icons";
-import { Globe, UserRound } from "lucide-react";
+import { GLOBE_ICON_PATH, SKY_PROFILES_ICON_PATH } from "@thatskyapplication/utility/icon-paths";
 import type { Links as LinkTargets, Strings } from "../api.js";
 import { openLink } from "../link.js";
 
@@ -10,15 +10,30 @@ const LINK_CLASS =
 const ICON_CLASS = "pointer-events-none shrink-0" as const;
 const ICON_SIZE = 15 as const;
 
+function LinkIcon({ path }: { path: string }) {
+	return (
+		<svg
+			aria-hidden
+			className={ICON_CLASS}
+			fill="currentColor"
+			height={ICON_SIZE}
+			viewBox="0 0 24 24"
+			width={ICON_SIZE}
+		>
+			<path d={path} fillRule="evenodd" />
+		</svg>
+	);
+}
+
 export function Links({ links, strings }: { links: LinkTargets; strings: Strings }) {
 	const entries = [
 		{
-			icon: <Globe aria-hidden className={ICON_CLASS} size={ICON_SIZE} />,
+			icon: <LinkIcon path={GLOBE_ICON_PATH} />,
 			label: strings.website,
 			url: links.website,
 		},
 		{
-			icon: <UserRound aria-hidden className={ICON_CLASS} size={ICON_SIZE} />,
+			icon: <LinkIcon path={SKY_PROFILES_ICON_PATH} />,
 			label: strings.skyProfile,
 			url: links.skyProfile,
 		},

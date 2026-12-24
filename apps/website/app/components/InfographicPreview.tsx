@@ -1,10 +1,10 @@
 import { Dialog } from "@base-ui/react/dialog";
 import { useMediaQuery } from "@base-ui/react/unstable-use-media-query";
-import { X } from "lucide-react";
 import { type RefObject, useCallback, useEffect, useRef } from "react";
 import { useTranslation } from "react-i18next";
 import { ExternalLink } from "~/components/ExternalLink";
 import { SKY_COTL_INFOGRAPHICS_DATABASE_URL } from "~/utility/constants.js";
+import { CloseIcon } from "./InterfaceIcons.js";
 
 export interface SelectedInfographic {
 	acknowledgement: string | null;
@@ -45,7 +45,7 @@ function InfographicPreviewContent({
 					ref={closeButtonRef}
 					type="button"
 				>
-					<X className="h-4 w-4" />
+					<CloseIcon className="h-4 w-4" />
 				</button>
 			</div>
 			<div className="flex min-h-0 flex-1 flex-col items-center justify-center">

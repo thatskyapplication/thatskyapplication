@@ -1,14 +1,14 @@
 import { clsx } from "clsx";
+import type { CSSProperties, ReactNode } from "react";
+import { useTranslation } from "react-i18next";
+import { Form, Link, useSearchParams } from "react-router";
+import { PASSWORD_MANAGER_IGNORE_ATTRIBUTES } from "~/utility/password-manager.js";
 import {
 	ChevronLeftIcon,
 	ChevronRightIcon,
 	ChevronsLeftIcon,
 	ChevronsRightIcon,
-} from "lucide-react";
-import type { CSSProperties, ReactNode } from "react";
-import { useTranslation } from "react-i18next";
-import { Form, Link, useSearchParams } from "react-router";
-import { PASSWORD_MANAGER_IGNORE_ATTRIBUTES } from "~/utility/password-manager.js";
+} from "./InterfaceIcons.js";
 
 interface PaginationDates {
 	label: (page: number) => string;

@@ -1,9 +1,9 @@
 import { clsx } from "clsx";
-import { ExternalLinkIcon } from "lucide-react";
 import { useTranslation } from "react-i18next";
 import { Link } from "react-router";
 import { formatEmojiURL, type Snowflake } from "@thatskyapplication/utility";
 import { EmojiImage } from "~/components/EmojiIcon";
+import { ExternalLinkIcon } from "~/components/InterfaceIcons.js";
 import { SkeletonText } from "~/components/SkeletonText.js";
 import type { CalendarEntry, CalendarSummaryEntry } from "~/utility/calendar";
 

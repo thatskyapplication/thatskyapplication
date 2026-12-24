@@ -1,10 +1,10 @@
 import { captureException } from "@sentry/react-router";
 import { clsx } from "clsx";
-import { Check, Share2, TriangleAlert } from "lucide-react";
 import { useEffect, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { ActionButton } from "~/components/ActionButton.js";
 import { isAbortError, writeToClipboard } from "~/utility/functions.js";
+import { CheckIcon, ShareIcon, WarningIcon } from "./InterfaceIcons.js";
 
 type ShareStatus = "copied" | "error" | "idle" | "pending";
 
@@ -83,17 +83,17 @@ function ShareButtonImplementation({
 		}
 	}
 
-	let Icon = Share2;
+	let Icon = ShareIcon;
 	const shareLabel = t("share", { ns: "general" });
 	let announcement = "";
 	let label = shareLabel;
 
 	if (status === "copied") {
-		Icon = Check;
+		Icon = CheckIcon;
 		label = t("link-copied", { ns: "general" });
 		announcement = label;
 	} else if (status === "error") {
-		Icon = TriangleAlert;
+		Icon = WarningIcon;
 		label = t("try-again", { ns: "general" });
 		announcement = t("share-error", { ns: "general" });
 	}

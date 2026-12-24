@@ -1,9 +1,9 @@
 import { AlertDialog } from "@base-ui/react/alert-dialog";
 import { clsx } from "clsx";
-import { Trash2 } from "lucide-react";
 import { useFetcher } from "react-router";
 import type { FriendshipActionTypes } from "@thatskyapplication/utility";
 import { ActionButton } from "~/components/ActionButton.js";
+import { TrashIcon } from "~/components/InterfaceIcons.js";
 import type { action } from "~/routes/admin.friendship-actions.js";
 import {
 	DIALOGUE_BACKDROP_CLASS,
@@ -32,7 +32,7 @@ export function FriendshipActionDeleteButton({
 				aria-label={`Delete ${name}.`}
 				className="inline-flex shrink-0 cursor-pointer items-center rounded-sm p-1 text-gray-600 transition-colors hover:text-red-600 dark:text-gray-400 dark:hover:text-red-400"
 			>
-				<Trash2 className="h-3.5 w-3.5" />
+				<TrashIcon className="h-3.5 w-3.5" />
 			</AlertDialog.Trigger>
 			<AlertDialog.Portal>
 				<AlertDialog.Backdrop className={DIALOGUE_BACKDROP_CLASS} />

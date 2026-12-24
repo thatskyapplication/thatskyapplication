@@ -1,8 +1,8 @@
 import { AlertDialog } from "@base-ui/react/alert-dialog";
 import { clsx } from "clsx";
-import { Trash2 } from "lucide-react";
 import { useFetcher } from "react-router";
 import { ActionButton } from "~/components/ActionButton.js";
+import { TrashIcon } from "~/components/InterfaceIcons.js";
 import type { action } from "~/routes/admin.support-server-invites.js";
 import {
 	DIALOGUE_BACKDROP_CLASS,
@@ -28,7 +28,7 @@ export function DeleteExpiredInvite({
 				aria-label={`Delete ${name}.`}
 				className="inline-flex cursor-pointer items-center rounded-sm p-1 text-gray-600 transition-colors hover:text-red-600 dark:text-gray-400 dark:hover:text-red-400"
 			>
-				<Trash2 className="h-4 w-4" />
+				<TrashIcon className="h-4 w-4" />
 			</AlertDialog.Trigger>
 			<AlertDialog.Portal>
 				<AlertDialog.Backdrop className={DIALOGUE_BACKDROP_CLASS} />

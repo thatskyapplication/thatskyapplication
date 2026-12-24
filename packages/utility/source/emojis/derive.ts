@@ -20,6 +20,7 @@ export interface DerivedEmojis {
 	itemEmoji: (item: Pick<Item, "cosmeticDisplay" | "regularHeart">) => Emoji | null;
 	seasonalCandleEmoji: (seasonId: SeasonIds) => Emoji;
 	seasonalHeartEmoji: (seasonId: SeasonIds) => Emoji;
+	shardEruptionEmoji: (strong: boolean) => Emoji;
 	EventIdToEventTicketEmoji: Readonly<Record<EventIds, Emoji | null>>;
 	SkyProfilePersonalityToEmoji: Readonly<Record<SkyProfilePersonalityTypes, Emoji>>;
 	DyeTypeToEmoji: Readonly<Record<DyeTypes, Emoji>>;
@@ -3425,6 +3426,10 @@ export function deriveEmojis<const Tables extends EmojiTables>(
 		return SeasonIdToSeasonalHeartEmoji[seasonId] ?? MISCELLANEOUS_EMOJIS.SeasonalHeart;
 	}
 
+	function shardEruptionEmoji(strong: boolean): Emoji {
+		return strong ? MISCELLANEOUS_EMOJIS.ShardStrong : MISCELLANEOUS_EMOJIS.ShardRegular;
+	}
+
 	return {
 		...tables,
 		CosmeticToEmoji,
@@ -3432,6 +3437,7 @@ export function deriveEmojis<const Tables extends EmojiTables>(
 		itemEmoji,
 		seasonalCandleEmoji,
 		seasonalHeartEmoji,
+		shardEruptionEmoji,
 		EventIdToEventTicketEmoji,
 		SkyProfilePersonalityToEmoji,
 		DyeTypeToEmoji,

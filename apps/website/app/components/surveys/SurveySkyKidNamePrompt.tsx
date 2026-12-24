@@ -1,6 +1,6 @@
-import { Edit } from "lucide-react";
 import { useTranslation } from "react-i18next";
 import { ActionLink } from "~/components/ActionButton.js";
+import { PencilIcon } from "~/components/InterfaceIcons.js";
 
 export function SurveySkyKidNamePrompt() {
 	const { t } = useTranslation();
@@ -11,7 +11,7 @@ export function SurveySkyKidNamePrompt() {
 				{t("surveys.name-sky-kid-prompt", { ns: "features" })}
 			</p>
 			<ActionLink to="/me/sky-profile" variant="secondary">
-				<Edit aria-hidden="true" className="h-4 w-4" />
+				<PencilIcon aria-hidden="true" className="h-4 w-4" />
 				{t("surveys.name-sky-kid", { ns: "features" })}
 			</ActionLink>
 		</div>

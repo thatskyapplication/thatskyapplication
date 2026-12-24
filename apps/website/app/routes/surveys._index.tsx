@@ -1,6 +1,6 @@
-import { Telescope } from "lucide-react";
 import { WEBSITE_URL } from "@thatskyapplication/utility";
 import { CentredSitePage } from "~/components/PageLayout";
+import { SurveysIcon } from "~/components/SkyIcons.js";
 import { getInstance, getLocale } from "~/middleware/i18next.js";
 import { WEBSITE_COLOUR, WEBSITE_ICON_URL } from "~/utility/constants.js";
 import { hexColour } from "~/utility/functions.js";
@@ -45,11 +45,7 @@ export default function SurveysArea({ loaderData }: Route.ComponentProps) {
 		<CentredSitePage>
 			<div className="flex flex-col items-center gap-6 py-12 text-center">
 				<h1 className="text-3xl font-bold text-balance sm:text-4xl lg:text-5xl">{title}</h1>
-				<Telescope
-					aria-hidden
-					className="h-32 w-32 text-gray-400 dark:text-gray-500"
-					strokeWidth={1.25}
-				/>
+				<SurveysIcon className="h-32 w-32 text-gray-400 dark:text-gray-500" />
 				<p className="max-w-3xl text-lg text-balance text-gray-600 dark:text-gray-400">
 					{description}
 				</p>

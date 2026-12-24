@@ -7,6 +7,7 @@ import {
 import { t } from "i18next";
 import { client } from "../../discord.js";
 import { CustomId } from "../../utility/custom-id.js";
+import { MISCELLANEOUS_EMOJIS } from "../../utility/emojis.js";
 import { OptionResolver } from "../../utility/option-resolver.js";
 
 export default {
@@ -24,6 +25,7 @@ export default {
 								{
 									type: ComponentType.Button,
 									custom_id: CustomId.DataDelete,
+									emoji: MISCELLANEOUS_EMOJIS.Trash,
 									label: t("data.delete-my-data", { lng: interaction.locale, ns: "features" }),
 									style: ButtonStyle.Danger,
 								},

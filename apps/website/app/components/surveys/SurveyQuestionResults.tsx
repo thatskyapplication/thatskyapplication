@@ -1,7 +1,7 @@
 import type { Snowflake } from "@discordjs/core/http-only";
 import { clsx } from "clsx";
-import { ChevronDown } from "lucide-react";
 import { ProgressBar } from "~/components/catalogue/ProgressBar.js";
+import { ChevronDownIcon } from "~/components/InterfaceIcons.js";
 import { SkeletonText } from "~/components/SkeletonText.js";
 import { UserChip, type UserChipUser } from "~/components/UserChip.js";
 import {
@@ -63,7 +63,7 @@ export function SurveyQuestionResults({
 						<h3 className={SUBSECTION_HEADING_CLASS}>{result.label}</h3>
 						<p className={NOTE_CLASS}>{answered} answered</p>
 					</div>
-					<ChevronDown
+					<ChevronDownIcon
 						aria-hidden="true"
 						className="h-5 w-5 shrink-0 text-gray-500 transition-transform group-open:rotate-180 dark:text-gray-400"
 					/>

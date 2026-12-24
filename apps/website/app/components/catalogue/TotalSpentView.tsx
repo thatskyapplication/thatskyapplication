@@ -1,4 +1,3 @@
-import { DollarSign } from "lucide-react";
 import { type ReactNode, useMemo } from "react";
 import { useTranslation } from "react-i18next";
 import {
@@ -11,6 +10,7 @@ import {
 	sumCosts,
 } from "@thatskyapplication/utility";
 import { EmojiIcon } from "~/components/EmojiIcon.js";
+import { MoneyIcon } from "~/components/InterfaceIcons.js";
 import { EMOJIS, MISCELLANEOUS_EMOJIS, SeasonIdToSeasonalEmoji } from "~/utility/emojis.js";
 import { NOTE_CLASS } from "~/utility/styles.js";
 
@@ -141,7 +141,7 @@ export function TotalSpentView({
 						<Row
 							label={
 								<>
-									<DollarSign className="h-4 w-4" />
+									<MoneyIcon className="h-4 w-4" />
 									{t("money", { ns: "general" })}
 								</>
 							}

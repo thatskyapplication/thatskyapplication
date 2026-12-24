@@ -1,10 +1,10 @@
 import { Combobox } from "@base-ui/react/combobox";
 import { Field } from "@base-ui/react/field";
 import { clsx } from "clsx";
-import { ChevronDown, X } from "lucide-react";
 import { useTranslation } from "react-i18next";
 import { PASSWORD_MANAGER_IGNORE_ATTRIBUTES } from "~/utility/password-manager.js";
 import { FIELD_ERROR_CLASS } from "~/utility/styles.js";
+import { ChevronDownIcon, CloseIcon } from "./InterfaceIcons.js";
 
 interface SelectOption {
 	value: string;
@@ -117,7 +117,7 @@ export default function Select({
 									className={clsx(ICON_BUTTON_CLASS, "transition-colors")}
 									disabled={disabled}
 								>
-									<X className="h-4 w-4" />
+									<CloseIcon className="h-4 w-4" />
 								</Combobox.Clear>
 							)}
 							<Combobox.Trigger
@@ -126,7 +126,7 @@ export default function Select({
 								}
 								disabled={disabled}
 							>
-								<ChevronDown className="h-4 w-4" />
+								<ChevronDownIcon className="h-4 w-4" />
 							</Combobox.Trigger>
 						</div>
 					</Combobox.InputGroup>

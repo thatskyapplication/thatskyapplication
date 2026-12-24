@@ -1,7 +1,13 @@
 import { clsx } from "clsx";
-import { CalendarCheck, ClipboardList, Flag, Ticket, Upload } from "lucide-react";
 import { Link } from "react-router";
 import { SitePage } from "~/components/PageLayout";
+import {
+	DailyGuidesIcon,
+	FriendshipActionsIcon,
+	SkyProfileReportsIcon,
+	SupportServerInvitesIcon,
+	SurveysIcon,
+} from "~/components/SkyIcons.js";
 import { requireAdminAccess } from "~/utility/functions.server.js";
 import { PAGE_TITLE_CLASS, SECTION_HEADING_CLASS } from "~/utility/styles.js";
 import type { Route } from "./+types/admin._index.js";
@@ -25,7 +31,7 @@ export default function Admin() {
 						to="/admin/daily-guides"
 					>
 						<div className="inline-flex rounded-lg border border-gray-200 bg-white p-3 text-gray-700 shadow-sm dark:border-gray-700 dark:bg-gray-800 dark:text-gray-200">
-							<CalendarCheck className="h-5 w-5" />
+							<DailyGuidesIcon className="h-5 w-5" />
 						</div>
 						<div>
 							<h2 className={SECTION_HEADING_CLASS}>Daily guides</h2>
@@ -37,7 +43,7 @@ export default function Admin() {
 						to="/admin/friendship-actions"
 					>
 						<div className="inline-flex rounded-lg border border-gray-200 bg-white p-3 text-gray-700 shadow-sm dark:border-gray-700 dark:bg-gray-800 dark:text-gray-200">
-							<Upload className="h-5 w-5" />
+							<FriendshipActionsIcon className="h-5 w-5" />
 						</div>
 						<div>
 							<h2 className={SECTION_HEADING_CLASS}>Friendship actions</h2>
@@ -49,7 +55,7 @@ export default function Admin() {
 						to="/admin/sky-profile-reports"
 					>
 						<div className="inline-flex rounded-lg border border-gray-200 bg-white p-3 text-gray-700 shadow-sm dark:border-gray-700 dark:bg-gray-800 dark:text-gray-200">
-							<Flag className="h-5 w-5" />
+							<SkyProfileReportsIcon className="h-5 w-5" />
 						</div>
 						<div>
 							<h2 className={SECTION_HEADING_CLASS}>Sky profile reports</h2>
@@ -61,7 +67,7 @@ export default function Admin() {
 						to="/admin/support-server-invites"
 					>
 						<div className="inline-flex rounded-lg border border-gray-200 bg-white p-3 text-gray-700 shadow-sm dark:border-gray-700 dark:bg-gray-800 dark:text-gray-200">
-							<Ticket className="h-5 w-5" />
+							<SupportServerInvitesIcon className="h-5 w-5" />
 						</div>
 						<div>
 							<h2 className={SECTION_HEADING_CLASS}>Support server invites</h2>
@@ -73,7 +79,7 @@ export default function Admin() {
 						to="/admin/surveys"
 					>
 						<div className="inline-flex rounded-lg border border-gray-200 bg-white p-3 text-gray-700 shadow-sm dark:border-gray-700 dark:bg-gray-800 dark:text-gray-200">
-							<ClipboardList className="h-5 w-5" />
+							<SurveysIcon className="h-5 w-5" />
 						</div>
 						<div>
 							<h2 className={SECTION_HEADING_CLASS}>Surveys</h2>

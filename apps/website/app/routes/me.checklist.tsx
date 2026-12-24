@@ -1,6 +1,5 @@
 import { Popover } from "@base-ui/react/popover";
 import { clsx } from "clsx";
-import { CheckCircle, Circle, Eye, EyeOff, Settings as SettingsIcon } from "lucide-react";
 import { useId } from "react";
 import { useTranslation } from "react-i18next";
 import { data, Link } from "react-router";
@@ -22,6 +21,13 @@ import {
 } from "@thatskyapplication/utility";
 import { Breadcrumb } from "~/components/Breadcrumb";
 import { ExternalLink } from "~/components/ExternalLink";
+import {
+	CheckedIcon,
+	UncheckedIcon,
+	EyeIcon,
+	EyeOffIcon,
+	SettingsIcon,
+} from "~/components/InterfaceIcons.js";
 import { SitePage } from "~/components/PageLayout";
 import { SkeletonText } from "~/components/SkeletonText";
 import { TimeTopBar } from "~/components/TimeTopBar";
@@ -225,9 +231,9 @@ function ChecklistVisibilitySetting({
 				type="submit"
 			>
 				{optimisticHidden ? (
-					<Eye aria-hidden="true" className="h-4 w-4" />
+					<EyeIcon aria-hidden="true" className="h-4 w-4" />
 				) : (
-					<EyeOff aria-hidden="true" className="h-4 w-4" />
+					<EyeOffIcon aria-hidden="true" className="h-4 w-4" />
 				)}
 				<span>{t(optimisticHidden ? "show" : "hide", { ns: "general" })}</span>
 			</button>
@@ -408,9 +414,9 @@ export default function Checklist({ loaderData }: Route.ComponentProps) {
 								>
 									<div className="shrink-0">
 										{dailyQuestsComplete ? (
-											<CheckCircle className="h-6 w-6 text-green-600 dark:text-green-400" />
+											<CheckedIcon className="h-6 w-6 text-green-600 dark:text-green-400" />
 										) : (
-											<Circle className="h-6 w-6 text-gray-400 dark:text-gray-500" />
+											<UncheckedIcon className="h-6 w-6 text-gray-400 dark:text-gray-500" />
 										)}
 									</div>
 									<div className="min-w-0 flex-1 text-left">
@@ -459,9 +465,9 @@ export default function Checklist({ loaderData }: Route.ComponentProps) {
 								>
 									<div className="shrink-0">
 										{seasonalCandlesComplete ? (
-											<CheckCircle className="h-6 w-6 text-green-600 dark:text-green-400" />
+											<CheckedIcon className="h-6 w-6 text-green-600 dark:text-green-400" />
 										) : (
-											<Circle className="h-6 w-6 text-gray-400 dark:text-gray-500" />
+											<UncheckedIcon className="h-6 w-6 text-gray-400 dark:text-gray-500" />
 										)}
 									</div>
 									<div className="min-w-0 flex-1 text-left">
@@ -501,9 +507,9 @@ export default function Checklist({ loaderData }: Route.ComponentProps) {
 								>
 									<div className="shrink-0">
 										{eyeOfEdenComplete ? (
-											<CheckCircle className="h-6 w-6 text-green-600 dark:text-green-400" />
+											<CheckedIcon className="h-6 w-6 text-green-600 dark:text-green-400" />
 										) : (
-											<Circle className="h-6 w-6 text-gray-400 dark:text-gray-500" />
+											<UncheckedIcon className="h-6 w-6 text-gray-400 dark:text-gray-500" />
 										)}
 									</div>
 									<div className="min-w-0 flex-1 text-left">
@@ -556,9 +562,9 @@ export default function Checklist({ loaderData }: Route.ComponentProps) {
 									>
 										<div className="shrink-0">
 											{shardEruptionsComplete ? (
-												<CheckCircle className="h-6 w-6 text-green-600 dark:text-green-400" />
+												<CheckedIcon className="h-6 w-6 text-green-600 dark:text-green-400" />
 											) : (
-												<Circle
+												<UncheckedIcon
 													className={clsx(
 														"h-6 w-6",
 														shardUnavailable
@@ -624,9 +630,9 @@ export default function Checklist({ loaderData }: Route.ComponentProps) {
 								>
 									<div className="shrink-0">
 										{dyeWorkshopComplete ? (
-											<CheckCircle className="h-6 w-6 text-green-600 dark:text-green-400" />
+											<CheckedIcon className="h-6 w-6 text-green-600 dark:text-green-400" />
 										) : (
-											<Circle className="h-6 w-6 text-gray-400 dark:text-gray-500" />
+											<UncheckedIcon className="h-6 w-6 text-gray-400 dark:text-gray-500" />
 										)}
 									</div>
 									<div className="min-w-0 flex-1 text-left">
@@ -668,9 +674,9 @@ export default function Checklist({ loaderData }: Route.ComponentProps) {
 								>
 									<div className="shrink-0">
 										{nestingWorkshopComplete ? (
-											<CheckCircle className="h-6 w-6 text-green-600 dark:text-green-400" />
+											<CheckedIcon className="h-6 w-6 text-green-600 dark:text-green-400" />
 										) : (
-											<Circle className="h-6 w-6 text-gray-400 dark:text-gray-500" />
+											<UncheckedIcon className="h-6 w-6 text-gray-400 dark:text-gray-500" />
 										)}
 									</div>
 									<div className="min-w-0 flex-1 text-left">
@@ -708,9 +714,9 @@ export default function Checklist({ loaderData }: Route.ComponentProps) {
 								>
 									<div className="shrink-0">
 										{lightmendingComplete ? (
-											<CheckCircle className="h-6 w-6 text-green-600 dark:text-green-400" />
+											<CheckedIcon className="h-6 w-6 text-green-600 dark:text-green-400" />
 										) : (
-											<Circle className="h-6 w-6 text-gray-400 dark:text-gray-500" />
+											<UncheckedIcon className="h-6 w-6 text-gray-400 dark:text-gray-500" />
 										)}
 									</div>
 									<div className="min-w-0 flex-1 text-left">
@@ -762,9 +768,9 @@ export default function Checklist({ loaderData }: Route.ComponentProps) {
 								>
 									<div className="shrink-0">
 										{doNotDisturbBlessingComplete ? (
-											<CheckCircle className="h-6 w-6 text-green-600 dark:text-green-400" />
+											<CheckedIcon className="h-6 w-6 text-green-600 dark:text-green-400" />
 										) : (
-											<Circle className="h-6 w-6 text-gray-400 dark:text-gray-500" />
+											<UncheckedIcon className="h-6 w-6 text-gray-400 dark:text-gray-500" />
 										)}
 									</div>
 									<div className="min-w-0 flex-1 text-left">
@@ -812,9 +818,9 @@ export default function Checklist({ loaderData }: Route.ComponentProps) {
 								>
 									<div className="shrink-0">
 										{aviaryVillageCafeBunComplete ? (
-											<CheckCircle className="h-6 w-6 text-green-600 dark:text-green-400" />
+											<CheckedIcon className="h-6 w-6 text-green-600 dark:text-green-400" />
 										) : (
-											<Circle className="h-6 w-6 text-gray-400 dark:text-gray-500" />
+											<UncheckedIcon className="h-6 w-6 text-gray-400 dark:text-gray-500" />
 										)}
 									</div>
 									<div className="min-w-0 flex-1 text-left">
@@ -856,9 +862,9 @@ export default function Checklist({ loaderData }: Route.ComponentProps) {
 								>
 									<div className="shrink-0">
 										{eventTicketsComplete ? (
-											<CheckCircle className="h-6 w-6 text-green-600 dark:text-green-400" />
+											<CheckedIcon className="h-6 w-6 text-green-600 dark:text-green-400" />
 										) : (
-											<Circle className="h-6 w-6 text-gray-400 dark:text-gray-500" />
+											<UncheckedIcon className="h-6 w-6 text-gray-400 dark:text-gray-500" />
 										)}
 									</div>
 									<div className="min-w-0 flex-1 text-left">

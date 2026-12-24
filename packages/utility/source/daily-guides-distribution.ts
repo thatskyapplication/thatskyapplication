@@ -1,5 +1,6 @@
 import {
-	type APIButtonComponent,
+	type APIButtonComponentWithCustomId,
+	type APIButtonComponentWithURL,
 	type APICollapsibleItem,
 	type APIComponentInCollapsibleItem,
 	type APIComponentInContainer,
@@ -77,7 +78,7 @@ interface DailyGuidesContainerData extends MessageFormatting {
 	dailyGuides: Awaited<ReturnType<typeof fetchDailyGuides>>;
 	date: Temporal.PlainDate;
 	nestingWorkshopItems: readonly Item[];
-	shardEruptionButton: APIButtonComponent;
+	shardEruptionButton: APIButtonComponentWithCustomId | APIButtonComponentWithURL;
 	upcomingUpdate: { date: string; version: string } | null;
 	url: string;
 }
@@ -235,7 +236,7 @@ export function dailyGuidesContainer(
 
 		containerComponents.push({
 			type: ComponentType.TextDisplay,
-			content: `### ${t("maintenance", { lng: locale, ns: "general" })}\n\n${formatEmoji(MISCELLANEOUS_EMOJIS.Report)} ${maintenanceString}`,
+			content: `### ${t("maintenance", { lng: locale, ns: "general" })}\n\n${formatEmoji(MISCELLANEOUS_EMOJIS.Warning)} ${maintenanceString}`,
 		});
 	}
 
@@ -656,7 +657,9 @@ export function dailyGuidesContainer(
 
 		containerComponents.push({
 			type: ComponentType.Section,
-			accessory: shardEruptionButton,
+			accessory: shard
+				? { ...shardEruptionButton, emoji: emojis.shardEruptionEmoji(shard.strong) }
+				: shardEruptionButton,
 			components: [
 				{
 					type: ComponentType.TextDisplay,

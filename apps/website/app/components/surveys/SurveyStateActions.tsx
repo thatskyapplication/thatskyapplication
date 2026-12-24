@@ -1,19 +1,20 @@
 import { clsx } from "clsx";
-import { ArrowUpRight, Lock, LockOpen, type LucideIcon, Play } from "lucide-react";
 import { Form, Link, useNavigation } from "react-router";
 import { ActionButton } from "~/components/ActionButton.js";
+import { ArrowUpRightIcon, LockIcon, UnlockIcon, PlayIcon } from "~/components/InterfaceIcons.js";
 import { SurveyDates } from "~/components/surveys/SurveyDates.js";
 import { SurveyDeleteButton } from "~/components/surveys/SurveyDeleteButton.js";
 import { useIsSaving } from "~/hooks/use-is-saving.js";
+import type { SkyIcon } from "~/utility/create-sky-icon.js";
 import { FORM_ERROR_BANNER_CLASS, ICON_LINK_CLASS } from "~/utility/styles.js";
 import type { SurveyState } from "~/utility/surveys.js";
 
 const SURVEY_STATE_ACTIONS = {
-	closed: { icon: LockOpen, intent: "reopen", label: "Reopen", pendingLabel: "Reopening..." },
-	draft: { icon: Play, intent: "open", label: "Open", pendingLabel: "Opening..." },
-	open: { icon: Lock, intent: "close", label: "Close", pendingLabel: "Closing..." },
+	closed: { icon: UnlockIcon, intent: "reopen", label: "Reopen", pendingLabel: "Reopening..." },
+	draft: { icon: PlayIcon, intent: "open", label: "Open", pendingLabel: "Opening..." },
+	open: { icon: LockIcon, intent: "close", label: "Close", pendingLabel: "Closing..." },
 } as const satisfies Readonly<
-	Record<SurveyState, { icon: LucideIcon; intent: string; label: string; pendingLabel: string }>
+	Record<SurveyState, { icon: SkyIcon; intent: string; label: string; pendingLabel: string }>
 >;
 
 export function SurveyStateActions({
@@ -70,7 +71,7 @@ export function SurveyStateActions({
 				{state !== "draft" && (
 					<Link className={clsx(ICON_LINK_CLASS, "text-sm")} to={`/surveys/${surveyId}`}>
 						<span>Public page</span>
-						<ArrowUpRight className="h-4 w-4" />
+						<ArrowUpRightIcon className="h-4 w-4" />
 					</Link>
 				)}
 			</div>

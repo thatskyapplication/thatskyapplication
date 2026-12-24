@@ -1,6 +1,5 @@
 import { Autocomplete } from "@base-ui/react/autocomplete";
 import { clsx } from "clsx";
-import { Search } from "lucide-react";
 import { useMemo, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { Link } from "react-router";
@@ -10,6 +9,7 @@ import {
 	type Emoji,
 } from "@thatskyapplication/utility";
 import { EmojiIcon } from "~/components/EmojiIcon.js";
+import { SearchIcon } from "~/components/InterfaceIcons.js";
 import { useSearchShortcut } from "~/hooks/use-search-shortcut.js";
 import { PASSWORD_MANAGER_IGNORE_ATTRIBUTES } from "~/utility/password-manager.js";
 import {
@@ -65,7 +65,7 @@ export function CatalogueSearchAutocomplete<
 			value={query}
 		>
 			<div className="relative">
-				<Search className={SEARCH_ICON_CLASS} />
+				<SearchIcon className={SEARCH_ICON_CLASS} />
 				<Autocomplete.Input
 					aria-label={t("search-label", { ns: "general" })}
 					className={clsx(SEARCH_INPUT_CLASS, SEARCH_INPUT_SURFACE_CLASS)}

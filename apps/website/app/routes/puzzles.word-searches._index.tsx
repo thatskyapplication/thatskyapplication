@@ -1,8 +1,8 @@
-import { TextSearch } from "lucide-react";
 import { data, Link } from "react-router";
 import { skyNow, WEBSITE_URL } from "@thatskyapplication/utility";
 import { Breadcrumb } from "~/components/Breadcrumb.js";
 import { SitePage } from "~/components/PageLayout";
+import { WordSearchesIcon } from "~/components/SkyIcons.js";
 import { WEBSITE_COLOUR, WEBSITE_ICON_URL } from "~/utility/constants";
 import { cardContainer } from "~/utility/discord-component-embed.server.js";
 import { hexColour } from "~/utility/functions.js";
@@ -76,7 +76,7 @@ export default function WordSearches() {
 							to={WORD_SEARCH_PATH}
 						>
 							<div className="inline-flex rounded-lg border border-gray-200 bg-white p-3 text-gray-700 shadow-sm dark:border-gray-700 dark:bg-gray-800 dark:text-gray-200">
-								<TextSearch className="h-5 w-5" />
+								<WordSearchesIcon className="h-5 w-5" />
 							</div>
 							<div className="flex flex-col gap-1">
 								<h2 className={SECTION_HEADING_CLASS}>{WORD_SEARCH_TITLE}</h2>

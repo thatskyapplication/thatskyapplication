@@ -28,9 +28,8 @@ import database from "../database.js";
 import { client } from "../discord.js";
 import { ME_CHECKLIST_URL } from "../utility/constants.js";
 import { CustomId } from "../utility/custom-id.js";
-import { MISCELLANEOUS_EMOJIS } from "../utility/emojis.js";
+import { MISCELLANEOUS_EMOJIS, shardEruptionEmoji } from "../utility/emojis.js";
 import { interactionInvoker, snowflakeDate } from "../utility/functions.js";
-import { resolveShardEruptionEmoji } from "../utility/shard-eruption.js";
 
 interface ChecklistOptions {
 	userId: Snowflake;
@@ -69,7 +68,7 @@ export async function checklist({
 	};
 
 	if (shard) {
-		shardEruptionButton.emoji = resolveShardEruptionEmoji(shard.strong);
+		shardEruptionButton.emoji = shardEruptionEmoji(shard.strong);
 	}
 
 	const season = skyCurrentSeason(now);
@@ -142,7 +141,7 @@ export async function checklist({
 							lng: locale,
 							ns: "features",
 						}),
-						emoji: MISCELLANEOUS_EMOJIS.DailyQuest,
+						emoji: MISCELLANEOUS_EMOJIS.DailyGuides,
 					},
 				],
 			},
@@ -557,6 +556,7 @@ export async function checklistSettings(interaction: APIMessageComponentButtonIn
 								type: ComponentType.Button,
 								style: hidden ? ButtonStyle.Success : ButtonStyle.Secondary,
 								custom_id: `${CustomId.ChecklistSettingsVisibility}§${column}§${Number(hidden)}`,
+								emoji: hidden ? MISCELLANEOUS_EMOJIS.Eye : MISCELLANEOUS_EMOJIS.EyeOff,
 								label: t(hidden ? "show" : "hide", { lng: locale, ns: "general" }),
 							},
 							components: [
@@ -579,7 +579,7 @@ export async function checklistSettings(interaction: APIMessageComponentButtonIn
 								type: ComponentType.Button,
 								style: ButtonStyle.Secondary,
 								custom_id: CustomId.ChecklistView,
-								emoji: { name: "⏪" },
+								emoji: MISCELLANEOUS_EMOJIS.ArrowLeft,
 								label: t("navigation-back", { lng: locale, ns: "general" }),
 							},
 						],

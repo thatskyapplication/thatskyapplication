@@ -78,10 +78,10 @@ import {
 	SEASON_EMOJIS,
 	SeasonIdToSeasonalEmoji,
 	seasonalCandleEmoji,
+	shardEruptionEmoji,
 	SMALL_PLACEABLE_PROPS_EMOJIS,
 } from "../utility/emojis.js";
 import { isChatInputCommand } from "../utility/functions.js";
-import { resolveShardEruptionEmoji } from "../utility/shard-eruption.js";
 
 function dailyResetNext(now: Temporal.ZonedDateTime, locale: Locale) {
 	const timestamp = epochSeconds(nextDailyReset(now));
@@ -108,7 +108,7 @@ function dailyResetDetailedBreakdown(
 	};
 
 	if (shard) {
-		shardEruptionButton.emoji = resolveShardEruptionEmoji(shard.strong);
+		shardEruptionButton.emoji = shardEruptionEmoji(shard.strong);
 	}
 
 	return [
@@ -131,7 +131,7 @@ function dailyResetDetailedBreakdown(
 						lng: locale,
 						ns: "features",
 					}),
-					emoji: MISCELLANEOUS_EMOJIS.DailyQuest,
+					emoji: MISCELLANEOUS_EMOJIS.DailyGuides,
 				},
 				shardEruptionButton,
 			],
@@ -164,7 +164,7 @@ function eyeOfEdenDetailedBreakdown(
 	};
 
 	if (shard) {
-		shardEruptionButton.emoji = resolveShardEruptionEmoji(shard.strong);
+		shardEruptionButton.emoji = shardEruptionEmoji(shard.strong);
 	}
 
 	return [
@@ -516,6 +516,7 @@ function travellingSpiritDetailedBreakdown(
 					type: ComponentType.Button,
 					style: ButtonStyle.Secondary,
 					custom_id: CustomId.ScheduleDetailedBreakdownViewSpiritHistory,
+					emoji: MISCELLANEOUS_EMOJIS.Spirits,
 					label: t("schedule.detailed-breakdown-travelling-spirit-history-button-label", {
 						lng: locale,
 						ns: "features",
@@ -608,7 +609,7 @@ function shardEruptionDetailedBreakdown(
 	};
 
 	if (shard) {
-		shardEruptionButton.emoji = resolveShardEruptionEmoji(shard.strong);
+		shardEruptionButton.emoji = shardEruptionEmoji(shard.strong);
 	}
 
 	return [
@@ -1130,7 +1131,7 @@ export async function scheduleOverview(
 				type: t(ScheduleTypeToLocaleKey[ScheduleType.Maintenance], { lng: locale }),
 				details:
 					Temporal.ZonedDateTime.compare(activeMaintenance.start, now) <= 0
-						? `${formatEmoji(MISCELLANEOUS_EMOJIS.Report)} ${t("time-range", {
+						? `${formatEmoji(MISCELLANEOUS_EMOJIS.Warning)} ${t("time-range", {
 								lng: locale,
 								ns: "general",
 								start: `<t:${epochSeconds(activeMaintenance.start)}:t>`,
@@ -1495,16 +1496,19 @@ export async function scheduleOverview(
 		{
 			label: t(ScheduleTypeToLocaleKey[ScheduleType.ShardEruption], { lng: locale }),
 			value: ScheduleType.ShardEruption.toString(),
+			emoji: MISCELLANEOUS_EMOJIS.ShardEruptions,
 		},
 		{
 			label: t(ScheduleTypeToLocaleKey[ScheduleType.TravellingSpirit], { lng: locale }),
 			value: ScheduleType.TravellingSpirit.toString(),
+			emoji: MISCELLANEOUS_EMOJIS.Spirits,
 		},
 		...(returningSpirits
 			? [
 					{
 						label: t(ScheduleTypeToLocaleKey[ScheduleType.ReturningSpirits], { lng: locale }),
 						value: ScheduleType.ReturningSpirits.toString(),
+						emoji: MISCELLANEOUS_EMOJIS.Spirits,
 					} satisfies APISelectMenuOption,
 				]
 			: []),
@@ -1839,7 +1843,7 @@ export async function scheduleDetailedBreakdown(
 							style: ButtonStyle.Secondary,
 							custom_id: CustomId.ScheduleViewOverview,
 							label: t("navigation-back", { lng: locale, ns: "general" }),
-							emoji: { name: "⬅️" },
+							emoji: MISCELLANEOUS_EMOJIS.ArrowLeft,
 						},
 					],
 				},

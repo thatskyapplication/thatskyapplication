@@ -1,5 +1,4 @@
 import { clsx } from "clsx";
-import { ArrowRight } from "lucide-react";
 import { type JSX, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { Link } from "react-router";
@@ -36,6 +35,7 @@ import {
 import { ExternalLink } from "~/components/ExternalLink";
 import { ExternalLinkList } from "~/components/ExternalLinkList";
 import { InfographicPreview, type SelectedInfographic } from "~/components/InfographicPreview";
+import { ArrowRightIcon } from "~/components/InterfaceIcons.js";
 import { MaintenanceBanner } from "~/components/MaintenanceBanner.js";
 import {
 	type NestingWorkshopProp,
@@ -619,7 +619,7 @@ export function DailyGuidesCard({
 								to={isToday ? "/shard-eruptions" : `/shard-eruptions?date=${date}`}
 							>
 								{t("more", { ns: "general" })}
-								<ArrowRight className="h-3 w-3" />
+								<ArrowRightIcon className="h-3 w-3" />
 							</Link>
 						</div>
 						{shard ? (
@@ -743,7 +743,7 @@ export function DailyGuidesCard({
 							</h2>
 							<Link className={SECTION_LINK_CLASS} to={NESTING_WORKSHOP_CATALOGUE_URL}>
 								{t("catalogue.main-title", { ns: "features" })}
-								<ArrowRight className="h-3 w-3" />
+								<ArrowRightIcon className="h-3 w-3" />
 							</Link>
 						</div>
 						{nestingWorkshop.length > 0 && (

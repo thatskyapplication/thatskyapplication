@@ -1,5 +1,5 @@
-import { ArrowDown, ArrowUp, Trash2 } from "lucide-react";
 import { ActionButton } from "~/components/ActionButton.js";
+import { ArrowDownIcon, ArrowUpIcon, TrashIcon } from "~/components/InterfaceIcons.js";
 import Select from "~/components/Select";
 import { SurveyEditorRow } from "~/components/surveys/SurveyEditorRow.js";
 import { SurveyQuestionField } from "~/components/surveys/SurveyQuestionField.js";
@@ -108,7 +108,7 @@ export function SurveyQuestionEditor({
 						size="icon"
 						variant="secondary"
 					>
-						<ArrowUp className="h-4 w-4" />
+						<ArrowUpIcon className="h-4 w-4" />
 					</ActionButton>
 					<ActionButton
 						aria-label={`Move question ${questionNumber} down.`}
@@ -117,7 +117,7 @@ export function SurveyQuestionEditor({
 						size="icon"
 						variant="secondary"
 					>
-						<ArrowDown className="h-4 w-4" />
+						<ArrowDownIcon className="h-4 w-4" />
 					</ActionButton>
 					<ActionButton
 						aria-label={`Delete question ${questionNumber}.`}
@@ -126,7 +126,7 @@ export function SurveyQuestionEditor({
 						size="icon"
 						variant="secondary"
 					>
-						<Trash2 className="h-4 w-4" />
+						<TrashIcon className="h-4 w-4" />
 					</ActionButton>
 				</div>
 			</div>

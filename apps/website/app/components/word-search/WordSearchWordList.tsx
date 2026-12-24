@@ -1,7 +1,7 @@
 import { clsx } from "clsx";
-import { LogIn } from "lucide-react";
 import { ActionLink } from "~/components/ActionButton.js";
 import { EmojiIcon } from "~/components/EmojiIcon.js";
+import { LogInIcon } from "~/components/InterfaceIcons.js";
 import { ShareButton } from "~/components/ShareButton.js";
 import { EMOTE_EMOJIS } from "~/utility/emojis.js";
 import { SUBSECTION_HEADING_CLASS } from "~/utility/styles.js";
@@ -80,7 +80,7 @@ export function WordSearchWordList({ found, signedIn }: WordSearchWordListProps)
 				/>
 				{signedIn ? null : (
 					<ActionLink to={WORD_SEARCH_SIGN_IN_URL} variant="secondary">
-						<LogIn aria-hidden="true" className="h-6 w-6 shrink-0" />
+						<LogInIcon aria-hidden="true" className="h-6 w-6 shrink-0" />
 						Sign in to save your completion
 					</ActionLink>
 				)}

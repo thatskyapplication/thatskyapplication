@@ -1,5 +1,4 @@
 import { clsx } from "clsx";
-import { AlertTriangle, X } from "lucide-react";
 import { useState } from "react";
 import { ExternalLink } from "~/components/ExternalLink";
 import { cookieStoreSet } from "~/utility/cookie-store.client";
@@ -10,6 +9,7 @@ import {
 	SHARD_ERUPTION_SCHEDULE_CHANGE_URL,
 } from "~/utility/shard-eruption-schedule-change";
 import { WARNING_BANNER_CLASS } from "~/utility/styles.js";
+import { WarningIcon, CloseIcon } from "./InterfaceIcons.js";
 
 export function ShardEruptionScheduleChangeBanner({
 	className,
@@ -36,7 +36,7 @@ export function ShardEruptionScheduleChangeBanner({
 
 	return (
 		<div className={clsx(WARNING_BANNER_CLASS, "flex items-start gap-3", className)}>
-			<AlertTriangle className="mt-0.5 h-5 w-5 shrink-0 text-amber-600 dark:text-amber-400" />
+			<WarningIcon className="mt-0.5 h-5 w-5 shrink-0 text-amber-600 dark:text-amber-400" />
 			<div className="min-w-0 flex-1">
 				<p className="text-sm font-medium text-amber-800 dark:text-amber-200">
 					Dangerous shard eruptions have changed
@@ -56,7 +56,7 @@ export function ShardEruptionScheduleChangeBanner({
 				onClick={dismiss}
 				type="button"
 			>
-				<X aria-hidden="true" className="h-4 w-4" />
+				<CloseIcon aria-hidden="true" className="h-4 w-4" />
 			</button>
 		</div>
 	);

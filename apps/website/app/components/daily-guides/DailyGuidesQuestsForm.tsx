@@ -1,7 +1,7 @@
-import { ArrowDown, ArrowUp, Check } from "lucide-react";
 import { useId, useState } from "react";
 import { useFetcher } from "react-router";
 import { ActionButton } from "~/components/ActionButton.js";
+import { ArrowDownIcon, ArrowUpIcon, CheckIcon } from "~/components/InterfaceIcons.js";
 import Select from "~/components/Select";
 import type { action } from "~/routes/admin.daily-guides.js";
 import { FORM_ERROR_BANNER_CLASS, SUCCESS_BANNER_CLASS } from "~/utility/styles.js";
@@ -71,7 +71,7 @@ function DailyGuidesQuestsFields({
 									size="icon"
 									variant="secondary"
 								>
-									<ArrowUp className="h-4 w-4" />
+									<ArrowUpIcon className="h-4 w-4" />
 								</ActionButton>
 								<ActionButton
 									aria-label={`Move quest ${questNumber} down.`}
@@ -80,7 +80,7 @@ function DailyGuidesQuestsFields({
 									size="icon"
 									variant="secondary"
 								>
-									<ArrowDown className="h-4 w-4" />
+									<ArrowDownIcon className="h-4 w-4" />
 								</ActionButton>
 							</div>
 						</li>
@@ -128,7 +128,7 @@ export function DailyGuidesQuestsForm({
 
 			{result?.ok === true && (
 				<div className={SUCCESS_BANNER_CLASS}>
-					<Check className="h-5 w-5 shrink-0" />
+					<CheckIcon className="h-5 w-5 shrink-0" />
 					<p>{result.reordered ? "Quests reordered." : "Quests saved."}</p>
 				</div>
 			)}

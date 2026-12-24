@@ -1,7 +1,7 @@
 import { clsx } from "clsx";
-import { Check } from "lucide-react";
 import { useFetcher } from "react-router";
 import { ActionButton } from "~/components/ActionButton.js";
+import { CheckIcon } from "~/components/InterfaceIcons.js";
 import { SkeletonText } from "~/components/SkeletonText.js";
 import { SkyProfileReportSnapshots } from "~/components/sky-profile-reports/SkyProfileReportSnapshots.js";
 import { UserChip, type UserChipUser } from "~/components/UserChip.js";
@@ -103,7 +103,7 @@ export function SkyProfileReportCard({
 							type="submit"
 							variant="primary"
 						>
-							<Check className="h-4 w-4" />
+							<CheckIcon className="h-4 w-4" />
 							<span>{isSaving ? "Actioning..." : "Actioned"}</span>
 						</ActionButton>
 					</fetcher.Form>

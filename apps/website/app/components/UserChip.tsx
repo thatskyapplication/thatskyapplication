@@ -1,8 +1,8 @@
 import type { Snowflake } from "@discordjs/core/http-only";
 import { clsx } from "clsx";
-import { Check, Copy, TriangleAlert } from "lucide-react";
 import { Link } from "react-router";
 import { useCopyToClipboard } from "~/hooks/use-copy-to-clipboard.js";
+import { CheckIcon, CopyIcon, WarningIcon } from "./InterfaceIcons.js";
 
 export interface UserChipUser {
 	iconURL: string;
@@ -51,17 +51,17 @@ export function UserChip({ user }: { user: UserChipUser }) {
 			<button className={USER_CHIP_CLASS} onClick={() => copy(user.id)} type="button">
 				<UserChipLabel user={user} />
 				{status === "copied" ? (
-					<Check
+					<CheckIcon
 						aria-hidden="true"
 						className="h-3 w-3 shrink-0 text-green-600 dark:text-green-400"
 					/>
 				) : status === "error" ? (
-					<TriangleAlert
+					<WarningIcon
 						aria-hidden="true"
 						className="h-3 w-3 shrink-0 text-red-600 dark:text-red-400"
 					/>
 				) : (
-					<Copy aria-hidden="true" className={CHIP_ICON_CLASS} />
+					<CopyIcon aria-hidden="true" className={CHIP_ICON_CLASS} />
 				)}
 			</button>
 			<span className="sr-only" role="status">

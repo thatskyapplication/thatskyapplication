@@ -1,27 +1,27 @@
 import { SiDiscord } from "@icons-pack/react-simple-icons";
-import {
-	AlarmClock,
-	BookOpenCheck,
-	Bot,
-	CalendarDays,
-	CheckSquare,
-	Clock,
-	ExternalLinkIcon,
-	History,
-	Hourglass,
-	LinkIcon,
-	Puzzle,
-	Users,
-	Zap,
-} from "lucide-react";
 import { useTranslation } from "react-i18next";
-import { EmojiIcon } from "~/components/EmojiIcon.js";
+import {
+	AcknowledgementsIcon,
+	CaelusIcon,
+	CalendarIcon,
+	CatalogueIcon,
+	ChecklistIcon,
+	CosmeticsIcon,
+	DailyGuidesIcon,
+	PuzzlesIcon,
+	ScheduleIcon,
+	ShardEruptionsIcon,
+	SkyProfilesIcon,
+	SpiritsIcon,
+	TermsPrivacyIcon,
+	ThatskylinkIcon,
+	WhatsHappeningInSkyIcon,
+} from "~/components/SkyIcons.js";
 import {
 	APPLICATION_NAME,
 	INVITE_APPLICATION_URL,
 	INVITE_SUPPORT_SERVER_URL,
 } from "~/utility/constants";
-import { EMOJIS } from "~/utility/emojis.js";
 import { PUZZLES_SHORT_DESCRIPTION, PUZZLES_TITLE } from "~/utility/puzzles.js";
 
 export interface NavigationItem {
@@ -48,73 +48,73 @@ export function useNavigationGroups(): readonly NavigationGroup[] {
 				{
 					to: "/calendar",
 					label: t("calendar.name", { ns: "features" }),
-					icon: <CalendarDays className="h-5 w-5" />,
+					icon: <CalendarIcon className="h-5 w-5" />,
 					description: t("calendar.description-short", { ns: "features" }),
 				},
 				{
 					to: "/me/catalogue",
 					label: t("catalogue.main-title", { ns: "features" }),
-					icon: <BookOpenCheck className="h-5 w-5" />,
+					icon: <CatalogueIcon className="h-5 w-5" />,
 					description: t("catalogue.description-short", { ns: "features" }),
 				},
 				{
 					to: "/me/checklist",
 					label: t("checklist.title", { ns: "features" }),
-					icon: <CheckSquare className="h-5 w-5" />,
+					icon: <ChecklistIcon className="h-5 w-5" />,
 					description: t("checklist.description-short", { ns: "features" }),
 				},
 				{
 					to: "/cosmetics",
 					label: t("cosmetics.title", { ns: "features" }),
-					icon: <EmojiIcon className="h-5 w-5" emoji={EMOJIS.OUTFIT_EMOJIS.Outfit01} />,
+					icon: <CosmeticsIcon className="h-5 w-5" />,
 					description: t("cosmetics.description-short", { ns: "features" }),
 				},
 				{
 					to: "/daily-guides",
 					label: t("daily-guides.name", { ns: "features" }),
-					icon: <Clock className="h-5 w-5" />,
+					icon: <DailyGuidesIcon className="h-5 w-5" />,
 					description: t("daily-guides.description-short", { ns: "features" }),
 				},
 				{
 					to: "/puzzles",
 					label: PUZZLES_TITLE,
-					icon: <Puzzle className="h-5 w-5" />,
+					icon: <PuzzlesIcon className="h-5 w-5" />,
 					description: PUZZLES_SHORT_DESCRIPTION,
 				},
 				{
 					to: "/schedule",
 					label: t("schedule.name", { ns: "features" }),
-					icon: <AlarmClock className="h-5 w-5" />,
+					icon: <ScheduleIcon className="h-5 w-5" />,
 					description: t("schedule.description-short", { ns: "features" }),
 				},
 				{
 					to: "/shard-eruptions",
 					label: t("shard-eruption.name-plural", { ns: "features" }),
-					icon: <Zap className="h-5 w-5" />,
+					icon: <ShardEruptionsIcon className="h-5 w-5" />,
 					description: t("shard-eruption.description-short", { ns: "features" }),
 				},
 				{
 					to: "/sky-profiles",
 					label: t("sky-profile.name-plural", { ns: "features" }),
-					icon: <Users className="h-5 w-5" />,
+					icon: <SkyProfilesIcon className="h-5 w-5" />,
 					description: t("sky-profile.description-short", { ns: "features" }),
 				},
 				{
 					to: "/spirits",
 					label: t("spirit-plural", { ns: "general" }),
-					icon: <History className="h-5 w-5" />,
+					icon: <SpiritsIcon className="h-5 w-5" />,
 					description: t("spirits.description-short", { ns: "features" }),
 				},
 				{
 					to: "/thatskylink",
 					label: "thatskylink",
-					icon: <LinkIcon className="h-5 w-5" />,
+					icon: <ThatskylinkIcon className="h-5 w-5" />,
 					description: t("thatskylink.description-short", { ns: "features" }),
 				},
 				{
 					to: "/whats-happening-in-sky",
 					label: t("whats-happening-in-sky.name", { ns: "features" }),
-					icon: <Hourglass className="h-5 w-5" />,
+					icon: <WhatsHappeningInSkyIcon className="h-5 w-5" />,
 					description: t("whats-happening-in-sky.description-short", { ns: "features" }),
 				},
 			],
@@ -133,7 +133,7 @@ export function useNavigationGroups(): readonly NavigationGroup[] {
 				{
 					to: INVITE_APPLICATION_URL,
 					label: t("navigation.invite-caelus", { application: APPLICATION_NAME, ns: "general" }),
-					icon: <Bot className="h-5 w-5" />,
+					icon: <CaelusIcon className="h-5 w-5" />,
 					description: t("navigation.invite-caelus-description", {
 						application: APPLICATION_NAME,
 						ns: "general",
@@ -143,13 +143,13 @@ export function useNavigationGroups(): readonly NavigationGroup[] {
 				{
 					to: "/caelus/terms-privacy",
 					label: t("navigation.terms-privacy", { ns: "general" }),
-					icon: <ExternalLinkIcon className="h-5 w-5" />,
+					icon: <TermsPrivacyIcon className="h-5 w-5" />,
 					description: t("navigation.terms-privacy-description", { ns: "general" }),
 				},
 				{
 					to: "/acknowledgements",
 					label: t("acknowledgements.name", { ns: "features" }),
-					icon: <ExternalLinkIcon className="h-5 w-5" />,
+					icon: <AcknowledgementsIcon className="h-5 w-5" />,
 					description: t("acknowledgements.description-short", { ns: "features" }),
 				},
 			],

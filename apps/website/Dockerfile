@@ -6,6 +6,7 @@ WORKDIR /thatskyapplication
 COPY pnpm-lock.yaml pnpm-workspace.yaml package.json ./
 RUN npm install --global "pnpm@$(node --print 'require("./package.json").devEngines.packageManager.version')"
 
+COPY patches patches
 COPY packages/friendship-tree-generator/package.json packages/friendship-tree-generator/
 COPY packages/sky-links/package.json packages/sky-links/
 COPY packages/utility/package.json packages/utility/

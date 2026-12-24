@@ -1,5 +1,4 @@
 import { clsx } from "clsx";
-import { Link2 } from "lucide-react";
 import { Fragment, useMemo } from "react";
 import { useTranslation } from "react-i18next";
 import { Link } from "react-router";
@@ -12,6 +11,7 @@ import {
 	sumCosts,
 } from "@thatskyapplication/utility";
 import { InfoBox } from "~/components/InfoBox";
+import { LinkIcon } from "~/components/InterfaceIcons.js";
 import { realmAnchor } from "~/utility/catalogue.js";
 import { EverythingButton } from "./EverythingButton";
 import { FriendshipTreeCarousel } from "./FriendshipTreeCarousel";
@@ -81,7 +81,7 @@ export function RealmsView({
 										({percentage}%)
 									</span>
 								)}
-								<Link2
+								<LinkIcon
 									aria-hidden="true"
 									className="h-4 w-4 text-gray-400 opacity-0 transition-opacity group-hover:opacity-100"
 								/>

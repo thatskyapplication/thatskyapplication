@@ -1,8 +1,8 @@
 import { clsx } from "clsx";
-import { CheckCircleIcon, ExternalLinkIcon } from "lucide-react";
 import { Form, redirect } from "react-router";
 import { ActionButton } from "~/components/ActionButton";
 import { ExternalLink } from "~/components/ExternalLink";
+import { CheckedIcon, ExternalLinkIcon } from "~/components/InterfaceIcons.js";
 import { CentredSitePage } from "~/components/PageLayout";
 import {
 	CROWDIN_CLIENT_ID,
@@ -311,7 +311,7 @@ export default function CrowdinDiscord({ loaderData }: Route.ComponentProps) {
 					<div className="mt-6 space-y-4">
 						{justLinked && (
 							<div className="text-center">
-								<CheckCircleIcon className="mx-auto mb-3 h-12 w-12 text-green-500" />
+								<CheckedIcon className="mx-auto mb-3 h-12 w-12 text-green-500" />
 								<p className="my-4 text-sm text-gray-600 dark:text-gray-400">
 									Your Crowdin and Discord accounts are linked. Your translating skills have
 									improved by at least 1%. Promise.
@@ -326,7 +326,7 @@ export default function CrowdinDiscord({ loaderData }: Route.ComponentProps) {
 								</p>
 							</div>
 							{translator && (
-								<CheckCircleIcon
+								<CheckedIcon
 									aria-label="Translator"
 									className="h-5 w-5 shrink-0 text-green-500"
 									role="img"

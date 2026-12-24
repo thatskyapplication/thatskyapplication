@@ -1,7 +1,7 @@
-import { ArrowRight } from "lucide-react";
 import { useTranslation } from "react-i18next";
 import { Link } from "react-router";
 import { EmojiIcon } from "~/components/EmojiIcon.js";
+import { ArrowRightIcon } from "~/components/InterfaceIcons.js";
 import { ShardEruptionTimestamps } from "~/components/ShardEruptionTimestamps";
 import { ShardRewardIcon } from "~/components/ShardRewardIcon.js";
 import { useCurrentTimestamp, useSkyDailyResetRevalidator } from "~/hooks/use-current-timestamp.js";
@@ -32,7 +32,7 @@ export function TodaySections({
 				<h2 className={SECTION_HEADING_CLASS}>
 					<Link className={ICON_LINK_CLASS} to="/daily-guides">
 						{t("daily-guides.name", { ns: "features" })}
-						<ArrowRight className="h-4 w-4" />
+						<ArrowRightIcon className="h-4 w-4" />
 					</Link>
 				</h2>
 				{quests.length > 0 && (
@@ -49,7 +49,7 @@ export function TodaySections({
 				<h2 className={SECTION_HEADING_CLASS}>
 					<Link className={ICON_LINK_CLASS} to="/shard-eruptions">
 						{t("shard-eruption.name-plural", { ns: "features" })}
-						<ArrowRight className="h-4 w-4" />
+						<ArrowRightIcon className="h-4 w-4" />
 					</Link>
 				</h2>
 				{shard ? (

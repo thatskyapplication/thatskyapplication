@@ -1,15 +1,14 @@
 import { clsx } from "clsx";
-import {
-	BookOpenCheck,
-	CheckSquare,
-	Ellipsis,
-	Heart,
-	Settings as SettingsIcon,
-	Users,
-} from "lucide-react";
 import { useTranslation } from "react-i18next";
 import { Link } from "react-router";
+import { MoreIcon, SettingsIcon } from "~/components/InterfaceIcons.js";
 import { SitePage } from "~/components/PageLayout";
+import {
+	CatalogueIcon,
+	ChecklistIcon,
+	HeartHistoryIcon,
+	SkyProfilesIcon,
+} from "~/components/SkyIcons.js";
 import database from "~/database.server";
 import { requireDiscordAuthentication } from "~/utility/functions.server.js";
 import { PAGE_TITLE_CLASS, SECTION_HEADING_CLASS } from "~/utility/styles.js";
@@ -48,7 +47,7 @@ export default function Me({ loaderData }: Route.ComponentProps) {
 						to="/me/sky-profile"
 					>
 						<div className="inline-flex rounded-lg border border-gray-200 bg-white p-3 text-gray-700 shadow-sm dark:border-gray-700 dark:bg-gray-800 dark:text-gray-200">
-							<Users className="h-5 w-5" />
+							<SkyProfilesIcon className="h-5 w-5" />
 						</div>
 						<h2 className={SECTION_HEADING_CLASS}>{t("sky-profile.name", { ns: "features" })}</h2>
 					</Link>
@@ -58,7 +57,7 @@ export default function Me({ loaderData }: Route.ComponentProps) {
 						to="/me/checklist"
 					>
 						<div className="inline-flex rounded-lg border border-gray-200 bg-white p-3 text-gray-700 shadow-sm dark:border-gray-700 dark:bg-gray-800 dark:text-gray-200">
-							<CheckSquare className="h-5 w-5" />
+							<ChecklistIcon className="h-5 w-5" />
 						</div>
 						<h2 className={SECTION_HEADING_CLASS}>{t("checklist.title", { ns: "features" })}</h2>
 					</Link>
@@ -68,7 +67,7 @@ export default function Me({ loaderData }: Route.ComponentProps) {
 						to="/me/heart-history"
 					>
 						<div className="inline-flex rounded-lg border border-gray-200 bg-white p-3 text-gray-700 shadow-sm dark:border-gray-700 dark:bg-gray-800 dark:text-gray-200">
-							<Heart className="h-5 w-5" />
+							<HeartHistoryIcon className="h-5 w-5" />
 						</div>
 						<h2 className={SECTION_HEADING_CLASS}>
 							{t("heart.history-title", { ns: "features" })}
@@ -80,7 +79,7 @@ export default function Me({ loaderData }: Route.ComponentProps) {
 						to="/me/catalogue"
 					>
 						<div className="inline-flex rounded-lg border border-gray-200 bg-white p-3 text-gray-700 shadow-sm dark:border-gray-700 dark:bg-gray-800 dark:text-gray-200">
-							<BookOpenCheck className="h-5 w-5" />
+							<CatalogueIcon className="h-5 w-5" />
 						</div>
 						<h2 className={SECTION_HEADING_CLASS}>
 							{t("catalogue.main-title", { ns: "features" })}
@@ -99,7 +98,7 @@ export default function Me({ loaderData }: Route.ComponentProps) {
 
 					<div className="flex w-full items-center gap-4 rounded-lg bg-gray-100 p-4 text-gray-600 shadow-md dark:bg-gray-900 dark:text-gray-400">
 						<div className="inline-flex rounded-lg border border-gray-200 bg-white p-3 shadow-sm dark:border-gray-700 dark:bg-gray-800">
-							<Ellipsis className="h-5 w-5" />
+							<MoreIcon className="h-5 w-5" />
 						</div>
 						<h2 className={SECTION_HEADING_CLASS}>More coming soon</h2>
 					</div>

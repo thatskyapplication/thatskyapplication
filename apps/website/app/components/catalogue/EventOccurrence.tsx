@@ -1,10 +1,10 @@
 import { clsx } from "clsx";
-import { Link2 } from "lucide-react";
 import { useTranslation } from "react-i18next";
 import { Link } from "react-router";
 import type { Event, EventFamily } from "@thatskyapplication/utility";
 import { ExternalLink } from "~/components/ExternalLink";
 import { InfoBox } from "~/components/InfoBox";
+import { LinkIcon } from "~/components/InterfaceIcons.js";
 import { SkeletonText } from "~/components/SkeletonText.js";
 import { CARD_CLASS, eventAnchor, eventNameWithYear } from "~/utility/catalogue.js";
 import { NOTE_CLASS, VIEW_LINK_CLASS } from "~/utility/styles.js";
@@ -68,7 +68,7 @@ export function EventOccurrence({
 									{t(event.name, { ns: "general" })}
 								</span>
 							)}
-							<Link2
+							<LinkIcon
 								aria-hidden="true"
 								className="h-4 w-4 text-gray-400 opacity-0 transition-opacity group-hover:opacity-100"
 							/>

@@ -1,6 +1,6 @@
-import { ChevronRight } from "lucide-react";
 import { Fragment } from "react";
 import { Link } from "react-router";
+import { ChevronRightIcon } from "./InterfaceIcons.js";
 
 export function Breadcrumb({
 	current,
@@ -16,7 +16,7 @@ export function Breadcrumb({
 					<Link className="transition-colors hover:text-gray-900 dark:hover:text-gray-100" to={to}>
 						{label}
 					</Link>
-					<ChevronRight className="h-3 w-3" />
+					<ChevronRightIcon className="h-3 w-3" />
 				</Fragment>
 			))}
 			<span className="font-medium text-gray-900 dark:text-gray-100">{current}</span>

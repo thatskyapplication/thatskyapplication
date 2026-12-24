@@ -1,5 +1,5 @@
-import { Plus, Trash2 } from "lucide-react";
 import { ActionButton } from "~/components/ActionButton.js";
+import { PlusIcon, TrashIcon } from "~/components/InterfaceIcons.js";
 import { SurveyEditorRow } from "~/components/surveys/SurveyEditorRow.js";
 import { SurveyPageHeader } from "~/components/surveys/SurveyPageHeader.js";
 import {
@@ -61,7 +61,7 @@ export function SurveyPageEditor({
 						Page {pageNumber}
 					</h3>
 					<ActionButton disabled={disabled || !deletable} onClick={onDelete} variant="secondary">
-						<Trash2 className="h-4 w-4" />
+						<TrashIcon className="h-4 w-4" />
 						<span>Delete page</span>
 					</ActionButton>
 				</div>
@@ -132,7 +132,7 @@ export function SurveyPageEditor({
 				onClick={onAddQuestion}
 				variant="secondary"
 			>
-				<Plus className="h-4 w-4" />
+				<PlusIcon className="h-4 w-4" />
 				<span>Add question</span>
 			</ActionButton>
 		</section>

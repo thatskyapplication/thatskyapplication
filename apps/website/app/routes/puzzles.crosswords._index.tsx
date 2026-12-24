@@ -1,8 +1,8 @@
-import { Grid3x3 } from "lucide-react";
 import { Link } from "react-router";
 import { WEBSITE_URL } from "@thatskyapplication/utility";
 import { Breadcrumb } from "~/components/Breadcrumb.js";
 import { SitePage } from "~/components/PageLayout";
+import { CrosswordsIcon } from "~/components/SkyIcons.js";
 import { WEBSITE_COLOUR, WEBSITE_ICON_URL } from "~/utility/constants";
 import {
 	CROSSWORDS,
@@ -71,7 +71,7 @@ export default function Crosswords() {
 								to={crosswordPath(crossword)}
 							>
 								<div className="inline-flex rounded-lg border border-gray-200 bg-white p-3 text-gray-700 shadow-sm dark:border-gray-700 dark:bg-gray-800 dark:text-gray-200">
-									<Grid3x3 className="h-5 w-5" />
+									<CrosswordsIcon className="h-5 w-5" />
 								</div>
 								<div className="flex flex-col gap-1">
 									<h2 className={SECTION_HEADING_CLASS}>{crossword.title}</h2>

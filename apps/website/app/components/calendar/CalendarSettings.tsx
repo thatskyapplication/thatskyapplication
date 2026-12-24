@@ -1,9 +1,9 @@
 import { Popover } from "@base-ui/react/popover";
 import { clsx } from "clsx";
-import { Settings as SettingsIcon } from "lucide-react";
 import { useId } from "react";
 import { useTranslation } from "react-i18next";
 import { Link } from "react-router";
+import { SettingsIcon } from "~/components/InterfaceIcons.js";
 import {
 	calendarPath,
 	type CalendarEntryKinds,

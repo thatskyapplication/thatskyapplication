@@ -1,5 +1,5 @@
-import { ChevronLeft, ChevronRight } from "lucide-react";
 import type { Ref } from "react";
+import { ChevronLeftIcon, ChevronRightIcon } from "~/components/InterfaceIcons.js";
 import type { CrosswordEntry } from "~/utility/crosswords.js";
 
 const CROSSWORD_CLUE_BAR_BUTTON_CLASS =
@@ -25,7 +25,7 @@ export function CrosswordClueBar({ entry, onNext, onPrevious, ref }: CrosswordCl
 				onClick={onPrevious}
 				type="button"
 			>
-				<ChevronLeft aria-hidden="true" className="h-5 w-5" />
+				<ChevronLeftIcon aria-hidden="true" className="h-5 w-5" />
 			</button>
 			<p className="min-w-0 flex-1 px-1 py-1.5">
 				{entry ? (
@@ -45,7 +45,7 @@ export function CrosswordClueBar({ entry, onNext, onPrevious, ref }: CrosswordCl
 				onClick={onNext}
 				type="button"
 			>
-				<ChevronRight aria-hidden="true" className="h-5 w-5" />
+				<ChevronRightIcon aria-hidden="true" className="h-5 w-5" />
 			</button>
 		</div>
 	);

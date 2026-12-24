@@ -505,7 +505,7 @@ export function shardEruptionInformationString(
 		area,
 	})}](${infographic.url})`;
 
-	return `${formatEmoji(strong ? MISCELLANEOUS_EMOJIS.ShardStrong : MISCELLANEOUS_EMOJIS.ShardRegular)} ${realmMap}\n${
+	return `${formatEmoji(emojis.shardEruptionEmoji(strong))} ${realmMap}\n${
 		strong
 			? resolveCurrencyEmoji({
 					emoji: MISCELLANEOUS_EMOJIS.AscendedCandle,

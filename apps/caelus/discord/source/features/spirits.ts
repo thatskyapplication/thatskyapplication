@@ -28,7 +28,7 @@ import { client } from "../discord.js";
 import pino from "../pino.js";
 import { MAXIMUM_AUTOCOMPLETE_CHOICES_LIMIT } from "../utility/constants.js";
 import { CustomId } from "../utility/custom-id.js";
-import { EMOJIS } from "../utility/emojis.js";
+import { EMOJIS, MISCELLANEOUS_EMOJIS, SpiritsHistoryOrderTypeToEmoji } from "../utility/emojis.js";
 import {
 	friendshipTreeFileName,
 	friendshipTreeImage,
@@ -260,7 +260,7 @@ export async function spiritsHistory(
 				seasonal,
 				excludeUnreturned,
 			}),
-			emoji: { name: "⬅️" },
+			emoji: MISCELLANEOUS_EMOJIS.ChevronLeft,
 			label: t("navigation-back", { lng: locale, ns: "general" }),
 			style: ButtonStyle.Secondary,
 		},
@@ -273,7 +273,7 @@ export async function spiritsHistory(
 				seasonal,
 				excludeUnreturned,
 			}),
-			emoji: { name: "➡️" },
+			emoji: MISCELLANEOUS_EMOJIS.ChevronRight,
 			label: t("navigation-next", { lng: locale, ns: "general" }),
 			style: ButtonStyle.Secondary,
 		},
@@ -307,6 +307,7 @@ export async function spiritsHistory(
 				seasonal: false,
 				excludeUnreturned: !excludeUnreturned,
 			}),
+			emoji: excludeUnreturned ? MISCELLANEOUS_EMOJIS.Eye : MISCELLANEOUS_EMOJIS.EyeOff,
 			label: t(excludeUnreturned ? "spirits.include-unreturned" : "spirits.exclude-unreturned", {
 				lng: locale,
 				ns: "features",
@@ -325,6 +326,7 @@ export async function spiritsHistory(
 					max_values: 1,
 					min_values: 1,
 					options: SPIRITS_HISTORY_ORDER_TYPE_VALUES.map((order) => ({
+						emoji: SpiritsHistoryOrderTypeToEmoji[order],
 						label: t(SPIRITS_HISTORY_ORDER_LABEL_KEYS[order], { lng: locale, ns: "features" }),
 						value: order.toString(),
 						default: order === type,

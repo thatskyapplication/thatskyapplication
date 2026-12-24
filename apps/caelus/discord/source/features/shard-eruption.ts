@@ -25,10 +25,12 @@ import {
 	TIME_ZONE,
 } from "@thatskyapplication/utility";
 import { client } from "../discord.js";
-import { SHARD_ERUPTION_URL } from "../utility/constants.js";
+import {
+	MAXIMUM_STRING_SELECT_MENU_OPTIONS_LIMIT,
+	SHARD_ERUPTION_URL,
+} from "../utility/constants.js";
 import { CustomId, SHARD_ERUPTION_DATES } from "../utility/custom-id.js";
-import { EMOJIS } from "../utility/emojis.js";
-import { MAXIMUM_OPTION_NUMBER, resolveShardEruptionEmoji } from "../utility/shard-eruption.js";
+import { EMOJIS, MISCELLANEOUS_EMOJIS, shardEruptionEmoji } from "../utility/emojis.js";
 
 function generateShardEruptionSelectMenuOptions(
 	date: Temporal.ZonedDateTime,
@@ -36,7 +38,7 @@ function generateShardEruptionSelectMenuOptions(
 	locale: Locale,
 ) {
 	const options = [];
-	const maximumIndex = MAXIMUM_OPTION_NUMBER + indexStart;
+	const maximumIndex = MAXIMUM_STRING_SELECT_MENU_OPTIONS_LIMIT + indexStart;
 
 	// https://github.com/discord/discord-api-docs/issues/7310
 	const dateStyle = locale === Locale.Thai ? "long" : "full";
@@ -56,8 +58,9 @@ function generateShardEruptionSelectMenuOptions(
 		};
 
 		if (shard) {
-			stringSelectMenuOption.emoji = resolveShardEruptionEmoji(shard.strong);
+			stringSelectMenuOption.emoji = shardEruptionEmoji(shard.strong);
 		} else {
+			stringSelectMenuOption.emoji = MISCELLANEOUS_EMOJIS.NoShard;
 			stringSelectMenuOption.description = t("shard-eruption.browse-no-shard", {
 				lng: locale,
 				ns: "features",
@@ -148,15 +151,15 @@ function todayData(
 	};
 
 	if (shardYesterday) {
-		buttonYesterday.emoji = resolveShardEruptionEmoji(shardYesterday.strong);
+		buttonYesterday.emoji = shardEruptionEmoji(shardYesterday.strong);
 	}
 
 	if (shard) {
-		button.emoji = resolveShardEruptionEmoji(shard.strong);
+		button.emoji = shardEruptionEmoji(shard.strong);
 	}
 
 	if (shardTomorrow) {
-		buttonTomorrow.emoji = resolveShardEruptionEmoji(shardTomorrow.strong);
+		buttonTomorrow.emoji = shardEruptionEmoji(shardTomorrow.strong);
 	}
 
 	const container = shardEruptionContainer({
@@ -184,7 +187,7 @@ function todayData(
 					{
 						type: ComponentType.Button,
 						custom_id: `${CustomId.ShardEruptionBrowse}§${date.toPlainDate().toString()}`,
-						emoji: { name: "🌐" },
+						emoji: MISCELLANEOUS_EMOJIS.Globe,
 						label: t("shard-eruption.browse", { lng: locale, ns: "features" }),
 						style: ButtonStyle.Secondary,
 					},
@@ -228,7 +231,7 @@ function browseData(
 	requestedDate: Temporal.PlainDate | null = null,
 ): [APIMessageTopLevelComponent] {
 	const today = skyToday();
-	const browseInterval = MAXIMUM_OPTION_NUMBER * SHARD_ERUPTION_DATES.length;
+	const browseInterval = MAXIMUM_STRING_SELECT_MENU_OPTIONS_LIMIT * SHARD_ERUPTION_DATES.length;
 	const minimumOffset = SHARD_ERUPTION_START_DATE.toPlainDate().since(today.toPlainDate()).days;
 
 	const maximumOffset =
@@ -259,7 +262,7 @@ function browseData(
 				},
 				...SHARD_ERUPTION_DATES.map(
 					(customId, index): APIActionRowComponent<APISelectMenuComponent> => {
-						const currentIndex = MAXIMUM_OPTION_NUMBER * index;
+						const currentIndex = MAXIMUM_STRING_SELECT_MENU_OPTIONS_LIMIT * index;
 
 						const placeholderStartDate = Intl.DateTimeFormat(locale, {
 							timeZone: TIME_ZONE,
@@ -270,7 +273,8 @@ function browseData(
 							timeZone: TIME_ZONE,
 							dateStyle: "short",
 						}).format(
-							shardToday.add({ days: MAXIMUM_OPTION_NUMBER * (index + 1) - 1 }).epochMilliseconds,
+							shardToday.add({ days: MAXIMUM_STRING_SELECT_MENU_OPTIONS_LIMIT * (index + 1) - 1 })
+								.epochMilliseconds,
 						);
 
 						return {
@@ -308,12 +312,14 @@ function browseData(
 								.toPlainDate()
 								.toString()}`,
 							disabled: effectiveOffset === minimumOffset,
+							emoji: MISCELLANEOUS_EMOJIS.ChevronLeft,
 							label: t("navigation-back", { lng: locale, ns: "general" }),
 							style: ButtonStyle.Secondary,
 						},
 						{
 							type: ComponentType.Button,
 							custom_id: CustomId.ShardEruptionBrowseToday,
+							emoji: MISCELLANEOUS_EMOJIS.Calendar,
 							label: t("today", { lng: locale, ns: "general" }),
 							style: ButtonStyle.Primary,
 						},
@@ -324,6 +330,7 @@ function browseData(
 								.toPlainDate()
 								.toString()}`,
 							disabled: effectiveOffset === maximumOffset,
+							emoji: MISCELLANEOUS_EMOJIS.ChevronRight,
 							label: t("navigation-next", { lng: locale, ns: "general" }),
 							style: ButtonStyle.Secondary,
 						},

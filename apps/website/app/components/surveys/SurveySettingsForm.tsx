@@ -1,8 +1,8 @@
 import { clsx } from "clsx";
-import { Check, Pencil, Save } from "lucide-react";
 import { useRef, useState } from "react";
 import { Form, useNavigation } from "react-router";
 import { ActionButton } from "~/components/ActionButton.js";
+import { CheckIcon, PencilIcon, SaveIcon } from "~/components/InterfaceIcons.js";
 import { useIsSaving } from "~/hooks/use-is-saving.js";
 import { PASSWORD_MANAGER_IGNORE_ATTRIBUTES } from "~/utility/password-manager.js";
 import {
@@ -143,13 +143,13 @@ export function SurveySettingsForm({
 							}}
 							variant="secondary"
 						>
-							<Pencil className="h-4 w-4" />
+							<PencilIcon className="h-4 w-4" />
 							<span>Edit settings</span>
 						</ActionButton>
 
 						{saved && !resultDismissed && (
 							<div className={SUCCESS_BANNER_CLASS}>
-								<Check className="h-5 w-5 shrink-0" />
+								<CheckIcon className="h-5 w-5 shrink-0" />
 								<p>Settings saved.</p>
 							</div>
 						)}
@@ -300,7 +300,7 @@ export function SurveySettingsForm({
 
 				<div className="flex flex-wrap gap-2">
 					<ActionButton disabled={isSaving} type="submit" variant="primary">
-						<Save className="h-4 w-4" />
+						<SaveIcon className="h-4 w-4" />
 						<span>{saving ? "Saving..." : "Save settings"}</span>
 					</ActionButton>
 

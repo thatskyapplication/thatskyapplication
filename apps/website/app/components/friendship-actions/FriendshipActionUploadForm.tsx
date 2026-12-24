@@ -1,11 +1,11 @@
 import type { Snowflake } from "@discordjs/core/http-only";
 import { clsx } from "clsx";
-import { Check, Upload } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 import { Form } from "react-router";
 import type { FriendshipActionTypes } from "@thatskyapplication/utility";
 import { ActionButton } from "~/components/ActionButton.js";
 import { ExternalLink } from "~/components/ExternalLink";
+import { CheckIcon, UploadIcon } from "~/components/InterfaceIcons.js";
 import Select from "~/components/Select";
 import { useIsSaving } from "~/hooks/use-is-saving.js";
 import { FriendshipActionTypeToLabel } from "~/utility/friendship-actions.js";
@@ -176,7 +176,7 @@ export function FriendshipActionUploadForm({
 										/>
 									) : (
 										<>
-											<Upload className="h-8 w-8 shrink-0 text-gray-500 dark:text-gray-400" />
+											<UploadIcon className="h-8 w-8 shrink-0 text-gray-500 dark:text-gray-400" />
 											<span className={clsx(SUBSECTION_HEADING_CLASS, "px-6")}>Choose an AVIF</span>
 										</>
 									)}
@@ -254,13 +254,13 @@ export function FriendshipActionUploadForm({
 						type="submit"
 						variant="primary"
 					>
-						<Upload className="h-4 w-4" />
+						<UploadIcon className="h-4 w-4" />
 						<span>{isSaving ? "Uploading..." : "Upload friendship action"}</span>
 					</ActionButton>
 
 					{upload ? (
 						<div className={SUCCESS_BANNER_CLASS}>
-							<Check className="h-5 w-5 shrink-0 self-start" />
+							<CheckIcon className="h-5 w-5 shrink-0 self-start" />
 							<div className="flex flex-col leading-tight">
 								<p>
 									Added {FriendshipActionTypeToLabel[upload.type]} {upload.asset.slice(0, 7)}.

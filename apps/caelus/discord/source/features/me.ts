@@ -26,7 +26,7 @@ import {
 import { client } from "../discord.js";
 import { SUPPORT_SERVER_INVITE_URL } from "../utility/configuration.js";
 import { CustomId } from "../utility/custom-id.js";
-import { EMOTE_EMOJIS, FRIEND_ACTION_EMOJIS, MISCELLANEOUS_EMOJIS } from "../utility/emojis.js";
+import { EMOTE_EMOJIS, MISCELLANEOUS_EMOJIS } from "../utility/emojis.js";
 import { isValidImageAttachment } from "../utility/functions.js";
 import { ModalResolver } from "../utility/modal-resolver.js";
 
@@ -67,7 +67,7 @@ export async function meOverview(
 				style: ButtonStyle.Link,
 				url: SUPPORT_SERVER_INVITE_URL,
 				label: t("support-server", { lng: locale, ns: "general" }),
-				emoji: FRIEND_ACTION_EMOJIS.HoldHand,
+				emoji: MISCELLANEOUS_EMOJIS.SupportServerInvites,
 			},
 			components: [
 				{
@@ -94,7 +94,7 @@ export async function meOverview(
 						style: ButtonStyle.Secondary,
 						custom_id: CustomId.MeCustomiseMe,
 						label: t("me.customise-me-button-label", { lng: locale, ns: "features" }),
-						emoji: MISCELLANEOUS_EMOJIS.Edit,
+						emoji: MISCELLANEOUS_EMOJIS.Pencil,
 						disabled: updating === true,
 					},
 					{

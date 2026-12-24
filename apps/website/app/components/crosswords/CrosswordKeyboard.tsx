@@ -1,5 +1,5 @@
-import { Delete } from "lucide-react";
 import type { Ref } from "react";
+import { BackspaceIcon } from "~/components/InterfaceIcons.js";
 
 const CROSSWORD_KEYBOARD_KEY_CLASS =
 	"flex h-11 max-w-11 min-w-0 flex-1 basis-0 cursor-pointer touch-manipulation items-center justify-center rounded-md bg-white text-lg font-semibold text-gray-900 shadow-sm active:bg-gray-200 dark:bg-gray-600 dark:text-gray-100 dark:active:bg-gray-500" as const;
@@ -55,7 +55,7 @@ export function CrosswordKeyboard({ onErase, onLetter, ref }: CrosswordKeyboardP
 					onClick={onErase}
 					type="button"
 				>
-					<Delete aria-hidden="true" className="h-6 w-6" />
+					<BackspaceIcon aria-hidden="true" className="h-6 w-6" />
 				</button>
 			</div>
 		</div>

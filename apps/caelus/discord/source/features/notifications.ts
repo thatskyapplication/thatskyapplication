@@ -33,7 +33,7 @@ import type { Role } from "../models/discord/role.js";
 import pino from "../pino.js";
 import { NOTIFICATION_CHANNEL_TYPES } from "../utility/constants.js";
 import { CustomId } from "../utility/custom-id.js";
-import { MISCELLANEOUS_EMOJIS } from "../utility/emojis.js";
+import { MISCELLANEOUS_EMOJIS, NotificationTypeToEmoji } from "../utility/emojis.js";
 import { notInCachedGuildResponse } from "../utility/functions.js";
 import { can } from "../utility/permissions.js";
 
@@ -235,7 +235,7 @@ export async function setupResponse(
 								options: NOTIFICATION_TYPE_VALUES.map((notificationType) => {
 									const notification = notificationsMap.get(notificationType);
 
-									return {
+									const option: APISelectMenuOption = {
 										description: notification
 											? isSendable(
 													me,
@@ -261,6 +261,14 @@ export async function setupResponse(
 										}),
 										value: String(notificationType),
 									};
+
+									const emoji = NotificationTypeToEmoji[notificationType];
+
+									if (emoji) {
+										option.emoji = emoji;
+									}
+
+									return option;
 								}),
 								max_values: 1,
 								min_values: 0,
@@ -464,7 +472,7 @@ export async function displayNotificationType(
 								type: ComponentType.Button,
 								style: ButtonStyle.Primary,
 								custom_id: CustomId.NotificationsViewSetup,
-								emoji: { name: "⏪" },
+								emoji: MISCELLANEOUS_EMOJIS.ArrowLeft,
 								label: t("navigation-back", { lng: interaction.locale, ns: "general" }),
 							},
 						],

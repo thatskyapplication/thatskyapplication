@@ -1,9 +1,9 @@
 import { clsx } from "clsx";
-import { Check, Upload } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 import { useFetcher } from "react-router";
 import { ALLOWED_IMAGE_MEDIA_TYPES, isValidImageAsset } from "@thatskyapplication/utility";
 import { ActionButton } from "~/components/ActionButton.js";
+import { CheckIcon, UploadIcon } from "~/components/InterfaceIcons.js";
 import type { action } from "~/routes/admin.daily-guides.js";
 import {
 	FIELD_ERROR_CLASS,
@@ -132,7 +132,7 @@ function DailyGuidesTravellingRockFields({
 					/>
 				) : (
 					<>
-						<Upload className="h-8 w-8 shrink-0 text-gray-500 dark:text-gray-400" />
+						<UploadIcon className="h-8 w-8 shrink-0 text-gray-500 dark:text-gray-400" />
 						<span className={clsx(SUBSECTION_HEADING_CLASS, "px-6")}>
 							{notSpawned ? "Not spawned" : "Choose or paste an image"}
 						</span>
@@ -207,7 +207,7 @@ export function DailyGuidesTravellingRockForm({
 
 			{result?.ok === true && (
 				<div className={SUCCESS_BANNER_CLASS}>
-					<Check className="h-5 w-5 shrink-0" />
+					<CheckIcon className="h-5 w-5 shrink-0" />
 					<p>Travelling rock saved.</p>
 				</div>
 			)}

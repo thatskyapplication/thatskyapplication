@@ -1,6 +1,6 @@
-import { ExternalLinkIcon } from "lucide-react";
 import type { ComponentPropsWithRef } from "react";
 import { ICON_LINK_CLASS } from "~/utility/styles.js";
+import { ExternalLinkIcon } from "./InterfaceIcons.js";
 
 export function ExternalLink({
 	children,

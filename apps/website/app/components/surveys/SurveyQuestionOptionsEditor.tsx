@@ -1,5 +1,5 @@
-import { Plus, X } from "lucide-react";
 import { ActionButton } from "~/components/ActionButton.js";
+import { PlusIcon, CloseIcon } from "~/components/InterfaceIcons.js";
 import { PASSWORD_MANAGER_IGNORE_ATTRIBUTES } from "~/utility/password-manager.js";
 import { textFieldClass } from "~/utility/styles.js";
 import { SURVEY_MAXIMUM_OPTION_LENGTH, SURVEY_MINIMUM_OPTIONS } from "~/utility/surveys.js";
@@ -38,7 +38,7 @@ export function SurveyQuestionOptionsEditor({
 							size="icon"
 							variant="secondary"
 						>
-							<X className="h-4 w-4" />
+							<CloseIcon className="h-4 w-4" />
 						</ActionButton>
 					</li>
 				))}
@@ -49,7 +49,7 @@ export function SurveyQuestionOptionsEditor({
 				onClick={() => onChange([...options, ""])}
 				variant="secondary"
 			>
-				<Plus className="h-4 w-4" />
+				<PlusIcon className="h-4 w-4" />
 				<span>Add option</span>
 			</ActionButton>
 		</fieldset>

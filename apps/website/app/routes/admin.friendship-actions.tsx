@@ -3,7 +3,6 @@ import { createHash } from "node:crypto";
 import { DeleteObjectCommand, PutObjectCommand } from "@aws-sdk/client-s3";
 import type { Snowflake } from "@discordjs/core/http-only";
 import { clsx } from "clsx";
-import { TriangleAlert } from "lucide-react";
 import { useState } from "react";
 import { data } from "react-router";
 import {
@@ -25,6 +24,7 @@ import {
 	MAXIMUM_FRIENDSHIP_ACTIONS_USERS,
 	type SuccessfulUpload,
 } from "~/components/friendship-actions/FriendshipActionUploadForm.js";
+import { WarningIcon } from "~/components/InterfaceIcons.js";
 import { SitePage } from "~/components/PageLayout";
 import { R2_BUCKET_CDN, CDN_URL, SUPPORT_SERVER_GUILD_ID } from "~/config.server.js";
 import database from "~/database.server.js";
@@ -417,7 +417,7 @@ export default function AdminFriendshipActions({ actionData, loaderData }: Route
 							"flex items-start gap-2 text-sm text-amber-800 dark:text-amber-200",
 						)}
 					>
-						<TriangleAlert className="h-5 w-5 shrink-0" />
+						<WarningIcon className="h-5 w-5 shrink-0" />
 						<p>
 							Nothing left to send for:{" "}
 							{unavailableGroups.map((group) => group.typeLabel.toLowerCase()).join(", ")}.

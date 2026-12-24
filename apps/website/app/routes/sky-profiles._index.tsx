@@ -1,6 +1,5 @@
 import { clsx } from "clsx";
 import { sql } from "kysely";
-import { Search } from "lucide-react";
 import { useRef } from "react";
 import { useTranslation } from "react-i18next";
 import {
@@ -13,6 +12,7 @@ import {
 } from "react-router";
 import { type Country, type Packet, WEBSITE_URL } from "@thatskyapplication/utility";
 import { EmojiIcon } from "~/components/EmojiIcon.js";
+import { SearchIcon } from "~/components/InterfaceIcons.js";
 import { SitePage } from "~/components/PageLayout";
 import Pagination from "~/components/Pagination";
 import { PlatformBadges } from "~/components/PlatformBadges.js";
@@ -422,7 +422,7 @@ function SkyProfilesFilters({
 				value={country ?? ""}
 			/>
 			<button className={FILTER_BUTTON_CLASS} disabled={searching} type="submit">
-				<Search aria-hidden="true" className="mr-2 h-5 w-5" />
+				<SearchIcon aria-hidden="true" className="mr-2 h-5 w-5" />
 				<span>{t("search-label", { ns: "general" })}</span>
 			</button>
 			<Link className={FILTER_BUTTON_CLASS} to="/sky-profiles/random">

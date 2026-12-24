@@ -1,9 +1,10 @@
 import { Popover } from "@base-ui/react/popover";
 import { clsx } from "clsx";
-import { CalendarDays, ChevronLeft, ChevronRight } from "lucide-react";
 import { useState } from "react";
 import { useTranslation } from "react-i18next";
 import { Link } from "react-router";
+import { ChevronLeftIcon, ChevronRightIcon } from "./InterfaceIcons.js";
+import { CalendarIcon } from "./SkyIcons.js";
 
 const DAY_COUNT = 42 as const;
 const MONTHS_IN_YEAR = 12 as const;
@@ -122,7 +123,7 @@ export function DatePicker({
 			}}
 		>
 			<Popover.Trigger aria-label={label} className={className}>
-				<CalendarDays aria-hidden="true" className="h-4 w-4 shrink-0" />
+				<CalendarIcon aria-hidden="true" className="h-4 w-4 shrink-0" />
 				{!iconOnly && <span>{label}</span>}
 			</Popover.Trigger>
 			<Popover.Portal>
@@ -156,7 +157,7 @@ export function DatePicker({
 									}
 									type="button"
 								>
-									<ChevronLeft aria-hidden="true" className="h-4 w-4 rtl:rotate-180" />
+									<ChevronLeftIcon aria-hidden="true" className="h-4 w-4 rtl:rotate-180" />
 								</button>
 							)}
 							{mode === DatePickerMode.Years ? (
@@ -205,7 +206,7 @@ export function DatePicker({
 									}
 									type="button"
 								>
-									<ChevronRight aria-hidden="true" className="h-4 w-4 rtl:rotate-180" />
+									<ChevronRightIcon aria-hidden="true" className="h-4 w-4 rtl:rotate-180" />
 								</button>
 							)}
 						</div>

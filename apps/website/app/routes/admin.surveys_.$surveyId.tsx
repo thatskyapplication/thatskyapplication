@@ -1,8 +1,8 @@
 import { clsx } from "clsx";
-import { Lock } from "lucide-react";
 import { data, redirect } from "react-router";
 import type { Packet } from "@thatskyapplication/utility";
 import { Breadcrumb } from "~/components/Breadcrumb";
+import { LockIcon } from "~/components/InterfaceIcons.js";
 import { SitePage } from "~/components/PageLayout";
 import { SurveyEditor } from "~/components/surveys/SurveyEditor.js";
 import { SurveyResults } from "~/components/surveys/SurveyResults.js";
@@ -394,7 +394,7 @@ export default function AdminSurvey({ actionData, loaderData }: Route.ComponentP
 					<div className="flex flex-col gap-3">
 						<h2 className={clsx(SECTION_HEADING_CLASS, "flex items-center gap-2")}>
 							Results
-							<Lock
+							<LockIcon
 								aria-label="Questions are locked"
 								className="h-4 w-4 shrink-0 text-gray-500 dark:text-gray-400"
 								role="img"

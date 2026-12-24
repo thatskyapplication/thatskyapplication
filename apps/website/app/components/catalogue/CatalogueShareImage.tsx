@@ -1,12 +1,18 @@
 import { Dialog } from "@base-ui/react/dialog";
 import { captureException } from "@sentry/react-router";
 import { clsx } from "clsx";
-import { Check, Copy, Download, Share2, TriangleAlert } from "lucide-react";
 import { type ReactNode, useEffect, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { useRouteLoaderData } from "react-router";
 import { TIME_ZONE } from "@thatskyapplication/utility";
 import { ActionAnchor, ActionButton } from "~/components/ActionButton.js";
+import {
+	CheckIcon,
+	CopyIcon,
+	DownloadIcon,
+	ShareIcon,
+	WarningIcon,
+} from "~/components/InterfaceIcons.js";
 import type { loader as rootLoader } from "~/root";
 import {
 	type CatalogueShareImageFrame,
@@ -205,22 +211,22 @@ export function CatalogueShareImage({
 		);
 	}
 
-	let CopyIcon = Copy;
+	let CopyButtonIcon = CopyIcon;
 	let copyLabel = t("catalogue.share-image-copy", { ns: "features" });
-	let ShareIcon = Share2;
+	let ShareButtonIcon = ShareIcon;
 	let shareLabel = t("share", { ns: "general" });
 	let announcement = "";
 
 	if (status === "copied") {
-		CopyIcon = Check;
+		CopyButtonIcon = CheckIcon;
 		copyLabel = t("catalogue.share-image-copied", { ns: "features" });
 		announcement = copyLabel;
 	} else if (status === "copy-error") {
-		CopyIcon = TriangleAlert;
+		CopyButtonIcon = WarningIcon;
 		copyLabel = t("try-again", { ns: "general" });
 		announcement = t("catalogue.share-image-copy-error", { ns: "features" });
 	} else if (status === "share-error") {
-		ShareIcon = TriangleAlert;
+		ShareButtonIcon = WarningIcon;
 		shareLabel = t("try-again", { ns: "general" });
 		announcement = t("catalogue.share-image-share-error", { ns: "features" });
 	}
@@ -239,19 +245,19 @@ export function CatalogueShareImage({
 							onClick={() => void copy(image.file)}
 							variant={status === "copied" ? "success" : "neutral"}
 						>
-							<CopyIcon aria-hidden="true" className="h-4 w-4 shrink-0" />
+							<CopyButtonIcon aria-hidden="true" className="h-4 w-4 shrink-0" />
 							<span>{copyLabel}</span>
 						</ActionButton>
 					) : null}
 					{image && canShareFile(image.file) ? (
 						<ActionButton onClick={() => void share(image.file)} variant="neutral">
-							<ShareIcon aria-hidden="true" className="h-4 w-4 shrink-0" />
+							<ShareButtonIcon aria-hidden="true" className="h-4 w-4 shrink-0" />
 							<span>{shareLabel}</span>
 						</ActionButton>
 					) : null}
 					{image ? (
 						<ActionAnchor download={image.file.name} href={image.url} variant="primary">
-							<Download aria-hidden="true" className="h-4 w-4 shrink-0" />
+							<DownloadIcon aria-hidden="true" className="h-4 w-4 shrink-0" />
 							{t("catalogue.share-image-download", { ns: "features" })}
 						</ActionAnchor>
 					) : null}

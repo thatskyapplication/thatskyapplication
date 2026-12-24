@@ -1,8 +1,8 @@
 import { AlertDialog } from "@base-ui/react/alert-dialog";
 import { clsx } from "clsx";
-import { Trash2 } from "lucide-react";
 import { useFetcher } from "react-router";
 import { ActionButton } from "~/components/ActionButton.js";
+import { TrashIcon } from "~/components/InterfaceIcons.js";
 import type { action } from "~/routes/admin.surveys_.$surveyId.js";
 import {
 	DIALOGUE_BACKDROP_CLASS,
@@ -20,7 +20,7 @@ export function SurveyDeleteButton({ disabled, title }: { disabled: boolean; tit
 	return (
 		<AlertDialog.Root>
 			<AlertDialog.Trigger disabled={disabled} render={<ActionButton variant="danger" />}>
-				<Trash2 className="h-4 w-4" />
+				<TrashIcon className="h-4 w-4" />
 				<span>Delete</span>
 			</AlertDialog.Trigger>
 			<AlertDialog.Portal>

@@ -1,5 +1,4 @@
 import { clsx } from "clsx";
-import { Equal, Plus, Search } from "lucide-react";
 import { useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
 import {
@@ -13,6 +12,7 @@ import {
 } from "@thatskyapplication/sky-links";
 import { WEBSITE_URL } from "@thatskyapplication/utility";
 import { ExternalLink } from "~/components/ExternalLink";
+import { EqualIcon, PlusIcon, SearchIcon } from "~/components/InterfaceIcons.js";
 import { SitePage } from "~/components/PageLayout";
 import { Tooltip } from "~/components/Tooltip";
 import { useSearchShortcut } from "~/hooks/use-search-shortcut.js";
@@ -235,7 +235,7 @@ export default function Thatskylink() {
 						{`${THATSKYLINK_URL}/`}
 					</code>
 					<span className={OPERATOR_CLASS}>
-						<Plus aria-hidden="true" className="h-4 w-4" />
+						<PlusIcon aria-hidden="true" className="h-4 w-4" />
 						<span className="sr-only">+</span>
 					</span>
 					<a
@@ -251,7 +251,7 @@ export default function Thatskylink() {
 						{EXAMPLE_IDENTIFIER}
 					</a>
 					<span className={OPERATOR_CLASS}>
-						<Equal aria-hidden="true" className="h-4 w-4" />
+						<EqualIcon aria-hidden="true" className="h-4 w-4" />
 						<span className="sr-only">=</span>
 					</span>
 					<a
@@ -276,7 +276,7 @@ export default function Thatskylink() {
 						<label className="sr-only" htmlFor="thatskylink-search">
 							{t("search-label", { ns: "general" })}
 						</label>
-						<Search className={SEARCH_ICON_CLASS} />
+						<SearchIcon className={SEARCH_ICON_CLASS} />
 						<input
 							className={clsx(SEARCH_INPUT_CLASS, FLOATING_SURFACE_CLASS)}
 							id="thatskylink-search"

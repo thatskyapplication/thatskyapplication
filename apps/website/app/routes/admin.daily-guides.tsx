@@ -1,4 +1,3 @@
-import { Pencil } from "lucide-react";
 import type { ReactNode } from "react";
 import { data, type ShouldRevalidateFunctionArgs } from "react-router";
 import {
@@ -40,6 +39,7 @@ import {
 	MAXIMUM_TRAVELLING_ROCK_SIZE,
 	TRAVELLING_ROCK_INVALID_IMAGE_ERROR,
 } from "~/components/daily-guides/DailyGuidesTravellingRockForm.js";
+import { PencilIcon } from "~/components/InterfaceIcons.js";
 import { SitePage } from "~/components/PageLayout";
 import { CDN_URL } from "~/config.server.js";
 import database from "~/database.server.js";
@@ -520,7 +520,7 @@ function DailyGuidesEditDisclosure({ children, label }: { children: ReactNode; l
 	return (
 		<details className="mt-3">
 			<summary className="regular-link inline-flex cursor-pointer list-none items-center gap-1 text-xs font-medium [&::-webkit-details-marker]:hidden">
-				<Pencil className="h-3 w-3" />
+				<PencilIcon className="h-3 w-3" />
 				<span>{label}</span>
 			</summary>
 			<div className="mt-3">{children}</div>

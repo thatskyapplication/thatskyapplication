@@ -1,5 +1,4 @@
 import { clsx } from "clsx";
-import { CheckCircle } from "lucide-react";
 import { type CSSProperties, useEffect, useMemo, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { useFetchers } from "react-router";
@@ -31,6 +30,7 @@ import {
 	sumCosts,
 } from "@thatskyapplication/utility";
 import { EmojiIcon } from "~/components/EmojiIcon.js";
+import { CheckedIcon } from "~/components/InterfaceIcons.js";
 import { useItemOwnership } from "~/hooks/use-item-ownership.js";
 import { parseCosmetics } from "~/utility/catalogue.js";
 import { EMOJIS, itemEmoji, SeasonIdToSeasonalEmoji } from "~/utility/emojis.js";
@@ -422,7 +422,7 @@ export function FriendshipTree(props: FriendshipTreeProps) {
 				>
 					{complete ? (
 						<span className="inline-flex items-center gap-1 text-green-300">
-							<CheckCircle aria-hidden="true" className="size-4" />
+							<CheckedIcon aria-hidden="true" className="size-4" />
 							{t("catalogue.friendship-tree-complete", { ns: "features" })}
 						</span>
 					) : costs.length === 0 ? (

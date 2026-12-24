@@ -1,12 +1,12 @@
 import { clsx } from "clsx";
-import type { LucideIcon } from "lucide-react";
 import type { ReactNode } from "react";
 import { Link } from "react-router";
+import type { SkyIcon } from "~/utility/create-sky-icon.js";
 
 interface MobileUserContextMenuItemProps {
 	children: ReactNode;
 	danger?: boolean;
-	icon: LucideIcon;
+	icon: SkyIcon;
 	onClick: () => void;
 	to: string;
 }

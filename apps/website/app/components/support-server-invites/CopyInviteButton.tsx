@@ -1,4 +1,4 @@
-import { Check, Copy } from "lucide-react";
+import { CheckIcon, CopyIcon } from "~/components/InterfaceIcons.js";
 import { useCopyToClipboard } from "~/hooks/use-copy-to-clipboard.js";
 import { DISCORD_INVITE_BASE_URL } from "~/utility/constants.js";
 
@@ -13,7 +13,7 @@ export function CopyInviteButton({ code }: { code: string }) {
 				onClick={() => copy(`${DISCORD_INVITE_BASE_URL}${code}`)}
 				type="button"
 			>
-				{status === "copied" ? <Check className="h-4 w-4" /> : <Copy className="h-4 w-4" />}
+				{status === "copied" ? <CheckIcon className="h-4 w-4" /> : <CopyIcon className="h-4 w-4" />}
 			</button>
 			<span className="sr-only" role="status">
 				{status === "error"

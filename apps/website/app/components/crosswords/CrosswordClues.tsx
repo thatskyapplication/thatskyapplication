@@ -1,7 +1,7 @@
 import { clsx } from "clsx";
-import { LogIn } from "lucide-react";
 import { ActionLink } from "~/components/ActionButton.js";
 import { CrosswordStatus } from "~/components/crosswords/CrosswordStatus.js";
+import { LogInIcon } from "~/components/InterfaceIcons.js";
 import { ShareButton } from "~/components/ShareButton.js";
 import { type Crossword, type CrosswordEntry, crosswordPath } from "~/utility/crosswords.js";
 import { SUBSECTION_HEADING_CLASS } from "~/utility/styles.js";
@@ -82,7 +82,7 @@ export function CrosswordClues({
 				/>
 				{signedIn ? null : (
 					<ActionLink to={`/login?returnTo=${encodeURIComponent(path)}`} variant="secondary">
-						<LogIn aria-hidden="true" className="h-6 w-6 shrink-0" />
+						<LogInIcon aria-hidden="true" className="h-6 w-6 shrink-0" />
 						Sign in to save your completion
 					</ActionLink>
 				)}

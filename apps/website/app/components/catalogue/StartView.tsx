@@ -1,5 +1,4 @@
 import { clsx } from "clsx";
-import { ChevronRight, Receipt } from "lucide-react";
 import { useMemo } from "react";
 import { useTranslation } from "react-i18next";
 import { Link, useFetcher } from "react-router";
@@ -28,6 +27,7 @@ import {
 	CatalogueCollectionToLocaleKey,
 } from "@thatskyapplication/utility";
 import { EmojiIcon } from "~/components/EmojiIcon.js";
+import { ChevronRightIcon, ReceiptIcon } from "~/components/InterfaceIcons.js";
 import { CARD_CLASS, eventAnchor } from "~/utility/catalogue.js";
 import { EventIdToEventTicketEmoji, SeasonIdToSeasonalEmoji } from "~/utility/emojis.js";
 import { CatalogueSearch } from "./CatalogueSearch";
@@ -202,9 +202,9 @@ export function StartView({
 				className="inline-flex w-fit items-center gap-2 rounded-lg border border-gray-200 bg-gray-100 px-4 py-2.5 text-sm font-medium text-gray-900 transition-colors hover:bg-gray-100/50 dark:border-gray-700 dark:bg-gray-900 dark:text-gray-100 dark:hover:bg-gray-900/50"
 				to="?view=total-spent"
 			>
-				<Receipt className="h-4 w-4 text-gray-600 dark:text-gray-400" />
+				<ReceiptIcon className="h-4 w-4 text-gray-600 dark:text-gray-400" />
 				{t("catalogue.total-spent", { ns: "features" })}
-				<ChevronRight className="h-4 w-4 text-gray-600 dark:text-gray-400" />
+				<ChevronRightIcon className="h-4 w-4 text-gray-600 dark:text-gray-400" />
 			</Link>
 
 			<div className={clsx(CARD_CLASS, "flex flex-wrap items-center justify-between gap-3")}>

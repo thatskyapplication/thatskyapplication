@@ -1,5 +1,4 @@
 import { parseCookie, stringifySetCookie } from "cookie";
-import { CircleCheck } from "lucide-react";
 import { useTranslation } from "react-i18next";
 import {
 	data,
@@ -11,6 +10,7 @@ import {
 } from "react-router";
 import { WEBSITE_URL } from "@thatskyapplication/utility";
 import { InfoBox } from "~/components/InfoBox";
+import { CheckedIcon } from "~/components/InterfaceIcons.js";
 import { SitePage } from "~/components/PageLayout";
 import { SurveyForm } from "~/components/surveys/SurveyForm";
 import { SurveyNotFound } from "~/components/surveys/SurveyNotFound.js";
@@ -191,7 +191,7 @@ export default function Survey({ actionData, loaderData }: Route.ComponentProps)
 				<h1 className={PAGE_TITLE_CLASS}>{survey.title}</h1>
 				{responded && (
 					<p className={SUCCESS_BANNER_CLASS}>
-						<CircleCheck aria-hidden="true" className="h-4 w-4 shrink-0" />
+						<CheckedIcon aria-hidden="true" className="h-4 w-4 shrink-0" />
 						{t("surveys.responded", { ns: "features" })}
 					</p>
 				)}

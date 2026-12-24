@@ -1,5 +1,5 @@
 import { clsx } from "clsx";
-import { CheckCircle, Circle } from "lucide-react";
+import { CheckedIcon, UncheckedIcon } from "~/components/InterfaceIcons.js";
 import { useChecklistToggle } from "~/hooks/use-checklist-toggle.js";
 import { COMPLETE_CARD_CLASS } from "~/utility/styles.js";
 import type { ChecklistToggleData } from "~/utility/whats-happening-in-sky.js";
@@ -24,9 +24,9 @@ export function ChecklistToggle({
 				type="submit"
 			>
 				{optimisticComplete ? (
-					<CheckCircle className="h-5 w-5 shrink-0 text-green-600 dark:text-green-400" />
+					<CheckedIcon className="h-5 w-5 shrink-0 text-green-600 dark:text-green-400" />
 				) : (
-					<Circle className="h-5 w-5 shrink-0 text-gray-400 dark:text-gray-500" />
+					<UncheckedIcon className="h-5 w-5 shrink-0 text-gray-400 dark:text-gray-500" />
 				)}
 				<span>{optimisticComplete ? completeLabel : incompleteLabel}</span>
 			</button>

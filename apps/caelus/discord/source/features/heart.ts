@@ -377,14 +377,14 @@ export async function history(
 					style: ButtonStyle.Secondary,
 					custom_id: `${CustomId.HeartHistoryBack}§${page === 1 ? maximumPage : page - 1}`,
 					label: t("navigation-back", { lng: locale, ns: "general" }),
-					emoji: { name: "⬅️" },
+					emoji: MISCELLANEOUS_EMOJIS.ChevronLeft,
 				},
 				{
 					type: ComponentType.Button,
 					style: ButtonStyle.Secondary,
 					custom_id: `${CustomId.HeartHistoryNext}§${page === maximumPage ? 1 : page + 1}`,
 					label: t("navigation-next", { lng: locale, ns: "general" }),
-					emoji: { name: "➡️" },
+					emoji: MISCELLANEOUS_EMOJIS.ChevronRight,
 				},
 			],
 		});

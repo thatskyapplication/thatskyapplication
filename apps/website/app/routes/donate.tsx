@@ -1,9 +1,10 @@
 import { ComponentType } from "@discordjs/core/http-only";
 import { SiDiscord, SiDiscordHex, SiGithub, SiGithubHex } from "@icons-pack/react-simple-icons";
 import { clsx } from "clsx";
-import { ExternalLinkIcon, Heart } from "lucide-react";
 import { GITHUB_SPONSORS_URL, WEBSITE_URL } from "@thatskyapplication/utility";
+import { ExternalLinkIcon } from "~/components/InterfaceIcons.js";
 import { SitePage } from "~/components/PageLayout";
+import { DonateIcon } from "~/components/SkyIcons.js";
 import { getInstance, getLocale } from "~/middleware/i18next.js";
 import { DISCORD_DONATION_URL, WEBSITE_COLOUR, WEBSITE_ICON_URL } from "~/utility/constants";
 import { cardContainer, linkTextDisplay } from "~/utility/discord-component-embed.server.js";
@@ -93,7 +94,7 @@ export default function Donate() {
 				<p className="text-sm text-gray-800 dark:text-gray-200">
 					Thank you for your interest! If we've helped you in one way or another, please help us
 					maintain everything you see in front of you.{" "}
-					<Heart aria-hidden="true" className="inline h-4 w-4 fill-pink-300 text-pink-300" />
+					<DonateIcon className="inline h-4 w-4 text-pink-300" />
 				</p>
 				<hr />
 

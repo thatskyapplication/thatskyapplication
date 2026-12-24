@@ -1,5 +1,4 @@
 import { clsx } from "clsx";
-import { BookOpenCheck } from "lucide-react";
 import { useTranslation } from "react-i18next";
 import { Link, useLocation } from "react-router";
 import { spiritOriginTranslationKey, type Spirit } from "@thatskyapplication/utility";
@@ -7,6 +6,7 @@ import { BackButton } from "~/components/BackButton.js";
 import { EmojiIcon } from "~/components/EmojiIcon.js";
 import { ExternalLink } from "~/components/ExternalLink";
 import { ShareButton } from "~/components/ShareButton.js";
+import { CatalogueIcon } from "~/components/SkyIcons.js";
 import { SeasonIdToSeasonalEmoji } from "~/utility/emojis.js";
 import { fromSpiritHistory } from "~/utility/spirits.js";
 import { NOTE_CLASS, VIEW_LINK_CLASS } from "~/utility/styles.js";
@@ -69,7 +69,7 @@ export function SpiritView({
 						className={clsx(VIEW_LINK_CLASS, "inline-flex items-center gap-1.5")}
 						to={`/me/catalogue?view=spirit&spirit=${spirit.id}`}
 					>
-						<BookOpenCheck aria-hidden="true" className="h-4 w-4" />
+						<CatalogueIcon className="h-4 w-4" />
 						{t("spirits.view-in-catalogue", { ns: "features" })}
 					</Link>
 					<ShareButton

@@ -1,9 +1,9 @@
 import { Dialog } from "@base-ui/react/dialog";
 import { clsx } from "clsx";
-import { ChevronLeft, ChevronRight, X } from "lucide-react";
 import { useTranslation } from "react-i18next";
 import { Link, useNavigate } from "react-router";
 import { CalendarDayDetails } from "~/components/calendar/CalendarDayDetails";
+import { ChevronLeftIcon, ChevronRightIcon, CloseIcon } from "~/components/InterfaceIcons.js";
 import {
 	type CalendarDayDetail,
 	type CalendarEntry,
@@ -81,7 +81,7 @@ export function CalendarDayDialogue({
 									day: previousDay,
 								})}
 							>
-								<ChevronLeft aria-hidden="true" className="h-4 w-4 rtl:rotate-180" />
+								<ChevronLeftIcon aria-hidden="true" className="h-4 w-4 rtl:rotate-180" />
 							</Link>
 							<Link
 								aria-label={t("calendar.next-day", { ns: "features" })}
@@ -90,13 +90,13 @@ export function CalendarDayDialogue({
 								replace
 								to={calendarPath({ view, skyTime, hiddenKinds, date: nextDay, day: nextDay })}
 							>
-								<ChevronRight aria-hidden="true" className="h-4 w-4 rtl:rotate-180" />
+								<ChevronRightIcon aria-hidden="true" className="h-4 w-4 rtl:rotate-180" />
 							</Link>
 							<Dialog.Close
 								aria-label={t("close", { ns: "general" })}
 								className={clsx(DIALOGUE_ICON_BUTTON_CLASS, "-me-1")}
 							>
-								<X aria-hidden="true" className="h-4 w-4" />
+								<CloseIcon aria-hidden="true" className="h-4 w-4" />
 							</Dialog.Close>
 						</div>
 					</div>

@@ -170,7 +170,7 @@ export async function welcomeSetup({
 			type: ComponentType.Button,
 			style: ButtonStyle.Primary,
 			custom_id: CustomId.WelcomeEdit,
-			emoji: MISCELLANEOUS_EMOJIS.Edit,
+			emoji: MISCELLANEOUS_EMOJIS.Pencil,
 			label: t("welcome.edit-button-label", { lng: locale, ns: "features" }),
 		},
 	];
@@ -242,7 +242,7 @@ export async function welcomeSetup({
 							lng: locale,
 							ns: "features",
 						}),
-						emoji: MISCELLANEOUS_EMOJIS.Edit,
+						emoji: MISCELLANEOUS_EMOJIS.EyeOff,
 						disabled: appMissingPermission,
 					},
 				],

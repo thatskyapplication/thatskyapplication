@@ -6,7 +6,10 @@
 	],
 	"type": "module",
 	"types": "./distribution/index.d.ts",
-	"exports": "./distribution/index.js",
+	"exports": {
+		".": "./distribution/index.js",
+		"./icon-paths": "./distribution/icon-paths.js"
+	},
 	"scripts": {
 		"build": "tsdown",
 		"crowdin": "tsx scripts/crowdin.ts",

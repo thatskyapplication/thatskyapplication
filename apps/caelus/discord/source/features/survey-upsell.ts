@@ -9,7 +9,7 @@ import { t } from "i18next";
 import { formatEmoji, WEBSITE_URL } from "@thatskyapplication/utility";
 import database from "../database.js";
 import { client } from "../discord.js";
-import { EMOTE_EMOJIS } from "../utility/emojis.js";
+import { EMOTE_EMOJIS, MISCELLANEOUS_EMOJIS } from "../utility/emojis.js";
 import { interactionInvoker } from "../utility/functions.js";
 
 export async function surveyUpsell(
@@ -86,6 +86,7 @@ export async function surveyUpsell(
 						type: ComponentType.Button,
 						style: ButtonStyle.Link,
 						url: String(new URL(`surveys/${survey.id}`, WEBSITE_URL)),
+						emoji: MISCELLANEOUS_EMOJIS.Surveys,
 						label: t("surveys.take-part", { lng: locale, ns: "features" }),
 					},
 					components: [

@@ -1,6 +1,5 @@
 import { clsx } from "clsx";
 import type { TFunction } from "i18next";
-import { AlertTriangle, Mail } from "lucide-react";
 import { useMemo } from "react";
 import { useTranslation } from "react-i18next";
 import { data, type HeadersArgs, Link } from "react-router";
@@ -24,6 +23,7 @@ import {
 } from "@thatskyapplication/utility";
 import { ExternalLink } from "~/components/ExternalLink";
 import { ExternalLinkList, type ExternalLinkListItem } from "~/components/ExternalLinkList";
+import { WarningIcon, MailIcon } from "~/components/InterfaceIcons.js";
 import { MaintenanceBanner } from "~/components/MaintenanceBanner.js";
 import {
 	type NestingWorkshopProp,
@@ -472,7 +472,7 @@ function DisplayCardRow({
 			<span className="min-w-0">
 				<span className="flex min-w-0 flex-wrap items-center gap-2 text-sm font-medium text-gray-900 dark:text-gray-100">
 					{item.type === DisplayCardType.Maintenance && (
-						<AlertTriangle className="h-4 w-4 text-amber-600 dark:text-amber-400" />
+						<WarningIcon className="h-4 w-4 text-amber-600 dark:text-amber-400" />
 					)}
 					{item.pageHref ? (
 						<Link className="regular-link" to={item.pageHref}>
@@ -624,7 +624,7 @@ export default function Schedule({ loaderData }: Route.ComponentProps) {
 				</div>
 				<p className={clsx(NOTE_CLASS, "text-center")}>
 					<Link className={ICON_LINK_CLASS} to="/me/settings">
-						<Mail className="h-3.5 w-3.5" />
+						<MailIcon className="h-3.5 w-3.5" />
 						{t("email.notifications-prompt", { ns: "features" })}
 					</Link>
 				</p>
