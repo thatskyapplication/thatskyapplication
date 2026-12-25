@@ -19,7 +19,7 @@ import { SkeletonText } from "~/components/SkeletonText.js";
 import { CalendarIcon } from "~/components/SkyIcons.js";
 import type { SkyIcon } from "~/utility/create-sky-icon.js";
 import { SeasonIdToSeasonalEmoji } from "~/utility/emojis.js";
-import { formatRelativeTime } from "~/utility/relative-time.js";
+import { formatRelativeTime, type RelativeTimeLabels } from "~/utility/relative-time.js";
 import {
 	SPIRIT_HISTORY_LOCATION_STATE,
 	SPIRIT_HISTORY_PAGE_SIZE,
@@ -44,6 +44,7 @@ function SpiritHistoryEntry({
 	costs,
 	date,
 	dateTimeLabels,
+	initialRelativeLabels,
 	locale,
 	now,
 	number,
@@ -55,6 +56,7 @@ function SpiritHistoryEntry({
 	costs: readonly CostEntry[] | null;
 	date: Temporal.ZonedDateTime;
 	dateTimeLabels: DateTimeLabels;
+	initialRelativeLabels: RelativeTimeLabels | null;
 	locale: string;
 	now: number;
 	number: number;
@@ -97,7 +99,11 @@ function SpiritHistoryEntry({
 								)}
 							</time>
 							<span aria-hidden="true" className="h-3 w-px bg-current/40 md:hidden" />
-							<span>{formatRelativeTime(timestamp, now, locale, timeZone)}</span>
+							<span>
+								{initialRelativeLabels
+									? initialRelativeLabels[timestamp]
+									: formatRelativeTime(timestamp, now, locale, timeZone)}
+							</span>
 						</>
 					) : (
 						<CostList costs={costs} locale={locale} />
@@ -110,6 +116,7 @@ function SpiritHistoryEntry({
 
 export function SpiritHistory({
 	dateTimeLabels,
+	initialRelativeLabels,
 	locale,
 	now,
 	searchParams,
@@ -117,6 +124,7 @@ export function SpiritHistory({
 	timeZoneEstimated,
 }: {
 	dateTimeLabels: DateTimeLabels;
+	initialRelativeLabels: RelativeTimeLabels | null;
 	locale: string;
 	now: number;
 	searchParams: URLSearchParams;
@@ -187,6 +195,7 @@ export function SpiritHistory({
 						costs={costs}
 						date={date}
 						dateTimeLabels={dateTimeLabels}
+						initialRelativeLabels={initialRelativeLabels}
 						key={`${spirit.id}-${date.epochMilliseconds}`}
 						locale={locale}
 						now={now}

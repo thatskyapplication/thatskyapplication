@@ -8,7 +8,7 @@ import {
 } from "@thatskyapplication/utility";
 import { WarningIcon } from "~/components/InterfaceIcons.js";
 import { SkeletonText } from "~/components/SkeletonText.js";
-import { formatRelativeTime } from "~/utility/relative-time.js";
+import { formatRelativeTime, type RelativeTimeLabels } from "~/utility/relative-time.js";
 import { WARNING_BANNER_CLASS } from "~/utility/styles.js";
 import type { DateTimeLabels } from "~/utility/time.js";
 import { VisitNumber } from "./VisitNumber.js";
@@ -26,6 +26,7 @@ function VisitHistory({
 	dateTimeLabels,
 	entries,
 	headingId,
+	initialRelativeLabels,
 	locale,
 	now,
 	timeZone,
@@ -35,6 +36,7 @@ function VisitHistory({
 	dateTimeLabels: DateTimeLabels;
 	entries: readonly VisitEntry[];
 	headingId: string;
+	initialRelativeLabels: RelativeTimeLabels | null;
 	locale: string;
 	now: number;
 	timeZone: string;
@@ -85,7 +87,9 @@ function VisitHistory({
 									)}
 								</time>
 								<span className="mt-0.5 block text-xs leading-tight text-gray-600 dark:text-gray-400">
-									{formatRelativeTime(timestamp, now, locale, timeZone)}
+									{initialRelativeLabels
+										? initialRelativeLabels[timestamp]
+										: formatRelativeTime(timestamp, now, locale, timeZone)}
 								</span>
 							</div>
 						</li>
@@ -98,6 +102,7 @@ function VisitHistory({
 
 export function SpiritVisits({
 	dateTimeLabels,
+	initialRelativeLabels,
 	locale,
 	now,
 	spirit,
@@ -105,6 +110,7 @@ export function SpiritVisits({
 	timeZoneEstimated,
 }: {
 	dateTimeLabels: DateTimeLabels;
+	initialRelativeLabels: RelativeTimeLabels | null;
 	locale: string;
 	now: number;
 	spirit: Spirit;
@@ -173,6 +179,7 @@ export function SpiritVisits({
 						dateTimeLabels={dateTimeLabels}
 						entries={travellingVisits}
 						headingId="travelling-visits-title"
+						initialRelativeLabels={initialRelativeLabels}
 						locale={locale}
 						now={now}
 						timeZone={timeZone}
@@ -183,6 +190,7 @@ export function SpiritVisits({
 						dateTimeLabels={dateTimeLabels}
 						entries={returningVisits}
 						headingId="returning-visits-title"
+						initialRelativeLabels={initialRelativeLabels}
 						locale={locale}
 						now={now}
 						timeZone={timeZone}

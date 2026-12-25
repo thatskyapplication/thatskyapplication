@@ -34,6 +34,7 @@ import {
 import { EMOJIS } from "~/utility/emojis.js";
 import { friendshipTreeImageURLs } from "~/utility/friendship-tree.server.js";
 import { hexColour } from "~/utility/functions.js";
+import { relativeTimeLabels } from "~/utility/relative-time.js";
 import {
 	SPIRIT_HISTORY_PAGE_SIZE,
 	spiritHistoryURL,
@@ -195,10 +196,14 @@ export const loader = ({ context, request, url }: Route.LoaderArgs) => {
 		});
 	}
 
+	const timestamps = visitTimestamps(spirit);
+	const initialTimestamp = Date.now();
+
 	return {
-		dateTimeLabels: dateTimeLabels(visitTimestamps(spirit), { locale, timeZone, hour12 }),
+		dateTimeLabels: dateTimeLabels(timestamps, { locale, timeZone, hour12 }),
 		discordComponentEmbed: fitsDiscordComponentEmbed(container) ? container : null,
-		initialTimestamp: Date.now(),
+		initialRelativeLabels: relativeTimeLabels(timestamps, initialTimestamp, locale, timeZone),
+		initialTimestamp,
 		locale,
 		pageDescription,
 		pageTitle,
@@ -233,6 +238,10 @@ export default function Spirits({ loaderData }: Route.ComponentProps) {
 	const { t } = useTranslation();
 	const [searchParams] = useSearchParams();
 	const currentTimestamp = useCurrentTimestamp(loaderData.initialTimestamp);
+
+	const initialRelativeLabels =
+		currentTimestamp === loaderData.initialTimestamp ? loaderData.initialRelativeLabels : null;
+
 	const now = useMemo(
 		() => Temporal.Instant.fromEpochMilliseconds(currentTimestamp).toZonedDateTimeISO(TIME_ZONE),
 		[currentTimestamp],
@@ -260,6 +269,7 @@ export default function Spirits({ loaderData }: Route.ComponentProps) {
 					<SpiritView
 						dateTimeLabels={loaderData.dateTimeLabels}
 						historyURL={spiritHistoryURL(searchParams)}
+						initialRelativeLabels={initialRelativeLabels}
 						locale={loaderData.locale}
 						now={currentTimestamp}
 						spirit={selectedSpirit}
@@ -269,6 +279,7 @@ export default function Spirits({ loaderData }: Route.ComponentProps) {
 				) : (
 					<SpiritHistory
 						dateTimeLabels={loaderData.dateTimeLabels}
+						initialRelativeLabels={initialRelativeLabels}
 						locale={loaderData.locale}
 						now={currentTimestamp}
 						searchParams={searchParams}

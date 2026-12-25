@@ -1,3 +1,5 @@
+export type RelativeTimeLabels = Readonly<Record<number, string>>;
+
 export function formatRelativeTime(
 	timestamp: number,
 	nowTimestamp: number,
@@ -33,4 +35,19 @@ export function formatRelativeTime(
 	}
 
 	return formatter.format(Math.trunc(exactDuration.total("second")), "second");
+}
+
+export function relativeTimeLabels(
+	timestamps: Iterable<number>,
+	nowTimestamp: number,
+	locale: string,
+	timeZone: string,
+): RelativeTimeLabels {
+	const labels: Record<number, string> = {};
+
+	for (const timestamp of timestamps) {
+		labels[timestamp] ??= formatRelativeTime(timestamp, nowTimestamp, locale, timeZone);
+	}
+
+	return labels;
 }

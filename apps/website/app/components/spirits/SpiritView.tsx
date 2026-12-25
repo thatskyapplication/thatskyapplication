@@ -8,6 +8,7 @@ import { ExternalLink } from "~/components/ExternalLink";
 import { ShareButton } from "~/components/ShareButton.js";
 import { CatalogueIcon } from "~/components/SkyIcons.js";
 import { SeasonIdToSeasonalEmoji } from "~/utility/emojis.js";
+import type { RelativeTimeLabels } from "~/utility/relative-time.js";
 import { fromSpiritHistory } from "~/utility/spirits.js";
 import { NOTE_CLASS, VIEW_LINK_CLASS } from "~/utility/styles.js";
 import type { DateTimeLabels } from "~/utility/time.js";
@@ -17,6 +18,7 @@ import { SpiritVisits } from "./SpiritVisits.js";
 export function SpiritView({
 	dateTimeLabels,
 	historyURL,
+	initialRelativeLabels,
 	locale,
 	now,
 	spirit,
@@ -25,6 +27,7 @@ export function SpiritView({
 }: {
 	dateTimeLabels: DateTimeLabels;
 	historyURL: string;
+	initialRelativeLabels: RelativeTimeLabels | null;
 	locale: string;
 	now: number;
 	spirit: Spirit;
@@ -83,6 +86,7 @@ export function SpiritView({
 
 			<SpiritVisits
 				dateTimeLabels={dateTimeLabels}
+				initialRelativeLabels={initialRelativeLabels}
 				locale={locale}
 				now={now}
 				spirit={spirit}
