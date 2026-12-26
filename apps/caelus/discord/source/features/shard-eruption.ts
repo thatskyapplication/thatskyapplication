@@ -116,11 +116,10 @@ function todayData(
 	const offset = requestedDate?.since(now.toPlainDate()).days ?? 0;
 	const effectiveOffset = Math.min(Math.max(offset, minimumOffset), maximumOffset);
 	const date = now.add({ days: effectiveOffset });
+	const dateString = date.toPlainDate().toString();
 	const shardYesterday =
 		effectiveOffset === minimumOffset ? undefined : shardEruption(date.subtract({ days: 1 }));
 	const shard = shardEruption(now);
-	const shardTomorrow =
-		effectiveOffset === maximumOffset ? undefined : shardEruption(date.add({ days: 1 }));
 
 	const buttonYesterday: APIButtonComponentWithCustomId = {
 		type: ComponentType.Button,
@@ -159,20 +158,36 @@ function todayData(
 		button.emoji = shardEruptionEmoji(shard.strong);
 	}
 
-	if (shardTomorrow) {
-		buttonTomorrow.emoji = shardEruptionEmoji(shardTomorrow.strong);
-	}
-
 	const container = shardEruptionContainer({
 		date,
 		emojis: EMOJIS,
-		link: `${SHARD_ERUPTION_URL}?date=${date.toPlainDate().toString()}`,
+		link: `${SHARD_ERUPTION_URL}?date=${dateString}`,
 		locale,
 		now,
 		t: getFixedT(locale),
 	});
 
 	if (navigation) {
+		let nextDangerousDate: string | null = null;
+
+		for (let days = 1; days <= maximumOffset - effectiveOffset; days++) {
+			const candidate = date.add({ days });
+			const eruption = shardEruption(candidate);
+
+			if (!eruption) {
+				continue;
+			}
+
+			if (days === 1) {
+				buttonTomorrow.emoji = shardEruptionEmoji(eruption.strong);
+			}
+
+			if (eruption.strong) {
+				nextDangerousDate = candidate.toPlainDate().toString();
+				break;
+			}
+		}
+
 		container.components.push(
 			{
 				type: ComponentType.Separator,
@@ -181,13 +196,22 @@ function todayData(
 			},
 			{
 				type: ComponentType.ActionRow,
+				components: [buttonYesterday, button, buttonTomorrow],
+			},
+			{
+				type: ComponentType.ActionRow,
 				components: [
-					buttonYesterday,
-					button,
-					buttonTomorrow,
 					{
 						type: ComponentType.Button,
-						custom_id: `${CustomId.ShardEruptionBrowse}§${date.toPlainDate().toString()}`,
+						custom_id: `${CustomId.ShardEruptionTodayNextDangerous}§${nextDangerousDate ?? dateString}`,
+						disabled: nextDangerousDate === null,
+						emoji: MISCELLANEOUS_EMOJIS.ShardStrong,
+						label: t("shard-eruption.next-dangerous", { lng: locale, ns: "features" }),
+						style: ButtonStyle.Secondary,
+					},
+					{
+						type: ComponentType.Button,
+						custom_id: `${CustomId.ShardEruptionBrowse}§${dateString}`,
 						emoji: MISCELLANEOUS_EMOJIS.Globe,
 						label: t("shard-eruption.browse", { lng: locale, ns: "features" }),
 						style: ButtonStyle.Secondary,

@@ -758,7 +758,11 @@ export default {
 					return;
 				}
 
-				if (id === CustomId.ShardEruptionTodayBack || id === CustomId.ShardEruptionTodayNext) {
+				if (
+					id === CustomId.ShardEruptionTodayBack ||
+					id === CustomId.ShardEruptionTodayNext ||
+					id === CustomId.ShardEruptionTodayNextDangerous
+				) {
 					if (await isNotComponentsV2(data)) {
 						return;
 					}

@@ -3246,6 +3246,7 @@ export default {
 			browse: "Browse",
 			"realm-area": "$t(general:realms.{{realm}}) ($t(general:areas.{{area}}))",
 			next: "Next eruption",
+			"next-dangerous": "Next dangerous",
 			"next-matching": "Next matching eruption",
 			live: "Active now",
 			ended: "Eruptions have ended",
