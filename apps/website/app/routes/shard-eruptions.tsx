@@ -1,4 +1,5 @@
-import { useEffect, useRef } from "react";
+import { Popover } from "@base-ui/react/popover";
+import { useEffect, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
 import {
 	Link,
@@ -213,6 +214,7 @@ export default function ShardEruptions({ loaderData }: Route.ComponentProps) {
 			: searchParams;
 	const filters = parseShardFilters(params);
 	const hasSelectedDate = selectedDate !== null;
+	const [datePicker] = useState(() => Popover.createHandle());
 	const detailRef = useRef<HTMLElement>(null);
 	const historyFocus = useRef(new Map<string, string>());
 	const now = useCurrentTimestamp(initialTimestamp, transitions);
@@ -226,7 +228,7 @@ export default function ShardEruptions({ loaderData }: Route.ComponentProps) {
 		filters,
 		now,
 	);
-	const rangeProps = { page, minimumPage, maximumPage, range, filters };
+	const rangeProps = { datePicker, page, minimumPage, maximumPage, range, filters };
 	const changeFilters = (nextFilters: Filters) => {
 		void navigate(shardPath({ page }, nextFilters), {
 			// A filter navigation cancels an in-flight time zone or daily reset refresh.
@@ -297,6 +299,7 @@ export default function ShardEruptions({ loaderData }: Route.ComponentProps) {
 							anchorDate={selectedDate ?? days[0]!.date}
 							className={`${DATE_NAVIGATION_CLASS} max-sm:px-2 max-sm:[&>span]:hidden`}
 							getDateURL={dateURL}
+							handle={datePicker}
 							label={t("jump-to-date", { ns: "general" })}
 							locale={locale}
 							maximumDate={maximumDate}

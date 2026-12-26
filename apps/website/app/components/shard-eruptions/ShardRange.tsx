@@ -1,15 +1,18 @@
+import { Popover } from "@base-ui/react/popover";
 import { useTranslation } from "react-i18next";
 import { Link } from "react-router";
 import { ChevronLeftIcon, ChevronRightIcon } from "~/components/InterfaceIcons.js";
 import { type ShardFilters, shardPath } from "~/utility/shard-eruptions.js";
 
 export function ShardRange({
+	datePicker,
 	page,
 	minimumPage,
 	maximumPage,
 	range,
 	filters,
 }: {
+	datePicker: Popover.Handle<unknown>;
 	page: number;
 	minimumPage: number;
 	maximumPage: number;
@@ -53,12 +56,13 @@ export function ShardRange({
 			className="flex items-center justify-between gap-1"
 		>
 			{controls[0]}
-			<span
-				aria-live="polite"
-				className="text-center text-base font-semibold tabular-nums sm:text-lg"
+			<Popover.Trigger
+				className="min-h-9 min-w-0 flex-1 rounded-lg text-center text-base font-semibold tabular-nums transition-colors hover:bg-black/5 focus-visible:outline-2 focus-visible:outline-blue-500 active:bg-black/10 sm:text-lg dark:hover:bg-white/10 dark:active:bg-white/15"
+				handle={datePicker}
 			>
-				{range}
-			</span>
+				<span aria-live="polite">{range}</span>
+				<span className="sr-only">{t("jump-to-date", { ns: "general" })}</span>
+			</Popover.Trigger>
 			{controls[1]}
 		</nav>
 	);

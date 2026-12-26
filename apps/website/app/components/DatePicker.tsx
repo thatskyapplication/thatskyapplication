@@ -49,6 +49,7 @@ export function DatePicker({
 	anchorDate,
 	className,
 	getDateURL,
+	handle,
 	iconOnly = false,
 	label,
 	locale,
@@ -61,6 +62,7 @@ export function DatePicker({
 	anchorDate: string;
 	className: string;
 	getDateURL: (date: string) => string;
+	handle?: Popover.Handle<unknown>;
 	iconOnly?: boolean;
 	label: string;
 	locale: string;
@@ -115,6 +117,7 @@ export function DatePicker({
 
 	return (
 		<Popover.Root
+			handle={handle}
 			onOpenChange={(open) => {
 				if (open) {
 					setMode(DatePickerMode.Days);
