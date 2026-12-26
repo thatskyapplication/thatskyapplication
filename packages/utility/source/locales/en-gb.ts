@@ -2233,7 +2233,7 @@ export default {
 		"shard-eruption": "Shard eruption",
 		"shard-memories": {
 			[ShardMemory.Jellyfish]: "Jellyfish",
-			[ShardMemory.Crab]: "Crab",
+			[ShardMemory.DarkCrab]: "Dark crab",
 			[ShardMemory.Manta]: "Manta",
 			[ShardMemory.DarkDragon]: "Dark dragon",
 			[ShardMemory.Whale]: "Whale",

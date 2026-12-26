@@ -206,7 +206,7 @@ const SHARD_ERUPTION_RELOCATIONS: Readonly<Record<string, ShardEruptionArea>> = 
 
 export const ShardMemory = {
 	Jellyfish: 0,
-	Crab: 1,
+	DarkCrab: 1,
 	Manta: 2,
 	DarkDragon: 3,
 	Whale: 4,
