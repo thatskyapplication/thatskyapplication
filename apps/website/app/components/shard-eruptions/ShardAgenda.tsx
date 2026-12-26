@@ -89,9 +89,10 @@ export function ShardAgenda({
 									</div>
 								</>
 							) : (
-								<span className="col-span-2 text-sm text-gray-500 dark:text-gray-400">
+								<div className="col-span-2 flex items-center gap-2 text-sm text-gray-500 dark:text-gray-400">
+									<EmojiIcon className="size-5 sm:size-6" emoji={MISCELLANEOUS_EMOJIS.NoShard} />
 									{t("shard-eruption.no-eruption", { ns: "features" })}
-								</span>
+								</div>
 							)}
 							<ChevronRightIcon
 								className={clsx(

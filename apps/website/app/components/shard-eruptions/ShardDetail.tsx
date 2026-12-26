@@ -4,7 +4,6 @@ import { useTranslation } from "react-i18next";
 import { Link, useLocation } from "react-router";
 import { EmojiIcon } from "~/components/EmojiIcon.js";
 import { ShardRewardIcon } from "~/components/ShardRewardIcon.js";
-import { ShardEruptionsIcon } from "~/components/SkyIcons.js";
 import { MISCELLANEOUS_EMOJIS } from "~/utility/emojis.js";
 import { shardCountdown, shardPath, type ShardFilters } from "~/utility/shard-eruptions.js";
 import type { ShardDay } from "~/utility/shard-eruptions.server.js";
@@ -63,7 +62,7 @@ export function ShardDetail({
 		>
 			<header className="flex items-start justify-between gap-3">
 				<h2 className="flex min-w-0 items-center gap-2 text-xl leading-tight font-bold text-balance wrap-anywhere sm:text-2xl xl:text-3xl">
-					{!shard && <ShardEruptionsIcon className="size-6 shrink-0 text-gray-400" />}
+					{!shard && <EmojiIcon className="size-6" emoji={MISCELLANEOUS_EMOJIS.NoShard} />}
 					{shard
 						? t(`areas.${shard.area}`, { ns: "general" })
 						: t("shard-eruption.no-eruption", { ns: "features" })}

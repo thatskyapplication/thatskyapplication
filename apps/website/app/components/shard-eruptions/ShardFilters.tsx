@@ -9,6 +9,12 @@ import {
 } from "~/utility/shard-eruptions.js";
 import { ShardFilterToggle } from "./ShardFilterToggle.js";
 
+const SHARD_DAY_EMOJIS = {
+	"no-eruption": MISCELLANEOUS_EMOJIS.NoShard,
+	regular: MISCELLANEOUS_EMOJIS.ShardRegular,
+	dangerous: MISCELLANEOUS_EMOJIS.ShardStrong,
+} as const;
+
 function toggle<T>(values: readonly T[], value: T) {
 	return values.includes(value) ? values.filter((item) => item !== value) : [...values, value];
 }
@@ -25,7 +31,7 @@ export function ShardFilters({
 		<div className="flex flex-col gap-2">
 			<div
 				aria-label={t("shard-eruption.day-type", { ns: "features" })}
-				className="flex flex-wrap gap-1.5"
+				className="flex flex-wrap gap-1.5 max-[384px]:gap-1"
 				role="group"
 			>
 				{SHARD_DAY_TYPES.map((type) => (
@@ -34,15 +40,7 @@ export function ShardFilters({
 						onToggle={() => onChange({ types: toggle(types, type), memories })}
 						selected={types.includes(type)}
 					>
-						{type !== "no-eruption" && (
-							<EmojiIcon
-								emoji={
-									type === "regular"
-										? MISCELLANEOUS_EMOJIS.ShardRegular
-										: MISCELLANEOUS_EMOJIS.ShardStrong
-								}
-							/>
-						)}
+						<EmojiIcon emoji={SHARD_DAY_EMOJIS[type]} />
 						{t(`shard-eruption.${type}`, { ns: "features" })}
 					</ShardFilterToggle>
 				))}
