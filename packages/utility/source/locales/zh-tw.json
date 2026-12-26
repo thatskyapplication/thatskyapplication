@@ -1895,6 +1895,14 @@
 		"today": "今天",
 		"this-week": "本週",
 		"shard-eruption": "碎片噴發",
+		"shard-memories": {
+			"0": "",
+			"1": "",
+			"2": "",
+			"3": "",
+			"4": "",
+			"5": ""
+		},
 		"donate": "贊助",
 		"wiki": "Wiki",
 		"web-store": "網路商店",
@@ -2362,6 +2370,7 @@
 			"description-short": "瀏覽所有物品。",
 			"highlight-owned": "標示我已擁有的物品",
 			"no-source": "無來源。",
+			"part-of": "",
 			"search-placeholder": "搜尋物品……",
 			"sections": {
 				"outfits": "褲子",
@@ -2383,11 +2392,13 @@
 			"description-short": "查看今天的每日指南。",
 			"distribution-type-label": {
 				"0": "精簡",
-				"1": "媒體"
+				"1": "媒體",
+				"2": ""
 			},
 			"distribution-type-description": {
 				"0": "精簡格式，易於瀏覽。",
-				"1": "所有媒體都會內嵌顯示，訊息篇幅會較大。"
+				"1": "所有媒體都會內嵌顯示，訊息篇幅會較大。",
+				"2": ""
 			},
 			"setup-description": "在你的伺服器設定每日指南推播！請使用下方選單選擇頻道，並可選擇偏好的格式。",
 			"setup-no-channel-selected": "尚未選擇頻道。",
@@ -2776,7 +2787,35 @@
 			"no-shard-eruptions-not-today": "這一天沒有碎片噴發。",
 			"browse-no-shard": "無碎片噴發。",
 			"browse": "瀏覽",
-			"realm-area": "$t(general:realms.{{realm}})（$t(general:areas.{{area}})）"
+			"realm-area": "$t(general:realms.{{realm}})（$t(general:areas.{{area}})）",
+			"next": "",
+			"next-dangerous": "",
+			"next-matching": "",
+			"live": "",
+			"ended": "",
+			"ends": "",
+			"starts": "",
+			"ends-in": "",
+			"starts-in": "",
+			"next-window": "",
+			"back-to-now": "",
+			"outside-filters": "",
+			"outside-range": "",
+			"day-type": "",
+			"no-eruption": "",
+			"regular": "",
+			"dangerous": "",
+			"memories": "",
+			"reset-filters": "",
+			"no-matches": "",
+			"memories-require-dangerous": "",
+			"include-dangerous": "",
+			"clear-memories": "",
+			"local-windows": "",
+			"view-map": "",
+			"map-title": "",
+			"full-size": "",
+			"schedule-changes": ""
 		},
 		"sky-profile": {
 			"name": "光遇個人簡介",
