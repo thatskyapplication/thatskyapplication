@@ -48,6 +48,7 @@ import {
 	SCHEDULE_TYPE_TO_WIKI_KEY,
 } from "~/utility/schedule.js";
 import { spiritWikiLink } from "~/utility/spirits.js";
+import { type ScheduleTime, scheduleTimeFormatter } from "~/utility/time.js";
 
 interface CalendarEntryInput {
 	key: string;
@@ -65,7 +66,7 @@ interface CalendarEntryInput {
 	marketingURL?: string;
 	infographicURL?: string;
 	acknowledgement?: string;
-	times?: readonly string[];
+	times?: readonly ScheduleTime[];
 	spiritLinks?: readonly ExternalLinkListItem[];
 }
 
@@ -138,7 +139,6 @@ export function calendarEntriesBetween({
 		hour12,
 	});
 
-	const timeFormat = new Intl.DateTimeFormat(locale, { timeStyle: "short", timeZone, hour12 });
 	const dateFormat = new Intl.DateTimeFormat(locale, { dateStyle: "medium", timeZone });
 
 	const formatDateRange = (firstDate: Temporal.PlainDate, lastDate: Temporal.PlainDate) => {
@@ -350,6 +350,10 @@ export function calendarEntriesBetween({
 	}
 
 	if (dayMarkers) {
+		const formatTime = scheduleTimeFormatter(
+			new Intl.DateTimeFormat(locale, { timeStyle: "short", timeZone, hour12 }),
+			t,
+		);
 		const skyRangeLimit = rangeEnd.withTimeZone(TIME_ZONE);
 		const shardEruptionLabel = t(ScheduleTypeToLocaleKey[ScheduleType.ShardEruption]);
 		const eyeOfEdenLabel = t(ScheduleTypeToLocaleKey[ScheduleType.EyeOfEden]);
@@ -392,13 +396,7 @@ export function calendarEntriesBetween({
 						label: shardEruptionLabel,
 						start: skyDate,
 						end: skyDate.add({ days: 1 }),
-						times: shard.timestamps.map(({ start, end }) =>
-							t("time-range", {
-								ns: "general",
-								start: timeFormat.format(start.epochMilliseconds),
-								end: timeFormat.format(end.epochMilliseconds),
-							}),
-						),
+						times: shard.timestamps.map(formatTime),
 						iconEmojiIds: [emoji.id],
 						detail: t("shard-eruption.realm-area", {
 							ns: "features",

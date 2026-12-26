@@ -52,9 +52,7 @@ export function ShardWindows({
 						{estimated ? <SkeletonText>{range}</SkeletonText> : range}
 						{highlight && (
 							<span className="sr-only">
-								{t(active ? "schedule.overview-active" : "shard-eruption.next-window", {
-									ns: "features",
-								})}
+								{t(active ? "active" : "next-window", { ns: "general" })}
 							</span>
 						)}
 					</li>

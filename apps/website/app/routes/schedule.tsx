@@ -1,18 +1,21 @@
 import { clsx } from "clsx";
+import { parseCookie } from "cookie";
 import type { TFunction } from "i18next";
-import { useMemo } from "react";
+import { useId, useLayoutEffect, useMemo, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { data, type HeadersArgs, Link } from "react-router";
 import { patchNoteVersion, upcomingPatchNote } from "@thatskyapplication/sky-links";
 import {
 	formatEmojiURL,
 	daysUntil,
+	nextScheduleOccurrences,
 	returningSpiritsSchedule,
 	upcomingMaintenancePeriods,
 	SCHEDULES,
 	type ScheduleOccurrence,
 	ScheduleType,
 	type ScheduleTypes,
+	shardEruption,
 	skyCurrentSeason,
 	skyNow,
 	skyNotEndedEvents,
@@ -23,17 +26,20 @@ import {
 } from "@thatskyapplication/utility";
 import { ExternalLink } from "~/components/ExternalLink";
 import { ExternalLinkList, type ExternalLinkListItem } from "~/components/ExternalLinkList";
-import { WarningIcon, MailIcon } from "~/components/InterfaceIcons.js";
+import { ChevronDownIcon, WarningIcon, MailIcon } from "~/components/InterfaceIcons.js";
 import { MaintenanceBanner } from "~/components/MaintenanceBanner.js";
 import {
 	type NestingWorkshopProp,
 	NestingWorkshopProps,
 } from "~/components/NestingWorkshopProps.js";
 import { CentredSitePage } from "~/components/PageLayout";
+import { ScheduleFilters } from "~/components/schedule/ScheduleFilters.js";
+import { ScheduleWindows } from "~/components/schedule/ScheduleWindows.js";
 import { ShardEruptionScheduleChangeBanner } from "~/components/ShardEruptionScheduleChangeBanner";
 import { SkeletonText } from "~/components/SkeletonText";
 import { TimeTopBar } from "~/components/TimeTopBar";
 import { useCurrentTimestamp, useSkyDailyResetRevalidator } from "~/hooks/use-current-timestamp.js";
+import { useScheduleFilters } from "~/hooks/use-schedule-filters.js";
 import { getInstance, getLocale } from "~/middleware/i18next.js";
 import { getRequestSession } from "~/middleware/session.js";
 import pino from "~/pino.js";
@@ -42,22 +48,29 @@ import { cardContainer } from "~/utility/discord-component-embed.server.js";
 import { DyeTypeToEmoji } from "~/utility/emojis.js";
 import { hexColour } from "~/utility/functions.js";
 import { fetchNestingWorkshopProps } from "~/utility/nesting-workshop.server.js";
+import { formatCountdownSeconds, inFinalMinute } from "~/utility/relative-time.js";
 import {
 	DOUBLE_HEART_PERIODS,
 	DOUBLE_TREASURE_CANDLE_PERIODS,
 	doubleSeasonalLightPeriods,
+	HIDDEN_SCHEDULES_COOKIE,
+	LIGHT_SCHEDULES,
 	type LimitedPeriodGroup,
+	parseHiddenSchedules,
 	RADIANCE_PERIODS,
+	REPEATING_ACTIVITIES,
+	type ScheduleFilter,
 	SCHEDULE_TYPE_TO_WIKI_KEY,
 } from "~/utility/schedule.js";
 import { isShardEruptionScheduleChangeDismissed } from "~/utility/shard-eruption-schedule-change.server";
 import { spiritWikiLink } from "~/utility/spirits.js";
-import { ICON_LINK_CLASS, NOTE_CLASS } from "~/utility/styles.js";
+import { ICON_LINK_CLASS, NOTE_CLASS, SECTION_HEADING_CLASS } from "~/utility/styles.js";
 import { formatClockTimes, maintenanceBannerLabels, type TimePreferences } from "~/utility/time.js";
 import { getTimePreferences } from "~/utility/time.server";
 import type { Route } from "./+types/schedule.js";
 
 const SHARD_ERUPTION_PAGE_HREF = "/shard-eruptions" as const;
+const FILTERS_ID = "schedule-filters" as const;
 
 export const meta: Route.MetaFunction = ({ loaderData, location }) => {
 	const url = String(new URL(location.pathname, WEBSITE_URL));
@@ -105,6 +118,11 @@ function formatRelativeTime(
 	now: Temporal.ZonedDateTime,
 	{ locale }: TimePreferences,
 ) {
+	const remaining = date.epochMilliseconds - now.epochMilliseconds;
+	if (inFinalMinute(remaining)) {
+		return formatCountdownSeconds(remaining, locale);
+	}
+
 	const relativeTimeFormat = new Intl.RelativeTimeFormat(locale, { numeric: "always" });
 	const differenceInMinutes = Math.round(date.since(now).total("minutes"));
 
@@ -119,14 +137,6 @@ function formatRelativeTime(
 	}
 
 	return relativeTimeFormat.format(Math.round(daysUntil(date, now)), "day");
-}
-
-const enum DisplayCardType {
-	Season = 0,
-	Event = 1,
-	Schedule = 2,
-	Maintenance = 3,
-	Update = 4,
 }
 
 const enum DisplayCardBadge {
@@ -165,26 +175,21 @@ const BADGE_STYLES: Readonly<
 const SCHEDULE_BADGES: Readonly<Partial<Record<ScheduleTypes, DisplayCardBadge>>> = {
 	[ScheduleType.TravellingSpirit]: DisplayCardBadge.TravellingSpirit,
 	[ScheduleType.ReturningSpirits]: DisplayCardBadge.ReturningSpirits,
-	[ScheduleType.PollutedGeyser]: DisplayCardBadge.Light,
-	[ScheduleType.Grandma]: DisplayCardBadge.Light,
-	[ScheduleType.Turtle]: DisplayCardBadge.Light,
-	[ScheduleType.DreamsSkater]: DisplayCardBadge.Light,
 };
 
 interface DisplayCard {
-	type: DisplayCardType;
+	type: ScheduleFilter;
 	badge?: DisplayCardBadge | undefined;
 	key: string;
 	label: string;
 	wikiURL?: string | undefined;
 	spiritLinks?: readonly ExternalLinkListItem[] | undefined;
 	dyeIcons?: readonly { label: string; url: string }[] | undefined;
-	pageHref?: string | undefined;
 	nestingWorkshop?: readonly NestingWorkshopProp[] | undefined;
 	active: boolean;
 	next: string;
-	nextUnix: number;
-	relative: string;
+	nextUnix: number | null;
+	relative: string | null;
 	end?: string | null | undefined;
 	endRelative?: string | null | undefined;
 	endUnix?: number | null | undefined;
@@ -230,13 +235,12 @@ function buildScheduleView(
 		const wikiKey = spiritId ? `general:spirit-wiki.${spiritId}` : SCHEDULE_TYPE_TO_WIKI_KEY[type];
 
 		return {
-			type: DisplayCardType.Schedule,
-			badge: SCHEDULE_BADGES[type],
+			type,
+			badge: LIGHT_SCHEDULES.includes(type) ? DisplayCardBadge.Light : SCHEDULE_BADGES[type],
 			key,
 			label: t(spiritId ? `general:spirits.${spiritId}` : ScheduleTypeToLocaleKey[type]),
 			wikiURL: wikiKey ? t(wikiKey) : undefined,
 			spiritLinks: spiritIds?.map((occurrenceSpiritId) => spiritWikiLink(occurrenceSpiritId, t)),
-			pageHref: type === ScheduleType.ShardEruption ? SHARD_ERUPTION_PAGE_HREF : undefined,
 			nestingWorkshop:
 				type === ScheduleType.NestingWorkshop && nestingWorkshop.length > 0
 					? nestingWorkshop
@@ -257,10 +261,22 @@ function buildScheduleView(
 	};
 
 	for (const { type, resolve } of SCHEDULES) {
-		const occurrence = resolve(now);
+		const [occurrence] = nextScheduleOccurrences(resolve, now, 1);
 
 		if (occurrence) {
 			cards.push(scheduleCard(type, occurrence, `${type}`));
+		} else if (type === ScheduleType.TravellingSpirit) {
+			// The estimated arrival has passed without a confirmed visit.
+			cards.push({
+				type,
+				badge: SCHEDULE_BADGES[type],
+				key: `${type}`,
+				label: t(ScheduleTypeToLocaleKey[type]),
+				active: false,
+				next: t("schedule.next-visit-unconfirmed", { ns: "features" }),
+				nextUnix: null,
+				relative: null,
+			});
 		}
 	}
 
@@ -283,7 +299,7 @@ function buildScheduleView(
 		}
 
 		cards.push({
-			type: DisplayCardType.Season,
+			type: ScheduleType.Season,
 			badge: DisplayCardBadge.Season,
 			key: `season-${displayedSeason.id}`,
 			label: t(`general:seasons.${displayedSeason.id}`),
@@ -294,7 +310,7 @@ function buildScheduleView(
 
 	for (const { id, name, start, end, endUnconfirmed } of skyNotEndedEvents(now).values()) {
 		cards.push({
-			type: DisplayCardType.Event,
+			type: ScheduleType.Events,
 			badge: DisplayCardBadge.Event,
 			key: `event-${id}`,
 			label: t(`general:${name}`),
@@ -320,7 +336,7 @@ function buildScheduleView(
 			}
 
 			cards.push({
-				type: DisplayCardType.Event,
+				type: name === "radiance-event" ? ScheduleType.RadianceEvent : name,
 				badge: DisplayCardBadge.Event,
 				key: `${name}-${start.epochMilliseconds}`,
 				label: t(`general:event-names.${name}`),
@@ -339,7 +355,7 @@ function buildScheduleView(
 		const { start } = upcomingMaintenance.period;
 
 		cards.push({
-			type: DisplayCardType.Maintenance,
+			type: ScheduleType.Maintenance,
 			key: "maintenance",
 			label: t("general:maintenance"),
 			active: false,
@@ -357,7 +373,7 @@ function buildScheduleView(
 		const start = date.toZonedDateTime(preferences.timeZone);
 
 		cards.push({
-			type: DisplayCardType.Update,
+			type: ScheduleType.Update,
 			key: `update-${upcomingUpdate.date}`,
 			label: t("features:schedule.update-version", {
 				version: patchNoteVersion(upcomingUpdate.identifier),
@@ -386,11 +402,8 @@ function buildScheduleView(
 		}
 	}
 
-	active.sort(
-		(a, b) => (b.endUnix ?? Number.POSITIVE_INFINITY) - (a.endUnix ?? Number.POSITIVE_INFINITY),
-	);
-
-	upcoming.sort((a, b) => a.nextUnix - b.nextUnix);
+	active.sort((a, b) => (b.endUnix ?? Infinity) - (a.endUnix ?? Infinity));
+	upcoming.sort((a, b) => (a.nextUnix ?? Infinity) - (b.nextUnix ?? Infinity));
 
 	return {
 		active,
@@ -430,11 +443,18 @@ export const loader = async ({ request, context, url }: Route.LoaderArgs) => {
 			initialTimestamp,
 			...preferences,
 			initialView: buildScheduleView(initialTimestamp, preferences, t, nestingWorkshop),
+			initialHidden: parseHiddenSchedules(
+				parseCookie(request.headers.get("Cookie") ?? "")[HIDDEN_SCHEDULES_COOKIE],
+			),
+			transitions: shardEruption(now)?.timestamps.flatMap(({ start, end }) => [
+				start.epochMilliseconds,
+				end.epochMilliseconds,
+			]),
 			nestingWorkshop,
 			scheduleChangeDismissed: isShardEruptionScheduleChangeDismissed(request),
 			title,
 		},
-		{ headers: discordUser ? { "Cache-Control": "no-store" } : {} },
+		{ headers: { "Cache-Control": "no-store" } },
 	);
 };
 
@@ -442,18 +462,74 @@ export function headers({ loaderHeaders }: HeadersArgs) {
 	return loaderHeaders;
 }
 
+function FinalMinute({
+	initial,
+	locale,
+	now,
+	target,
+}: {
+	initial: string;
+	locale: string;
+	now: number;
+	target: number;
+}) {
+	const timestamp = useCurrentTimestamp(now, [target]);
+	// Preserve the server's spacing until the first tick. Intl varies across browsers.
+	return timestamp === now ? initial : formatCountdownSeconds(target - timestamp, locale);
+}
+
+// Moving a row between sections remounts its controls. Only restore focus if the
+// focused control was removed and nothing else took focus during the update.
+function preserveScheduleFocus(control: HTMLElement | null) {
+	if (!control) {
+		return;
+	}
+
+	return () => {
+		if (document.activeElement !== control) {
+			return;
+		}
+
+		queueMicrotask(() => {
+			if (document.activeElement === document.body) {
+				const replacement = control.id ? document.getElementById(control.id) : null;
+				(replacement ?? document.getElementById(FILTERS_ID))?.focus({ preventScroll: true });
+			}
+		});
+	};
+}
+
+function ShardEruptionLink({ id, label }: { id: string; label: string }) {
+	const ref = useRef<HTMLAnchorElement>(null);
+	// React Router merges Link refs without forwarding the callback's cleanup.
+	useLayoutEffect(() => preserveScheduleFocus(ref.current), []);
+
+	return (
+		<Link className="regular-link" id={id} ref={ref} to={SHARD_ERUPTION_PAGE_HREF}>
+			{label}
+		</Link>
+	);
+}
+
 function DisplayCardRow({
 	item,
-	locale,
+	expanded,
+	onToggle,
+	preferences,
 	now,
 	timeZoneEstimated,
 }: {
 	item: DisplayCard;
-	locale: string;
+	expanded: boolean;
+	onToggle: () => void;
+	preferences: TimePreferences;
 	now: Temporal.ZonedDateTime;
 	timeZoneEstimated: boolean;
 }) {
 	const { t } = useTranslation();
+	const { locale } = preferences;
+	const detailsId = useId();
+	const schedule = REPEATING_ACTIVITIES.find(({ type }) => item.type === type);
 
 	const endUnconfirmed = item.active && item.endUnconfirmed;
 
@@ -464,20 +540,47 @@ function DisplayCardRow({
 			})
 		: item.next;
 
-	const relative = item.active ? item.endRelative : item.relative;
+	const target = item.active ? item.endUnix : item.nextUnix;
+	const initialRelative = item.active ? item.endRelative : item.relative;
+	const relative =
+		item.type !== ScheduleType.Update &&
+		initialRelative &&
+		target != null &&
+		inFinalMinute(target - now.epochMilliseconds) ? (
+			<FinalMinute
+				initial={initialRelative}
+				locale={locale}
+				now={now.epochMilliseconds}
+				target={target}
+			/>
+		) : (
+			initialRelative
+		);
 	const badge = item.badge === undefined ? undefined : BADGE_STYLES[item.badge];
 
 	return (
-		<div className="col-span-4 grid grid-cols-[minmax(0,1fr)_auto] items-center gap-x-3 gap-y-1 py-2 md:grid-cols-subgrid">
+		<div className="relative col-span-4 grid grid-cols-[minmax(0,1fr)_auto] items-center gap-x-3 gap-y-1 py-2 md:grid-cols-subgrid">
 			<span className="min-w-0">
 				<span className="flex min-w-0 flex-wrap items-center gap-2 text-sm font-medium text-gray-900 dark:text-gray-100">
-					{item.type === DisplayCardType.Maintenance && (
+					{item.type === ScheduleType.Maintenance && (
 						<WarningIcon className="h-4 w-4 text-amber-600 dark:text-amber-400" />
 					)}
-					{item.pageHref ? (
-						<Link className="regular-link" to={item.pageHref}>
+					{schedule ? (
+						<button
+							aria-controls={expanded ? detailsId : undefined}
+							aria-expanded={expanded}
+							className="group -my-2 inline-flex min-w-0 items-center gap-1 py-2 text-start after:absolute after:inset-0 hover:text-blue-700 focus-visible:outline-2 focus-visible:outline-blue-500 dark:hover:text-blue-300"
+							id={`schedule-${item.key}`}
+							onClick={onToggle}
+							ref={preserveScheduleFocus}
+							title={t("schedule.more-times", { ns: "features" })}
+							type="button"
+						>
 							{item.label}
-						</Link>
+							<ChevronDownIcon className="size-3 shrink-0 text-gray-500 group-hover:text-current group-aria-expanded:rotate-180 dark:text-gray-400" />
+						</button>
+					) : item.type === ScheduleType.ShardEruption ? (
+						<ShardEruptionLink id={`schedule-${item.key}`} label={item.label} />
 					) : (
 						item.label
 					)}
@@ -513,7 +616,14 @@ function DisplayCardRow({
 				</span>
 				<span className="w-15 shrink-0 text-sm font-medium">
 					{item.wikiURL && (
-						<ExternalLink href={item.wikiURL} icon iconClassName="h-3.5 w-3.5">
+						<ExternalLink
+							className={clsx(ICON_LINK_CLASS, "relative")}
+							href={item.wikiURL}
+							icon
+							iconClassName="h-3.5 w-3.5"
+							id={`schedule-wiki-${item.key}`}
+							ref={preserveScheduleFocus}
+						>
 							{t("wiki", { ns: "general" })}
 						</ExternalLink>
 					)}
@@ -524,11 +634,28 @@ function DisplayCardRow({
 					t("end-unconfirmed", { ns: "general" })
 				) : (
 					<>
-						{timeZoneEstimated ? <SkeletonText>{timestamp}</SkeletonText> : timestamp}{" "}
+						{timeZoneEstimated && target != null ? (
+							<SkeletonText>{timestamp}</SkeletonText>
+						) : (
+							timestamp
+						)}{" "}
 						{relative && <span className="text-gray-400 dark:text-gray-500">({relative})</span>}
 					</>
 				)}
 			</span>
+			{expanded && schedule && (
+				<div
+					className="relative col-span-2 mt-1 rounded-lg bg-gray-50 px-3 py-2 md:col-span-4 dark:bg-gray-800"
+					id={detailsId}
+				>
+					<ScheduleWindows
+						schedule={schedule}
+						now={now}
+						preferences={preferences}
+						timeZoneEstimated={timeZoneEstimated}
+					/>
+				</div>
+			)}
 			{item.nestingWorkshop && (
 				<div className="col-span-2 mt-1 md:col-span-4">
 					<NestingWorkshopProps locale={locale} nestingWorkshop={item.nestingWorkshop} now={now} />
@@ -546,34 +673,56 @@ export default function Schedule({ loaderData }: Route.ComponentProps) {
 		timeZoneEstimated,
 		hour12,
 		initialView,
+		initialHidden,
+		transitions,
 		nestingWorkshop,
 		scheduleChangeDismissed,
 	} = loaderData;
 	const { t } = useTranslation();
-	const currentTimestamp = useCurrentTimestamp(initialTimestamp);
+	const [hidden, changeFilters] = useScheduleFilters(initialHidden);
+	const [expanded, setExpanded] = useState<readonly string[]>([]);
+	const currentTimestamp = useCurrentTimestamp(initialTimestamp, transitions);
 	useSkyDailyResetRevalidator(currentTimestamp, initialTimestamp);
 	const now = useMemo(
 		() => Temporal.Instant.fromEpochMilliseconds(currentTimestamp).toZonedDateTimeISO(TIME_ZONE),
 		[currentTimestamp],
 	);
 
+	const preferences = { locale, timeZone, hour12 };
 	const { active, upcoming, maintenances, localTime, skyTime } =
 		currentTimestamp === initialTimestamp
 			? initialView
-			: buildScheduleView(currentTimestamp, { locale, timeZone, hour12 }, t, nestingWorkshop);
+			: buildScheduleView(currentTimestamp, preferences, t, nestingWorkshop);
+
+	const visible = (item: DisplayCard) => !hidden.includes(item.type);
+	const sections = [
+		{ active: true, items: active.filter(visible) },
+		{ active: false, items: upcoming.filter(visible) },
+	].filter(({ items }) => items.length > 0);
+
+	// Keep the first header and its filter dialog mounted even when the last event ends.
+	if (sections.length === 0) {
+		sections.push({ active: false, items: [] });
+	}
+
+	function toggle(key: string) {
+		setExpanded((keys) =>
+			keys.includes(key) ? keys.filter((value) => value !== key) : [...keys, key],
+		);
+	}
 
 	return (
 		<CentredSitePage>
 			<div className="w-full max-w-2xl space-y-4">
 				<ShardEruptionScheduleChangeBanner
-					className="shadow-xl"
+					className={clsx("shadow-xl", hidden.includes(ScheduleType.ShardEruption) && "hidden")}
 					initialDismissed={scheduleChangeDismissed}
 				/>
 				<TimeTopBar
 					localTime={timeZoneEstimated ? <SkeletonText>{localTime}</SkeletonText> : localTime}
 					skyTime={skyTime}
 				/>
-				{maintenances.length > 0 && (
+				{maintenances.length > 0 && !hidden.includes(ScheduleType.Maintenance) && (
 					<MaintenanceBanner
 						className="shadow-xl"
 						maintenances={maintenances}
@@ -581,46 +730,53 @@ export default function Schedule({ loaderData }: Route.ComponentProps) {
 					/>
 				)}
 				<div className="grid grid-cols-[minmax(0,1fr)_auto_auto_0px] gap-y-4 md:grid-cols-[minmax(0,1fr)_5rem_3.75rem_auto]">
-					{/* Active. */}
-					{active.length > 0 && (
-						<div className="col-span-4 grid grid-cols-subgrid rounded-xl border border-gray-200 bg-white px-4 pt-2 shadow-xl dark:border-gray-700 dark:bg-gray-900">
-							<div className="col-span-4 mt-1 mb-2">
-								<span className="rounded bg-green-100 px-2 py-0.5 text-sm font-medium text-green-700 dark:bg-green-900 dark:text-green-300">
-									{t("schedule.overview-active", { ns: "features" })}
-								</span>
+					{sections.map(({ active, items }, index) => (
+						<section
+							className="col-span-4 grid grid-cols-subgrid rounded-xl border border-gray-200 bg-white px-4 pt-2 shadow-xl dark:border-gray-700 dark:bg-gray-900"
+							key={index === 0 ? "with-filters" : "without-filters"}
+						>
+							<div className="col-span-4 my-1 flex items-center justify-between gap-2">
+								{items.length > 0 ? (
+									<h2 className={SECTION_HEADING_CLASS}>
+										{t(active ? "active" : "upcoming", { ns: "general" })}
+									</h2>
+								) : (
+									<button
+										className="regular-link text-sm font-medium"
+										onClick={() => changeFilters(() => [])}
+										ref={preserveScheduleFocus}
+										type="button"
+									>
+										{t("show-all", { ns: "general" })}
+									</button>
+								)}
+								{index === 0 && (
+									<ScheduleFilters id={FILTERS_ID} hidden={hidden} onChange={changeFilters} />
+								)}
 							</div>
+							{index === 0 && (
+								<p
+									className="col-span-4 mt-2 pb-4 text-sm text-gray-600 empty:sr-only dark:text-gray-300"
+									role="status"
+								>
+									{items.length === 0 ? t("schedule.no-matches", { ns: "features" }) : ""}
+								</p>
+							)}
 							<div className="col-span-4 grid grid-cols-subgrid divide-y divide-gray-100 dark:divide-gray-800">
-								{active.map((item) => (
+								{items.map((item) => (
 									<DisplayCardRow
 										item={item}
 										key={item.key}
-										locale={locale}
+										expanded={expanded.includes(item.key)}
+										onToggle={() => toggle(item.key)}
+										preferences={preferences}
 										now={now}
 										timeZoneEstimated={timeZoneEstimated}
 									/>
 								))}
 							</div>
-						</div>
-					)}
-					{/* Upcoming. */}
-					<div className="col-span-4 grid grid-cols-subgrid rounded-xl border border-gray-200 bg-white px-4 pt-2 shadow-xl dark:border-gray-700 dark:bg-gray-900">
-						<div className="col-span-4 mt-1 mb-2">
-							<span className="rounded bg-gray-100 px-2 py-0.5 text-sm font-medium text-gray-600 dark:bg-gray-800 dark:text-gray-300">
-								{t("schedule.overview-upcoming", { ns: "features" })}
-							</span>
-						</div>
-						<div className="col-span-4 grid grid-cols-subgrid divide-y divide-gray-100 dark:divide-gray-800">
-							{upcoming.map((item) => (
-								<DisplayCardRow
-									item={item}
-									key={item.key}
-									locale={locale}
-									now={now}
-									timeZoneEstimated={timeZoneEstimated}
-								/>
-							))}
-						</div>
-					</div>
+						</section>
+					))}
 				</div>
 				<p className={clsx(NOTE_CLASS, "text-center")}>
 					<Link className={ICON_LINK_CLASS} to="/me/settings">

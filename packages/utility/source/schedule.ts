@@ -277,17 +277,11 @@ export function internationalSpaceStationSchedule(date: Temporal.ZonedDateTime) 
 }
 
 export function travellingSpiritSchedule(date: Temporal.ZonedDateTime) {
-	const spirit = TRAVELLING_DATES.findLast(
-		({ end }) => Temporal.ZonedDateTime.compare(date, end) < 0,
-	);
+	const spirit = TRAVELLING_DATES.find(({ end }) => Temporal.ZonedDateTime.compare(date, end) < 0);
 
 	return {
-		start: spirit ? spirit.start : TRAVELLING_DATES.last()!.start.add({ weeks: 2 }),
-		visit: spirit
-			? Temporal.ZonedDateTime.compare(date, spirit.start) >= 0
-				? spirit
-				: null
-			: null,
+		start: spirit?.start ?? TRAVELLING_DATES.last()!.start.add({ weeks: 2 }),
+		visit: spirit && Temporal.ZonedDateTime.compare(date, spirit.start) >= 0 ? spirit : null,
 		spirit: spirit ?? null,
 	};
 }
@@ -629,13 +623,13 @@ export interface ScheduleOccurrence {
 	spiritIds?: readonly SpiritIds[] | undefined;
 }
 
-export function occurrencesForDay(
-	resolve: (date: Temporal.ZonedDateTime) => ScheduleOccurrence | null,
+export function occurrencesForDay<T extends ScheduleOccurrence>(
+	resolve: (date: Temporal.ZonedDateTime) => T | null,
 	date: Temporal.ZonedDateTime,
 ) {
 	const startOfDay = date.startOfDay();
 	const tomorrow = startOfDay.add({ days: 1 });
-	const occurrences: ScheduleOccurrence[] = [];
+	const occurrences: T[] = [];
 	const seen = new Set<string>();
 
 	for (
@@ -679,6 +673,56 @@ export function occurrencesForDay(
 	return occurrences.sort((a, b) => Temporal.ZonedDateTime.compare(a.start, b.start));
 }
 
+/** Include windows in progress, but skip instantaneous events that have already fired. */
+export function nextScheduleOccurrences<T extends ScheduleOccurrence>(
+	resolve: (date: Temporal.ZonedDateTime) => T | null,
+	now: Temporal.ZonedDateTime,
+	limit: number,
+	before?: Temporal.ZonedDateTime,
+) {
+	const occurrences: T[] = [];
+	let cursor = now;
+
+	while (occurrences.length < limit) {
+		let next = resolve(cursor);
+		if (next && !next.end && next.start.equals(cursor)) {
+			next = resolve(cursor.add({ nanoseconds: 1 }));
+		}
+		if (!next) {
+			break;
+		}
+
+		// A clock change can repeat or overlap shows. Check both sides of the change
+		// instead of jumping straight from one show's end to the next.
+		const candidates =
+			next.start.hoursInDay === 24 ? [next] : occurrencesForDay(resolve, next.start);
+		const previous = cursor;
+		for (const candidate of candidates) {
+			const { start, end } = candidate;
+			if (before && Temporal.ZonedDateTime.compare(start, before) >= 0) {
+				return occurrences;
+			}
+
+			const until = end ?? start;
+			if (Temporal.ZonedDateTime.compare(until, previous) <= 0) {
+				continue;
+			}
+
+			occurrences.push({ ...candidate, active: end != null && isActive(start, end, now) });
+			cursor = until;
+			if (occurrences.length === limit) {
+				return occurrences;
+			}
+		}
+
+		if (cursor === previous) {
+			break;
+		}
+	}
+
+	return occurrences;
+}
+
 export interface ScheduleDefinition {
 	readonly type: ScheduleTypes;
 	readonly resolve: (now: Temporal.ZonedDateTime) => ScheduleOccurrence | null;
@@ -692,7 +736,7 @@ export const SCHEDULES: readonly ScheduleDefinition[] = [
 		type: ScheduleType.TravellingSpirit,
 		resolve: (now) => {
 			const { start, visit, spirit } = travellingSpiritSchedule(now);
-			return { start, end: visit?.end, active: visit !== null, spiritId: spirit?.spiritId };
+			return { start, end: spirit?.end, active: visit !== null, spiritId: spirit?.spiritId };
 		},
 	},
 	{ type: ScheduleType.PollutedGeyser, resolve: pollutedGeyserSchedule },

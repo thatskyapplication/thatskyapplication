@@ -16,6 +16,7 @@ import {
 	nextEyeOfEden,
 	nextNestingWorkshop,
 	nextPassage,
+	nextScheduleOccurrences,
 	NINE_COLOURED_DEER_START_DATE,
 	nineColouredDeerSchedule,
 	POLLUTED_GEYSER_START_DATE,
@@ -37,9 +38,11 @@ import type { CalendarDayOccurrence } from "~/utility/calendar.js";
 import { MISCELLANEOUS_EMOJIS } from "~/utility/emojis.js";
 import {
 	dailyGuidesURL,
+	LIGHT_SCHEDULES,
 	NESTING_WORKSHOP_CATALOGUE_URL,
 	SCHEDULE_TYPE_TO_WIKI_KEY,
 } from "~/utility/schedule.js";
+import { type ScheduleTime, scheduleTimeFormatter } from "~/utility/time.js";
 
 const MAXIMUM_OCCURRENCES = 200 as const;
 const CADENCE_THRESHOLD = 16 as const;
@@ -107,51 +110,24 @@ const INSTANT_SCHEDULES = [
 	next: (date: Temporal.ZonedDateTime) => Temporal.ZonedDateTime | null;
 }[];
 
-const LIGHT_SCHEDULE_TYPES: readonly ScheduleTypes[] = [
-	ScheduleType.PollutedGeyser,
-	ScheduleType.Grandma,
-	ScheduleType.Turtle,
-	ScheduleType.DreamsSkater,
-];
-
 function enumeratePeriods(
 	schedule: (date: Temporal.ZonedDateTime) => SchedulePeriod | null,
 	dayStart: Temporal.ZonedDateTime,
 	dayEnd: Temporal.ZonedDateTime,
 	scheduleStart: Temporal.ZonedDateTime | null,
 ): SchedulePeriod[] {
-	const periods: SchedulePeriod[] = [];
-	let cursor =
+	const cursor =
 		scheduleStart && Temporal.ZonedDateTime.compare(scheduleStart, dayStart) >= 0
 			? scheduleStart
 			: dayStart;
 
 	if (Temporal.ZonedDateTime.compare(cursor, dayEnd) >= 0) {
-		return periods;
+		return [];
 	}
 
-	while (periods.length < MAXIMUM_OCCURRENCES) {
-		const period = schedule(cursor);
-
-		if (!period || Temporal.ZonedDateTime.compare(period.start, dayEnd) >= 0) {
-			break;
-		}
-
-		if (
-			Temporal.ZonedDateTime.compare(period.end, dayStart) > 0 &&
-			(!scheduleStart || Temporal.ZonedDateTime.compare(period.start, scheduleStart) >= 0)
-		) {
-			periods.push(period);
-		}
-
-		if (Temporal.ZonedDateTime.compare(period.end, cursor) <= 0) {
-			break;
-		}
-
-		cursor = period.end;
-	}
-
-	return periods;
+	return nextScheduleOccurrences(schedule, cursor, MAXIMUM_OCCURRENCES, dayEnd).filter(
+		({ start }) => !scheduleStart || Temporal.ZonedDateTime.compare(start, scheduleStart) >= 0,
+	);
 }
 
 function enumerateInstants(
@@ -181,31 +157,38 @@ function enumerateInstants(
 	return instants;
 }
 
-function cadenceOf(starts: readonly Temporal.ZonedDateTime[], t: TFunction) {
-	const [first, second] = starts;
+function cadenceOf(times: readonly ScheduleTime[], t: TFunction) {
+	const [first, second] = times;
+	if (times.length <= CADENCE_THRESHOLD || !first || !second) {
+		return null;
+	}
 
-	if (!first || !second) {
+	// A clock change can make a single interval shorter than all the others.
+	const interval = second.timestamp - first.timestamp;
+	if (!times.every(({ timestamp }, index) => timestamp === first.timestamp + index * interval)) {
 		return null;
 	}
 
 	return t("calendar.cadence", {
 		ns: "features",
-		count: Math.round(second.since(first).total({ unit: "minutes" })),
+		count: Math.round(interval / 60_000),
 	});
 }
 
 function occurrenceFrom(
 	type: ScheduleTypes,
-	starts: readonly Temporal.ZonedDateTime[],
-	times: readonly string[],
+	times: readonly ScheduleTime[],
 	t: TFunction,
 	dailyGuidesMaximumDate: string,
 ): CalendarDayOccurrence {
 	const wikiKey = SCHEDULE_TYPE_TO_WIKI_KEY[type];
 
 	const refreshDate =
-		type === ScheduleType.NestingWorkshop
-			? starts[0]?.withTimeZone(TIME_ZONE).toPlainDate().toString()
+		type === ScheduleType.NestingWorkshop && times[0]
+			? Temporal.Instant.fromEpochMilliseconds(times[0].timestamp)
+					.toZonedDateTimeISO(TIME_ZONE)
+					.toPlainDate()
+					.toString()
 			: undefined;
 
 	return {
@@ -213,7 +196,7 @@ function occurrenceFrom(
 		label: t(ScheduleTypeToLocaleKey[type]),
 		detail: null,
 		iconURL: null,
-		light: LIGHT_SCHEDULE_TYPES.includes(type),
+		light: LIGHT_SCHEDULES.includes(type),
 		infographicURL: null,
 		acknowledgement: null,
 		wikiURL: wikiKey ? t(wikiKey) : null,
@@ -223,15 +206,15 @@ function occurrenceFrom(
 				: null,
 		catalogueURL: type === ScheduleType.NestingWorkshop ? NESTING_WORKSHOP_CATALOGUE_URL : null,
 		times,
-		cadence: starts.length > CADENCE_THRESHOLD ? cadenceOf(starts, t) : null,
-		count: starts.length,
+		cadence: cadenceOf(times, t),
+		count: times.length,
 	};
 }
 
 function shardEruptionOccurrences(
 	dayStart: Temporal.ZonedDateTime,
 	dayEnd: Temporal.ZonedDateTime,
-	timeFormat: Intl.DateTimeFormat,
+	formatTime: ReturnType<typeof scheduleTimeFormatter>,
 	t: TFunction,
 	shardEruptionMaximumDate: string,
 ): CalendarDayOccurrence[] {
@@ -276,13 +259,7 @@ function shardEruptionOccurrences(
 				pageURL:
 					plainDate <= shardEruptionMaximumDate ? `/shard-eruptions?date=${plainDate}` : null,
 				catalogueURL: null,
-				times: timestamps.map(({ start, end }) =>
-					t("time-range", {
-						ns: "general",
-						start: timeFormat.format(start.epochMilliseconds),
-						end: timeFormat.format(end.epochMilliseconds),
-					}),
-				),
+				times: timestamps.map(formatTime),
 				cadence: null,
 				count: timestamps.length,
 			});
@@ -303,6 +280,7 @@ export function calendarDayOccurrences(
 	dailyGuidesMaximumDate: string,
 ): CalendarDayOccurrence[] {
 	const dayEnd = dayStart.add({ days: 1 }).withTimeZone(dayStart.timeZoneId).startOfDay();
+	const formatTime = scheduleTimeFormatter(timeFormat, t);
 	const skyDayStart = dayStart.withTimeZone(TIME_ZONE);
 	const skyDayEnd = dayEnd.withTimeZone(TIME_ZONE);
 	const occurrences: CalendarDayOccurrence[] = [];
@@ -317,15 +295,13 @@ export function calendarDayOccurrences(
 		occurrences.push(
 			occurrenceFrom(
 				type,
-				periods.map(({ start }) => start),
-				periods.map(({ start, end }) =>
-					end.since(start).total({ unit: "hours" }) >= WHOLE_DAY_HOURS
-						? t("calendar.all-day", { ns: "features" })
-						: t("time-range", {
-								ns: "general",
-								start: timeFormat.format(start.epochMilliseconds),
-								end: timeFormat.format(end.epochMilliseconds),
-							}),
+				periods.map((period) =>
+					period.end.since(period.start).total({ unit: "hours" }) >= WHOLE_DAY_HOURS
+						? {
+								timestamp: period.start.epochMilliseconds,
+								label: t("calendar.all-day", { ns: "features" }),
+							}
+						: formatTime(period),
 				),
 				t,
 				dailyGuidesMaximumDate,
@@ -343,8 +319,7 @@ export function calendarDayOccurrences(
 		occurrences.push(
 			occurrenceFrom(
 				type,
-				instants,
-				instants.map((instant) => timeFormat.format(instant.epochMilliseconds)),
+				instants.map((start) => formatTime({ start })),
 				t,
 				dailyGuidesMaximumDate,
 			),
@@ -352,7 +327,7 @@ export function calendarDayOccurrences(
 	}
 
 	occurrences.push(
-		...shardEruptionOccurrences(dayStart, dayEnd, timeFormat, t, shardEruptionMaximumDate),
+		...shardEruptionOccurrences(dayStart, dayEnd, formatTime, t, shardEruptionMaximumDate),
 	);
 	return occurrences.sort((a, b) => a.count - b.count || a.label.localeCompare(b.label, locale));
 }

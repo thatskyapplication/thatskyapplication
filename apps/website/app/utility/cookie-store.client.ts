@@ -1,6 +1,20 @@
+import { parseCookie } from "cookie";
+
 type CookieInitWithLegacy = Omit<CookieInit, "expires"> & {
 	maxAge?: number;
 };
+
+export async function cookieStoreGet(name: string) {
+	// WebKit can still expose a stale document.cookie just after another tab writes.
+	if ("cookieStore" in window) {
+		try {
+			const cookie = await window.cookieStore.get(name);
+			return cookie?.value === undefined ? undefined : decodeURIComponent(cookie.value);
+		} catch {}
+	}
+
+	return parseCookie(document.cookie)[name];
+}
 
 function setDocumentCookie({
 	name,

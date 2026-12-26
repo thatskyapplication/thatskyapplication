@@ -4,6 +4,7 @@ import {
 	type Emoji,
 	EventId,
 	RADIANCE_EVENTS,
+	SCHEDULES,
 	ScheduleType,
 	type ScheduleTypes,
 	type Season,
@@ -17,6 +18,69 @@ import {
 
 export const NESTING_WORKSHOP_CATALOGUE_URL = "/me/catalogue?view=nesting-workshop" as const;
 export const RETURNING_SPIRITS_CATALOGUE_URL = "/me/catalogue?view=returning-spirits" as const;
+
+export type ScheduleFilter = ScheduleTypes | DoublePeriodName;
+
+export const HIDDEN_SCHEDULES_COOKIE = "hidden_schedules" as const;
+
+export const LIGHT_SCHEDULES: readonly ScheduleTypes[] = [
+	ScheduleType.PollutedGeyser,
+	ScheduleType.Grandma,
+	ScheduleType.Turtle,
+	ScheduleType.DreamsSkater,
+];
+
+const RESETS_AND_VISITS: readonly ScheduleTypes[] = [
+	ScheduleType.DailyReset,
+	ScheduleType.EyeOfEden,
+	ScheduleType.NestingWorkshop,
+	ScheduleType.TravellingSpirit,
+	ScheduleType.ReturningSpirits,
+];
+
+// Short activities repeat throughout the day. Shards have a dedicated timetable.
+export const REPEATING_ACTIVITIES = SCHEDULES.filter(
+	({ type }) =>
+		!RESETS_AND_VISITS.includes(type) &&
+		type !== ScheduleType.InternationalSpaceStation &&
+		type !== ScheduleType.ShardEruption,
+);
+
+export const SCHEDULE_FILTER_GROUPS: readonly {
+	label: string;
+	types: readonly ScheduleFilter[];
+}[] = [
+	{ label: "general:light", types: LIGHT_SCHEDULES },
+	{
+		label: "features:schedule.filter-activities",
+		types: SCHEDULES.map(({ type }) => type).filter(
+			(type) => !LIGHT_SCHEDULES.includes(type) && !RESETS_AND_VISITS.includes(type),
+		),
+	},
+	{ label: "features:schedule.filter-resets", types: RESETS_AND_VISITS },
+	{
+		label: "features:schedule.filter-events",
+		types: [
+			ScheduleType.Season,
+			ScheduleType.Events,
+			ScheduleType.RadianceEvent,
+			"double-hearts",
+			"double-seasonal-light",
+			"double-treasure-candles",
+		],
+	},
+	{
+		label: "features:schedule.filter-updates",
+		types: [ScheduleType.Maintenance, ScheduleType.Update],
+	},
+];
+
+export const SCHEDULE_FILTERS = SCHEDULE_FILTER_GROUPS.flatMap(({ types }) => types);
+
+export function parseHiddenSchedules(value: string | undefined) {
+	const hidden = new Set(value?.split(","));
+	return SCHEDULE_FILTERS.filter((type) => hidden.has(String(type)));
+}
 
 export const SCHEDULE_TYPE_TO_WIKI_KEY: Readonly<Partial<Record<ScheduleTypes, string>>> = {
 	[ScheduleType.InternationalSpaceStation]:
@@ -41,7 +105,7 @@ export const SCHEDULE_TYPE_TO_WIKI_KEY: Readonly<Partial<Record<ScheduleTypes, s
 
 export interface LimitedPeriodGroup {
 	emoji: Emoji;
-	name: string;
+	name: DoublePeriodName | "radiance-event";
 	source: readonly {
 		dyes?: readonly (keyof typeof DyeTypeToEmoji)[] | undefined;
 		end: Temporal.ZonedDateTime;

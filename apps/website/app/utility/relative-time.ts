@@ -1,5 +1,15 @@
 export type RelativeTimeLabels = Readonly<Record<number, string>>;
 
+export function inFinalMinute(remaining: number) {
+	return remaining > 0 && remaining <= 60_000;
+}
+
+// Some events start between whole seconds. Keep the last second visible until then.
+export function formatCountdownSeconds(remaining: number, locale: string) {
+	const seconds = Math.max(0, Math.ceil(remaining / 1000));
+	return new Intl.RelativeTimeFormat(locale).format(seconds, "second");
+}
+
 export function formatRelativeTime(
 	timestamp: number,
 	nowTimestamp: number,

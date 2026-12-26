@@ -15,7 +15,6 @@ import {
 	esES,
 	formatEmoji,
 	fr,
-	isDuring,
 	it,
 	ja,
 	ko,
@@ -38,9 +37,9 @@ import {
 	skyNow,
 	skyUpcomingEvents,
 	skyUpcomingSeason,
+	type SpiritIds,
 	spiritWikiMarkdownLink,
 	TIME_ZONE,
-	TRAVELLING_DATES,
 	TREASURE_CANDLES_DOUBLE_CONFIGURATIONS,
 	th,
 	vi,
@@ -90,12 +89,6 @@ void init({
 });
 
 const client = new API(new REST({ version: "10" }).setToken(DISCORD_TOKEN));
-const travellingSpirit = TRAVELLING_DATES.last();
-const travellingSpiritStart = travellingSpirit?.start;
-
-const travellingSpiritEarliestNotificationTime = travellingSpiritStart?.subtract({
-	minutes: NotificationOffsetToMaximumValues[NotificationType.TravellingSpirit],
-});
 
 const shardDataInitial = skyNow();
 let shardDataDate = shardDataInitial.toPlainDate();
@@ -218,6 +211,7 @@ interface NotificationsNotShardEruptionData {
 		| typeof NotificationType.ReturningSpirits
 	>;
 	timeUntilStart: number;
+	spiritId?: SpiritIds | undefined;
 	timestamp: `<t:${number}:R>`;
 }
 
@@ -247,6 +241,7 @@ const ScheduleTypeToNotificationType: Readonly<
 	[ScheduleType.DailyReset]: NotificationType.DailyReset,
 	[ScheduleType.EyeOfEden]: NotificationType.EyeOfEden,
 	[ScheduleType.InternationalSpaceStation]: NotificationType.InternationalSpaceStation,
+	[ScheduleType.TravellingSpirit]: NotificationType.TravellingSpirit,
 	[ScheduleType.PollutedGeyser]: NotificationType.PollutedGeyser,
 	[ScheduleType.Grandma]: NotificationType.Grandma,
 	[ScheduleType.Turtle]: NotificationType.Turtle,
@@ -428,20 +423,6 @@ const cron = new Cron("* * * * *", { timezone: TIME_ZONE }, async () => {
 		}
 	}
 
-	if (
-		travellingSpiritEarliestNotificationTime &&
-		travellingSpiritStart &&
-		isDuring(travellingSpiritEarliestNotificationTime, travellingSpiritStart, date)
-	) {
-		const timeUntilStart = travellingSpiritStart.since(date).total("minutes");
-
-		notifications.push({
-			type: NotificationType.TravellingSpirit,
-			timeUntilStart,
-			timestamp: `<t:${epochSeconds(travellingSpiritStart)}:R>`,
-		});
-	}
-
 	for (const { type, resolve } of SCHEDULES) {
 		const notificationType = ScheduleTypeToNotificationType[type];
 
@@ -451,7 +432,8 @@ const cron = new Cron("* * * * *", { timezone: TIME_ZONE }, async () => {
 
 		const occurrence = resolve(date);
 
-		if (!occurrence) {
+		// An estimated arrival can appear on the schedule before a visitor is confirmed.
+		if (!occurrence || (type === ScheduleType.TravellingSpirit && occurrence.spiritId == null)) {
 			continue;
 		}
 
@@ -464,6 +446,7 @@ const cron = new Cron("* * * * *", { timezone: TIME_ZONE }, async () => {
 			notifications.push({
 				type: notificationType,
 				timeUntilStart,
+				spiritId: occurrence.spiritId ?? undefined,
 				timestamp: `<t:${epochSeconds(occurrence.start)}:R>`,
 			});
 		}
@@ -586,10 +569,13 @@ const cron = new Cron("* * * * *", { timezone: TIME_ZONE }, async () => {
 															lng: notificationPacket.locale,
 															ns: "features",
 															timestamp: notification.timestamp,
-															spirit: spiritWikiMarkdownLink(travellingSpirit!.spiritId, {
-																locale: notificationPacket.locale,
-																t,
-															}),
+															spirit:
+																notification.spiritId == null
+																	? undefined
+																	: spiritWikiMarkdownLink(notification.spiritId, {
+																			locale: notificationPacket.locale,
+																			t,
+																		}),
 														});
 
 				try {

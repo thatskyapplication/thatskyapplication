@@ -1,5 +1,6 @@
 import { ScheduleType, type Snowflake, ScheduleTypeToLocaleKey } from "@thatskyapplication/utility";
 import type { ExternalLinkListItem } from "~/components/ExternalLinkList";
+import type { ScheduleTime } from "~/utility/time.js";
 
 export const CALENDAR_MINIMUM_DATE = "2017-12-19" as const;
 export const CALENDAR_MAXIMUM_DATE = "9999-12-31" as const;
@@ -154,7 +155,7 @@ interface CalendarEntryBase {
 	marketingURL: string | null;
 	infographicURL: string | null;
 	acknowledgement: string | null;
-	times: readonly string[];
+	times: readonly ScheduleTime[];
 	spiritLinks: readonly ExternalLinkListItem[] | null;
 }
 
@@ -200,7 +201,7 @@ export interface CalendarDayOccurrence {
 	wikiURL: string | null;
 	pageURL: string | null;
 	catalogueURL: string | null;
-	times: readonly string[];
+	times: readonly ScheduleTime[];
 	cadence: string | null;
 	count: number;
 }

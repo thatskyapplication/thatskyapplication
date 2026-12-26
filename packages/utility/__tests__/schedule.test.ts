@@ -1,7 +1,7 @@
 import { deepEqual, equal, ok } from "node:assert/strict";
 import { test } from "node:test";
 import { isActive, skyDate } from "../source/dates.js";
-import { RETURNING_DATES } from "../source/kingdom/seasons/index.js";
+import { RETURNING_DATES, TRAVELLING_DATES } from "../source/kingdom/seasons/index.js";
 import {
 	auroraSchedule,
 	aviarysFireworkFestivalSchedule,
@@ -21,6 +21,7 @@ import {
 	nextEyeOfEden,
 	nextNestingWorkshop,
 	nextPassage,
+	nextScheduleOccurrences,
 	nineColouredDeerSchedule,
 	occurrencesForDay,
 	passageSchedule,
@@ -28,7 +29,9 @@ import {
 	projectorOfMemoriesSchedule,
 	returningSpiritsSchedule,
 	SCHEDULES as SCHEDULE_DEFINITIONS,
+	ScheduleType,
 	shardEruptionSchedule,
+	travellingSpiritSchedule,
 	turtleSchedule,
 	vaultEldersBlessingSchedule,
 } from "../source/schedule.js";
@@ -44,6 +47,32 @@ function isSameReturningVisit(actual: ReturningSpiritVisit, expected: ReturningS
 		actual.spiritIds.join() === expected.spiritIds.join()
 	);
 }
+
+test("A confirmed future travelling spirit never displaces the current visitor.", () => {
+	const visits = [...TRAVELLING_DATES.values()];
+	for (const [index, visit] of visits.entries()) {
+		equal(travellingSpiritSchedule(visit.start).visit, visit);
+		equal(travellingSpiritSchedule(visit.end.subtract({ nanoseconds: 1 })).visit, visit);
+		equal(travellingSpiritSchedule(visit.end).spirit, visits[index + 1] ?? null);
+	}
+});
+
+test("Upcoming travelling spirits are listed once each, followed by one estimated arrival.", () => {
+	const schedule = SCHEDULE_DEFINITIONS.find(({ type }) => type === ScheduleType.TravellingSpirit);
+	ok(schedule);
+	const [first, second] = TRAVELLING_DATES.last(2);
+	ok(first && second);
+	const now = first.start.subtract({ minutes: 1 });
+	const visits = nextScheduleOccurrences(schedule.resolve, now, 4);
+	deepEqual(
+		visits.map(({ start }) => start.toString()),
+		[first.start, second.start, second.start.add({ weeks: 2 })].map((date) => date.toString()),
+	);
+	equal(visits[0]?.end, first.end);
+	equal(visits[1]?.end, second.end);
+	equal(visits[2]?.end, undefined);
+	equal(visits[2]?.spiritId, undefined);
+});
 
 test("Returning spirits schedule returns every visit that has not ended.", () => {
 	const firstVisit = RETURNING_DATES.first();
@@ -1144,6 +1173,76 @@ test("Projector of memories repeats the ambiguous hour and realigns the next day
 		equal(occurrences[0]!.start.hour, 0, "An ordinary day must begin at midnight.");
 		equal(occurrences[0]!.start.minute, 0, "An ordinary day must begin at midnight.");
 	}
+});
+
+test("The next three shows include the repeated hour and use the real time for active status.", () => {
+	const now = FALL_BACK.add({ minutes: 70 });
+	for (const [resolve, minutes] of [
+		[dreamsSkaterSchedule, [60, 120, 240]],
+		[nineColouredDeerSchedule, [60, 90, 120]],
+		[projectorOfMemoriesSchedule, [0, 80, 140]],
+	] as const) {
+		const shows = nextScheduleOccurrences(resolve, now, 3);
+		deepEqual(
+			shows.map(({ start }) => start.since(FALL_BACK).total("minutes")),
+			minutes,
+		);
+		deepEqual(
+			shows.map(({ active }) => active),
+			[true, false, false],
+		);
+	}
+
+	const [next] = nextScheduleOccurrences(
+		nineColouredDeerSchedule,
+		FALL_BACK.add({ minutes: 115 }),
+		1,
+	);
+	ok(next);
+	ok(next.start.equals(FALL_BACK.add({ hours: 2 })));
+	equal(next.active, false);
+});
+
+test("Windows spanning the spring clock change remain active until their end.", () => {
+	const now = SPRING_FORWARD.with({ hour: 3 });
+	const [show] = nextScheduleOccurrences(projectorOfMemoriesSchedule, now, 1);
+	ok(show);
+	ok(show.start.equals(SPRING_FORWARD.add({ minutes: 80 })));
+	ok(show.active);
+	ok(show.end.equals(now.add({ minutes: 38 })));
+});
+
+test("A schedule range includes ongoing shows and excludes starts at the upper bound.", () => {
+	const now = REGULAR_DAY.with({ minute: 10 });
+	const before = REGULAR_DAY.with({ hour: 4, minute: 5 });
+	const shows = nextScheduleOccurrences(pollutedGeyserSchedule, now, 10, before);
+	deepEqual(
+		shows.map(({ start }) => start.hour),
+		[0, 2],
+	);
+	deepEqual(
+		shows.map(({ active }) => active),
+		[true, false],
+	);
+});
+
+test("The next instant after an exact tick skips that tick and crosses midnight.", () => {
+	const now = REGULAR_DAY.with({ hour: 23, minute: 45 });
+	const passage = nextScheduleOccurrences(passageSchedule, now, 3);
+	deepEqual(
+		passage.map(({ start }) => start.since(now).total("minutes")),
+		[15, 30, 45],
+	);
+	const [reset] = nextScheduleOccurrences(dailyResetSchedule, FALL_BACK, 1);
+	ok(reset?.start.equals(nextDailyReset(FALL_BACK)));
+});
+
+test("The last New Year fireworks window disappears when the final show ends.", () => {
+	const { end } = NEW_YEAR_FIREWORKS_PERIODS.at(-1)!;
+	const shows = nextScheduleOccurrences(newYearFireworksSchedule, end.subtract({ minutes: 1 }), 3);
+	equal(shows.length, 1);
+	ok(shows[0]?.active);
+	deepEqual(nextScheduleOccurrences(newYearFireworksSchedule, end, 3), []);
 });
 
 const SCHEDULE_BOUNDARY_DAYS = [

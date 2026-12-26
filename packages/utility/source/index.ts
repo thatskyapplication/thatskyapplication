@@ -310,6 +310,7 @@ export {
 	NESTING_WORKSHOP_START_DATE,
 	nextNestingWorkshop,
 	nextPassage,
+	nextScheduleOccurrences,
 	NINE_COLOURED_DEER_START_DATE,
 	nineColouredDeerSchedule,
 	occurrencesForDay,

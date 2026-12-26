@@ -4,7 +4,7 @@ import {
 	type ShardEruptionData,
 	type ShardMemories,
 } from "@thatskyapplication/utility";
-import { formatRelativeTime } from "./relative-time.js";
+import { formatCountdownSeconds, formatRelativeTime, inFinalMinute } from "./relative-time.js";
 import type { ShardDay } from "./shard-eruptions.server.js";
 
 export const SHARD_DAY_TYPES = ["no-eruption", "regular", "dangerous"] as const;
@@ -35,11 +35,9 @@ export function shardCountdown(
 			duration,
 		});
 	}
-	// Eruptions can start between whole seconds. Keep the last second visible until then.
-	const relative =
-		remaining > 0 && remaining < 60_000
-			? new Intl.RelativeTimeFormat(locale).format(Math.ceil(remaining / 1000), "second")
-			: formatRelativeTime(timestamp, now, locale, timeZone);
+	const relative = inFinalMinute(remaining)
+		? formatCountdownSeconds(remaining, locale)
+		: formatRelativeTime(timestamp, now, locale, timeZone);
 	return t(ending ? "shard-eruption.ends" : "shard-eruption.starts", {
 		ns: "features",
 		relative,

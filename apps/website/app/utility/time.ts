@@ -1,4 +1,10 @@
-import { epochSeconds, maintenancePeriodsOn, TIME_ZONE } from "@thatskyapplication/utility";
+import type { TFunction } from "i18next";
+import {
+	epochSeconds,
+	maintenancePeriodsOn,
+	type ScheduleOccurrence,
+	TIME_ZONE,
+} from "@thatskyapplication/utility";
 
 export interface TimePreferences {
 	locale: string;
@@ -7,6 +13,80 @@ export interface TimePreferences {
 }
 
 export type DateTimeLabels = Readonly<Record<number, string>>;
+
+export interface ScheduleTime {
+	timestamp: number;
+	label: string;
+}
+
+// Only local times on either side of a backward clock change can occur twice.
+function needsOffset(time: Temporal.ZonedDateTime, rangeEnd?: Temporal.ZonedDateTime) {
+	const repeatedHours = time.hoursInDay - 24;
+	if (repeatedHours <= 0) {
+		return false;
+	}
+
+	const change = time.startOfDay().getTimeZoneTransition("next");
+	if (!change) {
+		return false;
+	}
+
+	const duration = repeatedHours * 3_600_000;
+	const transition = change.epochMilliseconds;
+	const timestamp = time.epochMilliseconds;
+	if (timestamp < transition - duration || timestamp >= transition + duration) {
+		return false;
+	}
+
+	// A range within one occurrence of the repeated hour needs only a trailing offset.
+	return (
+		!rangeEnd ||
+		rangeEnd.epochMilliseconds >= (timestamp < transition ? transition : transition + duration)
+	);
+}
+
+export function scheduleTimeFormatter(
+	clock: Intl.DateTimeFormat,
+	t: TFunction,
+	dayFormat?: Intl.DateTimeFormat,
+) {
+	const { locale, timeZone } = clock.resolvedOptions();
+	let offsetFormat: Intl.DateTimeFormat | undefined;
+
+	function format(time: Temporal.ZonedDateTime, rangeEnd?: Temporal.ZonedDateTime) {
+		const label = clock.format(time.epochMilliseconds);
+		if (!needsOffset(time, rangeEnd)) {
+			return label;
+		}
+
+		// Keep the short clock's padding and day period when adding a zone name.
+		offsetFormat ??= new Intl.DateTimeFormat(locale, { timeZone, timeZoneName: "shortOffset" });
+		const offset = offsetFormat
+			.formatToParts(time.epochMilliseconds)
+			.find(({ type }) => type === "timeZoneName");
+		return offset ? `${label} ${offset.value}` : label;
+	}
+
+	return ({ start, end }: ScheduleOccurrence): ScheduleTime => {
+		const timestamp = start.epochMilliseconds;
+		const localStart = start.withTimeZone(timeZone);
+		if (!end) {
+			return { timestamp, label: format(localStart) };
+		}
+
+		const localEnd = end.withTimeZone(timeZone);
+		const endLabel = format(localEnd);
+		const crossesMidnight = dayFormat && !localStart.toPlainDate().equals(localEnd.toPlainDate());
+		return {
+			timestamp,
+			label: t("time-range", {
+				ns: "general",
+				start: format(localStart, localEnd),
+				end: crossesMidnight ? `${dayFormat.format(end.epochMilliseconds)} ${endLabel}` : endLabel,
+			}),
+		};
+	};
+}
 
 export function formatClockTimes(timestamp: number, { locale, timeZone, hour12 }: TimePreferences) {
 	return {

@@ -118,7 +118,7 @@ export function CalendarSummary({
 			<SummarySection
 				active
 				entries={active}
-				heading={t("schedule.overview-active", { ns: "features" })}
+				heading={t("active", { ns: "general" })}
 				hiddenKinds={hiddenKinds}
 				skyTime={skyTime}
 				zoneEstimated={zoneEstimated}
@@ -128,7 +128,7 @@ export function CalendarSummary({
 				active={false}
 				className="border-t border-gray-200 pt-4 md:border-s md:border-t-0 md:ps-6 md:pt-0 dark:border-gray-700"
 				entries={upcoming}
-				heading={t("schedule.overview-upcoming", { ns: "features" })}
+				heading={t("upcoming", { ns: "general" })}
 				hiddenKinds={hiddenKinds}
 				skyTime={skyTime}
 				zoneEstimated={zoneEstimated}

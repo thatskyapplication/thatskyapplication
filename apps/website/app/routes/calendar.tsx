@@ -63,9 +63,7 @@ export const meta: Route.MetaFunction = ({ loaderData, location }) => {
 };
 
 function summaryContent(t: TFunction, entries: readonly CalendarSummaryEntry[], active: boolean) {
-	const heading = t(active ? "schedule.overview-active" : "schedule.overview-upcoming", {
-		ns: "features",
-	});
+	const heading = t(active ? "active" : "upcoming", { ns: "general" });
 
 	if (entries.length === 0) {
 		return `### ${heading}\n${t("calendar.nothing-scheduled", { ns: "features" })}`;

@@ -6,6 +6,7 @@ import { EmojiImage } from "~/components/EmojiImage.js";
 import { ExternalLinkIcon } from "~/components/InterfaceIcons.js";
 import { SkeletonText } from "~/components/SkeletonText.js";
 import type { CalendarEntry, CalendarSummaryEntry } from "~/utility/calendar";
+import type { ScheduleTime } from "~/utility/time.js";
 
 const TIME_CHIP_CLASS =
 	"rounded bg-gray-100 px-1.5 py-0.5 font-mono text-xs text-gray-700 dark:bg-gray-800 dark:text-gray-300" as const;
@@ -27,11 +28,11 @@ export function CalendarTimeChips({
 	times,
 }: {
 	estimated?: boolean;
-	times: readonly string[];
+	times: readonly ScheduleTime[];
 }) {
-	return times.map((time) => (
-		<span className={TIME_CHIP_CLASS} key={time}>
-			{estimated ? <SkeletonText>{time}</SkeletonText> : time}
+	return times.map(({ timestamp, label }) => (
+		<span className={TIME_CHIP_CLASS} key={timestamp}>
+			{estimated ? <SkeletonText>{label}</SkeletonText> : label}
 		</span>
 	));
 }
