@@ -14,7 +14,7 @@ const MISCELLANEOUS_EMOJIS = {
 	Candle: { id: "1313930712977637437", name: "candle" },
 	Heart: { id: "1313930706480791582", name: "heart" },
 	PlatformSteam: { id: "1406587258236043284", name: "platform_steam" },
-	Light: { id: "1313930707487428648", name: "light" },
+	Light: { id: "1586216551537971230", animated: true, name: "light" },
 	ShardRegular: { id: "1561010101593178162", name: "shard_regular" },
 	ShardStrong: { id: "1561010105099620352", name: "shard_strong" },
 	Blessing1: { id: "1313930703108313208", name: "blessing_1" },

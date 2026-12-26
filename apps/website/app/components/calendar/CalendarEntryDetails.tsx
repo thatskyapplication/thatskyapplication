@@ -2,7 +2,7 @@ import { clsx } from "clsx";
 import { useTranslation } from "react-i18next";
 import { Link } from "react-router";
 import { formatEmojiURL, type Snowflake } from "@thatskyapplication/utility";
-import { EmojiImage } from "~/components/EmojiIcon";
+import { EmojiImage } from "~/components/EmojiImage.js";
 import { ExternalLinkIcon } from "~/components/InterfaceIcons.js";
 import { SkeletonText } from "~/components/SkeletonText.js";
 import type { CalendarEntry, CalendarSummaryEntry } from "~/utility/calendar";

@@ -7,7 +7,7 @@ import {
 	CalendarEntryLinks,
 	CalendarTimeChips,
 } from "~/components/calendar/CalendarEntryDetails";
-import { EmojiImage } from "~/components/EmojiIcon";
+import { EmojiImage } from "~/components/EmojiImage.js";
 import { ExternalLink } from "~/components/ExternalLink";
 import { ExternalLinkList } from "~/components/ExternalLinkList";
 import { InfographicPreview, type SelectedInfographic } from "~/components/InfographicPreview";

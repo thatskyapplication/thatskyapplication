@@ -1,40 +1,31 @@
 import { clsx } from "clsx";
-import type { Emoji } from "@thatskyapplication/utility";
-import { formatEmojiURL } from "@thatskyapplication/utility";
-
-export function EmojiImage({
-	className,
-	label,
-	url,
-}: {
-	className?: string | undefined;
-	label?: string | undefined;
-	url: string;
-}) {
-	const resolvedClassName = clsx("discord-emoji", className ?? "h-4 w-4");
-	const style = { backgroundImage: `url(${url})` };
-
-	return label ? (
-		<div aria-label={label} className={resolvedClassName} role="img" style={style} />
-	) : (
-		<div aria-hidden="true" className={resolvedClassName} style={style} />
-	);
-}
+import { type Emoji, formatEmojiURL } from "@thatskyapplication/utility";
+import { EmojiImage } from "./EmojiImage.js";
 
 export function EmojiIcon({
+	animate = true,
 	className,
 	emoji,
 	label,
 }: {
+	animate?: boolean;
 	className?: string | undefined;
 	emoji: Emoji;
 	label?: string | undefined;
 }) {
+	const url = formatEmojiURL(emoji.id);
+
+	if (!animate || !emoji.animated) {
+		return <EmojiImage className={className} label={label} url={url} />;
+	}
+
 	return (
-		<EmojiImage
-			className={className}
-			label={label}
-			url={formatEmojiURL(emoji.id, emoji.animated)}
-		/>
+		<picture className={clsx("inline-block shrink-0", className ?? "size-4")}>
+			<source
+				media="(prefers-reduced-motion: no-preference)"
+				srcSet={formatEmojiURL(emoji.id, true)}
+			/>
+			<img alt={label ?? ""} className="size-full object-contain" src={url} />
+		</picture>
 	);
 }

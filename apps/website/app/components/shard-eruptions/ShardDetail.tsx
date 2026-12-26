@@ -108,7 +108,7 @@ export function ShardDetail({
 									<div className="inline-flex flex-wrap items-center gap-x-2">
 										<span className="inline-flex items-center gap-1 font-semibold">
 											{shard.reward}
-											<ShardRewardIcon strong={shard.strong} />
+											<ShardRewardIcon animated strong={shard.strong} />
 										</span>
 										{shard.memory !== null && (
 											<span>{t(`shard-memories.${shard.memory}`, { ns: "general" })}</span>

@@ -31,7 +31,6 @@ export const WEBSITE_COLOUR = 0x49add8 as const;
 const APPLICATION_ICON_PATH = "/caelus.webp" as const;
 const WEBSITE_ICON_PATH = "/web-app-icon-1024x1024.png" as const;
 export const SKY_LOGO_PATH = "/sky_logo.avif" as const;
-export const PIECE_OF_LIGHT_PATH = "/piece_of_light.avif" as const;
 export const SKY_KID_PATH = "/sky_kid.avif" as const;
 export const APPLICATION_ICON_URL = new URL(APPLICATION_ICON_PATH, WEBSITE_URL).href;
 export const WEBSITE_ICON_URL = new URL(WEBSITE_ICON_PATH, WEBSITE_URL).href;
