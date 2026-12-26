@@ -1887,7 +1887,7 @@
 		"share": "Compartilhar",
 		"share-error": "Não foi possível compartilhar o link. Tente novamente.",
 		"try-again": "Tente novamente",
-		"website": "Website",
+		"website": "",
 		"view": "Exibir",
 		"more": "Mais",
 		"maintenance": "Manutenção",
@@ -1900,6 +1900,14 @@
 		"today": "Hoje",
 		"this-week": "Esta semana",
 		"shard-eruption": "Erupções de fragmentos",
+		"shard-memories": {
+			"0": "",
+			"1": "",
+			"2": "",
+			"3": "",
+			"4": "",
+			"5": ""
+		},
 		"donate": "Doar",
 		"wiki": "Wiki",
 		"web-store": "Loja virtual",
@@ -2372,6 +2380,7 @@
 			"description-short": "Ver todos os cosméticos.",
 			"highlight-owned": "Destacar itens que possuo",
 			"no-source": "Sem resultados.",
+			"part-of": "",
 			"search-placeholder": "Buscar cosméticos...",
 			"sections": {
 				"outfits": "Trajes",
@@ -2394,11 +2403,13 @@
 			"description-short": "Ver os guias diários de hoje.",
 			"distribution-type-label": {
 				"0": "Compacto",
-				"1": "Mídia"
+				"1": "Mídia",
+				"2": ""
 			},
 			"distribution-type-description": {
 				"0": "Um formato compacto que é fácil de consumir.",
-				"1": "Toda a mídia será incorporada. Isso ficará grande."
+				"1": "Toda a mídia será incorporada. Isso ficará grande.",
+				"2": ""
 			},
 			"setup-description": "Configure o envio de guias diários no seu servidor! Use os menus de seleção abaixo para escolher um canal e selecionar um formato opcional desejado.",
 			"setup-no-channel-selected": "Nenhum canal selecionado.",
@@ -2798,7 +2809,35 @@
 			"no-shard-eruptions-not-today": "Não há erupções de cristais nesse dia.",
 			"browse-no-shard": "Sem erupções de fragmentos.",
 			"browse": "Procurar",
-			"realm-area": "$t(general:realms.{{realm}}) ($t(general:areas.{{area}}))"
+			"realm-area": "$t(general:realms.{{realm}}) ($t(general:areas.{{area}}))",
+			"next": "",
+			"next-dangerous": "",
+			"next-matching": "",
+			"live": "",
+			"ended": "",
+			"ends": "",
+			"starts": "",
+			"ends-in": "",
+			"starts-in": "",
+			"next-window": "",
+			"back-to-now": "",
+			"outside-filters": "",
+			"outside-range": "",
+			"day-type": "",
+			"no-eruption": "",
+			"regular": "",
+			"dangerous": "",
+			"memories": "",
+			"reset-filters": "",
+			"no-matches": "",
+			"memories-require-dangerous": "",
+			"include-dangerous": "",
+			"clear-memories": "",
+			"local-windows": "",
+			"view-map": "",
+			"map-title": "",
+			"full-size": "",
+			"schedule-changes": ""
 		},
 		"sky-profile": {
 			"name": "Perfil Sky",

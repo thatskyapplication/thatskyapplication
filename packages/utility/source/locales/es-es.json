@@ -1887,6 +1887,7 @@
 		"share": "",
 		"share-error": "",
 		"try-again": "",
+		"website": "",
 		"view": "",
 		"more": "",
 		"maintenance": "",
@@ -1899,6 +1900,14 @@
 		"today": "Hoy",
 		"this-week": "",
 		"shard-eruption": "",
+		"shard-memories": {
+			"0": "",
+			"1": "",
+			"2": "",
+			"3": "",
+			"4": "",
+			"5": ""
+		},
 		"donate": "",
 		"wiki": "",
 		"web-store": "",
@@ -2166,6 +2175,14 @@
 			"stopped": ""
 		},
 		"about": {
+			"translating": "",
+			"translating-description": "",
+			"daily-guides-description": "",
+			"friendship-actions-description": "",
+			"reporting-issues-and-giving-feedback": "",
+			"reporting-issues-and-giving-feedback-description": "",
+			"sponsoring": "",
+			"sponsoring-description": "",
 			"magical-companion": "",
 			"links": "",
 			"final-message": ""
@@ -2293,6 +2310,7 @@
 			"friendship-tree-node-level": "",
 			"friendship-tree-node-level-badge": "Niv. {{1}}",
 			"friendship-tree-remaining-cost": "",
+			"total-cost": "",
 			"select-cosmetics-string-select-menu-placeholder": "",
 			"spirit-previous-spirit": "",
 			"spirit-next-spirit": "",
@@ -2362,6 +2380,7 @@
 			"description-short": "",
 			"highlight-owned": "",
 			"no-source": "",
+			"part-of": "",
 			"search-placeholder": "",
 			"sections": {
 				"outfits": "",
@@ -2384,11 +2403,13 @@
 			"description-short": "",
 			"distribution-type-label": {
 				"0": "",
-				"1": ""
+				"1": "",
+				"2": ""
 			},
 			"distribution-type-description": {
 				"0": "",
-				"1": ""
+				"1": "",
+				"2": ""
 			},
 			"setup-description": "",
 			"setup-no-channel-selected": "",
@@ -2778,7 +2799,35 @@
 			"no-shard-eruptions-not-today": "No hay erupciones de fragmentos en este día.",
 			"browse-no-shard": "",
 			"browse": "Echar un vistazo",
-			"realm-area": ""
+			"realm-area": "",
+			"next": "",
+			"next-dangerous": "",
+			"next-matching": "",
+			"live": "",
+			"ended": "",
+			"ends": "",
+			"starts": "",
+			"ends-in": "",
+			"starts-in": "",
+			"next-window": "",
+			"back-to-now": "",
+			"outside-filters": "",
+			"outside-range": "",
+			"day-type": "",
+			"no-eruption": "",
+			"regular": "",
+			"dangerous": "",
+			"memories": "",
+			"reset-filters": "",
+			"no-matches": "",
+			"memories-require-dangerous": "",
+			"include-dangerous": "",
+			"clear-memories": "",
+			"local-windows": "",
+			"view-map": "",
+			"map-title": "",
+			"full-size": "",
+			"schedule-changes": ""
 		},
 		"sky-profile": {
 			"name": "",
