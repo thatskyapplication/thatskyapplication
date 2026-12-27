@@ -19,6 +19,14 @@
 @theme {
 	--color-discord-button: #5865f2;
 	--font-lato: Lato, var(--font-sans);
+	--animate-twinkle: twinkle 2.4s ease-in-out infinite;
+
+	@keyframes twinkle {
+		50% {
+			scale: 0.65;
+			rotate: 15deg;
+		}
+	}
 }
 
 @layer base {

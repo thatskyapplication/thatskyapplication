@@ -10,6 +10,7 @@ import {
 	catalogueProgress,
 	catalogueSeasonItems,
 	catalogueSpiritItems,
+	catalogueWingBuffs,
 	type Emoji,
 	type Item,
 	KINGDOM,
@@ -28,8 +29,14 @@ import {
 } from "@thatskyapplication/utility";
 import { EmojiIcon } from "~/components/EmojiIcon.js";
 import { ChevronRightIcon, ReceiptIcon } from "~/components/InterfaceIcons.js";
-import { CARD_CLASS, eventAnchor } from "~/utility/catalogue.js";
-import { EventIdToEventTicketEmoji, SeasonIdToSeasonalEmoji } from "~/utility/emojis.js";
+import { CARD_CLASS, eventAnchor, LINK_CARD_CLASS } from "~/utility/catalogue.js";
+import {
+	EventIdToEventTicketEmoji,
+	MISCELLANEOUS_EMOJIS,
+	SeasonIdToSeasonalEmoji,
+} from "~/utility/emojis.js";
+import { PAGE_TITLE_CLASS } from "~/utility/styles.js";
+import { CatalogueIntroduction } from "./CatalogueIntroduction";
 import { CatalogueSearch } from "./CatalogueSearch";
 import { CatalogueShareDialogue } from "./CatalogueShareDialogue";
 import { CatalogueShareYearImage } from "./CatalogueShareYearImage";
@@ -37,11 +44,13 @@ import { SectionCard } from "./SectionCard";
 
 export function StartView({
 	data,
+	displayIntroduction,
 	locale,
 	now,
 	showEverythingButton,
 }: {
 	data: ReadonlySet<number>;
+	displayIntroduction: boolean;
 	locale: string;
 	now: Temporal.ZonedDateTime;
 	showEverythingButton: boolean;
@@ -63,6 +72,7 @@ export function StartView({
 		() => cataloguePercentage(catalogueProgress(catalogueItems(now), data)),
 		[data, now],
 	);
+	const wingBuffs = useMemo(() => catalogueWingBuffs(data, { date: now }), [data, now]);
 
 	const sections = useMemo(() => {
 		const percentage = (items: readonly Item[]) =>
@@ -155,25 +165,25 @@ export function StartView({
 
 	return (
 		<>
-			<div>
-				<div className="flex flex-wrap items-center justify-between gap-3">
-					<h1 className="text-4xl font-bold text-gray-900 dark:text-gray-100">
-						{t("catalogue.main-title", { ns: "features" })}
-					</h1>
-					<CatalogueShareDialogue
-						label={t("catalogue.share-image-year", { ns: "features", year: latestYear })}
-						primary
-					>
-						<CatalogueShareYearImage data={data} locale={locale} now={now} year={latestYear} />
-					</CatalogueShareDialogue>
+			<header className="flex flex-wrap items-center justify-between gap-3">
+				<div>
+					<div className="flex items-center gap-1">
+						<h1 className={clsx(PAGE_TITLE_CLASS, "text-gray-900 dark:text-gray-100")}>
+							{t("catalogue.main-title", { ns: "features" })}
+						</h1>
+						<CatalogueIntroduction highlight={displayIntroduction} />
+					</div>
+					<p className="mt-1 text-base text-gray-600 tabular-nums dark:text-gray-400">
+						{t("catalogue.total-progress", { ns: "features", progress: overallProgress ?? 0 })}
+					</p>
 				</div>
-				<p className="mt-4 text-base whitespace-pre-line text-gray-600 dark:text-gray-400">
-					{t("catalogue.main-description", {
-						ns: "features",
-						progress: overallProgress ?? 0,
-					})}
-				</p>
-			</div>
+				<CatalogueShareDialogue
+					label={t("catalogue.share-image-year", { ns: "features", year: latestYear })}
+					primary
+				>
+					<CatalogueShareYearImage data={data} locale={locale} now={now} year={latestYear} />
+				</CatalogueShareDialogue>
+			</header>
 
 			<CatalogueSearch now={now} />
 
@@ -192,11 +202,31 @@ export function StartView({
 				</div>
 			)}
 
-			<div className="grid grid-cols-1 gap-4 md:grid-cols-2 md:[&>*:nth-child(odd):last-child]:col-span-2">
+			<div className="grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-3 md:max-lg:[&>*:nth-child(odd):last-child]:col-span-2">
 				{sections.map((section) => (
 					<SectionCard key={section.to} {...section} />
 				))}
 			</div>
+
+			<Link className={clsx(LINK_CARD_CLASS, "flex items-center gap-3")} to="?view=wing-buffs">
+				<EmojiIcon className="size-7" emoji={MISCELLANEOUS_EMOJIS.WingBuff} />
+				<div className="flex flex-1 flex-wrap items-center justify-between gap-x-4 gap-y-1 tabular-nums">
+					<span className="font-semibold text-gray-900 dark:text-gray-100">
+						{t("catalogue.wing-buff-count", { ns: "features", count: wingBuffs.owned })}
+					</span>
+					<div className="flex flex-wrap gap-x-4 gap-y-0.5 text-sm text-gray-600 dark:text-gray-400">
+						{wingBuffs.sections.map(({ title, owned, total }) => (
+							<span key={title}>
+								{t(title, { ns: "features" })}{" "}
+								<span className="font-medium text-gray-900 dark:text-gray-100">
+									{owned}/{total}
+								</span>
+							</span>
+						))}
+					</div>
+				</div>
+				<ChevronRightIcon className="size-4 shrink-0 text-gray-600 dark:text-gray-400" />
+			</Link>
 
 			<Link
 				className="inline-flex w-fit items-center gap-2 rounded-lg border border-gray-200 bg-gray-100 px-4 py-2.5 text-sm font-medium text-gray-900 transition-colors hover:bg-gray-100/50 dark:border-gray-700 dark:bg-gray-900 dark:text-gray-100 dark:hover:bg-gray-900/50"

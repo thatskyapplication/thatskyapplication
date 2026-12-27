@@ -4,6 +4,7 @@ import {
 	type APIApplicationCommandInteractionDataStringOption,
 	type APIButtonComponentWithCustomId,
 	type APIChatInputApplicationCommandInteraction,
+	type APICollapsibleItem,
 	type APIComponentInContainer,
 	type APIComponentInMessageActionRow,
 	type APIContainerComponent,
@@ -22,6 +23,7 @@ import {
 } from "@discordjs/core";
 import { getFixedT, t } from "i18next";
 import {
+	CATALOGUE_WING_BUFF_FILTERS,
 	CLOTHING_SHOP,
 	type CostEntry,
 	catalogueComplete,
@@ -37,19 +39,24 @@ import {
 	CatalogueSearchType,
 	catalogueSeasonItems,
 	catalogueSpiritItems,
+	catalogueWingBuffNavigation,
+	catalogueWingBuffs,
 	collectSpiritCosmetics,
 	displayFriendshipTreeVariant,
 	type Event,
 	type EventIds,
 	epochSeconds,
+	fetchCataloguePacket,
 	fetchNestingWorkshop,
 	formatEmoji,
 	formatEmojiURL,
 	friendshipTreeFor,
 	friendshipTreeToItems,
 	friendshipTreeVariants,
+	hideCatalogueIntroduction,
 	type Item,
 	isRealm,
+	isSpiritId,
 	itemName,
 	KINGDOM,
 	spiritWikiMarkdownLink,
@@ -70,6 +77,8 @@ import {
 	type Spirit,
 	type SpiritIds,
 	STARTER_PACKS,
+	shouldDisplayCatalogueIntroduction,
+	shouldShowCatalogueEverythingButton,
 	skyCurrentEvents,
 	skyCurrentSeason,
 	skyEventFamilies,
@@ -80,6 +89,7 @@ import {
 	spiritOriginTranslationKey,
 	spirits,
 	sumCosts,
+	WEBSITE_URL,
 	CatalogueCollectionToLocaleKey,
 } from "@thatskyapplication/utility";
 import database from "../database.js";
@@ -117,6 +127,7 @@ import {
 } from "../utility/functions.js";
 
 const CATALOGUE_MAXIMUM_OPTIONS_LIMIT = 25 as const;
+const WING_BUFF_GROUPS_PER_PAGE = 8 as const;
 
 function breadcrumb(locale: Locale, current: string, trail: readonly string[] = []) {
 	return `-# ${[t("catalogue.main-title", { lng: locale, ns: "features" }), ...trail, current].join(
@@ -382,26 +393,22 @@ function offerDataTotalCharacters(
 }
 
 export async function fetchCatalogue(userId: Snowflake) {
-	const catalogue = await database
-		.selectFrom("catalogue")
-		.selectAll()
-		.where("user_id", "=", userId)
-		.executeTakeFirst();
+	const catalogue = await fetchCataloguePacket(database, userId);
 
 	return catalogue ? { ...catalogue, data: new Set(catalogue.data) } : null;
 }
 
 interface CatalogueStartOptions {
-	userId: Snowflake;
+	data: ReadonlySet<number>;
 	locale: Locale;
+	displayIntroduction: boolean;
 }
 
-async function start({
-	userId,
+function start({
+	data,
 	locale,
-}: CatalogueStartOptions): Promise<APIMessageTopLevelComponent[]> {
-	const catalogue = await fetchCatalogue(userId);
-	const data = catalogue?.data;
+	displayIntroduction,
+}: CatalogueStartOptions): APIMessageTopLevelComponent[] {
 	const percentage = (items: readonly Item[]) =>
 		cataloguePercentage(catalogueProgress(items, data));
 	const now = skyNow();
@@ -566,15 +573,6 @@ async function start({
 
 	const containerComponents: APIComponentInContainer[] = [
 		{
-			type: ComponentType.TextDisplay,
-			content: `## ${t("catalogue.main-title", { lng: locale, ns: "features" })}`,
-		},
-		{
-			type: ComponentType.Separator,
-			divider: true,
-			spacing: SeparatorSpacingSize.Small,
-		},
-		{
 			type: ComponentType.Section,
 			accessory: {
 				type: ComponentType.Button,
@@ -585,7 +583,31 @@ async function start({
 			components: [
 				{
 					type: ComponentType.TextDisplay,
-					content: `### ${t("catalogue.main-description", { lng: locale, ns: "features", progress: percentage(catalogueItems()) })}`,
+					content: `## ${t("catalogue.main-title", { lng: locale, ns: "features" })}`,
+				},
+			],
+		},
+		{
+			type: ComponentType.Separator,
+			divider: true,
+			spacing: SeparatorSpacingSize.Small,
+		},
+		{
+			type: ComponentType.Collapsible,
+			items: [
+				{
+					label: t("catalogue.total-progress", {
+						lng: locale,
+						ns: "features",
+						progress: percentage(catalogueItems(now)) ?? 0,
+					}),
+					expanded: displayIntroduction,
+					components: [
+						{
+							type: ComponentType.TextDisplay,
+							content: t("catalogue.introduction", { lng: locale, ns: "features" }),
+						},
+					],
 				},
 			],
 		},
@@ -601,6 +623,17 @@ async function start({
 	containerComponents.push({
 		type: ComponentType.ActionRow,
 		components: [
+			{
+				type: ComponentType.Button,
+				custom_id: CustomId.CatalogueViewWingBuffs,
+				emoji: MISCELLANEOUS_EMOJIS.WingBuff,
+				label: t("catalogue.wing-buff-count", {
+					lng: locale,
+					ns: "features",
+					count: catalogueWingBuffs(data, { date: now }).owned,
+				}),
+				style: ButtonStyle.Secondary,
+			},
 			{
 				type: ComponentType.Button,
 				custom_id: CustomId.CatalogueViewTotalSpent,
@@ -639,10 +672,14 @@ async function start({
 export async function viewStart(
 	interaction: APIChatInputApplicationCommandInteraction | APIMessageComponentButtonInteraction,
 ) {
+	const userId = interactionInvoker(interaction).id;
+	const catalogue = await fetchCataloguePacket(database, userId);
+	const displayIntroduction = shouldDisplayCatalogueIntroduction(catalogue);
 	const response = {
-		components: await start({
-			userId: interactionInvoker(interaction).id,
+		components: start({
+			data: new Set(catalogue?.data),
 			locale: interaction.locale,
+			displayIntroduction,
 		}),
 		flags: MessageFlags.Ephemeral | MessageFlags.IsComponentsV2,
 	};
@@ -651,6 +688,14 @@ export async function viewStart(
 		await client.api.interactions.reply(interaction.id, interaction.token, response);
 	} else {
 		await client.api.interactions.updateMessage(interaction.id, interaction.token, response);
+	}
+
+	if (displayIntroduction) {
+		try {
+			await hideCatalogueIntroduction(database, userId);
+		} catch (error) {
+			pino.error(error, "Failed to hide the catalogue introduction.");
+		}
 	}
 }
 
@@ -760,7 +805,7 @@ export async function viewSearch(
 
 	const options = {
 		data: catalogue?.data,
-		showEverythingButton: catalogue?.show_everything_button,
+		showEverythingButton: shouldShowCatalogueEverythingButton(catalogue),
 	};
 
 	if (target.type === CatalogueSearchType.Event) {
@@ -780,14 +825,13 @@ export async function viewSettings(interaction: APIMessageComponentButtonInterac
 		.where("user_id", "=", interactionInvoker(interaction).id)
 		.executeTakeFirst();
 
+	const showEverythingButton = shouldShowCatalogueEverythingButton(catalogue);
 	const everythingSetting: APIButtonComponentWithCustomId = {
 		type: ComponentType.Button,
-		style: catalogue?.show_everything_button ? ButtonStyle.Danger : ButtonStyle.Success,
-		custom_id: `${CustomId.CatalogueSettingsEverything}§${Number(catalogue?.show_everything_button ?? true)}`,
-		emoji: catalogue?.show_everything_button
-			? MISCELLANEOUS_EMOJIS.EyeOff
-			: MISCELLANEOUS_EMOJIS.Eye,
-		label: catalogue?.show_everything_button
+		style: showEverythingButton ? ButtonStyle.Danger : ButtonStyle.Success,
+		custom_id: `${CustomId.CatalogueSettingsEverything}§${Number(showEverythingButton)}`,
+		emoji: showEverythingButton ? MISCELLANEOUS_EMOJIS.EyeOff : MISCELLANEOUS_EMOJIS.Eye,
+		label: showEverythingButton
 			? t("catalogue.settings-button-label-disable", { lng: locale, ns: "features" })
 			: t("catalogue.settings-button-label-enable", { lng: locale, ns: "features" }),
 	};
@@ -820,6 +864,157 @@ export async function viewSettings(interaction: APIMessageComponentButtonInterac
 			},
 			traversalContainer({ locale, navigationBackCustomId: CustomId.CatalogueViewStart }),
 		],
+	});
+}
+
+export async function viewWingBuffs(
+	interaction: APIMessageComponentButtonInteraction,
+	requestedFilter = "all",
+	requestedPage = 1,
+	returningSpiritId?: string,
+) {
+	const { locale } = interaction;
+	const catalogue = await fetchCatalogue(interactionInvoker(interaction).id);
+	const date = skyNow();
+	const { counts, filter, owned, total, sections } = catalogueWingBuffs(catalogue?.data, {
+		date,
+		filter: requestedFilter,
+	});
+	const translate = getFixedT(locale, "features");
+	const pages: (typeof sections)[number]["groups"][] = [];
+
+	for (const { groups } of sections) {
+		for (let index = 0; index < groups.length; index += WING_BUFF_GROUPS_PER_PAGE) {
+			pages.push(groups.slice(index, index + WING_BUFF_GROUPS_PER_PAGE));
+		}
+	}
+
+	const spiritId = Number(returningSpiritId);
+	const returnTo = isSpiritId(spiritId)
+		? catalogueWingBuffNavigation(spiritId, filter, catalogue?.data, date).returnTo
+		: undefined;
+	const returnGroup = returnTo
+		? pages.flat().find((group) => group.spirits.some(({ id }) => id === returnTo.id))
+		: undefined;
+	const page = returnGroup
+		? pages.findIndex((groups) => groups.includes(returnGroup)) + 1
+		: Math.max(1, Math.min(requestedPage, pages.length));
+	const groups = pages[page - 1] ?? [];
+	const website = new URL("me/catalogue?view=wing-buffs", WEBSITE_URL);
+
+	if (filter !== "all") {
+		website.searchParams.set("filter", filter);
+	}
+
+	const current = t("wing-buffs", { lng: locale, ns: "general" });
+	const title = translate("catalogue.wing-buff-progress", { owned, total });
+	const components: APIComponentInContainer[] = [
+		{
+			type: ComponentType.TextDisplay,
+			content: `## ${formatEmoji(MISCELLANEOUS_EMOJIS.WingBuff)} [${title}](${website.href})\n\n${breadcrumb(locale, current)}`,
+		},
+		{
+			type: ComponentType.Separator,
+			divider: true,
+			spacing: SeparatorSpacingSize.Small,
+		},
+		{
+			type: ComponentType.TextDisplay,
+			content: sections
+				.map((section) => `**${translate(section.title)}** ${section.owned}/${section.total}`)
+				.join("\n"),
+		},
+		{
+			type: ComponentType.ActionRow,
+			components: CATALOGUE_WING_BUFF_FILTERS.map((value) => ({
+				type: ComponentType.Button,
+				custom_id: `${CustomId.CatalogueViewWingBuffs}§${value}`,
+				disabled: filter === value,
+				label: translate(`catalogue.wing-buff-filter-${value}`, { number: `(${counts[value]})` }),
+				style: filter === value ? ButtonStyle.Primary : ButtonStyle.Secondary,
+			})),
+		},
+	];
+
+	if (groups.length > 0) {
+		components.push({
+			type: ComponentType.Collapsible,
+			items: groups.map((group, index): APICollapsibleItem => {
+				const origin = t(group.name, { lng: locale, ns: "general" });
+				const lines: string[] = [];
+				const options: APISelectMenuOption[] = [];
+
+				for (const { id, buffs } of group.spirits) {
+					const name = t(`spirits.${id}`, { lng: locale, ns: "general" });
+					const status = buffs.map((buff) =>
+						formatEmoji(buff.owned ? MISCELLANEOUS_EMOJIS.Yes : MISCELLANEOUS_EMOJIS.No),
+					);
+
+					lines.push(`${status.join(" ")} ${name}`);
+					options.push({ label: name, value: String(id) });
+				}
+
+				return {
+					label: `${origin} (${group.owned}/${group.total})`,
+					expanded: groups.length === 1 || group === returnGroup,
+					components: [
+						{ type: ComponentType.TextDisplay, content: lines.join("\n") },
+						{
+							type: ComponentType.ActionRow,
+							components: [
+								{
+									type: ComponentType.StringSelect,
+									custom_id: `${CustomId.CatalogueViewSpirit}§${index}§${CustomId.CatalogueViewWingBuffs}§${filter}§${page}`,
+									placeholder: translate("catalogue.wing-buff-view-tree"),
+									options,
+								},
+							],
+						},
+					],
+				};
+			}),
+		});
+	} else {
+		components.push({
+			type: ComponentType.TextDisplay,
+			content: translate(
+				filter === "owned" ? "catalogue.wing-buff-none-owned" : "catalogue.wing-buff-none-missing",
+			),
+		});
+	}
+
+	if (pages.length > 1) {
+		components.push({
+			type: ComponentType.TextDisplay,
+			content: `-# ${t("page", { lng: locale, ns: "general" })} ${page}/${pages.length}`,
+		});
+		components.push({
+			type: ComponentType.ActionRow,
+			components: [
+				{
+					type: ComponentType.Button,
+					custom_id: `${CustomId.CatalogueViewWingBuffs}§${filter}§${page - 1}`,
+					disabled: page === 1,
+					emoji: MISCELLANEOUS_EMOJIS.ChevronLeft,
+					label: t("navigation-back", { lng: locale, ns: "general" }),
+					style: ButtonStyle.Secondary,
+				},
+				{
+					type: ComponentType.Button,
+					custom_id: `${CustomId.CatalogueViewWingBuffs}§${filter}§${page + 1}`,
+					disabled: page === pages.length,
+					emoji: MISCELLANEOUS_EMOJIS.ChevronRight,
+					label: t("navigation-next", { lng: locale, ns: "general" }),
+					style: ButtonStyle.Secondary,
+				},
+			],
+		});
+	}
+
+	components.push({ type: ComponentType.ActionRow, components: [backToStartButton(locale)] });
+
+	await client.api.interactions.updateMessage(interaction.id, interaction.token, {
+		components: [{ type: ComponentType.Container, components }],
 	});
 }
 
@@ -1008,6 +1203,7 @@ interface CatalogueTraversalContainerOptions {
 	locale: Locale;
 	navigationBackCustomId:
 		| CustomId.CatalogueViewStart
+		| `${CustomId.CatalogueViewWingBuffs}§${string}§${number}§${SpiritIds}`
 		| CustomId.CatalogueViewRealms
 		| CustomId.CatalogueViewElders
 		| `${CustomId.CatalogueViewRealm}§${RealmName}`
@@ -1321,7 +1517,7 @@ export async function viewRealm(
 		content: percentageNote,
 	});
 
-	if (catalogue?.show_everything_button) {
+	if (shouldShowCatalogueEverythingButton(catalogue)) {
 		containerComponents.push({
 			type: ComponentType.ActionRow,
 			components: [
@@ -1399,7 +1595,7 @@ export async function viewElders(
 		});
 	}
 
-	if (catalogue?.show_everything_button) {
+	if (shouldShowCatalogueEverythingButton(catalogue)) {
 		containerComponents.push({
 			type: ComponentType.ActionRow,
 			components: [
@@ -1697,7 +1893,7 @@ export async function viewSeason(
 		nextSeasonButton,
 	];
 
-	if (catalogue?.show_everything_button) {
+	if (shouldShowCatalogueEverythingButton(catalogue)) {
 		actionRowComponents.push({
 			type: ComponentType.Button,
 			custom_id: `${CustomId.CatalogueSeasonEverything}§${season.id}`,
@@ -1832,17 +2028,16 @@ export async function viewEvents(
 }
 
 export async function viewReturningSpirits(interaction: APIMessageComponentButtonInteraction) {
-	const invoker = interactionInvoker(interaction);
-	const catalogue = await fetchCatalogue(invoker.id);
 	const { locale } = interaction;
 	const now = skyNow();
 	const spirits = resolveReturningSpirits(now);
 
 	if (!spirits) {
-		await start({ locale, userId: invoker.id });
+		await viewStart(interaction);
 		return;
 	}
 
+	const catalogue = await fetchCatalogue(interactionInvoker(interaction).id);
 	const current = t("returning-spirits", { lng: locale, ns: "general" });
 
 	const timeRanges = returningSpiritsSchedule(now)
@@ -1930,7 +2125,7 @@ export async function parseViewSpirit(
 
 	await viewSpirit(interaction, spirit, {
 		data: catalogue?.data,
-		showEverythingButton: catalogue?.show_everything_button,
+		showEverythingButton: shouldShowCatalogueEverythingButton(catalogue),
 		seasonal: friendshipTreeVariant === "seasonal",
 	});
 }
@@ -1939,6 +2134,14 @@ interface CatalogueViewSpiritOptions {
 	data: ReadonlySet<number> | undefined;
 	showEverythingButton: boolean | undefined;
 	seasonal?: boolean;
+}
+
+function wingBuffsOrigin(customId: string) {
+	const [id, requestedFilter, page] = customId.split("§").slice(-3);
+	const filter = CATALOGUE_WING_BUFF_FILTERS.find((value) => value === requestedFilter);
+	return id === CustomId.CatalogueViewWingBuffs && filter && page
+		? { filter, customId: `${id}§${filter}§${Number(page)}` as const }
+		: null;
 }
 
 async function viewSpirit(
@@ -1959,7 +2162,11 @@ async function viewSpirit(
 	const friendshipTreeVariant = seasonal ? "seasonal" : displayFriendshipTreeVariant(spirit);
 	const friendshipTree = friendshipTreeFor(spirit, friendshipTreeVariant) ?? [];
 	const friendshipTreeImageName = friendshipTreeFileName(friendshipTreeVariant);
-	const itemsScope = seasonal ? `spirit:${spirit.id}:seasonal` : `spirit:${spirit.id}`;
+	const wingBuffsBack = isChatInputCommand(interaction)
+		? null
+		: wingBuffsOrigin(interaction.data.custom_id);
+	const origin = wingBuffsBack ? `§${wingBuffsBack.customId}` : "";
+	const itemsScope = `spirit:${spirit.id}${seasonal ? ":seasonal" : ""}${origin}`;
 
 	const deferred =
 		friendshipTree.length > 0 &&
@@ -1995,7 +2202,9 @@ async function viewSpirit(
 	const spiritName = t(`spirits.${spirit.id}`, { lng: locale, ns: "general" });
 	let trail: readonly string[];
 
-	if (isStandardSpirit) {
+	if (wingBuffsBack) {
+		trail = [t("wing-buffs", { lng: locale, ns: "general" })];
+	} else if (isStandardSpirit) {
 		trail = [
 			t("catalogue.standard-spirits", { lng: locale, ns: "features" }),
 			t(`realms.${spirit.realm}`, { lng: locale, ns: "general" }),
@@ -2095,14 +2304,16 @@ async function viewSpirit(
 		}
 	}
 
-	const { previous: before, next: after } = KINGDOM.adjacentSpirits(spirit.id);
+	const { previous: before, next: after } = wingBuffsBack
+		? catalogueWingBuffNavigation(spirit.id, wingBuffsBack.filter, data)
+		: KINGDOM.adjacentSpirits(spirit.id);
 
 	// It is possible that for 1 spirit, the custom ids will be the same, leading to an error.
 	// We use the nullish coalescing operator to fallback to some default values to mitigate this.
 	const actionRowComponents: APIComponentInMessageActionRow[] = [
 		{
 			type: ComponentType.Button,
-			custom_id: `${CustomId.CatalogueViewSpirit}§${before?.id ?? "before"}`,
+			custom_id: `${CustomId.CatalogueViewSpirit}§${before?.id ?? "before"}${origin}`,
 			disabled: !before,
 			emoji: MISCELLANEOUS_EMOJIS.ChevronLeft,
 			label: t("catalogue.spirit-previous-spirit", { lng: locale, ns: "features" }),
@@ -2110,7 +2321,7 @@ async function viewSpirit(
 		},
 		{
 			type: ComponentType.Button,
-			custom_id: `${CustomId.CatalogueViewSpirit}§${after?.id ?? "after"}`,
+			custom_id: `${CustomId.CatalogueViewSpirit}§${after?.id ?? "after"}${origin}`,
 			disabled: !after,
 			emoji: MISCELLANEOUS_EMOJIS.ChevronRight,
 			label: t("catalogue.spirit-next-spirit", { lng: locale, ns: "features" }),
@@ -2121,9 +2332,7 @@ async function viewSpirit(
 	if (hasFriendshipTreeToggle) {
 		actionRowComponents.push({
 			type: ComponentType.Button,
-			custom_id: seasonal
-				? `${CustomId.CatalogueViewSpirit}§${spirit.id}`
-				: `${CustomId.CatalogueViewSpirit}§${spirit.id}§seasonal`,
+			custom_id: `${CustomId.CatalogueViewSpirit}§${spirit.id}${seasonal ? "" : "§seasonal"}${origin}`,
 			label: t(seasonal ? "spirits.friendship-tree-current" : "spirits.friendship-tree-seasonal", {
 				lng: locale,
 				ns: "features",
@@ -2153,13 +2362,16 @@ async function viewSpirit(
 			},
 			traversalContainer({
 				locale,
-				navigationBackCustomId: isElderSpirit
-					? CustomId.CatalogueViewElders
-					: isStandardSpirit
-						? `${CustomId.CatalogueViewRealm}§${spirit.realm}`
-						: `${CustomId.CatalogueViewSeason}§${spirit.seasonId}`,
-				navigationBackEmoji:
-					isSeasonalSpirit || isGuideSpirit
+				navigationBackCustomId: wingBuffsBack
+					? `${wingBuffsBack.customId}§${spirit.id}`
+					: isElderSpirit
+						? CustomId.CatalogueViewElders
+						: isStandardSpirit
+							? `${CustomId.CatalogueViewRealm}§${spirit.realm}`
+							: `${CustomId.CatalogueViewSeason}§${spirit.seasonId}`,
+				navigationBackEmoji: wingBuffsBack
+					? MISCELLANEOUS_EMOJIS.WingBuff
+					: isSeasonalSpirit || isGuideSpirit
 						? (SeasonIdToSeasonalEmoji[spirit.seasonId] ?? undefined)
 						: undefined,
 				isInElders: isElderSpirit,
@@ -2212,7 +2424,7 @@ export async function parseViewEvent(
 
 	await viewEvent(interaction, event, {
 		data: catalogue?.data,
-		showEverythingButton: catalogue?.show_everything_button,
+		showEverythingButton: shouldShowCatalogueEverythingButton(catalogue),
 	});
 }
 
@@ -2453,7 +2665,7 @@ export async function viewStarterPacks(
 		},
 	];
 
-	if (catalogue?.show_everything_button) {
+	if (shouldShowCatalogueEverythingButton(catalogue)) {
 		containerComponents.push({
 			type: ComponentType.ActionRow,
 			components: [
@@ -2541,7 +2753,7 @@ export async function viewSecretArea(
 		},
 	];
 
-	if (catalogue?.show_everything_button) {
+	if (shouldShowCatalogueEverythingButton(catalogue)) {
 		containerComponents.push({
 			type: ComponentType.ActionRow,
 			components: [
@@ -2629,7 +2841,7 @@ export async function viewClothingShop(
 		},
 	];
 
-	if (catalogue?.show_everything_button) {
+	if (shouldShowCatalogueEverythingButton(catalogue)) {
 		containerComponents.push({
 			type: ComponentType.ActionRow,
 			components: [
@@ -2783,7 +2995,7 @@ export async function viewNestingWorkshop(
 		},
 	);
 
-	if (catalogue?.show_everything_button) {
+	if (shouldShowCatalogueEverythingButton(catalogue)) {
 		containerComponents.push({
 			type: ComponentType.ActionRow,
 			components: [
@@ -2880,7 +3092,7 @@ export async function viewLoyalty(
 		},
 	];
 
-	if (catalogue?.show_everything_button) {
+	if (shouldShowCatalogueEverythingButton(catalogue)) {
 		containerComponents.push({
 			type: ComponentType.ActionRow,
 			components: [
@@ -2985,9 +3197,7 @@ export async function setSeasonItems(interaction: APIMessageComponentSelectMenuI
 export async function parseSetItems(
 	interaction: APIMessageComponentButtonInteraction | APIMessageComponentSelectMenuInteraction,
 ) {
-	const resolvedCustomId = interaction.data.custom_id.slice(
-		interaction.data.custom_id.indexOf("§") + 1,
-	);
+	const resolvedCustomId = interaction.data.custom_id.split("§")[1]!;
 
 	const [spiritId, spiritFriendshipTreeVariant] = resolvedCustomId.startsWith("spirit:")
 		? resolvedCustomId.slice(7).split(":")

@@ -24,6 +24,7 @@ export interface BlueskyWebhooks {
 
 export interface Catalogue {
   data: Generated<number[]>;
+  display_introduction: Generated<boolean>;
   last_updated_at: Timestamp | null;
   show_everything_button: Generated<boolean>;
   user_id: string;

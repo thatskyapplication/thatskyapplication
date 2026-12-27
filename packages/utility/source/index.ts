@@ -42,6 +42,7 @@ export {
 	MAXIMUM_ASSET_SIZE,
 } from "./assets.js";
 export {
+	CATALOGUE_WING_BUFF_FILTERS,
 	CatalogueCollection,
 	CatalogueCollectionToLocaleKey,
 	type CatalogueProgress,
@@ -50,6 +51,7 @@ export {
 	type CatalogueSpiritSearchTarget,
 	type CatalogueSearchTarget,
 	type CatalogueSearchTargetWithoutEventFamily,
+	type CatalogueWingBuffFilter,
 	CatalogueSearchType,
 	CLOTHING_SHOP,
 	catalogueComplete,
@@ -62,8 +64,12 @@ export {
 	catalogueSpiritSearchEntries,
 	catalogueSeasonItems,
 	catalogueSpiritItems,
+	catalogueWingBuffNavigation,
+	catalogueWingBuffs,
 	collectSpiritCosmetics,
 	costEntryEmoji,
+	fetchCataloguePacket,
+	hideCatalogueIntroduction,
 	itemName,
 	LOYALTY,
 	NESTING_WORKSHOP,
@@ -79,6 +85,8 @@ export {
 	resolveCostToString,
 	resolveNestingWorkshopItems,
 	SECRET_AREA,
+	shouldDisplayCatalogueIntroduction,
+	shouldShowCatalogueEverythingButton,
 	spiritOriginTranslationKey,
 	STARTER_PACKS,
 } from "./catalogue.js";

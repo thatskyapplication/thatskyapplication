@@ -2,6 +2,7 @@ import type { ReactNode } from "react";
 import { useTranslation } from "react-i18next";
 import { Link } from "react-router";
 import {
+	type catalogueWingBuffNavigation,
 	friendshipTreeFor,
 	friendshipTreeToItems,
 	friendshipTreeVariants,
@@ -9,7 +10,7 @@ import {
 	type Spirit,
 } from "@thatskyapplication/utility";
 import { ExternalLink } from "~/components/ExternalLink";
-import { TREE_COLUMN_CLASS } from "~/utility/catalogue.js";
+import { spiritQuery, TREE_COLUMN_CLASS } from "~/utility/catalogue.js";
 import { NOTE_CLASS, VIEW_LINK_CLASS } from "~/utility/styles.js";
 import { EverythingButton } from "./EverythingButton";
 import { FriendshipTree } from "./FriendshipTree";
@@ -20,23 +21,29 @@ export function SpiritView({
 	locale,
 	showEverythingButton,
 	spirit,
+	wingBuffNavigation,
 }: {
 	data: ReadonlySet<number>;
 	locale: string;
 	showEverythingButton: boolean;
 	spirit: Spirit;
+	wingBuffNavigation: ReturnType<typeof catalogueWingBuffNavigation> | null;
 }) {
 	const { t } = useTranslation();
 	const isGuideSpirit = spirit.isGuideSpirit();
 
-	const friendshipTrees = friendshipTreeVariants(spirit).map((variant) => ({
-		variant,
-		tree: friendshipTreeFor(spirit, variant)!,
-	}));
+	const variants = friendshipTreeVariants(spirit);
+	const friendshipTrees = (wingBuffNavigation ? variants.toReversed() : variants).map(
+		(variant) => ({
+			variant,
+			tree: friendshipTreeFor(spirit, variant)!,
+		}),
+	);
 
 	const items = friendshipTrees.flatMap(({ tree }) => friendshipTreeToItems(tree));
 	const spiritName = t(`spirits.${spirit.id}`, { ns: "general" });
-	const { previous: before, next: after } = KINGDOM.adjacentSpirits(spirit.id);
+	const { previous: before, next: after } =
+		wingBuffNavigation ?? KINGDOM.adjacentSpirits(spirit.id);
 	const [onlyFriendshipTree] = friendshipTrees;
 	let friendshipTreeContent: ReactNode;
 
@@ -89,12 +96,12 @@ export function SpiritView({
 
 			<div className="flex flex-wrap items-center gap-2">
 				{before && (
-					<Link className={VIEW_LINK_CLASS} to={`?view=spirit&spirit=${before.id}`}>
+					<Link className={VIEW_LINK_CLASS} to={spiritQuery(before.id, wingBuffNavigation?.filter)}>
 						← {t("catalogue.spirit-previous-spirit", { ns: "features" })}
 					</Link>
 				)}
 				{after && (
-					<Link className={VIEW_LINK_CLASS} to={`?view=spirit&spirit=${after.id}`}>
+					<Link className={VIEW_LINK_CLASS} to={spiritQuery(after.id, wingBuffNavigation?.filter)}>
 						{t("catalogue.spirit-next-spirit", { ns: "features" })} →
 					</Link>
 				)}

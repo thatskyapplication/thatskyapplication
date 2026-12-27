@@ -1,13 +1,17 @@
 import { type APITextDisplayComponent, ComponentType } from "discord-api-types/v10";
-import { Cosmetic, CosmeticPackName, MUSIC_SHEETS } from "./cosmetics.js";
+import type { Kysely } from "kysely";
+import { Cosmetic, CosmeticPackName, MUSIC_SHEETS, WING_BUFFS } from "./cosmetics.js";
+import type { Packet } from "./database/index.js";
+import type { DB } from "./database/schema.js";
 import { skyNow } from "./dates.js";
 import { type Emoji, formatEmoji, resolveCurrencyEmoji } from "./emojis/emoji.js";
 import { skyEventFamilies, skyEvents } from "./events/index.js";
-import { REALM_SPIRITS } from "./kingdom/realms/index.js";
+import { REALM_SPIRITS, REALMS } from "./kingdom/realms/index.js";
 import { skySeasons } from "./kingdom/seasons/index.js";
 import { spirits } from "./kingdom/spirits.js";
 import type { EventFamily, EventFamilyOccurrences } from "./models/event-family.js";
 import type { Event } from "./models/event.js";
+import type { Realm } from "./models/realm.js";
 import type { Season } from "./models/season.js";
 import type { Spirit } from "./models/spirits.js";
 import { NotificationType } from "./notifications.js";
@@ -17,7 +21,12 @@ import {
 	resolveAllCosmeticsFromItems,
 	resolveOfferFromItems,
 } from "./utility/functions.js";
-import { friendshipTreeToItems, type Item, type ItemCost } from "./utility/spirits.js";
+import {
+	friendshipTreeToItems,
+	type Item,
+	type ItemCost,
+	type SpiritIds,
+} from "./utility/spirits.js";
 
 export const NESTING_WORKSHOP_MAXIMUM_PROPS = 6 as const;
 
@@ -293,6 +302,34 @@ export interface CatalogueProgress {
 	readonly total: number;
 }
 
+export function fetchCataloguePacket(database: Kysely<DB>, userId: string) {
+	return database
+		.selectFrom("catalogue")
+		.selectAll()
+		.where("user_id", "=", userId)
+		.executeTakeFirst();
+}
+
+export function shouldDisplayCatalogueIntroduction(
+	catalogue: Pick<Packet<"catalogue">, "data" | "display_introduction"> | undefined,
+) {
+	return !catalogue || (catalogue.display_introduction && catalogue.data.length === 0);
+}
+
+export function shouldShowCatalogueEverythingButton(
+	catalogue: Pick<Packet<"catalogue">, "show_everything_button"> | null | undefined,
+) {
+	return catalogue?.show_everything_button ?? true;
+}
+
+export function hideCatalogueIntroduction(database: Kysely<DB>, userId: string) {
+	return database
+		.insertInto("catalogue")
+		.values({ user_id: userId, display_introduction: false })
+		.onConflict((oc) => oc.column("user_id").doUpdateSet({ display_introduction: false }))
+		.execute();
+}
+
 export function catalogueProgress(
 	items: Iterable<Item>,
 	data: ReadonlySet<number> = new Set(),
@@ -326,6 +363,118 @@ export function cataloguePercentage({ owned, total }: CatalogueProgress) {
 
 export function catalogueComplete({ owned, total }: CatalogueProgress) {
 	return total > 0 && owned >= total;
+}
+
+const WING_BUFF_IDS: ReadonlySet<Cosmetic> = new Set(WING_BUFFS);
+export const CATALOGUE_WING_BUFF_FILTERS = ["all", "owned", "missing"] as const;
+export type CatalogueWingBuffFilter = (typeof CATALOGUE_WING_BUFF_FILTERS)[number];
+
+function matchesWingBuffFilter(filter: CatalogueWingBuffFilter, owned: boolean) {
+	return filter === "all" || (filter === "owned" ? owned : !owned);
+}
+
+export function catalogueWingBuffs(
+	data: ReadonlySet<number> = new Set(),
+	{ date = skyNow(), filter }: { date?: Temporal.ZonedDateTime; filter?: string | null } = {},
+) {
+	const selected = CATALOGUE_WING_BUFF_FILTERS.find((value) => value === filter) ?? "all";
+
+	function section(origins: Iterable<Realm | Season>) {
+		const groups = [];
+		let owned = 0;
+		let total = 0;
+
+		for (const origin of origins) {
+			const entries = [];
+			let groupOwned = 0;
+			let groupTotal = 0;
+
+			for (const spirit of origin.spirits.values()) {
+				const buffs = spirit.allCosmetics
+					.filter((cosmetic) => WING_BUFF_IDS.has(cosmetic))
+					.map((cosmetic) => ({ cosmetic, owned: data.has(cosmetic) }));
+
+				if (buffs.length === 0) {
+					continue;
+				}
+
+				const count = buffs.filter((buff) => buff.owned).length;
+				groupOwned += count;
+				groupTotal += buffs.length;
+
+				if (buffs.some((buff) => matchesWingBuffFilter(selected, buff.owned))) {
+					entries.push({ id: spirit.id, buffs });
+				}
+			}
+
+			owned += groupOwned;
+			total += groupTotal;
+
+			if (entries.length > 0) {
+				groups.push({
+					name: "name" in origin ? `realms.${origin.name}` : `seasons.${origin.id}`,
+					owned: groupOwned,
+					total: groupTotal,
+					spirits: entries,
+				});
+			}
+		}
+
+		return { groups, owned, total };
+	}
+
+	const standard = section(REALMS);
+	const seasonal = section(skySeasons(date).values());
+	const owned = standard.owned + seasonal.owned;
+	const total = standard.total + seasonal.total;
+
+	return {
+		filter: selected,
+		counts: { all: total, owned, missing: total - owned },
+		owned,
+		total,
+		sections: [
+			{ title: "catalogue.standard-spirits", ...standard },
+			{ title: "catalogue.seasonal-spirits", ...seasonal },
+		],
+	} as const;
+}
+
+export function catalogueWingBuffNavigation(
+	spiritId: SpiritIds,
+	filter: CatalogueWingBuffFilter,
+	data: ReadonlySet<number> = new Set(),
+	date = skyNow(),
+) {
+	const origins = [...REALMS, ...skySeasons(date).values()];
+	const originIndex = origins.findIndex((origin) => origin.spirits.has(spiritId));
+	const origin = origins[originIndex];
+	if (!origin) {
+		return { filter, previous: undefined, next: undefined, returnTo: undefined };
+	}
+
+	const matches = (spirit: Spirit) =>
+		spirit.allCosmetics.some(
+			(cosmetic) =>
+				WING_BUFF_IDS.has(cosmetic) && matchesWingBuffFilter(filter, data.has(cosmetic)),
+		);
+	const members = [...origin.spirits.values()];
+	const index = members.findIndex(({ id }) => id === spiritId);
+	const current = members[index]!;
+	const previous = members.slice(0, index).findLast(matches);
+	const next = members.slice(index + 1).find(matches);
+	let returnTo = matches(current) ? current : (next ?? previous);
+
+	if (!returnTo) {
+		const spiritsFor = (group: Realm | Season) => [...group.spirits.values()];
+		returnTo =
+			origins
+				.slice(originIndex + 1)
+				.flatMap(spiritsFor)
+				.find(matches) ?? origins.slice(0, originIndex).flatMap(spiritsFor).findLast(matches);
+	}
+
+	return { filter, previous, next, returnTo };
 }
 
 export function partitionItemCosts(items: Iterable<Item>, data: ReadonlySet<number> = new Set()) {

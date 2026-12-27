@@ -2249,7 +2249,7 @@
 		"catalogue": {
 			"main-title": "Katalog",
 			"description-short": "",
-			"main-description": "Willkommen zu deinem Katalog!\n\nHier kannst du all deine Kosmetika im Spiel im Überblick halten. Du kannst sogar mit dynamischen Berechnungen sehen, wie viele Saisonkerzen in der aktiven Saison übrig sind. Es ist also ein nützliches Werkzeug!\n\nGesamtfortschritt: {{progress}}%",
+			"total-progress": "Gesamtfortschritt: {{progress}}%",
 			"standard-spirits": "Reguläre Geister",
 			"elders": "Älteste",
 			"starter-packs": "Starterpaket",

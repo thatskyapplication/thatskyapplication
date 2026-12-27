@@ -7,16 +7,156 @@ import {
 	catalogueSearchEntries,
 	CatalogueSearchType,
 	type CatalogueSpiritSearchEntry,
+	catalogueWingBuffNavigation,
+	catalogueWingBuffs,
 	NESTING_WORKSHOP_ROTATION_COSMETICS,
 	nestingWorkshopPropsLine,
 	resolveNestingWorkshopItems,
+	shouldDisplayCatalogueIntroduction,
+	shouldShowCatalogueEverythingButton,
 } from "../source/catalogue.js";
-import { Cosmetic } from "../source/cosmetics.js";
+import { Cosmetic, WING_BUFFS } from "../source/cosmetics.js";
+import { skyDate } from "../source/dates.js";
 import { formatEmoji } from "../source/emojis/emoji.js";
 import { productionEmojis } from "../source/emojis/index.js";
+import { RealmName } from "../source/kingdom/geography.js";
+import { spirits } from "../source/kingdom/spirits.js";
 import enGB from "../source/locales/en-gb.js";
+import { SeasonId } from "../source/season.js";
 import { EventId } from "../source/utility/event.js";
-import { SpiritId } from "../source/utility/spirits.js";
+import { friendshipTreeToItems, SpiritId } from "../source/utility/spirits.js";
+
+test("The introduction appears only for empty catalogues with the prompt enabled.", () => {
+	equal(shouldDisplayCatalogueIntroduction(undefined), true);
+	equal(shouldDisplayCatalogueIntroduction({ data: [], display_introduction: true }), true);
+	equal(shouldDisplayCatalogueIntroduction({ data: [], display_introduction: false }), false);
+	for (const cosmetic of [Cosmetic.ButterflyCharmerCape1, Cosmetic.SassyDrifterWingBuff]) {
+		equal(
+			shouldDisplayCatalogueIntroduction({ data: [cosmetic], display_introduction: true }),
+			false,
+		);
+		equal(
+			shouldDisplayCatalogueIntroduction({ data: [cosmetic], display_introduction: false }),
+			false,
+		);
+	}
+});
+
+test("The everything button uses the catalogue default until the user changes it.", () => {
+	equal(shouldShowCatalogueEverythingButton(undefined), true);
+	equal(shouldShowCatalogueEverythingButton(null), true);
+	equal(shouldShowCatalogueEverythingButton({ show_everything_button: true }), true);
+	equal(shouldShowCatalogueEverythingButton({ show_everything_button: false }), false);
+});
+
+test("Each wing buff appears once in its spirit's friendship tree order.", () => {
+	const wingBuffs = new Set<Cosmetic>(WING_BUFFS);
+	const { owned, total, sections } = catalogueWingBuffs(wingBuffs);
+	const rows = sections.flatMap(({ groups }) => groups.flatMap((group) => group.spirits));
+	const buffs = rows.flatMap((row) => row.buffs);
+
+	equal(total, WING_BUFFS.length);
+	equal(owned, total);
+	equal(buffs.length, total);
+	deepEqual(new Set(buffs.map(({ cosmetic }) => cosmetic)), wingBuffs);
+	ok(buffs.every((buff) => buff.owned));
+
+	const allSpirits = spirits();
+	for (const row of rows) {
+		const spirit = allSpirits.get(row.id)!;
+		const expected = friendshipTreeToItems(spirit.displayFriendshipTree)
+			.flatMap((item) => item.cosmetics)
+			.filter((cosmetic) => wingBuffs.has(cosmetic));
+		deepEqual(
+			row.buffs.map((buff) => buff.cosmetic),
+			expected,
+			`Spirit ${row.id}`,
+		);
+	}
+});
+
+test("Both ownership filters keep a partially collected spirit and preserve all totals.", () => {
+	const data = new Set([
+		Cosmetic.ButterflyCharmerWingBuff2,
+		Cosmetic.SassyDrifterWingBuff,
+		Cosmetic.ButterflyCharmerCape1,
+	]);
+	const all = catalogueWingBuffs(data);
+	equal(all.owned, 2);
+	const [standard, seasonal] = all.sections;
+	equal(standard.owned, 1);
+	equal(seasonal.owned, 1);
+
+	for (const filter of ["owned", "missing"]) {
+		const result = catalogueWingBuffs(data, { filter });
+		equal(result.owned, all.owned);
+		equal(result.total, all.total);
+		deepEqual(result.counts, { all: all.total, owned: 2, missing: all.total - 2 });
+		const [realms, seasons] = result.sections;
+		equal(realms.total, standard.total);
+		equal(seasons.total, seasonal.total);
+		const prairie = realms.groups.find(
+			({ name }) => name === `realms.${RealmName.DaylightPrairie}`,
+		);
+		deepEqual(prairie?.spirits.find(({ id }) => id === SpiritId.ButterflyCharmer)?.buffs, [
+			{ cosmetic: Cosmetic.ButterflyCharmerWingBuff1, owned: false },
+			{ cosmetic: Cosmetic.ButterflyCharmerWingBuff2, owned: true },
+		]);
+		const gratitude = seasons.groups.find(({ name }) => name === `seasons.${SeasonId.Gratitude}`);
+		equal(
+			gratitude?.spirits.some(({ id }) => id === SpiritId.SassyDrifter),
+			filter === "owned",
+		);
+		equal(
+			gratitude?.spirits.some(({ id }) => id === SpiritId.StretchingGuru),
+			filter === "missing",
+		);
+	}
+});
+
+test("Wing buff filters omit empty groups and respect the catalogue date.", () => {
+	const empty = catalogueWingBuffs(undefined, { filter: "owned" });
+	equal(empty.owned, 0);
+	ok(empty.sections.every(({ groups }) => groups.length === 0));
+	const complete = catalogueWingBuffs(new Set(WING_BUFFS), { filter: "missing" });
+	ok(complete.sections.every(({ groups }) => groups.length === 0));
+	const early = catalogueWingBuffs(undefined, { date: skyDate(2_019, 7, 18) });
+	equal(early.sections[1].total, 0);
+	equal(early.total, early.sections[0].total);
+});
+
+test("Wing buff navigation stays in the filtered realm or season and skips guides.", () => {
+	const data = new Set([Cosmetic.StretchingGuruWingBuff, Cosmetic.ButterflyCharmerWingBuff1]);
+	const missing = catalogueWingBuffNavigation(SpiritId.SassyDrifter, "missing", data);
+	equal(missing.previous, undefined);
+	equal(missing.next?.id, SpiritId.ProvokingPerformer);
+	equal(missing.returnTo?.id, SpiritId.SassyDrifter);
+	const all = catalogueWingBuffNavigation(SpiritId.SassyDrifter, "all", data);
+	equal(all.next?.id, SpiritId.StretchingGuru);
+	const owned = catalogueWingBuffNavigation(SpiritId.ButterflyCharmer, "owned", data);
+	equal(owned.previous, undefined);
+	equal(owned.next, undefined);
+	equal(owned.returnTo?.id, SpiritId.ButterflyCharmer);
+});
+
+test("Removing a filtered row returns to the next match or the previous one in its group.", () => {
+	const data = new Set([Cosmetic.StretchingGuruWingBuff, Cosmetic.PointingCandlemakerWingBuff]);
+	const missing = catalogueWingBuffNavigation(SpiritId.StretchingGuru, "missing", data);
+	equal(missing.previous?.id, SpiritId.SassyDrifter);
+	equal(missing.next?.id, SpiritId.ProvokingPerformer);
+	equal(missing.returnTo?.id, SpiritId.ProvokingPerformer);
+	const owned = catalogueWingBuffNavigation(SpiritId.RejectingVoyager, "owned", data);
+	equal(owned.returnTo?.id, SpiritId.PointingCandlemaker);
+});
+
+test("Clearing a whole group falls back to a remaining group or the empty list.", () => {
+	const data = new Set([Cosmetic.ButterflyCharmerWingBuff2]);
+	const before = catalogueWingBuffNavigation(SpiritId.PointingCandlemaker, "owned", data);
+	equal(before.returnTo?.id, SpiritId.ButterflyCharmer);
+	const after = catalogueWingBuffNavigation(SpiritId.SassyDrifter, "owned", data);
+	equal(after.returnTo?.id, SpiritId.ButterflyCharmer);
+	equal(catalogueWingBuffNavigation(SpiritId.SassyDrifter, "owned").returnTo, undefined);
+});
 
 const unresolvedKeys: string[] = [];
 

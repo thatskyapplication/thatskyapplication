@@ -55,6 +55,7 @@ import {
 	viewStart,
 	viewStarterPacks,
 	viewTotalSpent,
+	viewWingBuffs,
 } from "../features/catalogue.js";
 import {
 	checklistSettings,
@@ -501,6 +502,11 @@ export default {
 
 				if (id === CustomId.CatalogueViewTotalSpent) {
 					await viewTotalSpent(data);
+					return;
+				}
+
+				if (id === CustomId.CatalogueViewWingBuffs) {
+					await viewWingBuffs(data, parts[0], Number(parts[1] ?? 1), parts[2]);
 					return;
 				}
 

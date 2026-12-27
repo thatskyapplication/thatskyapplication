@@ -2260,7 +2260,7 @@
 		"catalogue": {
 			"main-title": "Catálogo",
 			"description-short": "Acompanhe seus cosméticos em Sky.",
-			"main-description": "Bem-vindo ao seu catálogo!\n\nAqui, você pode controlar todos os cosméticos do jogo, com cálculos dinâmicos, como a quantidade de velas da temporada que faltam para a temporada atual, tornando-o uma ferramenta poderosa para usar.\n\nProgresso total: {{progress}}%",
+			"total-progress": "Progresso total: {{progress}}%",
 			"standard-spirits": "Espíritos regulares",
 			"elders": "Anciões",
 			"starter-packs": "Pacotes de iniciante",

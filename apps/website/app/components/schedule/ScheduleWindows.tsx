@@ -28,7 +28,7 @@ export function ScheduleWindows({
 		const label = window.active
 			? t("now", { ns: "general" })
 			: day.equals(today)
-				? t("next-window", { ns: "general" })
+				? t("today", { ns: "general" })
 				: dayFormat.format(window.start.epochMilliseconds);
 		const times = groups.get(label) ?? [];
 		times.push(formatTime(window));

@@ -4,6 +4,7 @@ import {
 	CatalogueCollection,
 	type CatalogueSearchTarget,
 	CatalogueSearchType,
+	type CatalogueWingBuffFilter,
 	Cosmetic,
 	displayFriendshipTreeVariant,
 	type Event,
@@ -13,6 +14,7 @@ import {
 	friendshipTreeToItems,
 	type RealmName,
 	type Season,
+	type SpiritIds,
 } from "@thatskyapplication/utility";
 
 const VALID_COSMETICS = new Set(
@@ -75,6 +77,16 @@ export function eventAnchor(eventId: EventIds) {
 	return `event-${eventId}`;
 }
 
+export function wingBuffsQuery(filter: CatalogueWingBuffFilter, spiritId?: SpiritIds) {
+	const query = filter === "all" ? "?view=wing-buffs" : `?view=wing-buffs&filter=${filter}`;
+	return spiritId === undefined ? query : `${query}#wing-buff-${spiritId}`;
+}
+
+export function spiritQuery(spiritId: SpiritIds, filter?: CatalogueWingBuffFilter) {
+	const query = `?view=spirit&spirit=${spiritId}`;
+	return filter ? `${query}&wing-buffs=${filter}` : query;
+}
+
 export function catalogueTargetQuery(target: CatalogueSearchTarget) {
 	switch (target.type) {
 		case CatalogueSearchType.Season:
@@ -84,7 +96,7 @@ export function catalogueTargetQuery(target: CatalogueSearchTarget) {
 		case CatalogueSearchType.EventFamily:
 			return `?view=event-family&family=${target.family.id}`;
 		case CatalogueSearchType.Spirit:
-			return `?view=spirit&spirit=${target.spirit.id}`;
+			return spiritQuery(target.spirit.id);
 		case CatalogueSearchType.Collection:
 			return `?view=${CATALOGUE_COLLECTION_VIEWS[target.collection]}`;
 	}

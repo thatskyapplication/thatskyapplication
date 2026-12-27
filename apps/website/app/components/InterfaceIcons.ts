@@ -340,6 +340,11 @@ export const InfoIcon = createSkyIcon(
 	"M10.6 12.4C10.6 10.8 13.4 10.8 13.4 12.4L13.7 17.5C13.8 19.8 10.2 19.8 10.3 17.5Z",
 );
 
+export const SparkleIcon = createSkyIcon(
+	"sparkle",
+	"M12 0Q14.4 9.6 24 12 14.4 14.4 12 24 9.6 14.4 0 12 9.6 9.6 12 0Z",
+);
+
 export const WarningIcon = createSkyIcon(
 	"warning",
 	"M9.6 3.39C10.8 1.29 13.2 1.29 14.4 3.39L23.1 18.59Q24.5 22.19 20.8 22.19H3.2Q-.5 22.19 .9 18.59Z",
