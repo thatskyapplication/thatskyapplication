@@ -1,6 +1,7 @@
 import type { Snowflake } from "@discordjs/core/http-only";
 import { ProgressBar } from "~/components/catalogue/ProgressBar.js";
 import { ChevronDownIcon } from "~/components/InterfaceIcons.js";
+import { SurveyRespondentChip } from "~/components/surveys/SurveyRespondentChip.js";
 import {
 	type SurveyTextAnswer,
 	SurveyTextAnswers,
@@ -13,6 +14,7 @@ export interface SurveyOptionResult {
 	answers: readonly SurveyTextAnswer[];
 	count: number;
 	label: string;
+	respondentIds: readonly Snowflake[];
 }
 
 export type SurveyQuestionResult =
@@ -81,6 +83,18 @@ export function SurveyQuestionResults({
 											</span>
 										</div>
 										<ProgressBar label={option.label} percentage={percentage} />
+										{option.respondentIds.length > 0 && (
+											<div className="flex flex-wrap gap-1.5 pt-1">
+												{option.respondentIds.map((respondentId) => (
+													<SurveyRespondentChip
+														key={respondentId}
+														loadingRespondentIds={loadingRespondentIds}
+														respondentId={respondentId}
+														respondents={respondents}
+													/>
+												))}
+											</div>
+										)}
 										{option.answers.length > 0 && (
 											<SurveyTextAnswers
 												answers={option.answers}

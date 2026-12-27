@@ -1,8 +1,7 @@
 import type { Snowflake } from "@discordjs/core/http-only";
-import { clsx } from "clsx";
 import { SkeletonText } from "~/components/SkeletonText.js";
-import { UserChip, type UserChipUser } from "~/components/UserChip.js";
-import { SKELETON_CLASS } from "~/utility/styles.js";
+import { SurveyRespondentChip } from "~/components/surveys/SurveyRespondentChip.js";
+import type { UserChipUser } from "~/components/UserChip.js";
 
 export interface SurveyTextAnswer {
 	content: string;
@@ -35,13 +34,12 @@ export function SurveyTextAnswers({
 					<div className="flex flex-wrap items-center gap-x-2 gap-y-1 text-xs text-gray-600 dark:text-gray-400">
 						{answer.respondentId === null ? (
 							<span>Anonymous</span>
-						) : loadingRespondentIds.has(answer.respondentId) ? (
-							<span
-								aria-hidden="true"
-								className={clsx(SKELETON_CLASS, "h-6.5 w-28 rounded-full")}
-							/>
 						) : (
-							<UserChip user={respondents.get(answer.respondentId)!} />
+							<SurveyRespondentChip
+								loadingRespondentIds={loadingRespondentIds}
+								respondentId={answer.respondentId}
+								respondents={respondents}
+							/>
 						)}
 						<span>
 							{timeZoneEstimated ? (

@@ -3,7 +3,15 @@ import { Field } from "@base-ui/react/field";
 import { clsx } from "clsx";
 import { useTranslation } from "react-i18next";
 import { PASSWORD_MANAGER_IGNORE_ATTRIBUTES } from "~/utility/password-manager.js";
-import { FIELD_ERROR_CLASS } from "~/utility/styles.js";
+import {
+	FIELD_ERROR_CLASS,
+	SELECT_BORDER_CLASS,
+	SELECT_EMPTY_CLASS,
+	SELECT_ICON_BUTTON_CLASS,
+	SELECT_POPUP_CLASS,
+	SELECT_SURFACE_CLASSES,
+	selectItemClass,
+} from "~/utility/styles.js";
 import { ChevronDownIcon, CloseIcon } from "./InterfaceIcons.js";
 
 interface SelectOption {
@@ -11,7 +19,7 @@ interface SelectOption {
 	label: string;
 }
 
-type SelectSurface = "card" | "page";
+type SelectSurface = keyof typeof SELECT_SURFACE_CLASSES;
 
 interface SelectProps {
 	ariaDescribedBy?: string;
@@ -31,14 +39,6 @@ interface SelectProps {
 
 const CONTROL_CLASS =
 	"min-h-10 w-full rounded-lg border py-2.5 pl-3 text-sm text-gray-900 placeholder:text-gray-600 focus-visible:outline-2 focus-visible:outline-offset-2 disabled:cursor-not-allowed dark:text-gray-100 dark:placeholder:text-gray-400" as const;
-
-const SURFACE_CLASSES = {
-	card: "bg-white dark:bg-gray-800",
-	page: "bg-gray-100 dark:bg-gray-900",
-} as const satisfies Readonly<Record<SelectSurface, string>>;
-
-const ICON_BUTTON_CLASS =
-	"cursor-pointer p-2 text-gray-600 hover:text-gray-900 dark:text-gray-400 dark:hover:text-gray-100" as const;
 
 export default function Select({
 	ariaDescribedBy,
@@ -101,10 +101,8 @@ export default function Select({
 							aria-labelledby={ariaLabelledBy}
 							className={clsx(
 								CONTROL_CLASS,
-								SURFACE_CLASSES[surface],
-								error
-									? "border-red-600"
-									: "border-gray-200 hover:border-gray-300 dark:border-gray-700 dark:hover:border-gray-600",
+								SELECT_SURFACE_CLASSES[surface],
+								error ? "border-red-600" : SELECT_BORDER_CLASS,
 								showClearButton ? "pr-16" : "pr-8",
 							)}
 							placeholder={placeholder}
@@ -114,7 +112,7 @@ export default function Select({
 							{showClearButton && (
 								<Combobox.Clear
 									aria-label={t("clear", { ns: "general" })}
-									className={clsx(ICON_BUTTON_CLASS, "transition-colors")}
+									className={clsx(SELECT_ICON_BUTTON_CLASS, "transition-colors")}
 									disabled={disabled}
 								>
 									<CloseIcon className="h-4 w-4" />
@@ -122,7 +120,7 @@ export default function Select({
 							)}
 							<Combobox.Trigger
 								className={(state) =>
-									clsx(ICON_BUTTON_CLASS, "transition-transform", state.open && "rotate-180")
+									clsx(SELECT_ICON_BUTTON_CLASS, "transition-transform", state.open && "rotate-180")
 								}
 								disabled={disabled}
 							>
@@ -138,23 +136,14 @@ export default function Select({
 							side="bottom"
 							sideOffset={8}
 						>
-							<Combobox.Popup className="max-h-[min(20rem,var(--available-height))] w-(--anchor-width) overflow-y-auto rounded-lg border border-gray-200 bg-gray-100 shadow-lg dark:border-gray-700 dark:bg-gray-900">
+							<Combobox.Popup className={SELECT_POPUP_CLASS}>
 								<Combobox.Empty>
-									<p className="px-3 py-2.5 text-sm text-gray-600 dark:text-gray-400">
-										{t("no-results", { ns: "general" })}
-									</p>
+									<p className={SELECT_EMPTY_CLASS}>{t("no-results", { ns: "general" })}</p>
 								</Combobox.Empty>
 								<Combobox.List>
 									{(option: SelectOption) => (
 										<Combobox.Item
-											className={(state) =>
-												clsx(
-													"cursor-pointer px-3 py-2.5 text-sm text-gray-900 transition-colors dark:text-gray-100",
-													state.highlighted
-														? "bg-gray-300 font-medium dark:bg-gray-700"
-														: state.selected && "bg-gray-200 font-medium dark:bg-gray-800",
-												)
-											}
+											className={(state) => selectItemClass(state.highlighted, state.selected)}
 											key={option.value}
 											value={option}
 										>

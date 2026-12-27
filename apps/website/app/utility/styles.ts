@@ -91,6 +91,31 @@ export function textFieldClass(hasError: boolean, size: keyof typeof TEXT_FIELD_
 	);
 }
 
+export const SELECT_SURFACE_CLASSES = {
+	card: "bg-white dark:bg-gray-800",
+	page: "bg-gray-100 dark:bg-gray-900",
+} as const;
+
+export const SELECT_BORDER_CLASS =
+	"border-gray-200 hover:border-gray-300 dark:border-gray-700 dark:hover:border-gray-600" as const;
+
+export const SELECT_ICON_BUTTON_CLASS =
+	"cursor-pointer p-2 text-gray-600 hover:text-gray-900 dark:text-gray-400 dark:hover:text-gray-100" as const;
+
+export const SELECT_POPUP_CLASS =
+	"max-h-[min(20rem,var(--available-height))] w-(--anchor-width) overflow-y-auto rounded-lg border border-gray-200 bg-gray-100 shadow-lg dark:border-gray-700 dark:bg-gray-900" as const;
+
+export const SELECT_EMPTY_CLASS = "px-3 py-2.5 text-sm text-gray-600 dark:text-gray-400" as const;
+
+export function selectItemClass(highlighted: boolean, selected: boolean) {
+	return clsx(
+		"cursor-pointer px-3 py-2.5 text-sm text-gray-900 transition-colors dark:text-gray-100",
+		highlighted
+			? "bg-gray-300 font-medium dark:bg-gray-700"
+			: selected && "bg-gray-200 font-medium dark:bg-gray-800",
+	);
+}
+
 export function characterCountClass(outOfRange: boolean) {
 	return clsx(
 		"shrink-0 text-xs tabular-nums",

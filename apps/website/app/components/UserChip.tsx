@@ -3,6 +3,7 @@ import { clsx } from "clsx";
 import { Link } from "react-router";
 import { useCopyToClipboard } from "~/hooks/use-copy-to-clipboard.js";
 import { CheckIcon, CopyIcon, WarningIcon } from "./InterfaceIcons.js";
+import { UserChipLabel } from "./UserChipLabel.js";
 
 export interface UserChipUser {
 	iconURL: string;
@@ -11,28 +12,15 @@ export interface UserChipUser {
 	skyProfile: boolean;
 }
 
-const USER_CHIP_CLASS =
-	"inline-flex max-w-full cursor-pointer items-center gap-1.5 rounded-full border border-gray-300 bg-white py-0.5 pr-2 pl-0.5 text-xs text-gray-700 no-underline transition-colors hover:border-blue-500 hover:text-gray-900 dark:border-gray-600 dark:bg-gray-800 dark:text-gray-300 dark:hover:border-blue-400 dark:hover:text-gray-100" as const;
+export const USER_CHIP_SHAPE_CLASS =
+	"inline-flex max-w-full items-center gap-1.5 rounded-full border border-gray-300 bg-white py-0.5 pl-0.5 text-xs text-gray-700 dark:border-gray-600 dark:bg-gray-800 dark:text-gray-300" as const;
+
+const USER_CHIP_CLASS = clsx(
+	USER_CHIP_SHAPE_CLASS,
+	"cursor-pointer pr-2 no-underline transition-colors hover:border-blue-500 hover:text-gray-900 dark:hover:border-blue-400 dark:hover:text-gray-100",
+);
 
 const CHIP_ICON_CLASS = "h-3 w-3 shrink-0 text-gray-500 dark:text-gray-400" as const;
-
-function UserChipLabel({ user }: { user: UserChipUser }) {
-	return (
-		<>
-			<img
-				alt=""
-				className="h-5 w-5 shrink-0 rounded-full"
-				height={20}
-				loading="lazy"
-				src={user.iconURL}
-				width={20}
-			/>
-			<span className={clsx("truncate", user.name === null && "font-mono")}>
-				{user.name ?? user.id}
-			</span>
-		</>
-	);
-}
 
 export function UserChip({ user }: { user: UserChipUser }) {
 	const { copy, status } = useCopyToClipboard();

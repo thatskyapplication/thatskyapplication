@@ -322,8 +322,22 @@ export async function fetchSurveyResponseCounts(surveyId: number) {
 	return { named: Number(counts.named), total: Number(counts.total) };
 }
 
-async function fetchSurveyAnswers(surveyId: number) {
-	return database
+async function fetchSurveyRespondentIds(surveyId: number) {
+	const responses = await database
+		.selectFrom("survey_responses")
+		.select("user_id")
+		.where("survey_id", "=", surveyId)
+		.where("user_id", "is not", null)
+		.$narrowType<{ user_id: Snowflake }>()
+		.orderBy("submitted_at", "desc")
+		.orderBy("id", "desc")
+		.execute();
+
+	return responses.map(({ user_id }) => user_id);
+}
+
+async function fetchSurveyAnswers(surveyId: number, respondentIds: readonly Snowflake[]) {
+	const query = database
 		.selectFrom("survey_answers")
 		.innerJoin("survey_responses", "survey_responses.id", "survey_answers.response_id")
 		.select([
@@ -336,14 +350,20 @@ async function fetchSurveyAnswers(surveyId: number) {
 		])
 		.where("survey_responses.survey_id", "=", surveyId)
 		.orderBy("survey_responses.submitted_at", "desc")
-		.orderBy("survey_responses.id", "desc")
-		.execute();
+		.orderBy("survey_responses.id", "desc");
+
+	return (
+		respondentIds.length === 0
+			? query
+			: query.where("survey_responses.user_id", "in", respondentIds)
+	).execute();
 }
 
 function surveyQuestionResult(
 	question: SurveyQuestion,
 	answers: readonly SurveyAnswerRow[],
 	dateTimeFormat: Intl.DateTimeFormat,
+	includeRespondentIds: boolean,
 ): SurveyQuestionResult {
 	const textAnswers: SurveyTextAnswer[] = [];
 
@@ -361,10 +381,15 @@ function surveyQuestionResult(
 	}
 
 	if (question.type === SurveyQuestionType.MultipleChoice) {
-		const options: SurveyOptionResult[] = question.options.map((label) => ({
+		const options: SurveyOptionResult[] = question.options.map((label, index) => ({
 			answers: [],
 			count: 0,
 			label,
+			respondentIds: includeRespondentIds
+				? answers.flatMap((answer) =>
+						answer.option_index === index && answer.user_id !== null ? [answer.user_id] : [],
+					)
+				: [],
 		}));
 
 		let answered = 0;
@@ -383,6 +408,7 @@ function surveyQuestionResult(
 				answers: textAnswers,
 				count: textAnswers.length,
 				label: question.otherOption,
+				respondentIds: [],
 			});
 			answered += textAnswers.length;
 		}
@@ -410,14 +436,26 @@ export async function fetchSurveyResults(
 	surveyId: number,
 	pages: readonly SurveyPage[],
 	preferences: TimePreferences,
+	requestedRespondentIds: readonly string[],
 ): Promise<{
 	pages: SurveyResultsPage[];
 	pendingRespondentIds: Snowflake[];
 	respondents: UserChipUser[];
+	selectedRespondentIds: Snowflake[];
 }> {
-	const answers = await fetchSurveyAnswers(surveyId);
+	const respondentIds = await fetchSurveyRespondentIds(surveyId);
+	const respondentIdSet = new Set(respondentIds);
+
+	const selectedRespondentIds = [...new Set(requestedRespondentIds)].filter((respondentId) =>
+		respondentIdSet.has(respondentId),
+	);
+
+	const [answers, { uncachedUserIds, userChips }] = await Promise.all([
+		fetchSurveyAnswers(surveyId, selectedRespondentIds),
+		resolveCachedUserChips(respondentIds),
+	]);
+
 	const answersByQuestion = new Map<number, SurveyAnswerRow[]>();
-	const userIds = new Set<Snowflake>();
 
 	for (const answer of answers) {
 		const questionAnswers = answersByQuestion.get(answer.question_id);
@@ -427,24 +465,25 @@ export async function fetchSurveyResults(
 		} else {
 			answersByQuestion.set(answer.question_id, [answer]);
 		}
-
-		if (answer.content !== null && answer.user_id !== null) {
-			userIds.add(answer.user_id);
-		}
 	}
 
-	const { uncachedUserIds, userChips } = await resolveCachedUserChips([...userIds]);
 	const dateTimeFormat = dateTimeFormatter(preferences);
 
 	return {
 		pages: pages.map((page) => ({
 			description: page.description,
 			questions: page.questions.map((question) =>
-				surveyQuestionResult(question, answersByQuestion.get(question.id) ?? [], dateTimeFormat),
+				surveyQuestionResult(
+					question,
+					answersByQuestion.get(question.id) ?? [],
+					dateTimeFormat,
+					selectedRespondentIds.length > 0,
+				),
 			),
 			title: page.title,
 		})),
 		pendingRespondentIds: uncachedUserIds,
 		respondents: userChips,
+		selectedRespondentIds,
 	};
 }

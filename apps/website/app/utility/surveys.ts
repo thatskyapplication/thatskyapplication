@@ -23,6 +23,7 @@ export const SURVEY_DISMISSED_COOKIE_VALUE = "dismissed" as const;
 export const SURVEY_RESPONDED_COOKIE_VALUE = "responded" as const;
 export const SURVEY_PAGE_PARAMETER = "page" as const;
 export const SURVEY_OTHER_OPTION_VALUE = "other" as const;
+export const SURVEY_RESPONDENT_PARAMETER = "respondent" as const;
 export const SURVEY_QUESTIONS_FIELD_NAME = "questions" as const;
 export const SURVEY_ANONYMOUS_FIELD_NAME = "anonymous" as const;
 

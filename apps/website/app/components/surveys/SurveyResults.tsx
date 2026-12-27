@@ -1,13 +1,16 @@
 import type { Snowflake } from "@discordjs/core/http-only";
 import { clsx } from "clsx";
 import { useEffect, useState } from "react";
+import { useSearchParams } from "react-router";
 import {
 	type SurveyQuestionResult,
 	SurveyQuestionResults,
 } from "~/components/surveys/SurveyQuestionResults.js";
+import { SurveyRespondentSelect } from "~/components/surveys/SurveyRespondentSelect.js";
 import type { UserChipUser } from "~/components/UserChip.js";
 import { USER_CHIP_BATCH_SIZE } from "~/utility/constants.js";
 import { SECTION_CARD_CLASS, SUBSECTION_HEADING_CLASS } from "~/utility/styles.js";
+import { SURVEY_RESPONDENT_PARAMETER } from "~/utility/surveys.js";
 
 const PAGE_DETAIL_CLASS =
 	"text-sm whitespace-pre-line wrap-break-word text-gray-600 dark:text-gray-400" as const;
@@ -23,6 +26,7 @@ export function SurveyResults({
 	pages,
 	pendingRespondentIds,
 	respondents,
+	selectedRespondentIds,
 	timeZoneEstimated,
 	total,
 }: {
@@ -30,6 +34,7 @@ export function SurveyResults({
 	pages: readonly SurveyResultsPage[];
 	pendingRespondentIds: readonly Snowflake[];
 	respondents: readonly UserChipUser[];
+	selectedRespondentIds: readonly Snowflake[];
 	timeZoneEstimated: boolean;
 	total: number;
 }) {
@@ -38,6 +43,15 @@ export function SurveyResults({
 	);
 
 	const [respondentsUnavailable, setRespondentsUnavailable] = useState(false);
+	const [, setSearchParams] = useSearchParams();
+	const [shownRespondentIds, setShownRespondentIds] = useState(selectedRespondentIds);
+	const [loadedSelectedRespondentIds, setLoadedSelectedRespondentIds] =
+		useState(selectedRespondentIds);
+
+	if (loadedSelectedRespondentIds !== selectedRespondentIds) {
+		setLoadedSelectedRespondentIds(selectedRespondentIds);
+		setShownRespondentIds(selectedRespondentIds);
+	}
 
 	useEffect(() => {
 		if (pendingRespondentIds.length === 0) {
@@ -90,10 +104,31 @@ export function SurveyResults({
 	}, [pendingRespondentIds]);
 
 	const respondentsById = new Map<Snowflake, UserChipUser>();
+	const respondentUsers = [];
 
 	for (const respondent of respondents) {
-		respondentsById.set(respondent.id, loadedRespondents.get(respondent.id) ?? respondent);
+		const user = loadedRespondents.get(respondent.id) ?? respondent;
+		respondentsById.set(respondent.id, user);
+		respondentUsers.push(user);
 	}
+
+	const chooseRespondents = (respondentIds: Snowflake[]) => {
+		setShownRespondentIds(respondentIds);
+
+		setSearchParams(
+			(current) => {
+				const updated = new URLSearchParams(current);
+				updated.delete(SURVEY_RESPONDENT_PARAMETER);
+
+				for (const respondentId of respondentIds) {
+					updated.append(SURVEY_RESPONDENT_PARAMETER, respondentId);
+				}
+
+				return updated;
+			},
+			{ preventScrollReset: true, replace: true },
+		);
+	};
 
 	const loadingRespondentIds = new Set<Snowflake>();
 
@@ -124,6 +159,14 @@ export function SurveyResults({
 					</div>
 				))}
 			</div>
+
+			{respondentUsers.length > 0 && (
+				<SurveyRespondentSelect
+					onChange={chooseRespondents}
+					respondents={respondentUsers}
+					selectedRespondentIds={shownRespondentIds}
+				/>
+			)}
 
 			{pages.map((page, pageIndex) => (
 				<section className="flex flex-col gap-4" key={pageIndex}>

@@ -26,6 +26,7 @@ import {
 	SURVEY_MAXIMUM_DESCRIPTION_LENGTH,
 	SURVEY_MAXIMUM_HEART_REWARD,
 	SURVEY_MAXIMUM_TITLE_LENGTH,
+	SURVEY_RESPONDENT_PARAMETER,
 	type SurveyPage,
 	surveyDraftProblem,
 	surveyQuestionIds,
@@ -238,7 +239,14 @@ export const loader = async ({ context, params, request, url }: Route.LoaderArgs
 	const { closedLabel, openedLabel } = surveyDateLabels(survey, state, dateTimeFormat);
 
 	const results =
-		responses.total === 0 ? null : await fetchSurveyResults(survey.id, pages, preferences);
+		responses.total === 0
+			? null
+			: await fetchSurveyResults(
+					survey.id,
+					pages,
+					preferences,
+					url.searchParams.getAll(SURVEY_RESPONDENT_PARAMETER),
+				);
 
 	return {
 		bannerPaths: survey.banner_paths,
@@ -404,6 +412,7 @@ export default function AdminSurvey({ actionData, loaderData }: Route.ComponentP
 							named={named}
 							pages={results.pages}
 							pendingRespondentIds={results.pendingRespondentIds}
+							selectedRespondentIds={results.selectedRespondentIds}
 							respondents={results.respondents}
 							timeZoneEstimated={timeZoneEstimated}
 							total={responses}
