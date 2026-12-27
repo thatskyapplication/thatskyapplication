@@ -5,10 +5,12 @@ import { SurveyEditorRow } from "~/components/surveys/SurveyEditorRow.js";
 import { SurveyQuestionField } from "~/components/surveys/SurveyQuestionField.js";
 import { SurveyQuestionOptionsEditor } from "~/components/surveys/SurveyQuestionOptionsEditor.js";
 import { PASSWORD_MANAGER_IGNORE_ATTRIBUTES } from "~/utility/password-manager.js";
-import { textFieldClass } from "~/utility/styles.js";
+import { NOTE_CLASS, textFieldClass } from "~/utility/styles.js";
 import {
 	isSurveyQuestionType,
 	SURVEY_MAXIMUM_ANSWER_LENGTH,
+	SURVEY_MAXIMUM_OPTION_LENGTH,
+	SURVEY_MAXIMUM_OTHER_ANSWER_LENGTH,
 	SURVEY_MAXIMUM_QUESTION_DESCRIPTION_LENGTH,
 	SURVEY_MAXIMUM_QUESTION_LABEL_LENGTH,
 	SURVEY_MINIMUM_OPTIONS,
@@ -36,6 +38,7 @@ export interface SurveyEditorQuestion {
 	label: string;
 	maximumLength: number | null;
 	options: readonly string[];
+	otherOption: string;
 	required: boolean;
 	type: SurveyQuestionTypes;
 }
@@ -184,11 +187,34 @@ export function SurveyQuestionEditor({
 			</div>
 
 			{question.type === SurveyQuestionType.MultipleChoice ? (
-				<SurveyQuestionOptionsEditor
-					disabled={disabled}
-					onChange={(options) => onChange({ ...question, options })}
-					options={question.options}
-				/>
+				<>
+					<SurveyQuestionOptionsEditor
+						disabled={disabled}
+						onChange={(options) => onChange({ ...question, options })}
+						options={question.options}
+					/>
+					<div className="flex flex-col gap-1">
+						<label className={FIELD_LABEL_CLASS} htmlFor={`${editorId}-other-option`}>
+							Other option
+						</label>
+						<input
+							className={textFieldClass(false, "small")}
+							disabled={disabled}
+							id={`${editorId}-other-option`}
+							maxLength={SURVEY_MAXIMUM_OPTION_LENGTH}
+							onChange={(event) =>
+								onChange({ ...question, otherOption: event.currentTarget.value })
+							}
+							type="text"
+							value={question.otherOption}
+							{...PASSWORD_MANAGER_IGNORE_ATTRIBUTES}
+						/>
+						<p className={NOTE_CLASS}>
+							Shown last. Choosing it opens a box that must be filled in, up to{" "}
+							{SURVEY_MAXIMUM_OTHER_ANSWER_LENGTH} characters. Leave it empty for no other option.
+						</p>
+					</div>
+				</>
 			) : (
 				<div className="flex flex-col gap-1">
 					<label className={FIELD_LABEL_CLASS} htmlFor={`${editorId}-maximum-length`}>

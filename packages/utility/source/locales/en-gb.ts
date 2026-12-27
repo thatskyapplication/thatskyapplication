@@ -3523,6 +3523,7 @@ export default {
 			"error-required": "This question needs an answer.",
 			"error-too-long": "Answers can be up to {{maximum}} characters.",
 			"error-invalid-option": "Choose one of the options.",
+			"error-other-required": "Type your answer.",
 			"error-changed":
 				"This survey changed while you were answering. Reload the page to see the latest version.",
 		},

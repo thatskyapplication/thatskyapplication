@@ -13,8 +13,11 @@ import {
 } from "~/utility/styles.js";
 import {
 	SURVEY_MAXIMUM_ANSWER_LENGTH,
+	SURVEY_MAXIMUM_OTHER_ANSWER_LENGTH,
+	SURVEY_OTHER_OPTION_VALUE,
 	type SurveyQuestionContent,
 	SurveyQuestionType,
+	surveyOtherAnswerFieldName,
 } from "~/utility/surveys.js";
 
 const DESCRIPTION_CLASS = "text-sm whitespace-pre-line text-gray-600 dark:text-gray-400" as const;
@@ -34,7 +37,7 @@ export function SurveyQuestionField({
 }) {
 	const { t } = useTranslation();
 	const [length, setLength] = useState(0);
-	const [selectedIndex, setSelectedIndex] = useState<number | null>(null);
+	const [selectedValue, setSelectedValue] = useState<string | null>(null);
 	const descriptionId = `${inputId}-description`;
 	const errorId = `${inputId}-error`;
 
@@ -68,7 +71,16 @@ export function SurveyQuestionField({
 	);
 
 	if (question.type === SurveyQuestionType.MultipleChoice) {
-		const clearable = !question.required && selectedIndex !== null;
+		const clearable = !question.required && selectedValue !== null;
+
+		const choices = question.options.map((option, index) => ({
+			label: option,
+			value: String(index),
+		}));
+
+		if (question.otherOption !== null) {
+			choices.push({ label: question.otherOption, value: SURVEY_OTHER_OPTION_VALUE });
+		}
 
 		return (
 			<fieldset
@@ -78,20 +90,20 @@ export function SurveyQuestionField({
 				<legend className={clsx(SUBSECTION_HEADING_CLASS, "mb-1 p-0")}>{label}</legend>
 				{description}
 				<div className="grid gap-2">
-					{question.options.map((option, index) => (
+					{choices.map((choice) => (
 						<label
 							className={disabled ? "cursor-not-allowed" : "cursor-pointer"}
-							key={`${index}-${option}`}
+							key={`${choice.value}-${choice.label}`}
 						>
 							<input
-								checked={selectedIndex === index}
+								checked={selectedValue === choice.value}
 								className="peer sr-only"
 								disabled={disabled}
 								name={name}
-								onChange={() => setSelectedIndex(index)}
+								onChange={() => setSelectedValue(choice.value)}
 								required={question.required}
 								type="radio"
-								value={index}
+								value={choice.value}
 							/>
 							<div
 								className={clsx(
@@ -99,10 +111,24 @@ export function SurveyQuestionField({
 									"px-3 py-2 text-sm font-medium wrap-break-word text-gray-900 dark:text-gray-100",
 								)}
 							>
-								{option}
+								{choice.label}
 							</div>
 						</label>
 					))}
+					{question.otherOption !== null && selectedValue === SURVEY_OTHER_OPTION_VALUE && (
+						<input
+							aria-describedby={error ? errorId : undefined}
+							aria-invalid={error ? true : undefined}
+							aria-label={question.otherOption}
+							className={textFieldClass(Boolean(error), "medium")}
+							maxLength={SURVEY_MAXIMUM_OTHER_ANSWER_LENGTH}
+							name={surveyOtherAnswerFieldName(name)}
+							readOnly={disabled}
+							required
+							type="text"
+							{...PASSWORD_MANAGER_IGNORE_ATTRIBUTES}
+						/>
+					)}
 				</div>
 				{(error || clearable) && (
 					<div className={FIELD_FOOTER_CLASS}>
@@ -118,7 +144,7 @@ export function SurveyQuestionField({
 								className={clsx(VIEW_LINK_CLASS, "disabled:cursor-not-allowed disabled:opacity-60")}
 								disabled={disabled}
 								onClick={(event) => {
-									setSelectedIndex(null);
+									setSelectedValue(null);
 									event.currentTarget.closest("fieldset")?.querySelector("input")?.focus();
 								}}
 								type="button"

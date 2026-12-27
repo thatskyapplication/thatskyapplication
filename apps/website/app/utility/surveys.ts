@@ -15,12 +15,14 @@ export const SURVEY_MAXIMUM_DESCRIPTION_LENGTH = 4096 as const;
 export const SURVEY_MAXIMUM_QUESTION_LABEL_LENGTH = 256 as const;
 export const SURVEY_MAXIMUM_QUESTION_DESCRIPTION_LENGTH = 2048 as const;
 export const SURVEY_MAXIMUM_OPTION_LENGTH = 256 as const;
+export const SURVEY_MAXIMUM_OTHER_ANSWER_LENGTH = 100 as const;
 export const SURVEY_MINIMUM_OPTIONS = 2 as const;
 export const SURVEY_MAXIMUM_HEART_REWARD = 5 as const;
 export const SURVEY_COOKIE_MAX_AGE = 31536000 as const;
 export const SURVEY_DISMISSED_COOKIE_VALUE = "dismissed" as const;
 export const SURVEY_RESPONDED_COOKIE_VALUE = "responded" as const;
 export const SURVEY_PAGE_PARAMETER = "page" as const;
+export const SURVEY_OTHER_OPTION_VALUE = "other" as const;
 export const SURVEY_QUESTIONS_FIELD_NAME = "questions" as const;
 export const SURVEY_ANONYMOUS_FIELD_NAME = "anonymous" as const;
 
@@ -30,13 +32,14 @@ export const SURVEY_BANNER_PATHS = PUBLIC_PATHS.filter(
 
 export type SurveyState = "closed" | "draft" | "open";
 
-export type SurveyAnswerError = "invalid-option" | "required" | "too-long";
+export type SurveyAnswerError = "invalid-option" | "other-required" | "required" | "too-long";
 
 export interface SurveyQuestionContent {
 	description: string | null;
 	label: string;
 	maximumLength: number | null;
 	options: readonly string[];
+	otherOption: string | null;
 	required: boolean;
 	type: SurveyQuestionTypes;
 }
@@ -73,6 +76,10 @@ export function surveyCookieName(surveyId: number) {
 
 export function surveyQuestionFieldName(questionId: number) {
 	return `question-${questionId}`;
+}
+
+export function surveyOtherAnswerFieldName(questionFieldName: string) {
+	return `${questionFieldName}-other`;
 }
 
 export function surveyQuestionIds(pages: readonly SurveyPage[]) {
@@ -132,11 +139,14 @@ export function surveyDraftProblem(pages: readonly SurveyDraftPage[]) {
 					return `${name} has an empty option.`;
 				}
 
-				if (options.some((option) => option.length > SURVEY_MAXIMUM_OPTION_LENGTH)) {
+				const choices =
+					question.otherOption === null ? options : [...options, question.otherOption];
+
+				if (choices.some((option) => option.length > SURVEY_MAXIMUM_OPTION_LENGTH)) {
 					return `${name} has an option longer than ${SURVEY_MAXIMUM_OPTION_LENGTH} characters.`;
 				}
 
-				if (new Set(options).size !== options.length) {
+				if (new Set(choices).size !== choices.length) {
 					return `${name} has the same option twice.`;
 				}
 
@@ -157,14 +167,19 @@ export function surveyDraftProblem(pages: readonly SurveyDraftPage[]) {
 	return null;
 }
 
+function surveyFieldText(formData: FormData, name: string) {
+	const value = formData.get(name);
+	return typeof value === "string" ? value.replaceAll("\r\n", "\n").trim() : "";
+}
+
 export function parseSurveyAnswers(pages: readonly SurveyPage[], formData: FormData) {
 	const answers: SurveyAnswer[] = [];
 	const errors: Record<number, SurveyAnswerError> = {};
 
 	for (const page of pages) {
 		for (const question of page.questions) {
-			const value = formData.get(surveyQuestionFieldName(question.id));
-			const text = typeof value === "string" ? value.replaceAll("\r\n", "\n").trim() : "";
+			const name = surveyQuestionFieldName(question.id);
+			const text = surveyFieldText(formData, name);
 
 			if (text === "") {
 				if (question.required) {
@@ -175,6 +190,23 @@ export function parseSurveyAnswers(pages: readonly SurveyPage[], formData: FormD
 			}
 
 			if (question.type === SurveyQuestionType.MultipleChoice) {
+				if (question.otherOption !== null && text === SURVEY_OTHER_OPTION_VALUE) {
+					const otherAnswer = surveyFieldText(formData, surveyOtherAnswerFieldName(name));
+
+					if (otherAnswer === "") {
+						errors[question.id] = "other-required";
+						continue;
+					}
+
+					if (otherAnswer.length > SURVEY_MAXIMUM_OTHER_ANSWER_LENGTH) {
+						errors[question.id] = "too-long";
+						continue;
+					}
+
+					answers.push({ content: otherAnswer, optionIndex: null, questionId: question.id });
+					continue;
+				}
+
 				const optionIndex = /^\d+$/.test(text) ? Number(text) : -1;
 
 				if (optionIndex < 0 || optionIndex >= question.options.length) {

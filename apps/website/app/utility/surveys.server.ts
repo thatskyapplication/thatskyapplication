@@ -22,6 +22,7 @@ function toSurveyQuestion(packet: Packet<"survey_questions">): SurveyQuestion {
 		label: packet.label,
 		maximumLength: packet.maximum_length,
 		options: packet.options ?? [],
+		otherOption: packet.other_option,
 		required: packet.required,
 		type: packet.type,
 	};

@@ -1,27 +1,18 @@
 import type { Snowflake } from "@discordjs/core/http-only";
-import { clsx } from "clsx";
 import { ProgressBar } from "~/components/catalogue/ProgressBar.js";
 import { ChevronDownIcon } from "~/components/InterfaceIcons.js";
-import { SkeletonText } from "~/components/SkeletonText.js";
-import { UserChip, type UserChipUser } from "~/components/UserChip.js";
 import {
-	NOTE_CLASS,
-	SECTION_CARD_CLASS,
-	SKELETON_CLASS,
-	SUBSECTION_HEADING_CLASS,
-} from "~/utility/styles.js";
+	type SurveyTextAnswer,
+	SurveyTextAnswers,
+} from "~/components/surveys/SurveyTextAnswers.js";
+import type { UserChipUser } from "~/components/UserChip.js";
+import { NOTE_CLASS, SECTION_CARD_CLASS, SUBSECTION_HEADING_CLASS } from "~/utility/styles.js";
 import { SurveyQuestionType } from "~/utility/surveys.js";
 
-interface SurveyOptionResult {
+export interface SurveyOptionResult {
+	answers: readonly SurveyTextAnswer[];
 	count: number;
 	label: string;
-}
-
-export interface SurveyTextAnswer {
-	content: string;
-	respondentId: Snowflake | null;
-	responseId: number;
-	submittedLabel: string;
 }
 
 export type SurveyQuestionResult =
@@ -90,42 +81,25 @@ export function SurveyQuestionResults({
 											</span>
 										</div>
 										<ProgressBar label={option.label} percentage={percentage} />
+										{option.answers.length > 0 && (
+											<SurveyTextAnswers
+												answers={option.answers}
+												loadingRespondentIds={loadingRespondentIds}
+												respondents={respondents}
+												timeZoneEstimated={timeZoneEstimated}
+											/>
+										)}
 									</li>
 								);
 							})}
 						</ul>
 					) : (
-						<ul className="m-0 flex list-none flex-col gap-2 p-0">
-							{result.answers.map((answer) => (
-								<li
-									className="flex flex-col gap-2 rounded-lg border border-gray-200 bg-white p-3 dark:border-gray-700 dark:bg-gray-800"
-									key={answer.responseId}
-								>
-									<p className="text-sm wrap-break-word whitespace-pre-wrap text-gray-900 dark:text-gray-100">
-										{answer.content}
-									</p>
-									<div className="flex flex-wrap items-center gap-x-2 gap-y-1 text-xs text-gray-600 dark:text-gray-400">
-										{answer.respondentId === null ? (
-											<span>Anonymous</span>
-										) : loadingRespondentIds.has(answer.respondentId) ? (
-											<span
-												aria-hidden="true"
-												className={clsx(SKELETON_CLASS, "h-6.5 w-28 rounded-full")}
-											/>
-										) : (
-											<UserChip user={respondents.get(answer.respondentId)!} />
-										)}
-										<span>
-											{timeZoneEstimated ? (
-												<SkeletonText>{answer.submittedLabel}</SkeletonText>
-											) : (
-												answer.submittedLabel
-											)}
-										</span>
-									</div>
-								</li>
-							))}
-						</ul>
+						<SurveyTextAnswers
+							answers={result.answers}
+							loadingRespondentIds={loadingRespondentIds}
+							respondents={respondents}
+							timeZoneEstimated={timeZoneEstimated}
+						/>
 					)}
 				</div>
 			</details>

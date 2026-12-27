@@ -31,6 +31,7 @@ function editorPages(pages: readonly SurveyPage[]): SurveyEditorPage[] {
 			label: question.label,
 			maximumLength: question.maximumLength,
 			options: question.options,
+			otherOption: question.otherOption ?? "",
 			required: question.required,
 			type: question.type,
 		})),
@@ -49,6 +50,7 @@ function draftPages(pages: readonly SurveyEditorPage[]): SurveyDraftPage[] {
 				label: question.label.trim(),
 				maximumLength: multipleChoice ? null : question.maximumLength,
 				options: multipleChoice ? question.options.map((option) => option.trim()) : [],
+				otherOption: multipleChoice ? question.otherOption.trim() || null : null,
 				required: question.required,
 				type: question.type,
 			};
@@ -123,6 +125,7 @@ export function SurveyEditor({
 						label: "",
 						maximumLength: SURVEY_DEFAULT_MAXIMUM_LENGTHS[SurveyQuestionType.FreeForm],
 						options: [],
+						otherOption: "",
 						required: true,
 						type: SurveyQuestionType.FreeForm,
 					},

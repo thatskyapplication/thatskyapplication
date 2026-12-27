@@ -232,6 +232,7 @@ export interface SurveyQuestions {
   label: string;
   maximum_length: number | null;
   options: string[] | null;
+  other_option: string | null;
   page: number;
   position: number;
   required: Generated<boolean>;

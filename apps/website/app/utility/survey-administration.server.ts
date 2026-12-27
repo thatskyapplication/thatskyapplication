@@ -3,10 +3,11 @@ import type { Transaction } from "kysely";
 import type { DB } from "@thatskyapplication/utility";
 import { applicationCommandCache } from "~/cache.server.js";
 import type {
+	SurveyOptionResult,
 	SurveyQuestionResult,
-	SurveyTextAnswer,
 } from "~/components/surveys/SurveyQuestionResults.js";
 import type { SurveyResultsPage } from "~/components/surveys/SurveyResults.js";
+import type { SurveyTextAnswer } from "~/components/surveys/SurveyTextAnswers.js";
 import type { UserChipUser } from "~/components/UserChip.js";
 import { APPLICATION_ID } from "~/config.server.js";
 import database from "~/database.server.js";
@@ -45,13 +46,14 @@ function parseSurveyDraftQuestion(value: unknown): SurveyQuestionContent | null 
 		return null;
 	}
 
-	const { description, label, maximumLength, options, required, type } = value;
+	const { description, label, maximumLength, options, otherOption, required, type } = value;
 
 	if (
 		(description !== null && typeof description !== "string") ||
 		typeof label !== "string" ||
 		(maximumLength !== null && typeof maximumLength !== "number") ||
 		!Array.isArray(options) ||
+		(otherOption !== null && typeof otherOption !== "string") ||
 		typeof required !== "boolean" ||
 		!isSurveyQuestionType(type)
 	) {
@@ -75,6 +77,7 @@ function parseSurveyDraftQuestion(value: unknown): SurveyQuestionContent | null 
 		label: label.trim(),
 		maximumLength: multipleChoice ? null : maximumLength,
 		options: multipleChoice ? trimmedOptions : [],
+		otherOption: multipleChoice ? otherOption?.trim() || null : null,
 		required,
 		type,
 	};
@@ -240,6 +243,7 @@ export async function saveSurveyDraft(surveyId: number, pages: readonly SurveyDr
 					label: question.label,
 					maximum_length: multipleChoice ? null : question.maximumLength,
 					options: multipleChoice ? [...question.options] : null,
+					other_option: multipleChoice ? question.otherOption : null,
 					page: pageIndex,
 					position,
 					required: question.required,
@@ -341,29 +345,6 @@ function surveyQuestionResult(
 	answers: readonly SurveyAnswerRow[],
 	dateTimeFormat: Intl.DateTimeFormat,
 ): SurveyQuestionResult {
-	if (question.type === SurveyQuestionType.MultipleChoice) {
-		const options = question.options.map((label) => ({ count: 0, label }));
-		let answered = 0;
-
-		for (const answer of answers) {
-			const option = answer.option_index === null ? undefined : options[answer.option_index];
-
-			if (option) {
-				option.count += 1;
-				answered += 1;
-			}
-		}
-
-		return {
-			answered,
-			description: question.description,
-			id: question.id,
-			label: question.label,
-			options,
-			type: SurveyQuestionType.MultipleChoice,
-		};
-	}
-
 	const textAnswers: SurveyTextAnswer[] = [];
 
 	for (const answer of answers) {
@@ -377,6 +358,43 @@ function surveyQuestionResult(
 			responseId: answer.response_id,
 			submittedLabel: dateTimeFormat.format(answer.submitted_at),
 		});
+	}
+
+	if (question.type === SurveyQuestionType.MultipleChoice) {
+		const options: SurveyOptionResult[] = question.options.map((label) => ({
+			answers: [],
+			count: 0,
+			label,
+		}));
+
+		let answered = 0;
+
+		for (const answer of answers) {
+			const option = answer.option_index === null ? undefined : options[answer.option_index];
+
+			if (option) {
+				option.count += 1;
+				answered += 1;
+			}
+		}
+
+		if (question.otherOption !== null) {
+			options.push({
+				answers: textAnswers,
+				count: textAnswers.length,
+				label: question.otherOption,
+			});
+			answered += textAnswers.length;
+		}
+
+		return {
+			answered,
+			description: question.description,
+			id: question.id,
+			label: question.label,
+			options,
+			type: SurveyQuestionType.MultipleChoice,
+		};
 	}
 
 	return {

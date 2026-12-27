@@ -20,17 +20,21 @@ import {
 import {
 	parseSurveyAnswers,
 	SURVEY_ANONYMOUS_FIELD_NAME,
+	SURVEY_MAXIMUM_OTHER_ANSWER_LENGTH,
 	SURVEY_PAGE_PARAMETER,
 	SURVEY_QUESTIONS_FIELD_NAME,
 	type SurveyAnswerError,
 	type SurveyPage,
 	type SurveyQuestion,
+	SurveyQuestionType,
+	surveyOtherAnswerFieldName,
 	surveyQuestionFieldName,
 	surveyQuestionIds,
 } from "~/utility/surveys.js";
 
 const SURVEY_ANSWER_ERROR_KEYS = {
 	"invalid-option": "surveys.error-invalid-option",
+	"other-required": "surveys.error-other-required",
 	required: "surveys.error-required",
 	"too-long": "surveys.error-too-long",
 } as const satisfies Readonly<Record<SurveyAnswerError, string>>;
@@ -42,7 +46,12 @@ function questionInputId(questionId: number) {
 }
 
 function focusQuestion(questionId: number) {
-	document.querySelector<HTMLElement>(`[name="${surveyQuestionFieldName(questionId)}"]`)?.focus();
+	const name = surveyQuestionFieldName(questionId);
+
+	(
+		document.querySelector<HTMLElement>(`[name="${surveyOtherAnswerFieldName(name)}"]`) ??
+		document.querySelector<HTMLElement>(`[name="${name}"]`)
+	)?.focus();
 }
 
 export function SurveyForm({
@@ -166,7 +175,13 @@ export function SurveyForm({
 
 		return error === undefined
 			? null
-			: t(SURVEY_ANSWER_ERROR_KEYS[error], { maximum: question.maximumLength, ns: "features" });
+			: t(SURVEY_ANSWER_ERROR_KEYS[error], {
+					maximum:
+						question.type === SurveyQuestionType.MultipleChoice
+							? SURVEY_MAXIMUM_OTHER_ANSWER_LENGTH
+							: question.maximumLength,
+					ns: "features",
+				});
 	};
 
 	return (
