@@ -3297,6 +3297,7 @@ export default {
 			"description-website": "Discover Sky profiles from the community.",
 			"description-recent": "See the most recent Sky profiles!",
 			"explore-all": "Explore all Sky profiles",
+			view: "View Sky profile",
 			"search-by-name": "Search by name...",
 			"select-a-country": "Select a country",
 			"select-a-spirit": "Select a spirit",

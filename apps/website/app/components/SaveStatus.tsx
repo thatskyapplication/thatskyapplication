@@ -11,6 +11,10 @@ interface SaveStatusProps {
 	showSuccess: boolean;
 }
 
+interface SaveConfirmationProps extends SaveStatusProps {
+	className?: string;
+}
+
 export function useSaveConfirmation(savedAt: string | null) {
 	const [expiredSavedAt, setExpiredSavedAt] = useState<string | null>(null);
 
@@ -37,11 +41,11 @@ export function SaveStatus({ isSaving, showSuccess }: SaveStatusProps) {
 	);
 }
 
-export function SaveConfirmation({ isSaving, showSuccess }: SaveStatusProps) {
+export function SaveConfirmation({ className, isSaving, showSuccess }: SaveConfirmationProps) {
 	const { t } = useTranslation();
 
 	return showSuccess && !isSaving ? (
-		<div aria-hidden="true" className={clsx(SUCCESS_BANNER_CLASS, "mt-3")}>
+		<div aria-hidden="true" className={clsx(SUCCESS_BANNER_CLASS, className)}>
 			<CheckIcon className="h-5 w-5" />
 			<span>{t("saved", { ns: "general" })}</span>
 		</div>

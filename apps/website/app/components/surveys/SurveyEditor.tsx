@@ -9,6 +9,7 @@ import { useIsSaving } from "~/hooks/use-is-saving.js";
 import {
 	FIELD_ERROR_CLASS,
 	FORM_ERROR_BANNER_CLASS,
+	SAVE_BAR_CLASS,
 	SUCCESS_BANNER_CLASS,
 } from "~/utility/styles.js";
 import {
@@ -17,9 +18,6 @@ import {
 	SurveyQuestionType,
 	surveyDraftProblem,
 } from "~/utility/surveys.js";
-
-const SAVE_BAR_CLASS =
-	"sticky bottom-4 z-10 flex flex-col gap-2 rounded-lg border border-gray-200 bg-white p-3 shadow-lg dark:border-gray-700 dark:bg-gray-800" as const;
 
 function editorPages(pages: readonly SurveyPage[]): SurveyEditorPage[] {
 	return pages.map((page, pageIndex) => ({

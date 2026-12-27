@@ -48,6 +48,7 @@ import {
 	FIELD_ERROR_CLASS,
 	FIELD_FOOTER_CLASS,
 	PAGE_TITLE_CLASS,
+	SAVE_BAR_CLASS,
 	SELECTABLE_OPTION_CARD_CLASS,
 	textFieldClass,
 	SECTION_CARD_CLASS,
@@ -891,23 +892,23 @@ function MeSkyProfileEditor({ loaderData, actionData, showSuccess }: MeSkyProfil
 						</div>
 					</div>
 
-					<div className="mt-5 flex flex-col gap-2.5 sm:flex-row">
-						<div className="flex flex-col gap-2.5 sm:flex-row">
+					<div className={clsx(SAVE_BAR_CLASS, "mt-5")}>
+						<div className="flex flex-wrap items-center gap-x-3 gap-y-2">
 							<ActionButton disabled={isSaving || !hasChanges} type="submit" variant="primary">
 								{isSaving ? t("saving", { ns: "general" }) : t("save", { ns: "general" })}
 							</ActionButton>
 							<ActionButton disabled={isSaving || !hasChanges} type="reset" variant="secondary">
 								{t("reset", { ns: "general" })}
 							</ActionButton>
+							{initialProfile.name ? (
+								<ActionLink to={`/sky-profiles/${discordUserId}`} variant="neutral">
+									<ExternalLinkIcon className="h-4 w-4" />
+									<span>{t("sky-profile.view", { ns: "features" })}</span>
+								</ActionLink>
+							) : null}
 						</div>
-						{initialProfile.name ? (
-							<ActionLink to={`/sky-profiles/${discordUserId}`} variant="neutral">
-								<ExternalLinkIcon className="h-4 w-4" />
-								<span>View Sky profile</span>
-							</ActionLink>
-						) : null}
+						<SaveConfirmation isSaving={isSaving} showSuccess={showSuccess} />
 					</div>
-					<SaveConfirmation isSaving={isSaving} showSuccess={showSuccess} />
 				</Form>
 			</div>
 		</SitePage>

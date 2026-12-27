@@ -216,7 +216,11 @@ export default function Settings({ loaderData }: Route.ComponentProps) {
 							<ActionButton className="mt-3" disabled={isSaving} type="submit" variant="primary">
 								{isSavingTimeFormat ? t("saving", { ns: "general" }) : t("save", { ns: "general" })}
 							</ActionButton>
-							<SaveConfirmation isSaving={isSavingTimeFormat} showSuccess={showSuccess} />
+							<SaveConfirmation
+								className="mt-3"
+								isSaving={isSavingTimeFormat}
+								showSuccess={showSuccess}
+							/>
 						</fieldset>
 					</Form>
 				</div>
@@ -271,6 +275,7 @@ export default function Settings({ loaderData }: Route.ComponentProps) {
 									: t("save", { ns: "general" })}
 							</ActionButton>
 							<SaveConfirmation
+								className="mt-3"
 								isSaving={isSavingEmailNotifications}
 								showSuccess={showEmailNotificationsSuccess}
 							/>

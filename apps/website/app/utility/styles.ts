@@ -72,6 +72,9 @@ export const SUCCESS_BANNER_CLASS =
 export const WARNING_BANNER_CLASS =
 	"rounded-xl border border-amber-300 bg-amber-50 px-4 py-3 dark:border-amber-800 dark:bg-amber-950/40" as const;
 
+export const SAVE_BAR_CLASS =
+	"sticky bottom-4 z-10 flex flex-col gap-2 rounded-lg border border-gray-200 bg-white p-3 shadow-lg dark:border-gray-700 dark:bg-gray-800" as const;
+
 export const SWITCH_CLASS =
 	"relative flex h-6 w-10 shrink-0 cursor-pointer rounded-full border border-gray-500 bg-gray-300 p-0.5 transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 data-checked:border-amber-700 data-checked:bg-amber-600 data-disabled:cursor-not-allowed data-disabled:opacity-60 dark:border-gray-400 dark:bg-gray-600 dark:data-checked:border-amber-400 dark:data-checked:bg-amber-600" as const;
 
