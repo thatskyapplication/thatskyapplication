@@ -38,6 +38,7 @@ export function SurveyQuestionField({
 	const { t } = useTranslation();
 	const [length, setLength] = useState(0);
 	const [selectedValue, setSelectedValue] = useState<string | null>(null);
+	const [otherAnswer, setOtherAnswer] = useState("");
 	const descriptionId = `${inputId}-description`;
 	const errorId = `${inputId}-error`;
 
@@ -123,9 +124,11 @@ export function SurveyQuestionField({
 							className={textFieldClass(Boolean(error), "medium")}
 							maxLength={SURVEY_MAXIMUM_OTHER_ANSWER_LENGTH}
 							name={surveyOtherAnswerFieldName(name)}
+							onChange={(event) => setOtherAnswer(event.target.value)}
 							readOnly={disabled}
 							required
 							type="text"
+							value={otherAnswer}
 							{...PASSWORD_MANAGER_IGNORE_ATTRIBUTES}
 						/>
 					)}
