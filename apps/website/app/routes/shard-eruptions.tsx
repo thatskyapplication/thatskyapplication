@@ -41,7 +41,6 @@ import {
 import { EMOJIS } from "~/utility/emojis.js";
 import { hexColour } from "~/utility/functions.js";
 import { firstDayOfWeek } from "~/utility/locale.js";
-import { SHARD_ERUPTION_SCHEDULE_CHANGE_URL } from "~/utility/shard-eruption-schedule-change.js";
 import {
 	parseShardFilters,
 	type ShardFilters as Filters,
@@ -284,7 +283,7 @@ export default function ShardEruptions({ loaderData }: Route.ComponentProps) {
 						<ExternalLink
 							aria-label={changesLabel}
 							className={`${DATE_NAVIGATION_CLASS} max-sm:gap-1 max-sm:px-2`}
-							href={SHARD_ERUPTION_SCHEDULE_CHANGE_URL}
+							href="https://redd.it/1y8tz49"
 							icon
 							iconClassName="size-3.5 shrink-0"
 							title={changesLabel}

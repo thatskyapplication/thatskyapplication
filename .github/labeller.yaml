@@ -143,7 +143,6 @@ f:shard-eruption:
           - apps/caelus/discord/source/features/shard-eruption.ts
           - apps/caelus/fluxer/source/commands/shard-eruption.ts
           - apps/website/app/components/shard-eruptions/**/*
-          - apps/website/app/components/ShardEruptionScheduleChangeBanner.tsx
           - apps/website/app/components/ShardEruptionTimestamps.tsx
           - apps/website/app/routes/shard-eruptions.tsx
           - apps/website/app/utility/shard-eruption*.ts

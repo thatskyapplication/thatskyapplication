@@ -35,7 +35,6 @@ import {
 import { CentredSitePage } from "~/components/PageLayout";
 import { ScheduleFilters } from "~/components/schedule/ScheduleFilters.js";
 import { ScheduleWindows } from "~/components/schedule/ScheduleWindows.js";
-import { ShardEruptionScheduleChangeBanner } from "~/components/ShardEruptionScheduleChangeBanner";
 import { SkeletonText } from "~/components/SkeletonText";
 import { TimeTopBar } from "~/components/TimeTopBar";
 import { useCurrentTimestamp, useSkyDailyResetRevalidator } from "~/hooks/use-current-timestamp.js";
@@ -62,7 +61,6 @@ import {
 	type ScheduleFilter,
 	SCHEDULE_TYPE_TO_WIKI_KEY,
 } from "~/utility/schedule.js";
-import { isShardEruptionScheduleChangeDismissed } from "~/utility/shard-eruption-schedule-change.server";
 import { spiritWikiLink } from "~/utility/spirits.js";
 import { ICON_LINK_CLASS, NOTE_CLASS, SECTION_HEADING_CLASS } from "~/utility/styles.js";
 import { formatClockTimes, maintenanceBannerLabels, type TimePreferences } from "~/utility/time.js";
@@ -451,7 +449,6 @@ export const loader = async ({ request, context, url }: Route.LoaderArgs) => {
 				end.epochMilliseconds,
 			]),
 			nestingWorkshop,
-			scheduleChangeDismissed: isShardEruptionScheduleChangeDismissed(request),
 			title,
 		},
 		{ headers: { "Cache-Control": "no-store" } },
@@ -676,7 +673,6 @@ export default function Schedule({ loaderData }: Route.ComponentProps) {
 		initialHidden,
 		transitions,
 		nestingWorkshop,
-		scheduleChangeDismissed,
 	} = loaderData;
 	const { t } = useTranslation();
 	const [hidden, changeFilters] = useScheduleFilters(initialHidden);
@@ -714,10 +710,6 @@ export default function Schedule({ loaderData }: Route.ComponentProps) {
 	return (
 		<CentredSitePage>
 			<div className="w-full max-w-2xl space-y-4">
-				<ShardEruptionScheduleChangeBanner
-					className={clsx("shadow-xl", hidden.includes(ScheduleType.ShardEruption) && "hidden")}
-					initialDismissed={scheduleChangeDismissed}
-				/>
 				<TimeTopBar
 					localTime={timeZoneEstimated ? <SkeletonText>{localTime}</SkeletonText> : localTime}
 					skyTime={skyTime}
