@@ -143,7 +143,7 @@ export async function saveSurveyResponse(
 			.executeTakeFirst();
 
 		if (!response) {
-			return false;
+			return 0;
 		}
 
 		if (answers.length > 0) {
@@ -170,8 +170,10 @@ export async function saveSurveyResponse(
 					user_id: APPLICATION_ID,
 				})
 				.execute();
+
+			return heartReward;
 		}
 
-		return true;
+		return 0;
 	});
 }

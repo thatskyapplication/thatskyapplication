@@ -22,6 +22,7 @@ interface FlashData {
 	email_notifications_pending?: EmailNotificationsPending;
 	email_notifications_saved_at?: string;
 	email_notifications_unverified?: boolean;
+	survey_hearts_given?: number;
 }
 
 export type Session = RouterSession<SessionData, FlashData>;

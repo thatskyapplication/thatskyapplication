@@ -3513,6 +3513,8 @@ export default {
 			submitting: "Submitting…",
 			closed: "This survey has closed.",
 			responded: "Thanks for answering!",
+			"hearts-given_one": "{{count}} heart was given!",
+			"hearts-given_other": "{{count}} hearts were given!",
 			"name-sky-kid-prompt": "Your Sky kid doesn't have a name yet. Why not give them one?",
 			"name-sky-kid": "Name your Sky kid",
 			"not-found-title": "Unknown survey",

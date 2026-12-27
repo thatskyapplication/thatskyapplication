@@ -1,8 +1,10 @@
+import { clsx } from "clsx";
 import { parseCookie, stringifySetCookie } from "cookie";
 import { useTranslation } from "react-i18next";
 import {
 	data,
 	isRouteErrorResponse,
+	Link,
 	redirect,
 	type ShouldRevalidateFunctionArgs,
 	useLocation,
@@ -12,6 +14,7 @@ import { WEBSITE_URL } from "@thatskyapplication/utility";
 import { InfoBox } from "~/components/InfoBox";
 import { CheckedIcon } from "~/components/InterfaceIcons.js";
 import { SitePage } from "~/components/PageLayout";
+import { HeartHistoryIcon } from "~/components/SkyIcons.js";
 import { SurveyForm } from "~/components/surveys/SurveyForm";
 import { SurveyNotFound } from "~/components/surveys/SurveyNotFound.js";
 import { SurveySkyKidNamePrompt } from "~/components/surveys/SurveySkyKidNamePrompt.js";
@@ -20,7 +23,7 @@ import { getRequestSession } from "~/middleware/session";
 import type { loader as rootLoader } from "~/root";
 import { WEBSITE_COLOUR, WEBSITE_ICON_URL } from "~/utility/constants.js";
 import { hexColour } from "~/utility/functions.js";
-import { PAGE_TITLE_CLASS, SUCCESS_BANNER_CLASS } from "~/utility/styles.js";
+import { PAGE_TITLE_CLASS, SUCCESS_BANNER_CLASS, VIEW_LINK_CLASS } from "~/utility/styles.js";
 import {
 	parseSurveyAnswers,
 	SURVEY_ANONYMOUS_FIELD_NAME,
@@ -119,7 +122,8 @@ export function headers() {
 
 export async function loader({ context, params, request }: Route.LoaderArgs) {
 	const { pages, state, survey } = await requireVisibleSurvey(params.surveyId);
-	const user = getRequestSession(context).get("discord_user") ?? null;
+	const session = getRequestSession(context);
+	const user = session.get("discord_user") ?? null;
 
 	const responded =
 		hasRespondedCookie(request, survey.id) ||
@@ -128,6 +132,7 @@ export async function loader({ context, params, request }: Route.LoaderArgs) {
 	return {
 		description: survey.description,
 		heartReward: survey.heart_reward,
+		heartsGiven: session.get("survey_hearts_given") ?? 0,
 		pages: state === "open" && !responded ? pages : [],
 		responded,
 		state,
@@ -155,14 +160,20 @@ export async function action({ context, params, request }: Route.ActionArgs) {
 		return data({ changed: false, errors }, { status: 400 });
 	}
 
-	const user = getRequestSession(context).get("discord_user") ?? null;
+	const session = getRequestSession(context);
+	const user = session.get("discord_user") ?? null;
 	const anonymous = formData.get(SURVEY_ANONYMOUS_FIELD_NAME) === "true";
-	await saveSurveyResponse(
+
+	const heartsGiven = await saveSurveyResponse(
 		survey.id,
 		user === null || anonymous ? null : user.id,
 		answers,
 		survey.heart_reward,
 	);
+
+	if (heartsGiven > 0) {
+		session.flash("survey_hearts_given", heartsGiven);
+	}
 
 	return redirect(surveyPath, {
 		headers: {
@@ -182,7 +193,7 @@ export default function Survey({ actionData, loaderData }: Route.ComponentProps)
 	const { t } = useTranslation();
 	const location = useLocation();
 	const rootData = useRouteLoaderData<typeof rootLoader>("root");
-	const { description, heartReward, pages, responded, state, survey } = loaderData;
+	const { description, heartReward, heartsGiven, pages, responded, state, survey } = loaderData;
 	const signedIn = Boolean(rootData?.user);
 
 	return (
@@ -192,7 +203,20 @@ export default function Survey({ actionData, loaderData }: Route.ComponentProps)
 				{responded && (
 					<p className={SUCCESS_BANNER_CLASS}>
 						<CheckedIcon aria-hidden="true" className="h-4 w-4 shrink-0" />
-						{t("surveys.responded", { ns: "features" })}
+						<span className="min-w-0 flex-1">
+							{t("surveys.responded", { ns: "features" })}
+							{heartsGiven > 0 &&
+								` ${t("surveys.hearts-given", { count: heartsGiven, ns: "features" })}`}
+						</span>
+						{heartsGiven > 0 && (
+							<Link
+								className={clsx(VIEW_LINK_CLASS, "inline-flex items-center gap-1.5")}
+								to="/me/heart-history"
+							>
+								<HeartHistoryIcon className="h-4 w-4" />
+								{t("heart.history-title", { ns: "features" })}
+							</Link>
+						)}
 					</p>
 				)}
 				{responded && signedIn && !rootData?.skyProfileName && <SurveySkyKidNamePrompt />}
