@@ -8,6 +8,7 @@ import {
 	type APIComponentInMessageActionRow,
 	type APIContainerComponent,
 	type APIGuildInteractionWrapper,
+	type APIGuildMember,
 	type APIMessageComponentButtonInteraction,
 	type APIMessageComponentSelectMenuInteraction,
 	type APIMessageTopLevelComponent,
@@ -604,10 +605,15 @@ export async function sendWelcomeMessage({ userId, welcomePacket, locale }: Welc
 	}
 }
 
+interface WelcomeComponentsOptions {
+	disableHug?: boolean;
+}
+
 function welcomeComponents(
 	userId: Snowflake,
 	welcomePacket: WelcomePacket,
 	locale: Locale,
+	{ disableHug = false }: WelcomeComponentsOptions = {},
 ): [APIContainerComponent] {
 	const containerComponents: APIComponentInContainer[] = [];
 
@@ -635,6 +641,7 @@ function welcomeComponents(
 					custom_id: `${CustomId.WelcomeHugSend}§${userId}`,
 					label: t("welcome.welcome-with-a-hug", { lng: locale, ns: "features" }),
 					emoji: FRIEND_ACTION_EMOJIS.Hug,
+					disabled: disableHug,
 				},
 			],
 		});
@@ -673,7 +680,7 @@ export async function welcomeHandleHugButton(
 
 	const welcomePacket = await database
 		.selectFrom("welcome")
-		.select(["welcome_channel_id", "hug"])
+		.selectAll()
 		.where("guild_id", "=", interaction.guild_id)
 		.executeTakeFirst();
 
@@ -707,20 +714,47 @@ export async function welcomeHandleHugButton(
 		return;
 	}
 
-	try {
-		const user = await client.api.users.get(userId);
+	let member: APIGuildMember;
 
+	try {
+		member = await client.api.guilds.getMember(interaction.guild_id, userId);
+	} catch (error) {
+		if (!(error instanceof DiscordAPIError && error.code === RESTJSONErrorCodes.UnknownMember)) {
+			throw error;
+		}
+
+		await client.api.interactions.updateMessage(interaction.id, interaction.token, {
+			allowed_mentions: { users: [userId] },
+			components: welcomeComponents(userId, welcomePacket, guild.preferredLocale, {
+				disableHug: true,
+			}),
+			flags: MessageFlags.IsComponentsV2,
+		});
+
+		await client.api.interactions.followUp(interaction.application_id, interaction.token, {
+			content: t("friendship-actions.hug-not-in-server", {
+				lng: interaction.locale,
+				ns: "features",
+				user: `<@${userId}>`,
+			}),
+			flags: MessageFlags.Ephemeral,
+		});
+
+		return;
+	}
+
+	try {
 		await client.api.channels.createMessage(channel.id, {
-			allowed_mentions: { users: [user.id] },
+			allowed_mentions: { users: [userId] },
 			components: friendshipActionComponents({
 				invoker: interaction.member.user,
-				user,
+				user: member.user,
 				type: FriendshipActionType.Hug,
 				locale: interaction.guild_locale ?? Locale.EnglishGB,
 				asset: await claimFriendshipActionAsset({
 					type: FriendshipActionType.Hug,
 					invokerId: interaction.member.user.id,
-					userId: user.id,
+					userId,
 				}),
 			}),
 			flags: MessageFlags.IsComponentsV2,
