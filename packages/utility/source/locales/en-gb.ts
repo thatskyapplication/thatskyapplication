@@ -2720,6 +2720,8 @@ export default {
 		},
 		checklist: {
 			title: "Checklist",
+			progress: "{{completed}} of {{total}} complete",
+			"none-available": "No activities available",
 			description: "Keep track of your Sky activities, {{user}}!",
 			"description-short": "Keep track of your Sky activities.",
 			complete: "Complete",
@@ -2995,6 +2997,8 @@ export default {
 				"You can gift {{number}} more {{emoji}} today.\nThere is currently a double heart event from {{date1}} to {{date2}}!",
 			"history-no-hearts": "You have 0{{emoji}}.",
 			"history-title": "Heart history",
+			"history-gifted": "Gifted",
+			"history-received": "Received",
 			"history-summary": "Gifted: {{gifted}}{{emoji}}\nReceived: {{received}}{{emoji}}",
 			"history-gifted-message": "{{emoji}} to {{user}} on {{timestamp1}} ({{timestamp2}})",
 			"history-gifted-message-extra":
@@ -3314,6 +3318,8 @@ export default {
 			"description-recent": "See the most recent Sky profiles!",
 			"explore-all": "Explore all Sky profiles",
 			view: "View Sky profile",
+			edit: "Edit Sky profile",
+			create: "Create Sky profile",
 			"search-by-name": "Search by name...",
 			"select-a-country": "Select a country",
 			"select-a-spirit": "Select a spirit",

@@ -58,6 +58,7 @@ import {
 	viewWingBuffs,
 } from "../features/catalogue.js";
 import {
+	checklistActivityForCustomId,
 	checklistSettings,
 	checklistSettingsVisibility,
 	checklistToggle,
@@ -631,53 +632,10 @@ export default {
 					return;
 				}
 
-				if (id === CustomId.ChecklistDailyQuestsComplete) {
-					await checklistToggle(data, "daily_quests");
-					return;
-				}
+				const activity = checklistActivityForCustomId(id);
 
-				if (id === CustomId.ChecklistSeasonalCandlesComplete) {
-					await checklistToggle(data, "seasonal_candles");
-					return;
-				}
-
-				if (id === CustomId.ChecklistEyeOfEdenComplete) {
-					await checklistToggle(data, "eye_of_eden");
-					return;
-				}
-
-				if (id === CustomId.ChecklistEventTicketsComplete) {
-					await checklistToggle(data, "event_tickets");
-					return;
-				}
-
-				if (id === CustomId.ChecklistShardEruptionsComplete) {
-					await checklistToggle(data, "shard_eruptions");
-					return;
-				}
-
-				if (id === CustomId.ChecklistDyeWorkshopComplete) {
-					await checklistToggle(data, "dye_workshop");
-					return;
-				}
-
-				if (id === CustomId.ChecklistNestingWorkshopComplete) {
-					await checklistToggle(data, "nesting_workshop");
-					return;
-				}
-
-				if (id === CustomId.ChecklistDoNotDisturbBlessingComplete) {
-					await checklistToggle(data, "do_not_disturb");
-					return;
-				}
-
-				if (id === CustomId.ChecklistLightmendingComplete) {
-					await checklistToggle(data, "lightmending");
-					return;
-				}
-
-				if (id === CustomId.ChecklistAviaryVillageCafeBunComplete) {
-					await checklistToggle(data, "aviary_village_cafe_bun");
+				if (activity) {
+					await checklistToggle(data, activity, parts[0]);
 					return;
 				}
 

@@ -178,7 +178,9 @@ export default function HeartHistory({ loaderData }: Route.ComponentProps) {
 
 				<div className="flex flex-wrap justify-center gap-3">
 					<div className="flex min-w-40 flex-col items-center px-4 py-2">
-						<p className="text-sm text-gray-600 dark:text-gray-400">Gifted</p>
+						<p className="text-sm text-gray-600 dark:text-gray-400">
+							{t("heart.history-gifted", { ns: "features" })}
+						</p>
 						<p className="flex items-center gap-2 text-2xl font-semibold text-gray-900 dark:text-gray-100">
 							<GiftedHeartIcon className="h-5 w-5 shrink-0 text-gray-700 dark:text-gray-200" />
 							{gifted.toLocaleString(i18n.language)}
@@ -186,7 +188,9 @@ export default function HeartHistory({ loaderData }: Route.ComponentProps) {
 					</div>
 
 					<div className="flex min-w-40 flex-col items-center px-4 py-2">
-						<p className="text-sm text-gray-600 dark:text-gray-400">Received</p>
+						<p className="text-sm text-gray-600 dark:text-gray-400">
+							{t("heart.history-received", { ns: "features" })}
+						</p>
 						<p className="flex items-center gap-2 text-2xl font-semibold text-gray-900 dark:text-gray-100">
 							<ReceivedHeartIcon className="h-5 w-5 shrink-0 text-gray-700 dark:text-gray-200" />
 							{received.toLocaleString(i18n.language)}

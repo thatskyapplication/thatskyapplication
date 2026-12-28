@@ -11,7 +11,8 @@ import {
 	CatalogueSearchType,
 	catalogueSeasonItems,
 	catalogueSpiritItems,
-	checklistResetPayload,
+	type ChecklistActivity,
+	checklistLocaleKeys,
 	collectSpiritCosmetics,
 	communityUpcomingEvents,
 	currentNestingWorkshop,
@@ -84,14 +85,6 @@ import type {
 	TodayView,
 	UpcomingRow,
 } from "~/utility/whats-happening-in-sky.js";
-
-type ContextualChecklistColumn =
-	| "aviary_village_cafe_bun"
-	| "daily_quests"
-	| "event_tickets"
-	| "nesting_workshop"
-	| "seasonal_candles"
-	| "shard_eruptions";
 
 type Checklist = Partial<Packet<"checklist">> | null;
 
@@ -291,13 +284,22 @@ function hasCostLeft({ remaining, total }: Offer) {
 
 function checklistToggle(
 	checklist: Checklist,
-	column: ContextualChecklistColumn,
-	completeLabel: string,
-	incompleteLabel: string,
+	column: ChecklistActivity,
+	t: TFunction,
+	eventsWithEventTickets = 0,
 ): ChecklistToggleData | undefined {
-	return checklist && !checklist[`${column}_hidden` as const]
-		? { column, complete: Boolean(checklist[column]), completeLabel, incompleteLabel }
-		: undefined;
+	if (!checklist || checklist[`${column}_hidden`]) {
+		return;
+	}
+
+	const keys = checklistLocaleKeys(column, eventsWithEventTickets);
+
+	return {
+		column,
+		complete: Boolean(checklist[column]),
+		completeLabel: t(keys.complete, { ns: "features" }),
+		incompleteLabel: t(keys.incomplete, { ns: "features" }),
+	};
 }
 
 function seasonNotes(season: Season, context: ViewContext) {
@@ -390,12 +392,7 @@ function seasonCard(season: Season, context: ViewContext): ActiveCard {
 		notes: seasonNotes(season, context),
 		offer,
 		shareProgress: owned && { data: owned.intersection(cosmetics), seasonId: season.id },
-		toggle: checklistToggle(
-			checklist,
-			"seasonal_candles",
-			t("checklist.seasonal-candles-message-complete", { ns: "features" }),
-			t("checklist.seasonal-candles-message-incomplete", { ns: "features" }),
-		),
+		toggle: checklistToggle(checklist, "seasonal_candles", t),
 		wide: true,
 		wikiURL,
 	};
@@ -411,17 +408,7 @@ function eventEntries(context: ViewContext) {
 
 	const eventsWithTickets = skyCurrentEventsWithEventTickets(now);
 
-	const eventTicketsToggle = checklistToggle(
-		checklist,
-		"event_tickets",
-		t("checklist.event-tickets-message-complete", { ns: "features" }),
-		t(
-			eventsWithTickets.size > 1
-				? "checklist.event-tickets-message-incomplete-all-events"
-				: "checklist.event-tickets-message-incomplete",
-			{ ns: "features" },
-		),
-	);
+	const eventTicketsToggle = checklistToggle(checklist, "event_tickets", t, eventsWithTickets.size);
 
 	const currentEvents = skyCurrentEvents(now).toSorted((a, b) =>
 		Temporal.ZonedDateTime.compare(a.end, b.end),
@@ -583,12 +570,7 @@ function nestingWorkshopCard(items: readonly Item[], context: ViewContext): Acti
 				key: "nesting-workshop",
 				label: t(ScheduleTypeToLocaleKey[ScheduleType.NestingWorkshop]),
 				offer: resolveOffer(items, context),
-				toggle: checklistToggle(
-					checklist,
-					"nesting_workshop",
-					t("checklist.nesting-workshop-message-complete", { ns: "features" }),
-					t("checklist.nesting-workshop-message-incomplete", { ns: "features" }),
-				),
+				toggle: checklistToggle(checklist, "nesting_workshop", t),
 				wikiURL: t(SCHEDULE_TYPE_TO_WIKI_KEY[ScheduleType.NestingWorkshop]!),
 			}
 		: null;
@@ -682,19 +664,9 @@ function buildToday(
 	}
 
 	return {
-		aviaryVillageCafeBunToggle: checklistToggle(
-			checklist,
-			"aviary_village_cafe_bun",
-			t("checklist.aviary-village-cafe-bun-message-complete", { ns: "features" }),
-			t("checklist.aviary-village-cafe-bun-message-incomplete", { ns: "features" }),
-		),
+		aviaryVillageCafeBunToggle: checklistToggle(checklist, "aviary_village_cafe_bun", t),
 		quests,
-		questsToggle: checklistToggle(
-			checklist,
-			"daily_quests",
-			t("checklist.daily-quests-message-complete", { ns: "features" }),
-			t("checklist.daily-quests-message-incomplete", { ns: "features" }),
-		),
+		questsToggle: checklistToggle(checklist, "daily_quests", t),
 		shard: shard && {
 			label: t("shard-eruption.realm-area", {
 				ns: "features",
@@ -705,26 +677,9 @@ function buildToday(
 			reward: shard.reward,
 			strong: shard.strong,
 			timestamps: shardEruptionTimestampLabels(shard.timestamps, preferences),
-			toggle: checklistToggle(
-				checklist,
-				"shard_eruptions",
-				t("checklist.shard-eruptions-message-complete", { ns: "features" }),
-				t("checklist.shard-eruptions-message-incomplete", { ns: "features" }),
-			),
+			toggle: checklistToggle(checklist, "shard_eruptions", t),
 		},
 	};
-}
-
-export function resolveChecklist(
-	packet: Packet<"checklist"> | undefined,
-	now: Temporal.ZonedDateTime,
-) {
-	return packet
-		? {
-				...packet,
-				...checklistResetPayload(packet.last_updated_at, new Date(now.epochMilliseconds)),
-			}
-		: {};
 }
 
 export function buildWhatsHappeningInSkyView({

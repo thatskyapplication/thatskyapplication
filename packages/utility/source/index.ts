@@ -90,12 +90,23 @@ export {
 	spiritOriginTranslationKey,
 	STARTER_PACKS,
 } from "./catalogue.js";
-export type { ChecklistColumn, ChecklistHiddenColumn, ChecklistSetData } from "./checklist.js";
+export type {
+	ChecklistActivity,
+	ChecklistChanges,
+	ChecklistColumn,
+	ChecklistHiddenColumn,
+} from "./checklist.js";
 export {
+	CHECKLIST_ACTIVITIES,
+	CHECKLIST_COLUMNS,
 	CHECKLIST_HIDDEN_COLUMNS,
-	ChecklistHiddenColumnToLocaleKey,
-	checklistRefresh,
-	checklistResetPayload,
+	checklistAvailability,
+	checklistLocaleKeys,
+	checklistProgress,
+	fetchAndRefreshChecklist,
+	fetchChecklistPacket,
+	resolveChecklist,
+	updateChecklist,
 } from "./checklist.js";
 export { Cosmetic, CosmeticCommon, CosmeticPackName, WING_BUFFS } from "./cosmetics.js";
 export { COUNTRY_VALUES, Country, countryToEmoji, isCountry } from "./country.js";

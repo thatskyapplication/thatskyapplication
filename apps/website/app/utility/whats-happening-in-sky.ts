@@ -1,5 +1,5 @@
 import type {
-	ChecklistColumn,
+	ChecklistActivity,
 	CostEntry,
 	Emoji,
 	EventFamilyIds,
@@ -36,7 +36,7 @@ export interface Offer {
 }
 
 export interface ChecklistToggleData {
-	column: ChecklistColumn;
+	column: ChecklistActivity;
 	complete: boolean;
 	completeLabel: string;
 	incompleteLabel: string;

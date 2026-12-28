@@ -2,8 +2,10 @@ import { useMemo } from "react";
 import { useTranslation } from "react-i18next";
 import { Link } from "react-router";
 import {
+	fetchChecklistPacket,
 	fetchDailyGuides,
 	fetchNestingWorkshop,
+	resolveChecklist,
 	resolveNestingWorkshopItems,
 	skyNow,
 	TIME_ZONE,
@@ -33,10 +35,7 @@ import { PAGE_TITLE_CLASS, SECTION_HEADING_CLASS } from "~/utility/styles.js";
 import { getTimePreferences } from "~/utility/time.server";
 import { whatsHappeningInSkyDiscordEmbed } from "~/utility/whats-happening-in-sky-embed.server.js";
 import { WHATS_HAPPENING_IN_SKY_CARD_CLASS } from "~/utility/whats-happening-in-sky.js";
-import {
-	buildWhatsHappeningInSkyView,
-	resolveChecklist,
-} from "~/utility/whats-happening-in-sky.server.js";
+import { buildWhatsHappeningInSkyView } from "~/utility/whats-happening-in-sky.server.js";
 import type { Route } from "./+types/whats-happening-in-sky.js";
 
 const WHATS_HAPPENING_IN_SKY_PATH = "/whats-happening-in-sky" as const;
@@ -84,11 +83,7 @@ export const loader = async ({ context, request, url }: Route.LoaderArgs) => {
 			: null,
 		discordUser
 			? nullOnFailure(
-					database
-						.selectFrom("checklist")
-						.selectAll()
-						.where("user_id", "=", discordUser.id)
-						.executeTakeFirst(),
+					fetchChecklistPacket(database, discordUser.id),
 					"Failed to fetch the checklist.",
 				)
 			: null,
