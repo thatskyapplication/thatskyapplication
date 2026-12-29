@@ -1,7 +1,7 @@
 {
 	"id": "/",
 	"name": "thatskyapplication",
-	"short_name": "TSA",
+	"short_name": "thatskyapplication",
 	"start_url": "/",
 	"scope": "/",
 	"display": "standalone",
