@@ -1,10 +1,11 @@
 import { Dialog } from "@base-ui/react/dialog";
 import { clsx } from "clsx";
-import { useState } from "react";
+import { useState, useSyncExternalStore } from "react";
 import { useTranslation } from "react-i18next";
 import type { NotificationTypes } from "@thatskyapplication/utility";
 import { BellIcon, CloseIcon } from "~/components/InterfaceIcons.js";
 import { ScheduleNotificationRow } from "~/components/schedule/ScheduleNotificationRow.js";
+import { Sparkles } from "~/components/Sparkles.js";
 import { usePushNotifications } from "~/hooks/use-push-notifications.js";
 import {
 	PUSH_NOTIFICATION_GROUPS,
@@ -19,6 +20,8 @@ import {
 	FORM_ERROR_BANNER_CLASS,
 	SECTION_HEADER_BUTTON_CLASS,
 } from "~/utility/styles.js";
+
+const NOTIFICATIONS_SEEN_STORAGE_KEY = "push-notifications-seen" as const;
 
 const PushNotificationsStatusToLocaleKey = {
 	blocked: "notifications.push-blocked",
@@ -35,9 +38,23 @@ const PushNotificationsSaveErrorToLocaleKey = {
 	refused: "notifications.push-refused",
 } as const;
 
+function subscribeToStorage(onChange: () => void) {
+	window.addEventListener("storage", onChange);
+	return () => window.removeEventListener("storage", onChange);
+}
+
+function hasSeenNotifications() {
+	try {
+		return localStorage.getItem(NOTIFICATIONS_SEEN_STORAGE_KEY) === "true";
+	} catch {
+		return true;
+	}
+}
+
 export function ScheduleNotifications({ vapidPublicKey }: { vapidPublicKey: string }) {
 	const { t } = useTranslation();
 	const { state, saving, saveError, load, save } = usePushNotifications(vapidPublicKey);
+	const seen = useSyncExternalStore(subscribeToStorage, hasSeenNotifications, () => true);
 	const [open, setOpen] = useState(false);
 	const [choices, setChoices] = useState<ReadonlyMap<NotificationTypes, PushNotification | null>>(
 		new Map(),
@@ -45,6 +62,8 @@ export function ScheduleNotifications({ vapidPublicKey }: { vapidPublicKey: stri
 
 	const saved = state.status === "ready" ? state.notifications : [];
 	const draft: PushNotification[] = [];
+	const showSparkles =
+		!seen && saved.length === 0 && (state.status === "ready" || state.status === "install");
 
 	for (const type of PUSH_NOTIFICATION_TYPES) {
 		const choice = choices.get(type);
@@ -68,6 +87,10 @@ export function ScheduleNotifications({ vapidPublicKey }: { vapidPublicKey: stri
 				if (nextOpen) {
 					setChoices(new Map());
 					load();
+
+					try {
+						localStorage.setItem(NOTIFICATIONS_SEEN_STORAGE_KEY, "true");
+					} catch {}
 				}
 
 				setOpen(nextOpen);
@@ -75,7 +98,15 @@ export function ScheduleNotifications({ vapidPublicKey }: { vapidPublicKey: stri
 			open={open}
 		>
 			<Dialog.Trigger className={SECTION_HEADER_BUTTON_CLASS}>
-				<BellIcon className="size-4" />
+				<span
+					className={clsx(
+						"relative -m-2 p-2",
+						showSparkles && "text-amber-700 dark:text-amber-200",
+					)}
+				>
+					<BellIcon className="size-4" />
+					{showSparkles && <Sparkles className="-scale-x-100" />}
+				</span>
 				<span className="max-sm:sr-only">{t("notifications.title", { ns: "features" })}</span>
 				{saved.length > 0 && <span className={COUNT_BADGE_CLASS}>{saved.length}</span>}
 			</Dialog.Trigger>

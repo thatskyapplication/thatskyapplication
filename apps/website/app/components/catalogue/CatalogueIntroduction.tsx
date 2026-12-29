@@ -1,7 +1,8 @@
 import { clsx } from "clsx";
 import { useTranslation } from "react-i18next";
 import { useFetcher } from "react-router";
-import { InfoIcon, SparkleIcon } from "~/components/InterfaceIcons.js";
+import { InfoIcon } from "~/components/InterfaceIcons.js";
+import { Sparkles } from "~/components/Sparkles.js";
 import { Toggletip } from "~/components/Toggletip.js";
 
 export function CatalogueIntroduction({ highlight }: { highlight: boolean }) {
@@ -30,13 +31,7 @@ export function CatalogueIntroduction({ highlight }: { highlight: boolean }) {
 				type="button"
 			>
 				<InfoIcon className="size-5" />
-				{showSparkles && (
-					<span className="pointer-events-none absolute inset-0 text-amber-500 dark:text-amber-300">
-						<SparkleIcon className="absolute -end-0.5 top-0 size-3.5 motion-safe:animate-twinkle" />
-						<SparkleIcon className="absolute start-0 bottom-0.5 size-2.5 motion-safe:animate-twinkle motion-safe:[animation-delay:-0.8s]" />
-						<SparkleIcon className="absolute end-0.5 bottom-1 size-2 motion-safe:animate-twinkle motion-safe:[animation-delay:-1.6s]" />
-					</span>
-				)}
+				{showSparkles && <Sparkles />}
 			</button>
 		</Toggletip>
 	);
