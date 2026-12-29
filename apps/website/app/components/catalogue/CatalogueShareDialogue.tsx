@@ -41,7 +41,7 @@ export function CatalogueShareDialogue({
 				<Dialog.Popup
 					className={clsx(
 						DIALOGUE_POPUP_CLASS,
-						"max-h-[calc(100dvh-2rem)] w-[min(64rem,calc(100vw-2rem))] gap-3 overflow-y-auto p-5",
+						"max-h-[calc(100dvh-var(--status-bar-allowance,0px)-2rem)] w-[min(64rem,calc(100vw-2rem))] gap-3 overflow-y-auto p-5",
 					)}
 				>
 					<Dialog.Title className={DIALOGUE_TITLE_CLASS}>{title}</Dialog.Title>

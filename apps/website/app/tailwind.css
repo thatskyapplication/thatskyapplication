@@ -42,6 +42,14 @@
 	[role="button"]:not(:disabled) {
 		cursor: pointer;
 	}
+
+	@supports (-webkit-touch-callout: none) {
+		@media (display-mode: standalone) and (orientation: portrait) {
+			:root {
+				--status-bar-allowance: 68px;
+			}
+		}
+	}
 }
 
 @layer utilities {

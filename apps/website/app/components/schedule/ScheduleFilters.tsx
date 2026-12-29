@@ -82,7 +82,7 @@ export function ScheduleFilters({
 				<Dialog.Popup
 					className={clsx(
 						DIALOGUE_POPUP_CLASS,
-						"max-h-[calc(100dvh-2rem)] w-[min(40rem,calc(100vw-2rem))]",
+						"max-h-[calc(100dvh-var(--status-bar-allowance,0px)-2rem)] w-[min(40rem,calc(100vw-2rem))]",
 					)}
 				>
 					<div className="flex items-start justify-between gap-2 border-b border-gray-200 px-4 py-3 dark:border-gray-700">

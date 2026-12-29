@@ -28,7 +28,7 @@ const TEXT_FIELD_ERROR_CLASS = "border-red-500 focus:border-red-500 dark:border-
 export const DIALOGUE_BACKDROP_CLASS = "fixed inset-0 z-40 bg-black/50 backdrop-blur-sm" as const;
 
 export const DIALOGUE_POPUP_CLASS =
-	"fixed top-1/2 left-1/2 z-50 flex -translate-x-1/2 -translate-y-1/2 flex-col rounded-xl border border-gray-200 bg-white shadow-2xl dark:border-gray-700 dark:bg-gray-900" as const;
+	"fixed top-[calc(50%-var(--status-bar-allowance,0px)/2)] left-1/2 z-50 flex -translate-x-1/2 -translate-y-1/2 flex-col rounded-xl border border-gray-200 bg-white shadow-2xl dark:border-gray-700 dark:bg-gray-900" as const;
 
 export const DIALOGUE_TITLE_CLASS =
 	"text-lg font-semibold text-gray-900 dark:text-gray-100" as const;
