@@ -1,7 +1,7 @@
 import { DiscordAPIError } from "@discordjs/rest";
 import { type NotificationTypes, nextDailyReset, TIME_ZONE } from "@thatskyapplication/utility";
 import { pushNotificationsAccessCache } from "~/cache.server.js";
-import { PRODUCTION, SUPPORT_SERVER_GUILD_ID } from "~/config.server.js";
+import { PRODUCTION, SUPPORT_SERVER_GUILD_ID, TEMPORARY_USER_ID } from "~/config.server.js";
 import database from "~/database.server.js";
 import discord from "~/discord.js";
 import pino from "~/pino.js";
@@ -33,6 +33,10 @@ export async function hasPushNotificationsAccess(userId: string | undefined) {
 
 	if (!userId) {
 		return false;
+	}
+
+	if (userId === TEMPORARY_USER_ID) {
+		return true;
 	}
 
 	const cached = pushNotificationsAccessCache.get(userId);

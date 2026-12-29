@@ -51,3 +51,4 @@ export const CLOUDFLARE_ACCOUNT_ID = process.env.CLOUDFLARE_ACCOUNT_ID;
 export const S3_SECRET_ACCESS_KEY = process.env.S3_SECRET_ACCESS_KEY;
 export const SENTRY_RELEASE = process.env.SENTRY_RELEASE;
 export const VAPID_PUBLIC_KEY = process.env.VAPID_PUBLIC_KEY;
+export const TEMPORARY_USER_ID = process.env.TEMPORARY_USER_ID;
