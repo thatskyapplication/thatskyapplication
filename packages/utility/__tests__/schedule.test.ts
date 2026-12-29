@@ -7,6 +7,7 @@ import {
 	aviarysFireworkFestivalSchedule,
 	currentNestingWorkshop,
 	dailyResetSchedule,
+	dragonSchedule,
 	dreamsSkaterSchedule,
 	eyeOfEdenSchedule,
 	grandmaSchedule,
@@ -701,6 +702,62 @@ for (const { name, schedule, cases } of SCHEDULES) {
 		});
 	}
 }
+
+test("Dragon visits follow the Days of Fortune rotation for each Sky day.", () => {
+	for (const [first, days, visitsPerDay, duration] of [
+		[skyDate(2021, 2, 8), 3, 8, 8],
+		[skyDate(2021, 2, 11), 2, 48, 8],
+		[skyDate(2021, 2, 13), 15, 8, 8],
+		[skyDate(2021, 2, 28), 2, 48, 8],
+		[skyDate(2022, 1, 24), 7, 12, 8],
+		[skyDate(2022, 1, 31, 0, 4), 7, 24, 8],
+		[skyDate(2023, 1, 20, 0, 4), 7, 24, 8],
+		[skyDate(2023, 1, 27), 7, 12, 8],
+		[skyDate(2024, 1, 29), 17, 24, 10],
+	] as const) {
+		for (let day = 0; day < days; day++) {
+			const firstVisit = first.add({ days: day });
+			const visits = occurrencesForDay(dragonSchedule, firstVisit);
+			equal(visits.length, visitsPerDay, firstVisit.toPlainDate().toString());
+			for (const [index, visit] of visits.entries()) {
+				const start = firstVisit.add({ minutes: (index * 1440) / visitsPerDay });
+				ok(visit.start.equals(start), start.toString());
+				ok(visit.end.equals(start.add({ minutes: duration })), start.toString());
+			}
+		}
+	}
+});
+
+test("Dragon visits are absent outside timed editions of Days of Fortune.", () => {
+	for (const day of [
+		skyDate(2020, 1, 24),
+		skyDate(2021, 2, 7),
+		skyDate(2021, 3, 2),
+		skyDate(2022, 1, 23),
+		skyDate(2022, 2, 7),
+		skyDate(2023, 1, 19),
+		skyDate(2023, 2, 3),
+		skyDate(2024, 1, 28),
+		skyDate(2024, 2, 15),
+		skyDate(2025, 1, 27),
+		skyDate(2026, 2, 13),
+	]) {
+		deepEqual(occurrencesForDay(dragonSchedule, day), [], day.toPlainDate().toString());
+	}
+});
+
+test("Dragon notifications can target the first visit and stop after the final visit.", () => {
+	const schedule = SCHEDULE_DEFINITIONS.find(({ type }) => type === ScheduleType.Dragon);
+	ok(schedule);
+	const first = skyDate(2024, 1, 29);
+	const upcoming = schedule.resolve(first.subtract({ minutes: 10 }));
+	ok(upcoming);
+	ok(upcoming.start.equals(first));
+	equal(upcoming.active, false);
+	equal(schedule.resolve(first)?.active, true);
+	equal(schedule.resolve(skyDate(2024, 2, 14, 23, 9, 59))?.active, true);
+	equal(schedule.resolve(skyDate(2024, 2, 14, 23, 10)), null);
+});
 
 test("Polluted geyser schedule is unavailable before Days of Nature 2021.", () => {
 	equal(pollutedGeyserSchedule(skyDate(2017, 12, 19)), null);

@@ -1,5 +1,8 @@
 import { Cosmetic } from "./cosmetics.js";
 import { isActive, skyDate, TIME_ZONE } from "./dates.js";
+import DaysOfFortune2022 from "./events/2022/days-of-fortune.js";
+import DaysOfFortune2023 from "./events/2023/days-of-fortune.js";
+import DaysOfFortune2024 from "./events/2024/days-of-fortune.js";
 import { skyNotEndedEvents } from "./events/index.js";
 import { RETURNING_DATES, TRAVELLING_DATES } from "./kingdom/seasons/index.js";
 import { SHARD_ERUPTION_START_DATE, shardEruption } from "./shard-eruption.js";
@@ -68,6 +71,30 @@ const INTERNATIONAL_SPACE_STATION_DATES = [6, 14, 22, 30] as const;
 const INTERNATIONAL_SPACE_STATION_PRIOR_DATES = [6, 13, 20, 27] as const;
 const INTERNATIONAL_SPACE_STATION_START_DATE = Temporal.PlainDate.from("2019-09-22");
 const INTERNATIONAL_SPACE_STATION_ROTATION_CHANGE_DATE = Temporal.PlainDate.from("2023-06-01");
+
+/**
+ * @remarks The dragon was continuously available during Days of Fortune in 2025 and 2026,
+ * so neither event had timed visits.
+ */
+const DRAGON_PERIODS = [
+	// A bug brought the dragon 12 hours early in 2021. TGC extended its stay by 12 hours.
+	{ start: skyDate(2021, 2, 8), end: skyDate(2021, 2, 11), interval: 180, duration: 8 },
+	{ start: skyDate(2021, 2, 11), end: skyDate(2021, 2, 13), interval: 30, duration: 8 },
+	{ start: skyDate(2021, 2, 13), end: skyDate(2021, 2, 28), interval: 180, duration: 8 },
+	{ start: skyDate(2021, 2, 28), end: skyDate(2021, 3, 2), interval: 30, duration: 8 },
+	// The four-minute fireworks preceded the dragon in week two of 2022 and week one of 2023.
+	{ start: DaysOfFortune2022.start, end: skyDate(2022, 1, 31), interval: 120, duration: 8 },
+	{ start: skyDate(2022, 1, 31, 0, 4), end: DaysOfFortune2022.end, interval: 60, duration: 8 },
+	{
+		start: DaysOfFortune2023.start.add({ minutes: 4 }),
+		end: skyDate(2023, 1, 27),
+		interval: 60,
+		duration: 8,
+	},
+	{ start: skyDate(2023, 1, 27), end: DaysOfFortune2023.end, interval: 120, duration: 8 },
+	{ start: DaysOfFortune2024.start, end: DaysOfFortune2024.end, interval: 60, duration: 10 },
+] as const;
+
 /**
  * Introduced with Days of Nature at 00:00 PDT on 19 April 2021.
  *
@@ -296,6 +323,27 @@ export function returningSpiritsSchedule(date: Temporal.ZonedDateTime) {
 			type,
 		}),
 	);
+}
+
+export function dragonSchedule(date: Temporal.ZonedDateTime) {
+	for (const { start: first, end: until, interval, duration } of DRAGON_PERIODS) {
+		if (Temporal.ZonedDateTime.compare(date, until) >= 0) {
+			continue;
+		}
+
+		const elapsed = Math.max(0, date.since(first, { largestUnit: "minutes" }).minutes);
+		const remainder = elapsed % interval;
+		const start = first.add({
+			minutes: elapsed - remainder + (remainder < duration ? 0 : interval),
+		});
+
+		if (Temporal.ZonedDateTime.compare(start, until) < 0) {
+			const end = start.add({ minutes: duration });
+			return { start, end, active: isActive(start, end, date) };
+		}
+	}
+
+	return null;
 }
 
 export function pollutedGeyserSchedule(date: Temporal.ZonedDateTime) {
@@ -739,6 +787,7 @@ export const SCHEDULES: readonly ScheduleDefinition[] = [
 			return { start, end: spirit?.end, active: visit !== null, spiritId: spirit?.spiritId };
 		},
 	},
+	{ type: ScheduleType.Dragon, resolve: dragonSchedule },
 	{ type: ScheduleType.PollutedGeyser, resolve: pollutedGeyserSchedule },
 	{ type: ScheduleType.Grandma, resolve: grandmaSchedule },
 	{ type: ScheduleType.Turtle, resolve: turtleSchedule },

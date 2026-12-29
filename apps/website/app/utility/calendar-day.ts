@@ -4,6 +4,7 @@ import {
 	auroraSchedule,
 	AVIARYS_FIREWORK_FESTIVAL_START_DATE,
 	aviarysFireworkFestivalSchedule,
+	dragonSchedule,
 	DREAMS_SKATER_START_DATE,
 	dreamsSkaterSchedule,
 	formatEmojiURL,
@@ -59,6 +60,7 @@ const PERIOD_SCHEDULES = [
 		schedule: internationalSpaceStationSchedule,
 		start: null,
 	},
+	{ type: ScheduleType.Dragon, schedule: dragonSchedule, start: null },
 	{
 		type: ScheduleType.PollutedGeyser,
 		schedule: pollutedGeyserSchedule,
