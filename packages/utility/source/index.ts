@@ -312,6 +312,7 @@ export {
 	aviarysFireworkFestivalSchedule,
 	currentNestingWorkshop,
 	dailyResetSchedule,
+	dragonSchedule,
 	DREAMS_SKATER_START_DATE,
 	dreamsSkaterSchedule,
 	eyeOfEdenSchedule,

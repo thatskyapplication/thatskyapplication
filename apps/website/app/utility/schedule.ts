@@ -24,6 +24,7 @@ export type ScheduleFilter = ScheduleTypes | DoublePeriodName;
 export const HIDDEN_SCHEDULES_COOKIE = "hidden_schedules" as const;
 
 export const LIGHT_SCHEDULES: readonly ScheduleTypes[] = [
+	ScheduleType.Dragon,
 	ScheduleType.PollutedGeyser,
 	ScheduleType.Grandma,
 	ScheduleType.Turtle,
@@ -50,7 +51,7 @@ export const SCHEDULE_FILTER_GROUPS: readonly {
 	label: string;
 	types: readonly ScheduleFilter[];
 }[] = [
-	{ label: "general:light", types: LIGHT_SCHEDULES },
+	{ label: "general:light", types: LIGHT_SCHEDULES.filter((type) => type !== ScheduleType.Dragon) },
 	{
 		label: "features:schedule.filter-activities",
 		types: SCHEDULES.map(({ type }) => type).filter(

@@ -242,6 +242,7 @@ const ScheduleTypeToNotificationType: Readonly<
 	[ScheduleType.EyeOfEden]: NotificationType.EyeOfEden,
 	[ScheduleType.InternationalSpaceStation]: NotificationType.InternationalSpaceStation,
 	[ScheduleType.TravellingSpirit]: NotificationType.TravellingSpirit,
+	[ScheduleType.Dragon]: NotificationType.Dragon,
 	[ScheduleType.PollutedGeyser]: NotificationType.PollutedGeyser,
 	[ScheduleType.Grandma]: NotificationType.Grandma,
 	[ScheduleType.Turtle]: NotificationType.Turtle,
