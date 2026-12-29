@@ -169,6 +169,21 @@ export interface NotificationsEmail {
   user_id: string;
 }
 
+export interface NotificationsPush {
+  auth: string;
+  created_at: Generated<Timestamp>;
+  endpoint: string;
+  locale: string;
+  p256dh: string;
+}
+
+export interface NotificationsPushTypes {
+  endpoint: string;
+  muted_until: Timestamp | null;
+  offset: number;
+  type: number;
+}
+
 export interface SkyProfileLikes {
   target_id: string;
   user_id: string;
@@ -304,6 +319,8 @@ export interface DB {
   nesting_workshop: NestingWorkshop;
   notifications: Notifications;
   notifications_email: NotificationsEmail;
+  notifications_push: NotificationsPush;
+  notifications_push_types: NotificationsPushTypes;
   sky_profile_likes: SkyProfileLikes;
   sky_profile_reports: SkyProfileReports;
   sky_profiles: SkyProfiles;

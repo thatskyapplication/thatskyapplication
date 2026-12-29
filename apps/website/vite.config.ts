@@ -24,6 +24,28 @@ export default defineConfig((config) => ({
 			},
 			include: /app\/.*\.tsx?$/,
 		}),
+		// Before Hono, which would answer /service-worker.js itself in development.
+		{
+			name: "service-worker",
+			buildStart() {
+				if (this.environment.name === "client" && this.environment.mode === "build") {
+					this.emitFile({
+						type: "chunk",
+						id: "app/service-worker.ts",
+						fileName: "service-worker.js",
+					});
+				}
+			},
+			configureServer({ middlewares }) {
+				middlewares.use((request, _, next) => {
+					if (request.url === "/service-worker.js") {
+						request.url = "/app/service-worker.ts";
+					}
+
+					next();
+				});
+			},
+		},
 		reactRouterHonoServer(),
 		tailwindcss(),
 		reactRouter(),

@@ -1,0 +1,181 @@
+import { Dialog } from "@base-ui/react/dialog";
+import { clsx } from "clsx";
+import { useState } from "react";
+import { useTranslation } from "react-i18next";
+import type { NotificationTypes } from "@thatskyapplication/utility";
+import { BellIcon, CloseIcon } from "~/components/InterfaceIcons.js";
+import { ScheduleNotificationRow } from "~/components/schedule/ScheduleNotificationRow.js";
+import { usePushNotifications } from "~/hooks/use-push-notifications.js";
+import {
+	PUSH_NOTIFICATION_GROUPS,
+	PUSH_NOTIFICATION_TYPES,
+	type PushNotification,
+} from "~/utility/push-notifications.js";
+import {
+	COUNT_BADGE_CLASS,
+	DIALOGUE_BACKDROP_CLASS,
+	DIALOGUE_POPUP_CLASS,
+	DIALOGUE_TITLE_CLASS,
+	FORM_ERROR_BANNER_CLASS,
+	SECTION_HEADER_BUTTON_CLASS,
+} from "~/utility/styles.js";
+
+const PushNotificationsStatusToLocaleKey = {
+	blocked: "notifications.push-blocked",
+	failed: "notifications.push-error",
+	install: "notifications.push-install",
+	loading: "notifications.push-description",
+	ready: "notifications.push-description",
+	unsupported: "notifications.push-unsupported",
+} as const;
+
+const PushNotificationsSaveErrorToLocaleKey = {
+	dismissed: "notifications.push-dismissed",
+	failed: "notifications.push-error",
+	refused: "notifications.push-refused",
+} as const;
+
+export function ScheduleNotifications({ vapidPublicKey }: { vapidPublicKey: string }) {
+	const { t } = useTranslation();
+	const { state, saving, saveError, load, save } = usePushNotifications(vapidPublicKey);
+	const [open, setOpen] = useState(false);
+	const [choices, setChoices] = useState<ReadonlyMap<NotificationTypes, PushNotification | null>>(
+		new Map(),
+	);
+
+	const saved = state.status === "ready" ? state.notifications : [];
+	const draft: PushNotification[] = [];
+
+	for (const type of PUSH_NOTIFICATION_TYPES) {
+		const choice = choices.get(type);
+		const notification =
+			choice === undefined
+				? saved.find((savedNotification) => savedNotification.type === type)
+				: choice;
+
+		if (notification) {
+			draft.push(notification);
+		}
+	}
+
+	async function saveDraft() {
+		setOpen(!(await save(draft)));
+	}
+
+	return (
+		<Dialog.Root
+			onOpenChange={(nextOpen) => {
+				if (nextOpen) {
+					setChoices(new Map());
+					load();
+				}
+
+				setOpen(nextOpen);
+			}}
+			open={open}
+		>
+			<Dialog.Trigger className={SECTION_HEADER_BUTTON_CLASS}>
+				<BellIcon className="size-4" />
+				<span className="max-sm:sr-only">{t("notifications.title", { ns: "features" })}</span>
+				{saved.length > 0 && <span className={COUNT_BADGE_CLASS}>{saved.length}</span>}
+			</Dialog.Trigger>
+			<Dialog.Portal>
+				<Dialog.Backdrop className={DIALOGUE_BACKDROP_CLASS} />
+				<Dialog.Popup
+					className={clsx(
+						DIALOGUE_POPUP_CLASS,
+						"max-h-[calc(100dvh-2rem)] w-[min(28rem,calc(100vw-2rem))]",
+					)}
+				>
+					<div className="flex items-start justify-between gap-2 px-4 py-3">
+						<div>
+							<Dialog.Title className={DIALOGUE_TITLE_CLASS}>
+								{t("notifications.title", { ns: "features" })}
+							</Dialog.Title>
+							<Dialog.Description className="text-sm text-gray-600 dark:text-gray-300">
+								{t(PushNotificationsStatusToLocaleKey[state.status], { ns: "features" })}
+							</Dialog.Description>
+						</div>
+						<Dialog.Close
+							aria-label={t("close", { ns: "general" })}
+							className="-me-1 inline-flex size-8 shrink-0 items-center justify-center rounded-lg hover:bg-gray-100 dark:hover:bg-gray-800"
+						>
+							<CloseIcon className="size-4" />
+						</Dialog.Close>
+					</div>
+					{state.status === "install" && (
+						<ol className="list-decimal space-y-1 ps-9 pe-4 pb-4 text-sm">
+							<li>{t("notifications.push-install-step-safari", { ns: "features" })}</li>
+							<li>{t("notifications.push-install-step-share", { ns: "features" })}</li>
+							<li>{t("notifications.push-install-step-open", { ns: "features" })}</li>
+						</ol>
+					)}
+					{state.status === "failed" && (
+						<button
+							className="regular-link min-h-9 self-start px-4 pb-3 text-sm font-medium"
+							onClick={load}
+							type="button"
+						>
+							{t("try-again", { ns: "general" })}
+						</button>
+					)}
+					{(state.status === "loading" || state.status === "ready") && (
+						<>
+							<div className="overflow-y-auto overscroll-contain border-y border-gray-200 px-3 py-3 dark:border-gray-700">
+								<fieldset
+									className="min-w-0 space-y-3"
+									disabled={saving || state.status === "loading"}
+								>
+									{PUSH_NOTIFICATION_GROUPS.map(({ label, types }) => (
+										<div aria-label={t(label)} key={label} role="group">
+											<p className="px-2 pb-1 text-sm font-semibold">{t(label)}</p>
+											{types.map((type) => (
+												<ScheduleNotificationRow
+													key={type}
+													notification={
+														draft.find((notification) => notification.type === type) ?? null
+													}
+													onChange={(notification) =>
+														setChoices(new Map(choices).set(type, notification))
+													}
+													type={type}
+												/>
+											))}
+										</div>
+									))}
+								</fieldset>
+							</div>
+							{saveError && (
+								<p className={clsx(FORM_ERROR_BANNER_CLASS, "mx-4 mt-3")} role="alert">
+									{t(PushNotificationsSaveErrorToLocaleKey[saveError], { ns: "features" })}
+								</p>
+							)}
+							<div className="flex items-center gap-4 px-4 py-3 text-sm font-medium">
+								{draft.length > 0 && (
+									<button
+										className="regular-link min-h-9"
+										disabled={saving}
+										onClick={() =>
+											setChoices(new Map(PUSH_NOTIFICATION_TYPES.map((type) => [type, null])))
+										}
+										type="button"
+									>
+										{t("clear", { ns: "general" })}
+									</button>
+								)}
+								<button
+									className="ms-auto min-h-9 rounded-lg bg-blue-600 px-4 text-white hover:bg-blue-700 disabled:opacity-60"
+									disabled={saving || state.status === "loading"}
+									onClick={() => void saveDraft()}
+									type="button"
+								>
+									{t(saving ? "saving" : "save", { ns: "general" })}
+								</button>
+							</div>
+						</>
+					)}
+				</Dialog.Popup>
+			</Dialog.Portal>
+		</Dialog.Root>
+	);
+}

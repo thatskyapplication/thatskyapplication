@@ -24,6 +24,7 @@ import {
 import { DatePicker } from "~/components/DatePicker.js";
 import { ExternalLink } from "~/components/ExternalLink.js";
 import { SitePage } from "~/components/PageLayout.js";
+import { DoneTodayBanner } from "~/components/schedule/DoneTodayBanner.js";
 import { ShardAgenda } from "~/components/shard-eruptions/ShardAgenda.js";
 import { ShardDetail } from "~/components/shard-eruptions/ShardDetail.js";
 import { ShardEmpty } from "~/components/shard-eruptions/ShardEmpty.js";
@@ -309,6 +310,7 @@ export default function ShardEruptions({ loaderData }: Route.ComponentProps) {
 						/>
 					</div>
 				</header>
+				<DoneTodayBanner className="shadow-sm" />
 				<div className="grid items-start gap-5 lg:grid-cols-[minmax(0,2fr)_minmax(0,3fr)] lg:gap-7">
 					<div
 						className="flex min-w-0 flex-col gap-3 lg:top-[calc(var(--site-top-bar-height,0px)+0.5rem)] lg:data-sticky:sticky"

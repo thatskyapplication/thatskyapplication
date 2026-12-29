@@ -33,10 +33,13 @@ import {
 	NestingWorkshopProps,
 } from "~/components/NestingWorkshopProps.js";
 import { CentredSitePage } from "~/components/PageLayout";
+import { DoneTodayBanner } from "~/components/schedule/DoneTodayBanner.js";
 import { ScheduleFilters } from "~/components/schedule/ScheduleFilters.js";
+import { ScheduleNotifications } from "~/components/schedule/ScheduleNotifications.js";
 import { ScheduleWindows } from "~/components/schedule/ScheduleWindows.js";
 import { SkeletonText } from "~/components/SkeletonText";
 import { TimeTopBar } from "~/components/TimeTopBar";
+import { VAPID_PUBLIC_KEY } from "~/config.server.js";
 import { useCurrentTimestamp, useSkyDailyResetRevalidator } from "~/hooks/use-current-timestamp.js";
 import { useScheduleFilters } from "~/hooks/use-schedule-filters.js";
 import { getInstance, getLocale } from "~/middleware/i18next.js";
@@ -47,6 +50,7 @@ import { cardContainer } from "~/utility/discord-component-embed.server.js";
 import { DyeTypeToEmoji } from "~/utility/emojis.js";
 import { hexColour } from "~/utility/functions.js";
 import { fetchNestingWorkshopProps } from "~/utility/nesting-workshop.server.js";
+import { hasPushNotificationsAccess } from "~/utility/push-notifications.server.js";
 import { formatCountdownSeconds, inFinalMinute } from "~/utility/relative-time.js";
 import {
 	DOUBLE_HEART_PERIODS,
@@ -425,6 +429,7 @@ export const loader = async ({ request, context, url }: Route.LoaderArgs) => {
 		},
 	);
 
+	const pushNotificationsAccess = await hasPushNotificationsAccess(discordUser?.id);
 	const title = t("schedule.name", { ns: "features" });
 
 	const discordComponentEmbed = cardContainer({
@@ -450,6 +455,7 @@ export const loader = async ({ request, context, url }: Route.LoaderArgs) => {
 			]),
 			nestingWorkshop,
 			title,
+			vapidPublicKey: (pushNotificationsAccess && VAPID_PUBLIC_KEY) || null,
 		},
 		{ headers: { "Cache-Control": "no-store" } },
 	);
@@ -673,6 +679,7 @@ export default function Schedule({ loaderData }: Route.ComponentProps) {
 		initialHidden,
 		transitions,
 		nestingWorkshop,
+		vapidPublicKey,
 	} = loaderData;
 	const { t } = useTranslation();
 	const [hidden, changeFilters] = useScheduleFilters(initialHidden);
@@ -714,6 +721,7 @@ export default function Schedule({ loaderData }: Route.ComponentProps) {
 					localTime={timeZoneEstimated ? <SkeletonText>{localTime}</SkeletonText> : localTime}
 					skyTime={skyTime}
 				/>
+				<DoneTodayBanner className="shadow-xl" />
 				{maintenances.length > 0 && !hidden.includes(ScheduleType.Maintenance) && (
 					<MaintenanceBanner
 						className="shadow-xl"
@@ -727,7 +735,7 @@ export default function Schedule({ loaderData }: Route.ComponentProps) {
 							className="col-span-4 grid grid-cols-subgrid rounded-xl border border-gray-200 bg-white px-4 pt-2 shadow-xl dark:border-gray-700 dark:bg-gray-900"
 							key={index === 0 ? "with-filters" : "without-filters"}
 						>
-							<div className="col-span-4 my-1 flex items-center justify-between gap-2">
+							<div className="col-span-4 my-1 flex flex-wrap items-center justify-between gap-x-2">
 								{items.length > 0 ? (
 									<h2 className={SECTION_HEADING_CLASS}>
 										{t(active ? "active" : "upcoming", { ns: "general" })}
@@ -743,7 +751,10 @@ export default function Schedule({ loaderData }: Route.ComponentProps) {
 									</button>
 								)}
 								{index === 0 && (
-									<ScheduleFilters id={FILTERS_ID} hidden={hidden} onChange={changeFilters} />
+									<div className="ms-auto flex items-center">
+										{vapidPublicKey && <ScheduleNotifications vapidPublicKey={vapidPublicKey} />}
+										<ScheduleFilters id={FILTERS_ID} hidden={hidden} onChange={changeFilters} />
+									</div>
 								)}
 							</div>
 							{index === 0 && (

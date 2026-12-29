@@ -29,6 +29,31 @@ export const NotificationType = {
 export type NotificationTypes = (typeof NotificationType)[keyof typeof NotificationType];
 export const NOTIFICATION_TYPE_VALUES = Object.values(NotificationType);
 
+export const REPEATING_NOTIFICATION_TYPES: ReadonlySet<NotificationTypes> = new Set([
+	NotificationType.Dragon,
+	NotificationType.PollutedGeyser,
+	NotificationType.Grandma,
+	NotificationType.Turtle,
+	NotificationType.RegularShardEruption,
+	NotificationType.StrongShardEruption,
+	NotificationType.AURORA,
+	NotificationType.Passage,
+	NotificationType.AviarysFireworkFestival,
+	NotificationType.DreamsSkater,
+]);
+
+export interface PushMessage {
+	id: string;
+	title: string;
+	body: string;
+	lang: string;
+	tag: string;
+	type: NotificationTypes;
+	start: number;
+	url: string;
+	actions: { action: string; title: string }[];
+}
+
 export const NotificationTypeToLocaleKey = {
 	[NotificationType.DailyReset]: `general:occurrences.${NotificationType.DailyReset}`,
 	[NotificationType.EyeOfEden]: "general:areas.Eye of Eden",

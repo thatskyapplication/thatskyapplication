@@ -17,7 +17,10 @@ if (
 		dataCollection: {},
 		dsn: process.env.SENTRY_DATA_SOURCE_NAME,
 		integrations: [
-			httpIntegration({ ignoreIncomingRequests: (urlPath) => urlPath === "/health" }),
+			httpIntegration({
+				ignoreIncomingRequests: (urlPath) => urlPath === "/health",
+				ignoreRequestBody: (urlPath) => urlPath === "/push-notifications",
+			}),
 			pinoIntegration({ error: { levels: ["error", "fatal"] } }),
 			nodeRuntimeMetricsIntegration(),
 			extraErrorDataIntegration(),

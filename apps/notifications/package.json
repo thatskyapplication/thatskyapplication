@@ -23,12 +23,15 @@
 		"croner": "catalog:",
 		"i18next": "catalog:",
 		"kysely": "catalog:",
+		"p-queue": "catalog:",
 		"pg": "catalog:",
-		"pino": "catalog:"
+		"pino": "catalog:",
+		"web-push": "^4.0.0"
 	},
 	"devDependencies": {
 		"@types/node": "catalog:",
 		"@types/pg": "catalog:",
+		"@types/web-push": "^3.6.4",
 		"oxfmt": "catalog:",
 		"oxlint": "catalog:",
 		"oxlint-tsgolint": "catalog:",

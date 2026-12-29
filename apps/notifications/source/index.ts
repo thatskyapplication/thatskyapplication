@@ -3,12 +3,10 @@ import { API, Locale, MessageFlags, RESTJSONErrorCodes } from "@discordjs/core";
 import { DiscordAPIError, REST } from "@discordjs/rest";
 import { captureCheckIn } from "@sentry/node";
 import { Cron } from "croner";
-import { init, t } from "i18next";
+import { init } from "i18next";
 import {
-	type AreaName,
 	DOUBLE_HEART_EVENTS,
 	de,
-	type EventIds,
 	enGB,
 	epochSeconds,
 	es419,
@@ -28,17 +26,12 @@ import {
 	ptBR,
 	RADIANCE_EVENTS,
 	RETURNING_DATES,
-	type RealmName,
-	type ReturningSpiritVisit,
 	ru,
-	type SeasonIds,
 	shardEruption,
 	skyCurrentSeason,
 	skyNow,
 	skyUpcomingEvents,
 	skyUpcomingSeason,
-	type SpiritIds,
-	spiritWikiMarkdownLink,
 	TIME_ZONE,
 	TREASURE_CANDLES_DOUBLE_CONFIGURATIONS,
 	th,
@@ -49,13 +42,22 @@ import {
 import database from "./database.js";
 import { sendEmailNotifications, stopEmailNotifications } from "./email.js";
 import { NotificationError } from "./models/notification-error.js";
+import {
+	type NotificationMessageSurface,
+	type NotificationsData,
+	type NotificationsOccurrenceData,
+	notificationKey,
+	notificationMessage,
+} from "./notification-messages.js";
 import pino from "./pino.js";
+import { sendPushNotifications, stopPushNotifications } from "./push.js";
 import {
 	CLOUDFLARE_ACCOUNT_ID,
 	CLOUDFLARE_API_TOKEN,
 	DISCORD_TOKEN,
+	VAPID_PRIVATE_KEY,
+	VAPID_PUBLIC_KEY,
 } from "./utility/configuration.js";
-import { DyeTypeToEmoji, MISCELLANEOUS_EMOJIS, seasonalCandleEmoji } from "./utility/emojis.js";
 import { notificationNonce } from "./utility/functions.js";
 
 void init({
@@ -99,8 +101,6 @@ const NOTIFICATION_SHARD_ERUPTION_TYPES = [
 	NotificationType.StrongShardEruption,
 ] as const satisfies readonly NotificationTypes[];
 
-type NotificationShardEruptionTypes = (typeof NOTIFICATION_SHARD_ERUPTION_TYPES)[number];
-
 const NOTIFICATION_SHARD_ERUPTION_MAXIMUM_OFFSET = Math.max(
 	...NOTIFICATION_SHARD_ERUPTION_TYPES.map(
 		(notificationType) => NotificationOffsetToMaximumValues[notificationType],
@@ -128,115 +128,14 @@ const TREASURE_CANDLES_DOUBLE_CONFIGURATIONS_NEWEST_FIRST =
 
 const RADIANCE_EVENTS_NEWEST_FIRST = RADIANCE_EVENTS.toReversed();
 
-interface NotificationsShardEruptionData {
-	type: NotificationShardEruptionTypes;
-	timeUntilStart: number;
-	realm: RealmName;
-	area: AreaName;
-	infographicURL: string;
-	timestampStart: `<t:${number}:R>`;
-	timestampEnd: `<t:${number}:R>`;
-}
-
-interface NotificationsMaintenanceData {
-	type: typeof NotificationType.Maintenance;
-	timeUntilStart: number;
-	timestampStart: `<t:${number}:t>`;
-	timestampStartRelative: `<t:${number}:R>`;
-	timestampEnd: `<t:${number}:t>`;
-	timestampEndRelative: `<t:${number}:R>`;
-}
-
-interface NotificationsEventData {
-	type: typeof NotificationType.Events;
-	timeUntilStart: number;
-	eventId: EventIds;
-	eventName: `event-names.${string}`;
-	timestamp: `<t:${number}:R>`;
-}
-
-interface NotificationsRadianceEventData {
-	type: typeof NotificationType.RadianceEvent;
-	timeUntilStart: number;
-	dyeEmojis: readonly string[];
-	timestamp: `<t:${number}:R>`;
-}
-
-interface NotificationsDoubleHeartsData {
-	type: typeof NotificationType.DoubleHearts;
-	timeUntilStart: number;
-	heartEmoji: string;
-	timestamp: `<t:${number}:R>`;
-}
-
-interface NotificationsDoubleSeasonalLightData {
-	type: typeof NotificationType.DoubleSeasonalLight;
-	timeUntilStart: number;
-	seasonalCandleEmoji: string;
-	timestamp: `<t:${number}:R>`;
-}
-
-interface NotificationsDoubleTreasureCandlesData {
-	type: typeof NotificationType.DoubleTreasureCandles;
-	timeUntilStart: number;
-	timestamp: `<t:${number}:R>`;
-}
-
-interface NotificationsSeasonData {
-	type: typeof NotificationType.Seasons;
-	timeUntilStart: number;
-	seasonId: SeasonIds;
-	timestamp: `<t:${number}:R>`;
-}
-
-interface NotificationsReturningSpiritsData {
-	type: typeof NotificationType.ReturningSpirits;
-	timeUntilStart: number;
-	startEpochSeconds: number;
-	spiritIds: ReturningSpiritVisit["spiritIds"];
-	timestamp: `<t:${number}:R>`;
-}
-
-interface NotificationsNotShardEruptionData {
-	type: Exclude<
-		NotificationTypes,
-		| NotificationShardEruptionTypes
-		| typeof NotificationType.Maintenance
-		| typeof NotificationType.Events
-		| typeof NotificationType.RadianceEvent
-		| typeof NotificationType.DoubleHearts
-		| typeof NotificationType.DoubleSeasonalLight
-		| typeof NotificationType.DoubleTreasureCandles
-		| typeof NotificationType.Seasons
-		| typeof NotificationType.ReturningSpirits
-	>;
-	timeUntilStart: number;
-	spiritId?: SpiritIds | undefined;
-	timestamp: `<t:${number}:R>`;
-}
-
-type NotificationsData =
-	| NotificationsShardEruptionData
-	| NotificationsMaintenanceData
-	| NotificationsEventData
-	| NotificationsRadianceEventData
-	| NotificationsDoubleHeartsData
-	| NotificationsDoubleSeasonalLightData
-	| NotificationsDoubleTreasureCandlesData
-	| NotificationsSeasonData
-	| NotificationsReturningSpiritsData
-	| NotificationsNotShardEruptionData;
-
-function isNotificationShardEruptionData(
-	notification: NotificationsData,
-): notification is NotificationsShardEruptionData {
-	return NOTIFICATION_SHARD_ERUPTION_TYPES.includes(
-		notification.type as NotificationShardEruptionTypes,
-	);
-}
+const DISCORD_SURFACE: NotificationMessageSurface = {
+	emoji: formatEmoji,
+	link: (label, url) => `[${label}](${url})`,
+	timestamp: (date, style) => `<t:${epochSeconds(date)}:${style === "relative" ? "R" : "t"}>`,
+};
 
 const ScheduleTypeToNotificationType: Readonly<
-	Partial<Record<ScheduleTypes, NotificationsNotShardEruptionData["type"]>>
+	Partial<Record<ScheduleTypes, NotificationsOccurrenceData["type"]>>
 > = {
 	[ScheduleType.DailyReset]: NotificationType.DailyReset,
 	[ScheduleType.EyeOfEden]: NotificationType.EyeOfEden,
@@ -277,10 +176,8 @@ const cron = new Cron("* * * * *", { timezone: TIME_ZONE }, async () => {
 			notifications.push({
 				type: NotificationType.Maintenance,
 				timeUntilStart,
-				timestampStart: `<t:${epochSeconds(maintenancePeriod.start)}:t>`,
-				timestampStartRelative: `<t:${epochSeconds(maintenancePeriod.start)}:R>`,
-				timestampEnd: `<t:${epochSeconds(maintenancePeriod.end)}:t>`,
-				timestampEndRelative: `<t:${epochSeconds(maintenancePeriod.end)}:R>`,
+				start: maintenancePeriod.start,
+				end: maintenancePeriod.end,
 			});
 		}
 	}
@@ -292,9 +189,9 @@ const cron = new Cron("* * * * *", { timezone: TIME_ZONE }, async () => {
 			notifications.push({
 				type: NotificationType.Events,
 				timeUntilStart,
+				start: event.start,
 				eventId: event.id,
 				eventName: event.name,
-				timestamp: `<t:${epochSeconds(event.start)}:R>`,
 			});
 		}
 	}
@@ -310,8 +207,8 @@ const cron = new Cron("* * * * *", { timezone: TIME_ZONE }, async () => {
 			notifications.push({
 				type: NotificationType.RadianceEvent,
 				timeUntilStart,
-				dyeEmojis: radianceEvent.dyes.map((dye) => formatEmoji(DyeTypeToEmoji[dye])),
-				timestamp: `<t:${epochSeconds(radianceEvent.start)}:R>`,
+				start: radianceEvent.start,
+				dyes: radianceEvent.dyes,
 			});
 		}
 	}
@@ -327,8 +224,7 @@ const cron = new Cron("* * * * *", { timezone: TIME_ZONE }, async () => {
 			notifications.push({
 				type: NotificationType.DoubleHearts,
 				timeUntilStart,
-				heartEmoji: formatEmoji(MISCELLANEOUS_EMOJIS.Heart),
-				timestamp: `<t:${epochSeconds(doubleHeartEvent.start)}:R>`,
+				start: doubleHeartEvent.start,
 			});
 		}
 	}
@@ -344,7 +240,7 @@ const cron = new Cron("* * * * *", { timezone: TIME_ZONE }, async () => {
 			notifications.push({
 				type: NotificationType.DoubleTreasureCandles,
 				timeUntilStart,
-				timestamp: `<t:${epochSeconds(doubleTreasureCandleEvent.start)}:R>`,
+				start: doubleTreasureCandleEvent.start,
 			});
 		}
 	}
@@ -353,8 +249,6 @@ const cron = new Cron("* * * * *", { timezone: TIME_ZONE }, async () => {
 		if (!season) {
 			continue;
 		}
-
-		const candleEmoji = formatEmoji(seasonalCandleEmoji(season.id));
 
 		for (const doubleSeasonalLight of season.doubleSeasonalLight?.dates ?? []) {
 			const timeUntilStart = Math.floor(doubleSeasonalLight.start.since(date).total("minutes"));
@@ -366,8 +260,8 @@ const cron = new Cron("* * * * *", { timezone: TIME_ZONE }, async () => {
 				notifications.push({
 					type: NotificationType.DoubleSeasonalLight,
 					timeUntilStart,
-					seasonalCandleEmoji: candleEmoji,
-					timestamp: `<t:${epochSeconds(doubleSeasonalLight.start)}:R>`,
+					start: doubleSeasonalLight.start,
+					seasonId: season.id,
 				});
 			}
 		}
@@ -378,8 +272,8 @@ const cron = new Cron("* * * * *", { timezone: TIME_ZONE }, async () => {
 			notifications.push({
 				type: NotificationType.Seasons,
 				timeUntilStart,
+				start: season.start,
 				seasonId: season.id,
-				timestamp: `<t:${epochSeconds(season.start)}:R>`,
 			});
 		}
 	}
@@ -388,14 +282,11 @@ const cron = new Cron("* * * * *", { timezone: TIME_ZONE }, async () => {
 		const timeUntilStart = Math.floor(start.since(date).total("minutes"));
 
 		if (timeUntilStart >= 0 && timeUntilStart <= NOTIFICATION_RETURNING_SPIRITS_MAXIMUM_OFFSET) {
-			const startEpochSeconds = epochSeconds(start);
-
 			notifications.push({
 				type: NotificationType.ReturningSpirits,
 				timeUntilStart,
-				startEpochSeconds,
+				start,
 				spiritIds,
-				timestamp: `<t:${startEpochSeconds}:R>`,
 			});
 		}
 	}
@@ -415,11 +306,11 @@ const cron = new Cron("* * * * *", { timezone: TIME_ZONE }, async () => {
 					? NotificationType.StrongShardEruption
 					: NotificationType.RegularShardEruption,
 				timeUntilStart,
+				start: shardStart.start,
+				end: shardStart.end,
 				realm: shardData.realm,
 				area: shardData.area,
 				infographicURL: shardData.infographic.url,
-				timestampStart: `<t:${epochSeconds(shardStart.start)}:R>`,
-				timestampEnd: `<t:${epochSeconds(shardStart.end)}:R>`,
 			});
 		}
 	}
@@ -447,10 +338,18 @@ const cron = new Cron("* * * * *", { timezone: TIME_ZONE }, async () => {
 			notifications.push({
 				type: notificationType,
 				timeUntilStart,
-				spiritId: occurrence.spiritId ?? undefined,
-				timestamp: `<t:${epochSeconds(occurrence.start)}:R>`,
+				start: occurrence.start,
+				end: occurrence.end,
+				spiritId: occurrence.spiritId,
 			});
 		}
+	}
+
+	if (VAPID_PUBLIC_KEY && VAPID_PRIVATE_KEY) {
+		sendPushNotifications(notifications, {
+			publicKey: VAPID_PUBLIC_KEY,
+			privateKey: VAPID_PRIVATE_KEY,
+		});
 	}
 
 	const updateErrors = [];
@@ -471,128 +370,16 @@ const cron = new Cron("* * * * *", { timezone: TIME_ZONE }, async () => {
 					.$narrowType<{ channel_id: string; role_id: string }>()
 					.execute()
 			).map(async (notificationPacket) => {
-				const key = timeUntilStart === 0 ? "now" : "future";
-
-				const message = isNotificationShardEruptionData(notification)
-					? t(`notifications.messages.${type}.message-${key}`, {
-							lng: notificationPacket.locale,
-							ns: "features",
-							location: `[${t("shard-eruption.realm-area", {
-								lng: notificationPacket.locale,
-								ns: "features",
-								realm: notification.realm,
-								area: notification.area,
-							})}](${notification.infographicURL})`,
-							timestampStart: notification.timestampStart,
-							timestampEnd: notification.timestampEnd,
-						})
-					: notification.type === NotificationType.Maintenance
-						? t(`notifications.messages.${type}.message-${key}`, {
-								lng: notificationPacket.locale,
-								ns: "features",
-								timestampStart: notification.timestampStart,
-								timestampStartRelative: notification.timestampStartRelative,
-								timestampEnd: notification.timestampEnd,
-								timestampEndRelative: notification.timestampEndRelative,
-							})
-						: notification.type === NotificationType.Events
-							? t(`notifications.messages.${type}.message-${key}`, {
-									lng: notificationPacket.locale,
-									ns: "features",
-									event: `[${t(notification.eventName, {
-										lng: notificationPacket.locale,
-										ns: "general",
-									})}](${t(`event-wiki.${notification.eventId}`, {
-										lng: notificationPacket.locale,
-										ns: "general",
-									})})`,
-									timestamp: notification.timestamp,
-								})
-							: notification.type === NotificationType.RadianceEvent
-								? t(`notifications.messages.${type}.message-${key}`, {
-										lng: notificationPacket.locale,
-										ns: "features",
-										dyesStart: notification.dyeEmojis.join(""),
-										dyesEnd: notification.dyeEmojis.toReversed().join(""),
-										timestamp: notification.timestamp,
-									})
-								: notification.type === NotificationType.DoubleHearts
-									? t(`notifications.messages.${type}.message-${key}`, {
-											lng: notificationPacket.locale,
-											ns: "features",
-											heart: notification.heartEmoji,
-											timestamp: notification.timestamp,
-										})
-									: notification.type === NotificationType.DoubleSeasonalLight
-										? t(`notifications.messages.${type}.message-${key}`, {
-												lng: notificationPacket.locale,
-												ns: "features",
-												seasonalCandle: notification.seasonalCandleEmoji,
-												timestamp: notification.timestamp,
-											})
-										: notification.type === NotificationType.DoubleTreasureCandles
-											? t(`notifications.messages.${type}.message-${key}`, {
-													lng: notificationPacket.locale,
-													ns: "features",
-													timestamp: notification.timestamp,
-												})
-											: notification.type === NotificationType.Seasons
-												? t(`notifications.messages.${type}.message-${key}`, {
-														lng: notificationPacket.locale,
-														ns: "features",
-														season: `[${t(`seasons.${notification.seasonId}`, {
-															lng: notificationPacket.locale,
-															ns: "general",
-														})}](${t(`season-wiki.${notification.seasonId}`, {
-															lng: notificationPacket.locale,
-															ns: "general",
-														})})`,
-														timestamp: notification.timestamp,
-													})
-												: notification.type === NotificationType.ReturningSpirits
-													? t(`notifications.messages.${type}.message-${key}`, {
-															lng: notificationPacket.locale,
-															ns: "features",
-															spirits: new Intl.ListFormat(notificationPacket.locale, {
-																style: "long",
-																type: "conjunction",
-															}).format(
-																notification.spiritIds.map((spiritId) =>
-																	spiritWikiMarkdownLink(spiritId, {
-																		locale: notificationPacket.locale,
-																		t,
-																	}),
-																),
-															),
-															timestamp: notification.timestamp,
-														})
-													: t(`notifications.messages.${type}.message-${key}`, {
-															lng: notificationPacket.locale,
-															ns: "features",
-															timestamp: notification.timestamp,
-															spirit:
-																notification.spiritId == null
-																	? undefined
-																	: spiritWikiMarkdownLink(notification.spiritId, {
-																			locale: notificationPacket.locale,
-																			t,
-																		}),
-														});
-
 				try {
 					return await client.channels.createMessage(notificationPacket.channel_id, {
 						allowed_mentions: { roles: [notificationPacket.role_id] },
-						content: `<@&${notificationPacket.role_id}> ${message}`,
+						content: `<@&${notificationPacket.role_id}> ${notificationMessage(notification, notificationPacket.locale, DISCORD_SURFACE)}`,
 						enforce_nonce: true,
 						flags: MessageFlags.SuppressEmbeds,
 						nonce: notificationNonce(
 							type,
 							notificationPacket.channel_id,
-							notification.type === NotificationType.Events
-								? notification.eventId
-								: notification.type === NotificationType.ReturningSpirits
-									? notification.startEpochSeconds
-									: undefined,
+							notificationKey(notification),
 						),
 					});
 				} catch (error) {
@@ -676,6 +463,7 @@ async function shutdown(signal: NodeJS.Signals) {
 		cron.stop();
 		emailNotificationsCron?.stop();
 		await stopEmailNotifications();
+		await stopPushNotifications();
 		await database.destroy();
 	} catch (error) {
 		exitCode = 1;

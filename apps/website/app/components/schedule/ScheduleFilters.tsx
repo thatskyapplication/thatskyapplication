@@ -11,9 +11,11 @@ import {
 	type ScheduleFilter,
 } from "~/utility/schedule.js";
 import {
+	COUNT_BADGE_CLASS,
 	DIALOGUE_BACKDROP_CLASS,
 	DIALOGUE_POPUP_CLASS,
 	DIALOGUE_TITLE_CLASS,
+	SECTION_HEADER_BUTTON_CLASS,
 } from "~/utility/styles.js";
 
 function filterLabel(type: ScheduleFilter) {
@@ -66,14 +68,11 @@ export function ScheduleFilters({
 				}
 			}}
 		>
-			<Dialog.Trigger
-				className="-my-2 -me-2 inline-flex min-h-9 items-center gap-1.5 rounded-lg px-2 text-sm font-medium text-gray-600 hover:bg-gray-100 focus-visible:outline-2 focus-visible:outline-blue-500 dark:text-gray-300 dark:hover:bg-gray-800"
-				id={id}
-			>
+			<Dialog.Trigger className={clsx(SECTION_HEADER_BUTTON_CLASS, "-me-2")} id={id}>
 				<FilterIcon className="size-4" />
 				{t("filters", { ns: "general" })}
 				{hidden.length > 0 && (
-					<span className="rounded-md bg-blue-100 px-1.5 py-0.5 text-xs font-semibold text-blue-800 dark:bg-blue-400/20 dark:text-blue-200">
+					<span className={COUNT_BADGE_CLASS}>
 						{t("hidden-count", { ns: "general", count: hidden.length })}
 					</span>
 				)}

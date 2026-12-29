@@ -1,6 +1,7 @@
 import {
 	dedupeIntegration,
 	extraErrorDataIntegration,
+	httpIntegration,
 	init,
 	nodeRuntimeMetricsIntegration,
 	pinoIntegration,
@@ -14,6 +15,8 @@ if (PRODUCTION && SENTRY_DATA_SOURCE_NAME && SENTRY_RELEASE) {
 		dataCollection: {},
 		dsn: SENTRY_DATA_SOURCE_NAME,
 		integrations: [
+			// Push requests carry device addresses.
+			httpIntegration({ ignoreOutgoingRequests: () => true }),
 			pinoIntegration({ error: { levels: ["error", "fatal"] } }),
 			nodeRuntimeMetricsIntegration(),
 			extraErrorDataIntegration(),

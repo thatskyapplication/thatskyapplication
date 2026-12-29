@@ -22,7 +22,7 @@
 			"ignoreDependencies": ["tailwindcss!"]
 		},
 		"apps/website": {
-			"entry": "app/server.ts",
+			"entry": ["app/server.ts", "app/service-worker.ts"],
 			"ignoreDependencies": ["tailwindcss!"]
 		},
 		"packages/friendship-tree-generator": {

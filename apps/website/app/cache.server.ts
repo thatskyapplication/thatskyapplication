@@ -57,4 +57,5 @@ class BaseCache<Data> {
 export const guildCache = new BaseCache<RESTGetAPICurrentUserGuildsResult>();
 export const userCache = new BaseCache<{ user: APIUser | null }>();
 export const developerCache = new BaseCache<boolean>();
+export const pushNotificationsAccessCache = new BaseCache<boolean>();
 export const applicationCommandCache = new BaseCache<RESTGetAPIApplicationCommandsResult>();

@@ -33,6 +33,12 @@ export const DIALOGUE_POPUP_CLASS =
 export const DIALOGUE_TITLE_CLASS =
 	"text-lg font-semibold text-gray-900 dark:text-gray-100" as const;
 
+export const SECTION_HEADER_BUTTON_CLASS =
+	"-my-2 inline-flex min-h-9 items-center gap-1.5 rounded-lg px-2 text-sm font-medium text-gray-600 hover:bg-gray-100 focus-visible:outline-2 focus-visible:outline-blue-500 dark:text-gray-300 dark:hover:bg-gray-800" as const;
+
+export const COUNT_BADGE_CLASS =
+	"rounded-md bg-blue-100 px-1.5 py-0.5 text-xs font-semibold text-blue-800 dark:bg-blue-400/20 dark:text-blue-200" as const;
+
 export const SKELETON_CLASS = "bg-current/25 motion-safe:animate-pulse" as const;
 
 export const ICON_LINK_CLASS = "regular-link inline-flex items-center gap-1" as const;

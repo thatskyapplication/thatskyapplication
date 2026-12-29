@@ -181,6 +181,7 @@ export {
 export {
 	type CommunityEvent,
 	DOUBLE_HEART_EVENTS,
+	type DyeTypes,
 	RADIANCE_EVENTS,
 } from "./events/miscellaneous.js";
 export {
@@ -303,6 +304,8 @@ export {
 	NotificationType,
 	NotificationTypeToLocaleKey,
 	type NotificationTypes,
+	type PushMessage,
+	REPEATING_NOTIFICATION_TYPES,
 } from "./notifications.js";
 export { isPlatformId, PLATFORM_ID_VALUES, PlatformId, type PlatformIds } from "./platforms.js";
 export {

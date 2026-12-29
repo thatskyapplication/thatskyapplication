@@ -1,0 +1,159 @@
+import { DiscordAPIError } from "@discordjs/rest";
+import { type NotificationTypes, nextDailyReset, TIME_ZONE } from "@thatskyapplication/utility";
+import { pushNotificationsAccessCache } from "~/cache.server.js";
+import { PRODUCTION, SUPPORT_SERVER_GUILD_ID } from "~/config.server.js";
+import database from "~/database.server.js";
+import discord from "~/discord.js";
+import pino from "~/pino.js";
+import type { PushNotification } from "~/utility/push-notifications.js";
+
+const PUSH_NOTIFICATIONS_ROLE_ID = "1276563823121141760" as const;
+const ACCESS_CACHE_TIME_TO_LIVE_MINUTES = 5 as const;
+const ACCESS_TIMEOUT_MILLISECONDS = 1_000 as const;
+
+interface PushSubscriptionOptions {
+	endpoint: string;
+	p256dh: string;
+	auth: string;
+}
+
+interface ReplacePushSubscriptionOptions extends PushSubscriptionOptions {
+	previousEndpoint: string;
+}
+
+interface SavePushNotificationsOptions extends ReplacePushSubscriptionOptions {
+	locale: string;
+	notifications: readonly PushNotification[];
+}
+
+export async function hasPushNotificationsAccess(userId: string | undefined) {
+	if (!PRODUCTION) {
+		return true;
+	}
+
+	if (!userId) {
+		return false;
+	}
+
+	const cached = pushNotificationsAccessCache.get(userId);
+
+	if (cached !== null) {
+		return cached;
+	}
+
+	let access = false;
+
+	try {
+		const { roles } = await discord.guilds.getMember(SUPPORT_SERVER_GUILD_ID, userId, {
+			signal: AbortSignal.timeout(ACCESS_TIMEOUT_MILLISECONDS),
+		});
+
+		access = roles.includes(PUSH_NOTIFICATIONS_ROLE_ID);
+	} catch (error) {
+		if (!(error instanceof DiscordAPIError && error.status === 404)) {
+			pino.error(error, "Failed to check access to push notifications.");
+			return false;
+		}
+	}
+
+	pushNotificationsAccessCache.set(userId, access, ACCESS_CACHE_TIME_TO_LIVE_MINUTES);
+	return access;
+}
+
+export async function fetchPushNotifications(endpoint: string): Promise<PushNotification[]> {
+	const notificationsPushTypesPackets = await database
+		.selectFrom("notifications_push_types")
+		.select(["type", "offset", "muted_until"])
+		.where("endpoint", "=", endpoint)
+		.$narrowType<{ type: NotificationTypes }>()
+		.execute();
+
+	const now = Date.now();
+
+	return notificationsPushTypesPackets.map(({ type, offset, muted_until }) => ({
+		type,
+		offset,
+		pausedUntil: muted_until !== null && muted_until.getTime() > now ? muted_until.getTime() : null,
+	}));
+}
+
+export async function savePushNotifications({
+	previousEndpoint,
+	endpoint,
+	p256dh,
+	auth,
+	locale,
+	notifications,
+}: SavePushNotificationsOptions) {
+	await database.transaction().execute(async (transaction) => {
+		await transaction
+			.deleteFrom("notifications_push")
+			.where("endpoint", "=", previousEndpoint)
+			.where("endpoint", "!=", endpoint)
+			.execute();
+
+		await transaction
+			.insertInto("notifications_push")
+			.values({ endpoint, p256dh, auth, locale })
+			.onConflict((oc) =>
+				oc.column("endpoint").doUpdateSet((eb) => ({
+					p256dh: eb.ref("excluded.p256dh"),
+					auth: eb.ref("excluded.auth"),
+					locale: eb.ref("excluded.locale"),
+				})),
+			)
+			.execute();
+
+		await transaction
+			.deleteFrom("notifications_push_types")
+			.where("endpoint", "=", endpoint)
+			.execute();
+
+		await transaction
+			.insertInto("notifications_push_types")
+			.values(
+				notifications.map(({ type, offset, pausedUntil }) => ({
+					endpoint,
+					type,
+					offset,
+					muted_until: pausedUntil === null ? null : new Date(pausedUntil),
+				})),
+			)
+			.execute();
+	});
+}
+
+export async function pausePushNotification(
+	endpoint: string,
+	type: NotificationTypes,
+	start: number,
+) {
+	// A reminder just before the daily reset is about the next day.
+	const date = Temporal.Instant.fromEpochMilliseconds(
+		Math.max(Date.now(), start),
+	).toZonedDateTimeISO(TIME_ZONE);
+
+	await database
+		.updateTable("notifications_push_types")
+		.set({ muted_until: new Date(nextDailyReset(date).epochMilliseconds) })
+		.where("endpoint", "=", endpoint)
+		.where("type", "=", type)
+		.execute();
+}
+
+export async function replacePushSubscription({
+	previousEndpoint,
+	endpoint,
+	p256dh,
+	auth,
+}: ReplacePushSubscriptionOptions) {
+	await database
+		.updateTable("notifications_push")
+		.set({ endpoint, p256dh, auth })
+		.where("endpoint", "=", previousEndpoint)
+		.execute();
+}
+
+export async function deletePushSubscription(endpoint: string) {
+	await database.deleteFrom("notifications_push").where("endpoint", "=", endpoint).execute();
+}

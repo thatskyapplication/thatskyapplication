@@ -3146,6 +3146,26 @@ export default {
 			"edit-channel-channel-select-menu-placeholder": "Select a channel.",
 			"edit-role-role-select-menu-placeholder": "Select a role.",
 			"edit-offset-string-select-menu-placeholder": "Select an offset.",
+			"push-description":
+				"Choose what this device notifies you about. Some activities repeat as often as every 15 minutes.",
+			"push-offset-now": "When it starts",
+			"push-offset-minutes_one": "{{count}} minute before",
+			"push-offset-minutes_other": "{{count}} minutes before",
+			"push-done-today": "Done today",
+			"push-done-today-confirmation":
+				"You won't be notified about this again until the daily reset.",
+			"push-install":
+				"To get notifications on an iPhone or iPad, add this website to your Home Screen first:",
+			"push-install-step-safari": "Open this page in Safari.",
+			"push-install-step-share": "Open the Share menu and choose Add to Home Screen.",
+			"push-install-step-open": "Open it from your Home Screen and come back to the schedule.",
+			"push-blocked":
+				"Your browser is blocking notifications from this website. Allow them in its settings, then try again.",
+			"push-unsupported": "This browser doesn't support notifications.",
+			"push-dismissed": "Press Save again and choose Allow when your browser asks.",
+			"push-refused":
+				"Your browser couldn't turn on notifications. Press Save again. In Brave, first allow Google's push messaging in its privacy settings.",
+			"push-error": "Something went wrong.",
 		},
 		schedule: {
 			timestamps: "{{timestamp1}} ({{timestamp2}})",

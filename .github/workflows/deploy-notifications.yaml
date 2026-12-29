@@ -8,6 +8,10 @@ on:
       # Ensure a change in events triggers this workflow.
       - packages/utility/source/events/**/*
       - packages/utility/source/maintenance.ts
+      # Ensure a schedule change triggers this workflow.
+      - packages/utility/source/schedule.ts
+      # Ensure a change in double treasure candles triggers this workflow.
+      - packages/utility/source/kingdom/treasure-candles.ts
       # Ensure a shard eruption change triggers this workflow.
       - packages/utility/source/shard-eruption.ts
       # Ensure a change in travelling spirits triggers this workflow.
@@ -63,3 +67,5 @@ jobs:
           CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
           CLOUDFLARE_API_TOKEN_NOTIFICATIONS: ${{ secrets.CLOUDFLARE_API_TOKEN_NOTIFICATIONS }}
           SENTRY_DATA_SOURCE_NAME_NOTIFICATIONS: ${{ secrets.SENTRY_DATA_SOURCE_NAME_NOTIFICATIONS }}
+          VAPID_PUBLIC_KEY: ${{ vars.VAPID_PUBLIC_KEY }}
+          VAPID_PRIVATE_KEY: ${{ secrets.VAPID_PRIVATE_KEY }}
