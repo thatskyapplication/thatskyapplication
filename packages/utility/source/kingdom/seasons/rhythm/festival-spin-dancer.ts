@@ -132,6 +132,7 @@ export default new SeasonalSpirit({
 			{ start: skyDate(2020, 9, 3), end: skyDate(2020, 9, 7) },
 			{ start: skyDate(2021, 10, 14), end: skyDate(2021, 10, 18) },
 			{ start: skyDate(2023, 12, 21), end: skyDate(2023, 12, 25) },
+			{ start: skyDate(2026, 12, 31), end: skyDate(2027, 1, 4) },
 		],
 	},
 });
