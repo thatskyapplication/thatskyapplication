@@ -82,7 +82,7 @@ function CalendarWeekRow({
 							aria-current={isToday ? "date" : undefined}
 							aria-label={t("calendar.view-date", { ns: "features", date: day.fullLabel })}
 							className={clsx(
-								"button-focus border-s border-b border-gray-100 transition-colors first:border-s-0 hover:bg-sky-50 focus-visible:-outline-offset-4 dark:border-gray-800 dark:hover:bg-sky-950/40",
+								"border-s border-b border-gray-100 transition-colors first:border-s-0 hover:bg-sky-50 focus-visible:-outline-offset-4 dark:border-gray-800 dark:hover:bg-sky-950/40",
 								isToday
 									? "bg-candlelight-300/20 ring-2 ring-candlelight-700 ring-inset dark:bg-candlelight-300/10 dark:ring-candlelight-300"
 									: day.outsideFocus && "bg-gray-50 dark:bg-gray-950/40",
@@ -153,8 +153,8 @@ export function CalendarGrid({
 	weeks: readonly CalendarWeek[];
 }) {
 	return (
-		<div className="overflow-hidden rounded-xl border border-gray-200 bg-white shadow-xl dark:border-gray-700 dark:bg-gray-900">
-			<div className="grid grid-cols-7 border-b border-gray-200 dark:border-gray-700">
+		<div className="overflow-hidden rounded-xl border bg-white shadow-xl dark:bg-gray-900">
+			<div className="grid grid-cols-7 border-b">
 				{weekdayLabels.map((weekdayLabel, index) => (
 					<div
 						className="truncate px-1 py-2 text-center text-xs font-semibold text-gray-500 uppercase dark:text-gray-400"

@@ -30,7 +30,7 @@ export default function Admin() {
 						className="flex w-full items-center gap-4 rounded-lg bg-gray-100 p-4 shadow-md transition-transform duration-200 hover:bg-gray-100/50 hover:shadow-lg sm:hover:translate-y-0 lg:hover:-translate-y-2 dark:bg-gray-900 dark:hover:bg-gray-900/50"
 						to="/admin/daily-guides"
 					>
-						<div className="inline-flex rounded-lg border border-gray-200 bg-white p-3 text-gray-700 shadow-sm dark:border-gray-700 dark:bg-gray-800 dark:text-gray-200">
+						<div className="inline-flex rounded-lg border bg-white p-3 text-gray-700 shadow-sm dark:bg-gray-800 dark:text-gray-200">
 							<DailyGuidesIcon className="h-5 w-5" />
 						</div>
 						<div>
@@ -42,7 +42,7 @@ export default function Admin() {
 						className="flex w-full items-center gap-4 rounded-lg bg-gray-100 p-4 shadow-md transition-transform duration-200 hover:bg-gray-100/50 hover:shadow-lg sm:hover:translate-y-0 lg:hover:-translate-y-2 dark:bg-gray-900 dark:hover:bg-gray-900/50"
 						to="/admin/friendship-actions"
 					>
-						<div className="inline-flex rounded-lg border border-gray-200 bg-white p-3 text-gray-700 shadow-sm dark:border-gray-700 dark:bg-gray-800 dark:text-gray-200">
+						<div className="inline-flex rounded-lg border bg-white p-3 text-gray-700 shadow-sm dark:bg-gray-800 dark:text-gray-200">
 							<FriendshipActionsIcon className="h-5 w-5" />
 						</div>
 						<div>
@@ -54,7 +54,7 @@ export default function Admin() {
 						className="flex w-full items-center gap-4 rounded-lg bg-gray-100 p-4 shadow-md transition-transform duration-200 hover:bg-gray-100/50 hover:shadow-lg sm:hover:translate-y-0 lg:hover:-translate-y-2 dark:bg-gray-900 dark:hover:bg-gray-900/50"
 						to="/admin/sky-profile-reports"
 					>
-						<div className="inline-flex rounded-lg border border-gray-200 bg-white p-3 text-gray-700 shadow-sm dark:border-gray-700 dark:bg-gray-800 dark:text-gray-200">
+						<div className="inline-flex rounded-lg border bg-white p-3 text-gray-700 shadow-sm dark:bg-gray-800 dark:text-gray-200">
 							<SkyProfileReportsIcon className="h-5 w-5" />
 						</div>
 						<div>
@@ -66,7 +66,7 @@ export default function Admin() {
 						className="flex w-full items-center gap-4 rounded-lg bg-gray-100 p-4 shadow-md transition-transform duration-200 hover:bg-gray-100/50 hover:shadow-lg sm:hover:translate-y-0 lg:hover:-translate-y-2 dark:bg-gray-900 dark:hover:bg-gray-900/50"
 						to="/admin/support-server-invites"
 					>
-						<div className="inline-flex rounded-lg border border-gray-200 bg-white p-3 text-gray-700 shadow-sm dark:border-gray-700 dark:bg-gray-800 dark:text-gray-200">
+						<div className="inline-flex rounded-lg border bg-white p-3 text-gray-700 shadow-sm dark:bg-gray-800 dark:text-gray-200">
 							<SupportServerInvitesIcon className="h-5 w-5" />
 						</div>
 						<div>
@@ -78,7 +78,7 @@ export default function Admin() {
 						className="flex w-full items-center gap-4 rounded-lg bg-gray-100 p-4 shadow-md transition-transform duration-200 hover:bg-gray-100/50 hover:shadow-lg sm:hover:translate-y-0 lg:hover:-translate-y-2 dark:bg-gray-900 dark:hover:bg-gray-900/50"
 						to="/admin/surveys"
 					>
-						<div className="inline-flex rounded-lg border border-gray-200 bg-white p-3 text-gray-700 shadow-sm dark:border-gray-700 dark:bg-gray-800 dark:text-gray-200">
+						<div className="inline-flex rounded-lg border bg-white p-3 text-gray-700 shadow-sm dark:bg-gray-800 dark:text-gray-200">
 							<SurveysIcon className="h-5 w-5" />
 						</div>
 						<div>

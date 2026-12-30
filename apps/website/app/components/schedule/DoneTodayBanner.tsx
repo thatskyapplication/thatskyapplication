@@ -30,7 +30,7 @@ function Banner({
 	return (
 		<div
 			className={clsx(
-				"flex items-center justify-between gap-3 rounded-xl border border-gray-200 bg-white px-4 py-3 dark:border-gray-700 dark:bg-gray-900",
+				"flex items-center justify-between gap-3 rounded-xl border bg-white px-4 py-3 dark:bg-gray-900",
 				className,
 			)}
 		>

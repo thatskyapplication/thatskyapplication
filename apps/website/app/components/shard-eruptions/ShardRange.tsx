@@ -57,7 +57,7 @@ export function ShardRange({
 		>
 			{controls[0]}
 			<Popover.Trigger
-				className="min-h-9 min-w-0 flex-1 rounded-lg text-center text-base font-semibold tabular-nums transition-colors hover:bg-black/5 focus-visible:outline-2 focus-visible:outline-blue-500 active:bg-black/10 sm:text-lg dark:hover:bg-white/10 dark:active:bg-white/15"
+				className="min-h-9 min-w-0 flex-1 rounded-lg text-center text-base font-semibold tabular-nums transition-colors hover:bg-black/5 focus-visible:outline-blue-500 active:bg-black/10 sm:text-lg dark:hover:bg-white/10 dark:active:bg-white/15"
 				handle={datePicker}
 			>
 				<span aria-live="polite">{range}</span>

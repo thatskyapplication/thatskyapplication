@@ -519,7 +519,7 @@ export function shouldRevalidate({
 function DailyGuidesEditDisclosure({ children, label }: { children: ReactNode; label: string }) {
 	return (
 		<details className="mt-3">
-			<summary className="regular-link inline-flex cursor-pointer list-none items-center gap-1 text-xs font-medium [&::-webkit-details-marker]:hidden">
+			<summary className="regular-link inline-flex items-center gap-1 text-xs font-medium">
 				<PencilIcon className="h-3 w-3" />
 				<span>{label}</span>
 			</summary>

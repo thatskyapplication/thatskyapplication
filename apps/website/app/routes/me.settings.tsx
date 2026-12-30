@@ -53,8 +53,7 @@ const EMAIL_NOTIFICATION_CHOICES = [
 	{ key: "returning-spirits", subscription: "returningSpirits" },
 ] as const;
 
-const SECTION_CLASS =
-	"rounded-xl border border-gray-200 bg-white p-4 shadow-xl dark:border-gray-700 dark:bg-gray-900" as const;
+const SECTION_CLASS = "rounded-xl border bg-white p-4 shadow-xl dark:bg-gray-900" as const;
 
 export const loader = async ({ request, context, url }: Route.LoaderArgs) => {
 	const { discordUser } = requireDiscordAuthentication({ context, request, url });
@@ -177,8 +176,8 @@ export default function Settings({ loaderData }: Route.ComponentProps) {
 
 				<div className={SECTION_CLASS}>
 					<Form method="post">
-						<fieldset className="m-0 border-0 p-0">
-							<legend className={clsx(SECTION_HEADING_CLASS, "mb-3 p-0")}>
+						<fieldset>
+							<legend className={clsx(SECTION_HEADING_CLASS, "mb-3")}>
 								{t("settings.time-format", { ns: "features" })}
 							</legend>
 							<div className="grid gap-2 sm:grid-cols-3">
@@ -228,8 +227,8 @@ export default function Settings({ loaderData }: Route.ComponentProps) {
 				<div className={SECTION_CLASS}>
 					<Form method="post">
 						<input name="intent" type="hidden" value={EMAIL_NOTIFICATIONS_INTENT} />
-						<fieldset className="m-0 border-0 p-0">
-							<legend className={clsx(SECTION_HEADING_CLASS, "mb-1 p-0")}>
+						<fieldset>
+							<legend className={clsx(SECTION_HEADING_CLASS, "mb-1")}>
 								{t("email.notifications", { ns: "features" })}
 							</legend>
 							<p className={clsx(NOTE_CLASS, "mb-3")}>

@@ -63,11 +63,11 @@ export function FriendshipActionCard({
 	}, [assetURL]);
 
 	return (
-		<div className="flex overflow-hidden rounded-lg border border-gray-200 bg-gray-100 shadow-md dark:border-gray-700 dark:bg-gray-900">
+		<div className="flex overflow-hidden rounded-lg border bg-gray-100 shadow-md dark:bg-gray-900">
 			<button
 				aria-label={`Open the asset for ${name}.`}
 				className={clsx(
-					"flex w-28 shrink-0 cursor-pointer self-stretch overflow-hidden border-r border-gray-200 p-0 transition-shadow hover:ring-2 hover:ring-blue-500 hover:ring-inset focus-visible:ring-2 focus-visible:ring-blue-500 focus-visible:ring-inset sm:w-32 dark:border-gray-700 dark:hover:ring-blue-400 dark:focus-visible:ring-blue-400",
+					"flex w-28 shrink-0 self-stretch overflow-hidden border-r p-0 transition-shadow hover:ring-2 hover:ring-blue-500 hover:ring-inset focus-visible:ring-2 focus-visible:ring-blue-500 focus-visible:ring-inset sm:w-32 dark:hover:ring-blue-400 dark:focus-visible:ring-blue-400",
 					assetLoaded ? "bg-white dark:bg-gray-800" : SKELETON_CLASS,
 				)}
 				onClick={() => setPreviewing(true)}

@@ -484,7 +484,7 @@ function MeSkyProfileEditor({ loaderData, actionData, showSuccess }: MeSkyProfil
 									{t(SkyProfileEditTypeToLocaleKey[SkyProfileEditType.Personality])}
 								</h2>
 								<button
-									className="text-sm font-medium text-gray-600 transition-colors hover:text-gray-900 disabled:cursor-not-allowed disabled:text-gray-400 dark:text-gray-400 dark:hover:text-gray-100 dark:disabled:text-gray-500"
+									className="text-sm font-medium text-gray-600 transition-colors hover:text-gray-900 disabled:text-gray-400 dark:text-gray-400 dark:hover:text-gray-100 dark:disabled:text-gray-500"
 									disabled={isSaving || personalityValue === null}
 									onClick={() => setPersonalityValue(null)}
 									type="button"
@@ -524,7 +524,7 @@ function MeSkyProfileEditor({ loaderData, actionData, showSuccess }: MeSkyProfil
 												<div
 													className={clsx(
 														SELECTABLE_OPTION_CARD_CLASS,
-														"flex flex-col gap-1 px-3 py-2",
+														"flex h-full flex-col gap-1 px-3 py-2",
 													)}
 												>
 													<div className="flex items-center gap-2">
@@ -535,7 +535,7 @@ function MeSkyProfileEditor({ loaderData, actionData, showSuccess }: MeSkyProfil
 														<span className="text-sm leading-tight font-semibold text-gray-900 dark:text-gray-100">
 															{t(`sky-profile.personality-types.${personality}`, {
 																ns: "features",
-															})}
+															}).replace("/", "/\u200B")}
 														</span>
 													</div>
 													<span className="text-[11px] font-medium text-gray-600 uppercase dark:text-gray-300">
@@ -560,7 +560,7 @@ function MeSkyProfileEditor({ loaderData, actionData, showSuccess }: MeSkyProfil
 									{t(SkyProfileEditTypeToLocaleKey[SkyProfileEditType.Seasons])}
 								</h2>
 								<button
-									className="text-sm font-medium text-gray-600 transition-colors hover:text-gray-900 disabled:cursor-not-allowed disabled:text-gray-400 dark:text-gray-400 dark:hover:text-gray-100 dark:disabled:text-gray-500"
+									className="text-sm font-medium text-gray-600 transition-colors hover:text-gray-900 disabled:text-gray-400 dark:text-gray-400 dark:hover:text-gray-100 dark:disabled:text-gray-500"
 									disabled={isSaving || seasonValues.length === 0}
 									onClick={() => setSeasonValues([])}
 									type="button"
@@ -594,7 +594,7 @@ function MeSkyProfileEditor({ loaderData, actionData, showSuccess }: MeSkyProfil
 														<button
 															aria-pressed={selected}
 															className={clsx(
-																"button-focus flex w-full items-center gap-3 rounded-lg border px-3 py-2 text-left shadow-sm transition-colors disabled:cursor-not-allowed disabled:border-gray-200 disabled:bg-gray-100 disabled:opacity-60 dark:disabled:border-gray-700 dark:disabled:bg-gray-900",
+																"flex w-full items-center gap-3 rounded-lg border px-3 py-2 text-left shadow-sm transition-colors disabled:border-gray-200 disabled:bg-gray-100 disabled:opacity-60 dark:disabled:border-gray-700 dark:disabled:bg-gray-900",
 																selected
 																	? "border-candlelight-700 bg-amber-50 hover:bg-amber-100 dark:border-candlelight-300 dark:bg-candlelight-300/10 dark:hover:bg-candlelight-300/20"
 																	: "border-gray-300 bg-white hover:border-gray-400 hover:bg-gray-50 dark:border-gray-600 dark:bg-gray-800 dark:hover:border-gray-500 dark:hover:bg-gray-700/80",
@@ -712,7 +712,7 @@ function MeSkyProfileEditor({ loaderData, actionData, showSuccess }: MeSkyProfil
 									{t(SkyProfileEditTypeToLocaleKey[SkyProfileEditType.WingedLight])}
 								</h2>
 								<button
-									className="text-sm font-medium text-gray-600 transition-colors hover:text-gray-900 disabled:cursor-not-allowed disabled:text-gray-400 dark:text-gray-400 dark:hover:text-gray-100 dark:disabled:text-gray-500"
+									className="text-sm font-medium text-gray-600 transition-colors hover:text-gray-900 disabled:text-gray-400 dark:text-gray-400 dark:hover:text-gray-100 dark:disabled:text-gray-500"
 									disabled={isSaving || wingedLightValue === null}
 									onClick={() => setWingedLightValue(null)}
 									type="button"
@@ -775,7 +775,7 @@ function MeSkyProfileEditor({ loaderData, actionData, showSuccess }: MeSkyProfil
 									{t(SkyProfileEditTypeToLocaleKey[SkyProfileEditType.CatalogueProgression])}
 								</h2>
 								<button
-									className="text-sm font-medium text-gray-600 transition-colors hover:text-gray-900 disabled:cursor-not-allowed disabled:text-gray-400 dark:text-gray-400 dark:hover:text-gray-100 dark:disabled:text-gray-500"
+									className="text-sm font-medium text-gray-600 transition-colors hover:text-gray-900 disabled:text-gray-400 dark:text-gray-400 dark:hover:text-gray-100 dark:disabled:text-gray-500"
 									disabled={isSaving || catalogueProgressionValue === null}
 									onClick={() => setCatalogueProgressionValue(null)}
 									type="button"
@@ -839,7 +839,7 @@ function MeSkyProfileEditor({ loaderData, actionData, showSuccess }: MeSkyProfil
 									{t(SkyProfileEditTypeToLocaleKey[SkyProfileEditType.GuessRank])}
 								</h2>
 								<button
-									className="text-sm font-medium text-gray-600 transition-colors hover:text-gray-900 disabled:cursor-not-allowed disabled:text-gray-400 dark:text-gray-400 dark:hover:text-gray-100 dark:disabled:text-gray-500"
+									className="text-sm font-medium text-gray-600 transition-colors hover:text-gray-900 disabled:text-gray-400 dark:text-gray-400 dark:hover:text-gray-100 dark:disabled:text-gray-500"
 									disabled={isSaving || guessRankValue === null}
 									onClick={() => setGuessRankValue(null)}
 									type="button"

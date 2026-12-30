@@ -48,14 +48,13 @@ const OPERATOR_CLASS =
 const FORMULA_TERM_CLASS =
 	"grow rounded-lg border p-3 text-center font-mono text-sm break-all transition-colors" as const;
 
-const FORMULA_NEUTRAL_CLASS =
-	"border-gray-200 bg-gray-100 text-black dark:border-gray-700 dark:bg-gray-900 dark:text-white" as const;
+const FORMULA_NEUTRAL_CLASS = "bg-gray-100 text-black dark:bg-gray-900 dark:text-white" as const;
 
 const FORMULA_GREEN_CLASS =
 	"border-green-200 bg-green-50 text-green-800 dark:border-green-700 dark:bg-green-900/20 dark:text-green-200" as const;
 
 const CARD_CLASS =
-	"mb-3 break-inside-avoid rounded-lg border border-gray-200 bg-gray-100 p-3 dark:border-gray-700 dark:bg-gray-900" as const;
+	"mb-3 break-inside-avoid rounded-lg border bg-gray-100 p-3 dark:bg-gray-900" as const;
 
 const GRID_CLASS = "m-0 list-none columns-1 gap-3 p-0 sm:columns-2 lg:columns-3" as const;
 

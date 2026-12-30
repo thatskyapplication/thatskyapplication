@@ -29,7 +29,7 @@ export default function ServerDashboard({ loaderData }: Route.ComponentProps) {
 	return (
 		<SitePage>
 			<div className="container mx-auto max-w-7xl">
-				<div className="rounded-xl border border-gray-200 bg-white p-8 shadow-xs dark:border-gray-700 dark:bg-gray-800">
+				<div className="rounded-xl border bg-white p-8 shadow-xs dark:bg-gray-800">
 					<div className="relative overflow-hidden">
 						<div className="relative z-10">
 							<div className="mb-8 flex items-center justify-between">
@@ -49,7 +49,7 @@ export default function ServerDashboard({ loaderData }: Route.ComponentProps) {
 									/>
 								) : (
 									<div className="flex h-16 w-16 items-center justify-center rounded-full border-2 border-gray-200 bg-linear-to-br from-blue-500 to-purple-600 text-xl font-bold text-white dark:border-gray-600">
-										{guild.name[0]!.toUpperCase()}
+										{Array.from(guild.name)[0]!.toUpperCase()}
 									</div>
 								)}
 								<div>

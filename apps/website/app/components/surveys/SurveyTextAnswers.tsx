@@ -25,7 +25,7 @@ export function SurveyTextAnswers({
 		<ul className="m-0 flex list-none flex-col gap-2 p-0">
 			{answers.map((answer) => (
 				<li
-					className="flex flex-col gap-2 rounded-lg border border-gray-200 bg-white p-3 dark:border-gray-700 dark:bg-gray-800"
+					className="flex flex-col gap-2 rounded-lg border bg-white p-3 dark:bg-gray-800"
 					key={answer.responseId}
 				>
 					<p className="text-sm wrap-break-word whitespace-pre-wrap text-gray-900 dark:text-gray-100">

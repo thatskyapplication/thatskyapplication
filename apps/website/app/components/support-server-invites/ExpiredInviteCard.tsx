@@ -20,7 +20,7 @@ export function ExpiredInviteCard({
 	const { createdLabel, expiredLabel } = invite;
 
 	return (
-		<div className="flex items-center gap-3 rounded-lg border border-gray-200 bg-gray-100 p-4 shadow-md dark:border-gray-700 dark:bg-gray-900">
+		<div className="flex items-center gap-3 rounded-lg border bg-gray-100 p-4 shadow-md dark:bg-gray-900">
 			<div className="flex min-w-0 grow flex-col gap-1">
 				<div className="flex flex-wrap items-center gap-x-2 gap-y-1">
 					<span className="truncate text-sm font-medium text-gray-700 dark:text-gray-300">

@@ -61,7 +61,7 @@ export function SkyProfileReportSnapshots({
 				) : (
 					<button
 						aria-label={`Open the ${SNAPSHOT_LABELS[snapshot].toLowerCase()} snapshot.`}
-						className="flex cursor-pointer flex-col items-center gap-1 rounded-lg border border-gray-300 bg-white p-1 transition-shadow hover:ring-2 hover:ring-blue-500 hover:ring-inset focus-visible:ring-2 focus-visible:ring-blue-500 focus-visible:ring-inset dark:border-gray-600 dark:bg-gray-800 dark:hover:ring-blue-400 dark:focus-visible:ring-blue-400"
+						className="flex flex-col items-center gap-1 rounded-lg border border-gray-300 bg-white p-1 transition-shadow hover:ring-2 hover:ring-blue-500 hover:ring-inset focus-visible:ring-2 focus-visible:ring-blue-500 focus-visible:ring-inset dark:border-gray-600 dark:bg-gray-800 dark:hover:ring-blue-400 dark:focus-visible:ring-blue-400"
 						key={snapshot}
 						onClick={() => setPreviewing(snapshot)}
 						type="button"

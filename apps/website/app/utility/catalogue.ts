@@ -29,8 +29,7 @@ const CATALOGUE_COLLECTION_VIEWS = {
 	[CatalogueCollection.Loyalty]: "loyalty",
 } as const satisfies Readonly<Record<CatalogueCollection, string>>;
 
-export const CARD_CLASS =
-	"rounded-lg border border-gray-200 bg-gray-100 p-4 dark:border-gray-700 dark:bg-gray-900" as const;
+export const CARD_CLASS = "rounded-lg border bg-gray-100 p-4 dark:bg-gray-900" as const;
 export const LINK_CARD_CLASS = clsx(
 	CARD_CLASS,
 	"transition-colors hover:bg-gray-100/50 dark:hover:bg-gray-900/50",

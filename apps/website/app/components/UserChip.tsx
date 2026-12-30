@@ -17,7 +17,7 @@ export const USER_CHIP_SHAPE_CLASS =
 
 const USER_CHIP_CLASS = clsx(
 	USER_CHIP_SHAPE_CLASS,
-	"cursor-pointer pr-2 no-underline transition-colors hover:border-blue-500 hover:text-gray-900 dark:hover:border-blue-400 dark:hover:text-gray-100",
+	"pr-2 no-underline transition-colors hover:border-blue-500 hover:text-gray-900 dark:hover:border-blue-400 dark:hover:text-gray-100",
 );
 
 const CHIP_ICON_CLASS = "h-3 w-3 shrink-0 text-gray-500 dark:text-gray-400" as const;

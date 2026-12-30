@@ -10,7 +10,7 @@ import type { ExternalLinkListItem } from "~/components/ExternalLinkList";
 import type { OfferTile } from "~/utility/cosmetics.js";
 
 export const WHATS_HAPPENING_IN_SKY_CARD_CLASS =
-	"flex flex-col gap-3 rounded-xl border border-gray-200 bg-white p-4 shadow-lg dark:border-gray-700 dark:bg-gray-900" as const;
+	"flex flex-col gap-3 rounded-xl border bg-white p-4 shadow-lg dark:bg-gray-900" as const;
 
 export interface SpiritOffer {
 	key: string;

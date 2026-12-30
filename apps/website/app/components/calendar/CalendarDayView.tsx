@@ -13,7 +13,7 @@ export function CalendarDayView({
 	zoneEstimated: boolean;
 }) {
 	return (
-		<div className="rounded-xl border border-gray-200 bg-white px-4 py-3 shadow-xl dark:border-gray-700 dark:bg-gray-900">
+		<div className="rounded-xl border bg-white px-4 py-3 shadow-xl dark:bg-gray-900">
 			<CalendarDayDetails
 				allDay={allDay}
 				locale={locale}

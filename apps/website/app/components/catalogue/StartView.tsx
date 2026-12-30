@@ -192,7 +192,7 @@ export function StartView({
 				<div className="flex flex-wrap gap-2">
 					{quickAccess.map(({ emoji, label, to }) => (
 						<Link
-							className="inline-flex items-center gap-2 rounded-full border border-gray-200 bg-gray-100 px-3 py-1.5 text-sm font-medium text-gray-900 transition-colors hover:bg-gray-200 dark:border-gray-700 dark:bg-gray-900 dark:text-gray-100 dark:hover:bg-gray-800"
+							className="inline-flex items-center gap-2 rounded-full border bg-gray-100 px-3 py-1.5 text-sm font-medium text-gray-900 transition-colors hover:bg-gray-200 dark:bg-gray-900 dark:text-gray-100 dark:hover:bg-gray-800"
 							key={to}
 							to={to}
 						>

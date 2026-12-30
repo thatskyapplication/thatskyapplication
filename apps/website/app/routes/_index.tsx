@@ -423,7 +423,7 @@ export default function Index() {
 					{nodes.map((node) => (
 						<Link
 							aria-label={`${node.label}. ${node.description}`}
-							className="group pointer-events-auto absolute flex h-12 w-12 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full outline-none focus-visible:outline-2 focus-visible:outline-yellow-400 sm:h-14 sm:w-14"
+							className="group pointer-events-auto absolute flex h-12 w-12 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full focus-visible:outline-yellow-400 sm:h-14 sm:w-14"
 							key={node.key}
 							style={{ left: `${node.x}%`, top: `${node.y}%` }}
 							to={node.to}

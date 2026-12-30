@@ -56,7 +56,7 @@ export function SurveyRespondentSelect({
 			>
 				<Combobox.Chips
 					className={clsx(
-						"relative flex min-h-10 w-full flex-wrap items-center gap-1.5 rounded-lg border py-1.5 pr-16 pl-1.5 text-sm has-[input:focus-visible]:outline-2 has-[input:focus-visible]:outline-offset-2 has-[input:focus-visible]:outline-candlelight-700 dark:has-[input:focus-visible]:outline-candlelight-200",
+						"relative flex min-h-10 w-full flex-wrap items-center gap-1.5 rounded-lg border py-1.5 pr-16 pl-1.5 text-sm has-[input:focus-visible]:outline-2 has-[input:focus-visible]:outline-offset-2",
 						SELECT_SURFACE_CLASSES.page,
 						FIELD_BORDER_CLASS,
 					)}
@@ -71,14 +71,14 @@ export function SurveyRespondentSelect({
 							<UserChipLabel user={respondent} />
 							<Combobox.ChipRemove
 								aria-label={`Remove ${respondent.name ?? respondent.id}`}
-								className="button-focus cursor-pointer rounded-full p-0.5 text-gray-500 transition-colors hover:text-gray-900 dark:text-gray-400 dark:hover:text-gray-100"
+								className="rounded-full p-0.5 text-gray-500 transition-colors hover:text-gray-900 dark:text-gray-400 dark:hover:text-gray-100"
 							>
 								<CloseIcon aria-hidden="true" className="h-3 w-3" />
 							</Combobox.ChipRemove>
 						</Combobox.Chip>
 					))}
 					<Combobox.Input
-						className="h-6.5 min-w-24 flex-1 bg-transparent px-1.5 text-gray-900 outline-none placeholder:text-gray-600 dark:text-gray-100 dark:placeholder:text-gray-400"
+						className="h-6.5 min-w-24 flex-1 bg-transparent px-1.5 text-gray-900 outline-none dark:text-gray-100"
 						placeholder={selectedRespondents.length === 0 ? "Everyone" : undefined}
 						{...PASSWORD_MANAGER_IGNORE_ATTRIBUTES}
 					/>

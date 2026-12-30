@@ -30,7 +30,7 @@ export function FriendshipActionDeleteButton({
 		<AlertDialog.Root>
 			<AlertDialog.Trigger
 				aria-label={`Delete ${name}.`}
-				className="inline-flex shrink-0 cursor-pointer items-center rounded-sm p-1 text-gray-600 transition-colors hover:text-red-600 dark:text-gray-400 dark:hover:text-red-400"
+				className="inline-flex shrink-0 items-center rounded-sm p-1 text-gray-600 transition-colors hover:text-red-600 dark:text-gray-400 dark:hover:text-red-400"
 			>
 				<TrashIcon className="h-3.5 w-3.5" />
 			</AlertDialog.Trigger>

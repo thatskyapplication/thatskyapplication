@@ -18,13 +18,13 @@ const DatePickerMode = {
 type DatePickerModes = (typeof DatePickerMode)[keyof typeof DatePickerMode];
 
 const NAVIGATION_CLASS =
-	"button-focus inline-flex h-7 w-7 items-center justify-center rounded-md text-gray-600 transition-colors hover:bg-gray-100 dark:text-gray-300 dark:hover:bg-gray-800" as const;
+	"inline-flex h-7 w-7 items-center justify-center rounded-md text-gray-600 transition-colors hover:bg-gray-100 dark:text-gray-300 dark:hover:bg-gray-800" as const;
 
 const HEADER_CLASS =
-	"button-focus rounded-md px-2 py-1 text-sm font-semibold text-gray-900 dark:text-gray-100" as const;
+	"rounded-md px-2 py-1 text-sm font-semibold text-gray-900 dark:text-gray-100" as const;
 
 const CELL_CLASS =
-	"button-focus inline-flex items-center justify-center rounded-md text-sm transition-colors focus-visible:outline-offset-0" as const;
+	"inline-flex items-center justify-center rounded-md text-sm transition-colors focus-visible:outline-offset-0" as const;
 
 const SELECTED_CLASS = "candlelight-button border font-semibold" as const;
 
@@ -137,7 +137,7 @@ export function DatePicker({
 					side="bottom"
 					sideOffset={6}
 				>
-					<Popover.Popup className="max-h-(--available-height) w-60 overflow-y-auto rounded-xl border border-gray-200 bg-white p-3 shadow-xl dark:border-gray-700 dark:bg-gray-900">
+					<Popover.Popup className="max-h-(--available-height) w-60 overflow-y-auto rounded-xl border bg-white p-3 shadow-xl dark:bg-gray-900">
 						<div className="mb-2 flex items-center justify-between gap-2">
 							{mode === DatePickerMode.Years ? (
 								<span className="w-7" />
@@ -149,7 +149,7 @@ export function DatePicker({
 											: "calendar.previous-year",
 										{ ns: "features" },
 									)}
-									className={clsx(NAVIGATION_CLASS, atMinimum && "cursor-not-allowed opacity-40")}
+									className={clsx(NAVIGATION_CLASS, atMinimum && "opacity-40")}
 									disabled={atMinimum}
 									onClick={() =>
 										setMonth(
@@ -174,7 +174,7 @@ export function DatePicker({
 								<button
 									className={clsx(
 										HEADER_CLASS,
-										"cursor-pointer transition-colors hover:bg-gray-100 dark:hover:bg-gray-800",
+										"transition-colors hover:bg-gray-100 dark:hover:bg-gray-800",
 									)}
 									onClick={() =>
 										setMode(
@@ -198,7 +198,7 @@ export function DatePicker({
 											ns: "features",
 										},
 									)}
-									className={clsx(NAVIGATION_CLASS, atMaximum && "cursor-not-allowed opacity-40")}
+									className={clsx(NAVIGATION_CLASS, atMaximum && "opacity-40")}
 									disabled={atMaximum}
 									onClick={() =>
 										setMonth(
@@ -232,7 +232,7 @@ export function DatePicker({
 
 									if (disabled) {
 										return (
-											<span className={clsx(CELL_CLASS, "h-8 w-8", DISABLED_CLASS)} key={date}>
+											<span className={clsx(CELL_CLASS, "h-8", DISABLED_CLASS)} key={date}>
 												{dayLabel}
 											</span>
 										);
@@ -248,7 +248,7 @@ export function DatePicker({
 													aria-label={fullDateFormat.format(plainDateEpoch(day))}
 													className={clsx(
 														CELL_CLASS,
-														"h-8 w-8",
+														"h-8",
 														date === todayDate
 															? SELECTED_CLASS
 															: date === anchorDate
@@ -299,7 +299,7 @@ export function DatePicker({
 										return (
 											<button
 												aria-current={currentMonth ? "date" : undefined}
-												className={clsx(monthClassName, "cursor-pointer")}
+												className={monthClassName}
 												key={monthLabel}
 												onClick={() => {
 													setMonth(entry);
@@ -343,7 +343,7 @@ export function DatePicker({
 										aria-current={year === today.year ? "date" : undefined}
 										className={clsx(
 											CELL_CLASS,
-											"h-9 cursor-pointer",
+											"h-9",
 											year === today.year
 												? SELECTED_CLASS
 												: year === anchor.year

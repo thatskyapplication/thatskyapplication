@@ -7,7 +7,7 @@ import { PASSWORD_MANAGER_IGNORE_ATTRIBUTES } from "~/utility/password-manager.j
 import { textFieldClass } from "~/utility/styles.js";
 
 const ICON_BUTTON_CLASS =
-	"rounded-md p-1 text-gray-500 transition-colors hover:bg-gray-200 hover:text-gray-900 focus-visible:outline-2 focus-visible:outline-offset-2 dark:text-gray-400 dark:hover:bg-gray-800 dark:hover:text-gray-100" as const;
+	"rounded-md p-1 text-gray-500 transition-colors hover:bg-gray-200 hover:text-gray-900 dark:text-gray-400 dark:hover:bg-gray-800 dark:hover:text-gray-100" as const;
 
 export function InviteName({ code, name }: { code: string; name: string }) {
 	const fetcher = useFetcher<typeof action>();

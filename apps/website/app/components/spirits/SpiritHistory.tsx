@@ -72,7 +72,7 @@ function SpiritHistoryEntry({
 
 	return (
 		<Link
-			className="grid grid-cols-[auto_minmax(0,1fr)] items-center gap-3 rounded-lg border border-gray-200 bg-gray-100 p-3 shadow-sm transition-colors hover:bg-gray-100/50 dark:border-gray-700 dark:bg-gray-900 dark:hover:bg-gray-900/50"
+			className="grid grid-cols-[auto_minmax(0,1fr)] items-center gap-3 rounded-lg border bg-gray-100 p-3 shadow-sm transition-colors hover:bg-gray-100/50 dark:bg-gray-900 dark:hover:bg-gray-900/50"
 			state={SPIRIT_HISTORY_LOCATION_STATE}
 			to={spiritURL(searchParams, spirit.id)}
 		>
@@ -147,7 +147,7 @@ export function SpiritHistory({
 		<section aria-labelledby="spirit-history-title" className="flex flex-col gap-5">
 			<nav
 				aria-label={t("spirits.order-label", { ns: "features" })}
-				className="flex gap-1 rounded-lg border border-gray-200 bg-gray-100 p-1 dark:border-gray-700 dark:bg-gray-900"
+				className="flex gap-1 rounded-lg border bg-gray-100 p-1 dark:bg-gray-900"
 			>
 				{SPIRITS_HISTORY_ORDER_TYPE_VALUES.map((orderType) => {
 					const Icon = SPIRITS_HISTORY_ORDER_ICONS[orderType];

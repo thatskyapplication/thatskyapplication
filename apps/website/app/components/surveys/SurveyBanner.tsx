@@ -56,7 +56,7 @@ export function SurveyBanner({ survey }: { survey: { id: number; title: string }
 				</ActionLink>
 				<button
 					aria-label={t("surveys.dismiss", { ns: "features" })}
-					className="button-focus -me-2 inline-flex size-8 items-center justify-center rounded-lg text-slate-700 transition-colors hover:bg-black/5 max-sm:col-start-3 max-sm:row-start-1 dark:text-sky-100 dark:hover:bg-white/10"
+					className="-me-2 inline-flex size-8 items-center justify-center rounded-lg text-slate-700 transition-colors hover:bg-black/5 max-sm:col-start-3 max-sm:row-start-1 dark:text-sky-100 dark:hover:bg-white/10"
 					onClick={dismiss}
 					type="button"
 				>

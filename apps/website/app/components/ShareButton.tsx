@@ -113,7 +113,7 @@ function ShareButtonImplementation({
 			<button
 				aria-busy={status === "pending"}
 				className={clsx(
-					"inline-flex cursor-pointer items-center gap-1.5 disabled:cursor-wait disabled:opacity-70",
+					"inline-flex items-center gap-1.5 disabled:cursor-wait disabled:opacity-70",
 					className,
 				)}
 				disabled={status === "pending"}

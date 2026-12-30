@@ -4,7 +4,6 @@ import { useTranslation } from "react-i18next";
 import { ChevronDownIcon } from "~/components/InterfaceIcons.js";
 import { TIME_WINDOW_TIMES, type TimeWindow } from "~/utility/push-notifications.js";
 import {
-	CHECKBOX_CLASS,
 	CHECKBOX_LABEL_CLASS,
 	NATIVE_SELECT_CLASS,
 	NATIVE_SELECT_ICON_CLASS,
@@ -33,7 +32,6 @@ export function ScheduleNotificationWindow({
 			<label className={CHECKBOX_LABEL_CLASS}>
 				<input
 					checked={timeWindow !== null}
-					className={CHECKBOX_CLASS}
 					onChange={(event) => onChange(event.currentTarget.checked ? DEFAULT_TIME_WINDOW : null)}
 					type="checkbox"
 				/>

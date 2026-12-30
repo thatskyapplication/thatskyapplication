@@ -192,7 +192,7 @@ export function WordSearchGrid({ found, onFind }: WordSearchGridProps) {
 	}
 
 	return (
-		<div className="w-full max-w-2xl shrink-0 rounded-xl border border-gray-200 bg-white p-2 shadow-sm sm:p-3 dark:border-gray-700 dark:bg-gray-900">
+		<div className="w-full max-w-2xl shrink-0 rounded-xl border bg-white p-2 shadow-sm sm:p-3 dark:bg-gray-900">
 			<div
 				className="relative cursor-pointer touch-none select-none"
 				dir="ltr"

@@ -3,7 +3,7 @@ import type { ButtonHTMLAttributes, ComponentProps } from "react";
 import { Link } from "react-router";
 
 const ACTION_BUTTON_CLASS_NAME =
-	"button-focus inline-flex min-w-0 cursor-pointer items-center justify-center gap-2 rounded-lg border font-medium shadow-sm transition-colors disabled:cursor-not-allowed disabled:opacity-70 aria-disabled:cursor-wait" as const;
+	"inline-flex min-w-0 items-center justify-center gap-2 rounded-lg border font-medium shadow-sm transition-colors disabled:opacity-70 aria-disabled:cursor-wait" as const;
 
 const ACTION_BUTTON_SIZE_CLASS_NAMES = {
 	icon: "size-8",
@@ -16,7 +16,7 @@ const ACTION_BUTTON_VARIANT_CLASS_NAMES = {
 	danger:
 		"border-red-700 bg-red-600 text-white hover:bg-red-700 disabled:bg-red-600 aria-disabled:bg-red-600 dark:border-red-300/75",
 	neutral:
-		"border-slate-500/90 bg-slate-50 text-slate-800 hover:bg-slate-100 dark:border-slate-400/75 dark:bg-slate-900 dark:text-slate-100 dark:hover:bg-slate-800",
+		"border-slate-500/90 bg-slate-50 text-slate-800 hover:bg-slate-100 disabled:bg-slate-50 dark:border-slate-400/75 dark:bg-slate-900 dark:text-slate-100 dark:hover:bg-slate-800 dark:disabled:bg-slate-900",
 	primary:
 		"candlelight-button bg-linear-to-b from-white/30 to-transparent shadow-amber-900/10 dark:shadow-amber-200/20",
 	secondary:

@@ -22,7 +22,7 @@ export function ShardAgenda({
 	const { t } = useTranslation();
 
 	return (
-		<ol className="divide-y divide-gray-200 overflow-hidden rounded-2xl border border-gray-200 bg-white shadow-sm dark:divide-gray-800 dark:border-gray-700 dark:bg-gray-900">
+		<ol className="divide-y overflow-hidden rounded-2xl border bg-white shadow-sm dark:divide-gray-800 dark:bg-gray-900">
 			{days.map(({ date, dateLabel, fullDate, weekday, today, shard }) => {
 				const focused = date === focusDate;
 				return (
@@ -30,7 +30,7 @@ export function ShardAgenda({
 						<Link
 							aria-current={focused ? "true" : undefined}
 							className={clsx(
-								"grid scroll-mt-[calc(var(--site-top-bar-height,0px)+1rem)] grid-cols-[4rem_minmax(0,1fr)_auto_auto] items-center gap-x-2 border-s-[3px] px-3 transition-colors focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-blue-500 sm:grid-cols-[5rem_minmax(0,1fr)_auto_auto] sm:gap-x-4 sm:px-4",
+								"grid scroll-mt-[calc(var(--site-top-bar-height,0px)+1rem)] grid-cols-[4rem_minmax(0,1fr)_auto_auto] items-center gap-x-2 border-s-[3px] px-3 transition-colors focus-visible:-outline-offset-2 focus-visible:outline-blue-500 sm:grid-cols-[5rem_minmax(0,1fr)_auto_auto] sm:gap-x-4 sm:px-4",
 								shard ? "py-3" : "py-2",
 								focused
 									? "border-blue-500 bg-blue-50 dark:border-blue-300 dark:bg-blue-400/15"

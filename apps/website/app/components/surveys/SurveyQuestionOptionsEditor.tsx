@@ -14,8 +14,8 @@ export function SurveyQuestionOptionsEditor({
 	options: readonly string[];
 }) {
 	return (
-		<fieldset className="m-0 flex min-w-0 flex-col gap-2 border-0 p-0">
-			<legend className="mb-1 p-0 text-sm font-semibold text-gray-600 dark:text-gray-400">
+		<fieldset className="flex flex-col gap-2">
+			<legend className="mb-1 text-sm font-semibold text-gray-600 dark:text-gray-400">
 				Options
 			</legend>
 			<ol className="m-0 flex list-none flex-col gap-2 p-0">

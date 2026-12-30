@@ -572,7 +572,7 @@ function DisplayCardRow({
 						<button
 							aria-controls={expanded ? detailsId : undefined}
 							aria-expanded={expanded}
-							className="group -my-2 inline-flex min-w-0 items-center gap-1 py-2 text-start after:absolute after:inset-0 hover:text-blue-700 focus-visible:outline-2 focus-visible:outline-blue-500 dark:hover:text-blue-300"
+							className="group -my-2 inline-flex min-w-0 items-center gap-1 py-2 text-start after:absolute after:inset-0 hover:text-blue-700 focus-visible:outline-blue-500 dark:hover:text-blue-300"
 							id={`schedule-${item.key}`}
 							onClick={onToggle}
 							ref={preserveScheduleFocus}
@@ -732,7 +732,7 @@ export default function Schedule({ loaderData }: Route.ComponentProps) {
 				<div className="grid grid-cols-[minmax(0,1fr)_auto_auto_0px] gap-y-4 md:grid-cols-[minmax(0,1fr)_5rem_3.75rem_auto]">
 					{sections.map(({ active, items }, index) => (
 						<section
-							className="col-span-4 grid grid-cols-subgrid rounded-xl border border-gray-200 bg-white px-4 pt-2 shadow-xl dark:border-gray-700 dark:bg-gray-900"
+							className="col-span-4 grid grid-cols-subgrid rounded-xl border bg-white px-4 pt-2 shadow-xl dark:bg-gray-900"
 							key={index === 0 ? "with-filters" : "without-filters"}
 						>
 							<div className="col-span-4 my-1 flex flex-wrap items-center justify-between gap-x-2">

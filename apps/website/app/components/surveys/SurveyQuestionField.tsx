@@ -84,11 +84,8 @@ export function SurveyQuestionField({
 		}
 
 		return (
-			<fieldset
-				aria-describedby={describedBy}
-				className="m-0 flex min-w-0 flex-col gap-2 border-0 p-0"
-			>
-				<legend className={clsx(SUBSECTION_HEADING_CLASS, "mb-1 p-0")}>{label}</legend>
+			<fieldset aria-describedby={describedBy} className="flex flex-col gap-2">
+				<legend className={clsx(SUBSECTION_HEADING_CLASS, "mb-1")}>{label}</legend>
 				{description}
 				<div className="grid gap-2">
 					{choices.map((choice) => (
@@ -144,7 +141,7 @@ export function SurveyQuestionField({
 						)}
 						{clearable && (
 							<button
-								className={clsx(VIEW_LINK_CLASS, "disabled:cursor-not-allowed disabled:opacity-60")}
+								className={clsx(VIEW_LINK_CLASS, "disabled:opacity-60")}
 								disabled={disabled}
 								onClick={(event) => {
 									setSelectedValue(null);

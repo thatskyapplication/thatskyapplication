@@ -14,7 +14,7 @@ export function ShardMap({ shard }: { shard: NonNullable<ShardDay["shard"]> }) {
 		<>
 			<button
 				aria-haspopup="dialog"
-				className="group relative isolate flex aspect-36/25 w-full items-center justify-center overflow-hidden rounded-xl bg-gray-200 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-500 max-lg:mt-1.5 lg:order-1 dark:bg-gray-800"
+				className="group relative isolate flex aspect-36/25 w-full items-center justify-center overflow-hidden rounded-xl bg-gray-200 focus-visible:outline-blue-500 max-lg:mt-1.5 lg:order-1 dark:bg-gray-800"
 				onClick={() => setOpen(true)}
 				type="button"
 			>

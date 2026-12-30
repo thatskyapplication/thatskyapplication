@@ -477,8 +477,8 @@ export function DailyGuidesCard({
 				selectedInfographic ? "items-start justify-between" : "justify-center",
 			)}
 		>
-			<div className="w-full max-w-lg shrink-0 rounded-2xl border-2 border-gray-200 bg-white p-6 shadow-2xl dark:border-gray-700 dark:bg-gray-900">
-				<div className="mb-6 border-b-2 border-gray-200 pb-4 dark:border-gray-700">
+			<div className="w-full max-w-lg shrink-0 rounded-2xl border-2 bg-white p-6 shadow-2xl dark:bg-gray-900">
+				<div className="mb-6 border-b-2 pb-4">
 					<h1 className="text-lg font-bold text-gray-900 dark:text-white">{dateString}</h1>
 				</div>
 				{maintenances.length > 0 && (
@@ -752,7 +752,7 @@ export function DailyGuidesCard({
 					</div>
 				)}
 				{visibleDaysCount.length > 0 && (
-					<div className="border-t-2 border-gray-200 pt-4 dark:border-gray-700">
+					<div className="border-t-2 pt-4">
 						{visibleDaysCount.map(({ content, countdownTarget, iconURL, key }) => (
 							<div className="mb-1 flex items-center gap-2 last:mb-0" key={key}>
 								{iconURL ? (

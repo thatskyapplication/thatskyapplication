@@ -73,7 +73,7 @@ export function headers() {
 }
 
 const PROFILE_ACTION_CLASS =
-	"inline-flex items-center justify-center gap-1.5 rounded-lg border border-white/25 bg-slate-950/80 p-2 text-sm font-medium transition-colors hover:bg-slate-950 focus-visible:outline-2 focus-visible:outline-offset-2 sm:gap-2 sm:px-3";
+	"inline-flex items-center justify-center gap-1.5 rounded-lg border border-white/25 bg-slate-950/80 p-2 text-sm font-medium transition-colors hover:bg-slate-950 sm:gap-2 sm:px-3";
 
 const TOTAL_CLASS = "text-2xl font-semibold lg:text-3xl";
 
@@ -89,7 +89,7 @@ function SummaryCard({
 	to: string;
 }) {
 	return (
-		<section className="relative flex flex-col justify-between gap-3 rounded-xl border border-gray-200 bg-white p-4 shadow-sm transition-colors hover:border-gray-400 md:gap-5 lg:p-5 dark:border-gray-700 dark:bg-gray-900 dark:hover:border-gray-500">
+		<section className="relative flex flex-col justify-between gap-3 rounded-xl border bg-white p-4 shadow-sm transition-colors hover:border-gray-400 md:gap-5 lg:p-5 dark:bg-gray-900 dark:hover:border-gray-500">
 			<h2>
 				<Link
 					className="group flex items-center gap-3 text-lg font-semibold wrap-anywhere hyphens-auto after:absolute after:inset-0 after:rounded-xl focus-visible:outline-none focus-visible:after:outline-2 focus-visible:after:outline-offset-2 focus-visible:after:outline-blue-500"
@@ -199,7 +199,7 @@ export default function Me({ loaderData }: Route.ComponentProps) {
 									{progress}%
 								</p>
 								<Link
-									className="relative flex items-center gap-1.5 rounded-md py-1 text-sm font-medium text-gray-600 hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 dark:text-gray-300"
+									className="relative flex items-center gap-1.5 rounded-md py-1 text-sm font-medium text-gray-600 hover:underline dark:text-gray-300"
 									to="/me/catalogue?view=wing-buffs"
 								>
 									<EmojiIcon className="size-5" emoji={MISCELLANEOUS_EMOJIS.WingBuff} />
@@ -256,7 +256,7 @@ export default function Me({ loaderData }: Route.ComponentProps) {
 						title={t("heart.history-title", { ns: "features" })}
 						to="/me/heart-history"
 					>
-						<dl className="grid grid-cols-2 divide-x divide-gray-200 dark:divide-gray-700">
+						<dl className="grid grid-cols-2 divide-x">
 							{hearts.map(({ icon: Icon, label, value }) => (
 								<div
 									className="flex flex-col-reverse gap-1 wrap-anywhere last:pl-3 lg:last:pl-5"

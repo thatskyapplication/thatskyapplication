@@ -39,7 +39,7 @@ interface SelectProps {
 }
 
 const CONTROL_CLASS =
-	"button-focus min-h-10 w-full rounded-lg border py-2.5 pl-3 text-sm text-gray-900 placeholder:text-gray-600 disabled:cursor-not-allowed dark:text-gray-100 dark:placeholder:text-gray-400" as const;
+	"min-h-10 w-full rounded-lg border py-2.5 pl-3 text-sm text-gray-900 dark:text-gray-100" as const;
 
 export default function Select({
 	ariaDescribedBy,

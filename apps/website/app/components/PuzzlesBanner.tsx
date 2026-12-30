@@ -8,7 +8,7 @@ import { PUBLIC_PATHS } from "~/utility/constants.js";
 const PUZZLES_BANNER_STORAGE_KEY = "puzzles-0-dismissed" as const;
 
 const PUZZLE_LINK_CLASS =
-	"inline-flex items-center justify-center gap-2 rounded-lg border border-sky-100/25 bg-white/10 px-3 py-2 text-sm font-medium text-white transition-colors hover:bg-white/20 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-yellow-300" as const;
+	"inline-flex items-center justify-center gap-2 rounded-lg border border-sky-100/25 bg-white/10 px-3 py-2 text-sm font-medium text-white transition-colors hover:bg-white/20 focus-visible:outline-yellow-300" as const;
 
 export function PuzzlesBanner() {
 	const banner = useRouteLoaderData<typeof rootLoader>("root")?.puzzlesBanner;
@@ -87,7 +87,7 @@ export function PuzzlesBanner() {
 			</div>
 			<button
 				aria-label="Dismiss puzzle banner"
-				className="absolute end-2 top-2 inline-flex size-9 cursor-pointer items-center justify-center rounded-lg text-indigo-100 transition-colors hover:bg-white/15 hover:text-white focus-visible:outline-2 focus-visible:outline-yellow-300 sm:end-4 sm:top-1/2 sm:-translate-y-1/2"
+				className="absolute end-2 top-2 inline-flex size-9 items-center justify-center rounded-lg text-indigo-100 transition-colors hover:bg-white/15 hover:text-white focus-visible:outline-yellow-300 sm:end-4 sm:top-1/2 sm:-translate-y-1/2"
 				onClick={dismiss}
 				type="button"
 			>

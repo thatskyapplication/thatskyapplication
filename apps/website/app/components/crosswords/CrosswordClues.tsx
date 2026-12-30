@@ -45,7 +45,7 @@ export function CrosswordClues({
 							<li key={entry.id}>
 								<button
 									className={clsx(
-										"flex w-full cursor-pointer gap-2 rounded-md px-2 py-1 text-left text-sm transition-colors",
+										"flex w-full gap-2 rounded-md px-2 py-1 text-left text-sm transition-colors",
 										entry.id === activeEntryId
 											? "bg-sky-200 dark:bg-sky-900"
 											: "hover:bg-sky-200/50 dark:hover:bg-gray-700",

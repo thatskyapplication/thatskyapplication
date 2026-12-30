@@ -377,7 +377,7 @@ export function CrosswordPuzzle({
 						ref={clueBarRef}
 					/>
 				)}
-				<div className="rounded-xl border border-gray-200 bg-gray-100 p-2 shadow-sm sm:p-3 dark:border-gray-700 dark:bg-gray-900">
+				<div className="rounded-xl border bg-gray-100 p-2 shadow-sm sm:p-3 dark:bg-gray-900">
 					<div
 						aria-label={`${crossword.title} crossword`}
 						className="outline-none"

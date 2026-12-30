@@ -5,12 +5,7 @@ import { SurveyEditorRow } from "~/components/surveys/SurveyEditorRow.js";
 import { SurveyQuestionField } from "~/components/surveys/SurveyQuestionField.js";
 import { SurveyQuestionOptionsEditor } from "~/components/surveys/SurveyQuestionOptionsEditor.js";
 import { PASSWORD_MANAGER_IGNORE_ATTRIBUTES } from "~/utility/password-manager.js";
-import {
-	CHECKBOX_CLASS,
-	CHECKBOX_LABEL_CLASS,
-	NOTE_CLASS,
-	textFieldClass,
-} from "~/utility/styles.js";
+import { CHECKBOX_LABEL_CLASS, NOTE_CLASS, textFieldClass } from "~/utility/styles.js";
 import {
 	isSurveyQuestionType,
 	SURVEY_MAXIMUM_ANSWER_LENGTH,
@@ -150,7 +145,6 @@ export function SurveyQuestionEditor({
 				<label className={`${CHECKBOX_LABEL_CLASS} sm:min-h-10`}>
 					<input
 						checked={question.required}
-						className={CHECKBOX_CLASS}
 						disabled={disabled}
 						onChange={(event) => onChange({ ...question, required: event.currentTarget.checked })}
 						type="checkbox"

@@ -24,7 +24,7 @@ export function Toggletip({ children, content }: ToggletipProps) {
 			<Popover.Portal>
 				<Popover.Positioner className="z-50" collisionPadding={8} side="top" sideOffset={6}>
 					<Popover.Popup
-						className="max-w-[min(var(--container-xs),var(--available-width))] rounded-lg border border-gray-200 bg-white px-3 py-2 text-sm text-gray-700 shadow-lg dark:border-gray-700 dark:bg-gray-900 dark:text-gray-200"
+						className="max-w-[min(var(--container-xs),var(--available-width))] rounded-lg border bg-white px-3 py-2 text-sm text-gray-700 shadow-lg dark:bg-gray-900 dark:text-gray-200"
 						initialFocus={false}
 					>
 						{content}

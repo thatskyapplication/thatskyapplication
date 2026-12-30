@@ -161,9 +161,9 @@ export function FriendshipActionUploadForm({
 								<button
 									aria-describedby={errors.asset ? "asset-error" : undefined}
 									className={clsx(
-										"button-focus flex aspect-square w-full max-w-64 flex-col items-center justify-center gap-3 overflow-hidden rounded-lg border bg-white text-center shadow-sm transition-colors dark:bg-gray-800",
+										"flex aspect-square w-full max-w-64 flex-col items-center justify-center gap-3 overflow-hidden rounded-lg border bg-white text-center shadow-sm transition-colors dark:bg-gray-800",
 										errors.asset ? FIELD_ERROR_BORDER_CLASS : FIELD_BORDER_CLASS,
-										isSaving && "cursor-not-allowed opacity-60",
+										isSaving && "opacity-60",
 									)}
 									disabled={isSaving}
 									onClick={() => assetInputRef.current?.click()}

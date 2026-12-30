@@ -55,7 +55,7 @@ export function ShardDetail({
 	return (
 		<section
 			aria-label={day.fullDate}
-			className="rounded-2xl border border-gray-200 bg-white p-4 shadow-sm focus:outline-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-500 sm:p-5 dark:border-gray-700 dark:bg-gray-900"
+			className="rounded-2xl border bg-white p-4 shadow-sm outline-none sm:p-5 dark:bg-gray-900"
 			id="shard-detail"
 			ref={ref}
 			tabIndex={-1}

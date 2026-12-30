@@ -51,7 +51,7 @@ function WingBuffSection({
 
 	return (
 		<details className="group" open>
-			<summary className="flex cursor-pointer list-none items-center gap-2 [&::-webkit-details-marker]:hidden">
+			<summary className="flex items-center gap-2">
 				<ChevronRightIcon className="size-4 text-gray-600 transition-transform group-open:rotate-90 dark:text-gray-400" />
 				<h2 className={SECTION_HEADING_CLASS}>{t(section.title, { ns: "features" })}</h2>
 				<span className="text-sm text-gray-600 tabular-nums dark:text-gray-400">
@@ -64,7 +64,7 @@ function WingBuffSection({
 
 					return (
 						<div className="break-inside-avoid pb-4" key={group.name}>
-							<div className="rounded-xl border border-gray-200 bg-white p-1.5 dark:border-gray-700 dark:bg-gray-900">
+							<div className="rounded-xl border bg-white p-1.5 dark:bg-gray-900">
 								<div className="mx-2 mb-1 pt-1.5">
 									<h3 className="mb-2 flex items-center justify-between gap-2 text-base font-semibold text-gray-900 dark:text-gray-100">
 										{title}
@@ -76,7 +76,7 @@ function WingBuffSection({
 								</div>
 								{group.spirits.map(({ id, buffs }) => (
 									<Link
-										className="group/row flex scroll-mt-[calc(var(--site-top-bar-height,0px)+1rem)] items-center gap-1.5 rounded-md p-2 text-sm text-gray-700 hover:bg-blue-100 hover:text-blue-800 focus-visible:outline-2 focus-visible:outline-blue-500 dark:text-gray-200 dark:hover:bg-blue-950 dark:hover:text-blue-200 dark:focus-visible:outline-blue-300 pointer-coarse:min-h-11"
+										className="group/row flex scroll-mt-[calc(var(--site-top-bar-height,0px)+1rem)] items-center gap-1.5 rounded-md p-2 text-sm text-gray-700 hover:bg-blue-100 hover:text-blue-800 focus-visible:outline-blue-500 dark:text-gray-200 dark:hover:bg-blue-950 dark:hover:text-blue-200 dark:focus-visible:outline-blue-300 pointer-coarse:min-h-11"
 										id={`wing-buff-${id}`}
 										key={id}
 										to={spiritQuery(id, filter)}
@@ -123,7 +123,7 @@ export function WingBuffsView({
 				</h1>
 				<nav
 					aria-label={t("catalogue.wing-buff-filter", { ns: "features" })}
-					className="flex w-full gap-1 rounded-lg border border-gray-200 bg-gray-100 p-1 sm:w-auto dark:border-gray-700 dark:bg-gray-900"
+					className="flex w-full gap-1 rounded-lg border bg-gray-100 p-1 sm:w-auto dark:bg-gray-900"
 				>
 					{CATALOGUE_WING_BUFF_FILTERS.map((value) => (
 						<Link

@@ -185,7 +185,7 @@ function TreeNode({
 				<Toggletip content={name}>
 					<div
 						aria-label={accessibleName}
-						className="absolute flex items-center justify-center rounded-lg focus-visible:bg-white/10 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
+						className="absolute flex items-center justify-center rounded-lg focus-visible:bg-white/10 focus-visible:outline-white"
 						style={boxStyle(node.x, node.y, IMAGE_SIZE, IMAGE_SIZE, height)}
 					>
 						{emoji ? (

@@ -9,7 +9,7 @@ export function CopyInviteButton({ code }: { code: string }) {
 		<>
 			<button
 				aria-label={`Copy the link for ${code}.`}
-				className="inline-flex cursor-pointer items-center gap-1.5 rounded-sm p-1 text-gray-600 transition-colors hover:text-gray-900 dark:text-gray-400 dark:hover:text-gray-100"
+				className="inline-flex items-center gap-1.5 rounded-sm p-1 text-gray-600 transition-colors hover:text-gray-900 dark:text-gray-400 dark:hover:text-gray-100"
 				onClick={() => copy(`${DISCORD_INVITE_BASE_URL}${code}`)}
 				type="button"
 			>

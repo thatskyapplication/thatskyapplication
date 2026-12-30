@@ -46,7 +46,7 @@ export default function CaelusIndex() {
 					{links.map((link) =>
 						link.external ? (
 							<a
-								className="flex items-start gap-4 rounded-xl border-2 border-gray-200 bg-white p-5 no-underline transition-colors hover:bg-gray-50 dark:border-gray-700 dark:bg-gray-900 dark:hover:bg-gray-800"
+								className="flex items-start gap-4 rounded-xl border-2 bg-white p-5 no-underline transition-colors hover:bg-gray-50 dark:bg-gray-900 dark:hover:bg-gray-800"
 								href={link.to}
 								key={link.label}
 								rel="noopener noreferrer"
@@ -62,7 +62,7 @@ export default function CaelusIndex() {
 							</a>
 						) : (
 							<Link
-								className="flex items-start gap-4 rounded-xl border-2 border-gray-200 bg-white p-5 no-underline transition-colors hover:bg-gray-50 dark:border-gray-700 dark:bg-gray-900 dark:hover:bg-gray-800"
+								className="flex items-start gap-4 rounded-xl border-2 bg-white p-5 no-underline transition-colors hover:bg-gray-50 dark:bg-gray-900 dark:hover:bg-gray-800"
 								key={link.label}
 								to={link.to}
 							>

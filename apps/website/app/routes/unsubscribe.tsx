@@ -37,7 +37,7 @@ export default function Unsubscribe({ actionData }: Route.ComponentProps) {
 
 	return (
 		<CentredSitePage>
-			<div className="w-full max-w-md rounded-lg border border-gray-200 bg-gray-100 p-8 shadow-md dark:border-gray-700 dark:bg-gray-900">
+			<div className="w-full max-w-md rounded-lg border bg-gray-100 p-8 shadow-md dark:bg-gray-900">
 				<h1 className={clsx(PAGE_TITLE_CLASS, "mb-6 text-center")}>
 					{t("email.notifications", { ns: "features" })}
 				</h1>

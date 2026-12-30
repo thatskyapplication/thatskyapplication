@@ -6,7 +6,6 @@ import { CheckIcon, PencilIcon, SaveIcon } from "~/components/InterfaceIcons.js"
 import { useIsSaving } from "~/hooks/use-is-saving.js";
 import { PASSWORD_MANAGER_IGNORE_ATTRIBUTES } from "~/utility/password-manager.js";
 import {
-	CHECKBOX_CLASS,
 	CHECKBOX_LABEL_CLASS,
 	FORM_ERROR_BANNER_CLASS,
 	NOTE_CLASS,
@@ -228,13 +227,12 @@ export function SurveySettingsForm({
 						</p>
 					</div>
 
-					<fieldset className="m-0 flex min-w-0 flex-col gap-2 border-0 p-0">
-						<legend className={clsx("mb-2 p-0", SETTING_LABEL_CLASS)}>Banner paths</legend>
+					<fieldset className="flex flex-col gap-2">
+						<legend className={clsx("mb-2", SETTING_LABEL_CLASS)}>Banner paths</legend>
 						<div className="grid grid-cols-1 gap-2 sm:grid-cols-2 lg:grid-cols-3">
 							{SURVEY_BANNER_PATHS.map((path) => (
 								<label className={CHECKBOX_LABEL_CLASS} key={path}>
 									<input
-										className={CHECKBOX_CLASS}
 										defaultChecked={bannerPaths.includes(path)}
 										disabled={isSaving}
 										name="banner_path"
@@ -247,11 +245,10 @@ export function SurveySettingsForm({
 						</div>
 					</fieldset>
 
-					<fieldset className="m-0 flex min-w-0 flex-col gap-2 border-0 p-0">
-						<legend className={clsx("mb-2 p-0", SETTING_LABEL_CLASS)}>Caelus upsell</legend>
+					<fieldset className="flex flex-col gap-2">
+						<legend className={clsx("mb-2", SETTING_LABEL_CLASS)}>Caelus upsell</legend>
 						<label className={CHECKBOX_LABEL_CLASS}>
 							<input
-								className={CHECKBOX_CLASS}
 								defaultChecked={caelusUpsell}
 								disabled={isSaving}
 								name="caelus_upsell"
@@ -266,10 +263,8 @@ export function SurveySettingsForm({
 						</p>
 					</fieldset>
 
-					<fieldset className="m-0 flex min-w-0 flex-col gap-2 border-0 p-0">
-						<legend className={clsx("mb-2 p-0", SETTING_LABEL_CLASS)}>
-							Caelus upsell commands
-						</legend>
+					<fieldset className="flex flex-col gap-2">
+						<legend className={clsx("mb-2", SETTING_LABEL_CLASS)}>Caelus upsell commands</legend>
 						{caelusCommandsUnavailable && (
 							<p className={NOTE_CLASS}>Couldn't load Caelus's commands from Discord.</p>
 						)}
@@ -277,7 +272,6 @@ export function SurveySettingsForm({
 							{caelusCommands.map(({ id, label }) => (
 								<label className={CHECKBOX_LABEL_CLASS} key={id}>
 									<input
-										className={CHECKBOX_CLASS}
 										defaultChecked={caelusUpsellCommandIds.includes(id)}
 										disabled={isSaving}
 										name="caelus_upsell_command_id"

@@ -66,7 +66,7 @@ export function RealmsView({
 					<div
 						className={clsx(
 							"flex scroll-mt-[calc(var(--site-top-bar-height,0px)+1rem)] flex-col gap-1",
-							index > 0 && "border-t border-gray-200 pt-5 dark:border-gray-700",
+							index > 0 && "border-t pt-5",
 						)}
 						id={realmAnchor(realm.name)}
 					>

@@ -51,7 +51,7 @@ export function SurveyQuestionResults({
 	return (
 		<div className={SECTION_CARD_CLASS}>
 			<details className="group">
-				<summary className="flex cursor-pointer list-none items-start justify-between gap-3 [&::-webkit-details-marker]:hidden">
+				<summary className="flex items-start justify-between gap-3">
 					<div className="flex min-w-0 flex-col gap-1">
 						<h3 className={SUBSECTION_HEADING_CLASS}>{result.label}</h3>
 						<p className={NOTE_CLASS}>{answered} answered</p>

@@ -65,7 +65,7 @@ export function CalendarDayDialogue({
 						"max-h-[min(44rem,calc(100dvh-var(--status-bar-allowance,0px)-2rem))] w-[min(36rem,calc(100vw-2rem))]",
 					)}
 				>
-					<div className="flex items-start justify-between gap-3 border-b border-gray-200 px-4 py-3 dark:border-gray-700">
+					<div className="flex items-start justify-between gap-3 border-b px-4 py-3">
 						<Dialog.Title className={DIALOGUE_TITLE_CLASS}>{detail.heading}</Dialog.Title>
 						<div className="flex shrink-0 items-center gap-1">
 							<Link

@@ -26,11 +26,7 @@ export function CatalogueShareDialogue({
 	return (
 		<Dialog.Root>
 			<Dialog.Trigger
-				className={
-					primary
-						? undefined
-						: clsx("inline-flex cursor-pointer items-center gap-1.5", VIEW_LINK_CLASS)
-				}
+				className={primary ? undefined : clsx("inline-flex items-center gap-1.5", VIEW_LINK_CLASS)}
 				render={primary ? <ActionButton size="large" variant="primary" /> : undefined}
 			>
 				<ShareIcon aria-hidden="true" className="h-4 w-4" />

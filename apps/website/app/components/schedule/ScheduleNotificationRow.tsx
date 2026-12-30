@@ -11,7 +11,6 @@ import {
 import { ChevronDownIcon } from "~/components/InterfaceIcons.js";
 import type { PushNotification } from "~/utility/push-notifications.js";
 import {
-	CHECKBOX_CLASS,
 	CHECKBOX_LABEL_CLASS,
 	NATIVE_SELECT_CLASS,
 	NATIVE_SELECT_ICON_CLASS,
@@ -36,7 +35,6 @@ export function ScheduleNotificationRow({
 				<label className={clsx(CHECKBOX_LABEL_CLASS, "flex-1")}>
 					<input
 						checked={notification !== null}
-						className={CHECKBOX_CLASS}
 						onChange={(event) =>
 							onChange(event.currentTarget.checked ? { type, offset: 0, pausedUntil: null } : null)
 						}
@@ -70,7 +68,6 @@ export function ScheduleNotificationRow({
 				<label className={clsx(CHECKBOX_LABEL_CLASS, "ms-6")}>
 					<input
 						checked={notification.pausedUntil !== null}
-						className={CHECKBOX_CLASS}
 						onChange={(event) =>
 							onChange({
 								...notification,

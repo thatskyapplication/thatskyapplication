@@ -38,12 +38,12 @@ import { getTimePreferences } from "~/utility/time.server";
 import type { Route } from "./+types/me.checklist.js";
 
 const CHECKLIST_INCOMPLETE_CARD_CLASS =
-	"border-gray-200 bg-gray-100 hover:bg-gray-100/50 dark:border-gray-700 dark:bg-gray-900 dark:hover:bg-gray-900/50" as const;
+	"bg-gray-100 hover:bg-gray-100/50 dark:bg-gray-900 dark:hover:bg-gray-900/50" as const;
 const CHECKLIST_UNAVAILABLE_CARD_CLASS =
 	"border-gray-300 bg-gray-100 dark:border-gray-700 dark:bg-gray-900" as const;
 const CHECKLIST_UNAVAILABLE_LABEL_CLASS = "text-gray-400 dark:text-gray-600" as const;
 const CHECKLIST_SETTINGS_TRIGGER_CLASS =
-	"inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-lg border border-gray-200 bg-white text-gray-700 transition-colors hover:bg-gray-100 dark:border-gray-700 dark:bg-gray-900 dark:text-gray-200 dark:hover:bg-gray-800" as const;
+	"inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-lg border bg-white text-gray-700 transition-colors hover:bg-gray-100 dark:bg-gray-900 dark:text-gray-200 dark:hover:bg-gray-800" as const;
 
 export const loader = async ({ request, context, url }: Route.LoaderArgs) => {
 	const preferences = getTimePreferences(request, context);
@@ -123,7 +123,7 @@ function ChecklistVisibilitySetting({
 			<input name={column} type="hidden" value={Number(optimisticHidden)} />
 			<button
 				aria-describedby={labelId}
-				className={clsx(VIEW_LINK_CLASS, "inline-flex cursor-pointer items-center gap-1.5")}
+				className={clsx(VIEW_LINK_CLASS, "inline-flex items-center gap-1.5")}
 				type="submit"
 			>
 				{optimisticHidden ? (
@@ -160,7 +160,7 @@ function ChecklistSettings({
 					side="bottom"
 					sideOffset={6}
 				>
-					<Popover.Popup className="flex max-h-(--available-height) w-72 flex-col gap-3 overflow-y-auto rounded-xl border border-gray-200 bg-white p-3 shadow-xl dark:border-gray-700 dark:bg-gray-900">
+					<Popover.Popup className="flex max-h-(--available-height) w-72 flex-col gap-3 overflow-y-auto rounded-xl border bg-white p-3 shadow-xl dark:bg-gray-900">
 						{CHECKLIST_ACTIVITIES.map((activity) => (
 							<ChecklistVisibilitySetting
 								activity={activity}
@@ -328,7 +328,7 @@ export default function Checklist({ loaderData }: Route.ComponentProps) {
 				/>
 
 				{visible.length === 0 && (
-					<p className="rounded-lg border border-gray-200 bg-gray-100 p-6 text-center font-medium text-gray-900 shadow-sm dark:border-gray-700 dark:bg-gray-900 dark:text-gray-100">
+					<p className="rounded-lg border bg-gray-100 p-6 text-center font-medium text-gray-900 shadow-sm dark:bg-gray-900 dark:text-gray-100">
 						{t("checklist.nothing-to-do", { ns: "features" })}
 					</p>
 				)}

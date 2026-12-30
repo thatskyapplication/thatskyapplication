@@ -173,12 +173,9 @@ export function ScheduleNotifications({
 					)}
 					{(state.status === "loading" || state.status === "ready") && (
 						<>
-							<div className="flex flex-col overflow-y-auto overscroll-contain border-y border-gray-200 dark:border-gray-700">
+							<div className="flex flex-col overflow-y-auto overscroll-contain border-y">
 								<div className="overscroll-contain px-3 py-3 [@media(min-height:32rem)]:overflow-y-auto">
-									<fieldset
-										className="min-w-0 space-y-3"
-										disabled={saving || state.status === "loading"}
-									>
+									<fieldset className="space-y-3" disabled={saving || state.status === "loading"}>
 										{PUSH_NOTIFICATION_GROUPS.map(({ label, types }) => (
 											<div aria-label={t(label)} key={label} role="group">
 												<p className="px-2 pb-1 text-sm font-semibold">{t(label)}</p>
@@ -199,10 +196,7 @@ export function ScheduleNotifications({
 									</fieldset>
 								</div>
 								<fieldset
-									className={clsx(
-										"min-w-0 shrink-0 border-t border-gray-200 px-3 py-2 dark:border-gray-700",
-										!hasRepeating && "*:opacity-60",
-									)}
+									className={clsx("shrink-0 border-t px-3 py-2", !hasRepeating && "*:opacity-60")}
 									disabled={saving || state.status === "loading" || !hasRepeating}
 								>
 									<ScheduleNotificationWindow

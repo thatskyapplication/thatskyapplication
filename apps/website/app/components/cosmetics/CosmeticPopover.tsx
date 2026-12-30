@@ -118,7 +118,7 @@ export function CosmeticPopover({
 					sideOffset={6}
 				>
 					<Popover.Popup
-						className="max-h-(--available-height) w-72 max-w-[calc(100vw-1rem)] overflow-y-auto rounded-xl border border-gray-200 bg-white p-2 shadow-xl dark:border-gray-700 dark:bg-gray-900"
+						className="max-h-(--available-height) w-72 max-w-[calc(100vw-1rem)] overflow-y-auto rounded-xl border bg-white p-2 shadow-xl dark:bg-gray-900"
 						finalFocus={selection?.opener === "keyboard"}
 						initialFocus={selection?.opener === "keyboard"}
 					>

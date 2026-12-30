@@ -231,7 +231,7 @@ export default function HeartHistory({ loaderData }: Route.ComponentProps) {
 				)}
 
 				{heartPackets.length === 0 ? (
-					<div className="rounded-lg border border-gray-200 bg-gray-100 p-6 text-center shadow-sm dark:border-gray-700 dark:bg-gray-900">
+					<div className="rounded-lg border bg-gray-100 p-6 text-center shadow-sm dark:bg-gray-900">
 						<div
 							aria-hidden="true"
 							className="discord-emoji mx-auto mb-3 h-8 w-8"
@@ -253,7 +253,7 @@ export default function HeartHistory({ loaderData }: Route.ComponentProps) {
 
 							return (
 								<div
-									className="flex min-w-0 items-center gap-2 rounded-lg border border-gray-200 bg-gray-100 p-4 shadow-sm dark:border-gray-700 dark:bg-gray-900"
+									className="flex min-w-0 items-center gap-2 rounded-lg border bg-gray-100 p-4 shadow-sm dark:bg-gray-900"
 									key={`${timestamp}-${gifted ? "gifted" : "received"}-${relatedUserId ?? "deleted"}`}
 								>
 									{gifted ? (

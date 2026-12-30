@@ -47,12 +47,44 @@
 	::before,
 	::backdrop,
 	::file-selector-button {
-		border-color: var(--color-gray-200, currentcolor);
+		@apply border-gray-200 outline-candlelight-700 dark:border-gray-700 dark:outline-candlelight-200;
 	}
 
-	button:not(:disabled),
-	[role="button"]:not(:disabled) {
+	:focus-visible {
+		@apply outline-2 outline-offset-2;
+	}
+
+	::placeholder {
+		@apply text-gray-600 dark:text-gray-400;
+	}
+
+	button,
+	select,
+	summary,
+	[role="button"],
+	input[type="checkbox"],
+	input[type="radio"] {
 		cursor: pointer;
+	}
+
+	button:disabled,
+	input:disabled,
+	select:disabled,
+	textarea:disabled {
+		cursor: not-allowed;
+	}
+
+	input[type="checkbox"],
+	input[type="radio"] {
+		@apply size-4 shrink-0 accent-candlelight-700 dark:accent-candlelight-300;
+	}
+
+	summary {
+		@apply list-none [&::-webkit-details-marker]:hidden;
+	}
+
+	fieldset {
+		@apply min-w-0;
 	}
 
 	@supports (-webkit-touch-callout: none) {
@@ -95,10 +127,6 @@
 }
 
 @layer components {
-	.button-focus {
-		@apply focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-candlelight-700 dark:focus-visible:outline-candlelight-200;
-	}
-
 	.candlelight-button {
 		@apply border-candlelight-700 bg-candlelight-300 text-slate-900 aria-pressed:underline aria-pressed:decoration-2 aria-pressed:underline-offset-2 dark:border-amber-100/80;
 
@@ -108,7 +136,7 @@
 	}
 
 	.cosmetic-tile {
-		@apply flex size-11 cursor-pointer items-center justify-center rounded-lg bg-black/70 transition hover:bg-black/55 focus-visible:ring-2 focus-visible:ring-blue-500 focus-visible:outline-none aria-expanded:bg-black/55 aria-expanded:ring-2 aria-expanded:ring-blue-500 dark:bg-black/30 dark:hover:bg-black/50 dark:focus-visible:ring-blue-300 dark:aria-expanded:bg-black/50 dark:aria-expanded:ring-blue-300;
+		@apply flex size-11 items-center justify-center rounded-lg bg-black/70 transition hover:bg-black/55 focus-visible:ring-2 focus-visible:ring-blue-500 focus-visible:outline-none aria-expanded:bg-black/55 aria-expanded:ring-2 aria-expanded:ring-blue-500 dark:bg-black/30 dark:hover:bg-black/50 dark:focus-visible:ring-blue-300 dark:aria-expanded:bg-black/50 dark:aria-expanded:ring-blue-300;
 	}
 
 	.cosmetic-tile > img {
@@ -137,14 +165,6 @@
 
 	.regular-link {
 		@apply text-blue-600 hover:text-blue-700 hover:underline dark:text-blue-400 dark:hover:text-blue-300;
-	}
-
-	.regular-link:focus {
-		@apply outline-hidden;
-	}
-
-	.regular-link:focus-visible {
-		@apply outline-2 outline-yellow-400 outline-solid;
 	}
 
 	hr {

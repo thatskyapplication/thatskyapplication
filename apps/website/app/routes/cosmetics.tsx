@@ -388,7 +388,7 @@ function CosmeticGroup({
 						<button
 							aria-pressed={section.table === activeTable}
 							className={clsx(
-								"flex cursor-pointer items-center gap-1.5 border-b-2 px-3 pb-1 transition-opacity",
+								"flex items-center gap-1.5 border-b-2 px-3 pb-1 transition-opacity",
 								section.table === activeTable
 									? "border-gray-500 dark:border-gray-300"
 									: "border-transparent opacity-50 hover:opacity-80",

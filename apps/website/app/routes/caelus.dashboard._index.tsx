@@ -12,7 +12,7 @@ export default function Dashboard({ loaderData }: Route.ComponentProps) {
 	return (
 		<SitePage>
 			<div className="container mx-auto max-w-7xl">
-				<div className="rounded-xl border border-gray-200 bg-white p-8 shadow-xs dark:border-gray-700 dark:bg-gray-800">
+				<div className="rounded-xl border bg-white p-8 shadow-xs dark:bg-gray-800">
 					<div className="relative overflow-hidden">
 						<div className="pointer-events-none absolute inset-0 overflow-hidden">
 							<div className="absolute top-10 right-10 h-20 w-20 animate-pulse rounded-full bg-blue-200/20 blur-xl dark:bg-blue-400/10" />
@@ -42,7 +42,7 @@ export default function Dashboard({ loaderData }: Route.ComponentProps) {
 								<div className="grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-3">
 									{guilds.map((guild) => (
 										<article
-											className="rounded-xl border border-gray-200 bg-gray-50 p-6 dark:border-gray-700 dark:bg-gray-900"
+											className="rounded-xl border bg-gray-50 p-6 dark:bg-gray-900"
 											key={guild.id}
 										>
 											<div className="mb-4 flex items-center gap-4">
@@ -57,7 +57,7 @@ export default function Dashboard({ loaderData }: Route.ComponentProps) {
 													/>
 												) : (
 													<div className="flex h-12 w-12 items-center justify-center rounded-full bg-linear-to-br from-blue-500 to-purple-600 font-semibold text-white">
-														{guild.name[0]!.toUpperCase()}
+														{Array.from(guild.name)[0]!.toUpperCase()}
 													</div>
 												)}
 												<div className="min-w-0 flex-1">

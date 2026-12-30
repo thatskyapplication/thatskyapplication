@@ -114,7 +114,7 @@ export function CalendarSummary({
 	const { t } = useTranslation();
 
 	return (
-		<div className="grid gap-x-6 gap-y-4 rounded-xl border border-gray-200 bg-white px-4 py-3 shadow-xl md:grid-cols-2 dark:border-gray-700 dark:bg-gray-900">
+		<div className="grid gap-x-6 gap-y-4 rounded-xl border bg-white px-4 py-3 shadow-xl md:grid-cols-2 dark:bg-gray-900">
 			<SummarySection
 				active
 				entries={active}
@@ -126,7 +126,7 @@ export function CalendarSummary({
 			/>
 			<SummarySection
 				active={false}
-				className="border-t border-gray-200 pt-4 md:border-s md:border-t-0 md:ps-6 md:pt-0 dark:border-gray-700"
+				className="border-t pt-4 md:border-s md:border-t-0 md:ps-6 md:pt-0"
 				entries={upcoming}
 				heading={t("upcoming", { ns: "general" })}
 				hiddenKinds={hiddenKinds}

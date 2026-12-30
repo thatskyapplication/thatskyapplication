@@ -12,7 +12,6 @@ import {
 	type ScheduleFilter,
 } from "~/utility/schedule.js";
 import {
-	CHECKBOX_CLASS,
 	CHECKBOX_LABEL_CLASS,
 	COUNT_BADGE_CLASS,
 	DIALOGUE_BACKDROP_CLASS,
@@ -88,7 +87,7 @@ export function ScheduleFilters({
 						"max-h-[calc(100dvh-var(--status-bar-allowance,0px)-2rem)] w-[min(40rem,calc(100vw-2rem))]",
 					)}
 				>
-					<div className="flex items-start justify-between gap-2 border-b border-gray-200 px-4 py-3 dark:border-gray-700">
+					<div className="flex items-start justify-between gap-2 border-b px-4 py-3">
 						<div>
 							<Dialog.Title className={DIALOGUE_TITLE_CLASS}>
 								{t("schedule.visible-schedules", { ns: "features" })}
@@ -119,7 +118,6 @@ export function ScheduleFilters({
 											<label className={clsx(CHECKBOX_LABEL_CLASS, "flex-1")}>
 												<input
 													checked={hiddenCount === 0}
-													className={CHECKBOX_CLASS}
 													onChange={(event) => setVisible(types, event.currentTarget.checked)}
 													ref={(input) => {
 														if (input) {
@@ -151,7 +149,6 @@ export function ScheduleFilters({
 												>
 													<input
 														checked={!draft.includes(type)}
-														className={CHECKBOX_CLASS}
 														onChange={(event) => setVisible([type], event.currentTarget.checked)}
 														type="checkbox"
 													/>
@@ -164,7 +161,7 @@ export function ScheduleFilters({
 							})}
 						</div>
 					</div>
-					<div className="flex flex-wrap items-center gap-4 border-t border-gray-200 px-4 py-3 text-sm font-medium dark:border-gray-700">
+					<div className="flex flex-wrap items-center gap-4 border-t px-4 py-3 text-sm font-medium">
 						<button
 							className="regular-link min-h-9"
 							onClick={() => setVisible(SCHEDULE_FILTERS, true)}

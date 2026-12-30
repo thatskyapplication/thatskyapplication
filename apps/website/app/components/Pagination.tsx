@@ -33,7 +33,7 @@ const CURRENT_PAGE_CLASS_NAME =
 	"h-11 rounded-full border border-candlelight-700 bg-candlelight-300 text-base leading-normal font-semibold text-slate-900 tabular-nums shadow-sm sm:h-14 sm:px-4 sm:text-lg dark:border-amber-100/80" as const;
 
 const PAGE_LINK_CLASS_NAME =
-	"button-focus inline-flex h-9 min-w-(--pagination-page-width) items-center justify-center rounded-full px-2 text-sm font-medium tabular-nums transition-colors hover:bg-white sm:h-10 sm:min-w-(--pagination-page-width-sm) sm:px-3 sm:text-base dark:hover:bg-slate-700" as const;
+	"inline-flex h-9 min-w-(--pagination-page-width) items-center justify-center rounded-full px-2 text-sm font-medium tabular-nums transition-colors hover:bg-white sm:h-10 sm:min-w-(--pagination-page-width-sm) sm:px-3 sm:text-base dark:hover:bg-slate-700" as const;
 
 interface PaginationControlProps {
 	"aria-label": string;
@@ -238,7 +238,7 @@ export default function Pagination({
 								})}
 								className={clsx(
 									CURRENT_PAGE_CLASS_NAME,
-									"button-focus w-(--pagination-current-width) px-2 text-center sm:w-(--pagination-current-width-sm)",
+									"w-(--pagination-current-width) px-2 text-center sm:w-(--pagination-current-width-sm)",
 								)}
 								defaultValue={currentPage}
 								inputMode="numeric"

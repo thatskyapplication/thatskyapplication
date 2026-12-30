@@ -29,9 +29,9 @@ export function CalendarLegend({
 						<button
 							aria-pressed={!hidden}
 							className={clsx(
-								"inline-flex cursor-pointer items-center rounded-full border px-2 py-1 text-xs font-medium transition",
+								"inline-flex items-center rounded-full border px-2 py-1 text-xs font-medium transition",
 								hidden
-									? "border-gray-200 bg-transparent text-gray-400 line-through hover:bg-black/5 dark:border-gray-700 dark:text-gray-600 dark:hover:bg-white/10"
+									? "bg-transparent text-gray-400 line-through hover:bg-black/5 dark:text-gray-600 dark:hover:bg-white/10"
 									: `border-transparent hover:brightness-110 ${presentation.bar}`,
 							)}
 							onClick={() => onToggle(kind)}

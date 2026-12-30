@@ -105,7 +105,7 @@ export default function Donate() {
 								className={clsx(
 									method.alignClassName,
 									method.buttonClassName,
-									"group flex w-full items-center justify-between gap-4 rounded-lg p-5 text-white shadow-lg shadow-gray-900/20 transition duration-200 hover:-translate-y-0.5 hover:brightness-90 focus:outline-hidden focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-pink-300 sm:w-3/4 dark:shadow-black/30",
+									"group flex w-full items-center justify-between gap-4 rounded-lg p-5 text-white shadow-lg shadow-gray-900/20 transition duration-200 hover:-translate-y-0.5 hover:brightness-90 focus-visible:outline-pink-300 sm:w-3/4 dark:shadow-black/30",
 								)}
 								href={method.href}
 								key={method.name}

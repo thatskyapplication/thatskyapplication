@@ -79,7 +79,7 @@ export function AcknowledgementPills({ pills }: { pills: readonly Acknowledgemen
 				return (
 					<a
 						aria-label={label === platformLabel ? label : `${label} on ${platformLabel}`}
-						className="inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-xs font-semibold text-white shadow-sm transition hover:brightness-110 focus-visible:outline-2 focus-visible:outline-offset-2"
+						className="inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-xs font-semibold text-white shadow-sm transition hover:brightness-110"
 						href={href}
 						key={href}
 						rel="noopener noreferrer"

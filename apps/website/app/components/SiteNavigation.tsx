@@ -39,7 +39,7 @@ import {
 } from "./SkyIcons.js";
 
 const NAVIGATION_TRIGGER_CLASS =
-	"button-focus flex items-center gap-2 rounded-lg px-3 py-2 text-sm font-medium transition-colors" as const;
+	"flex items-center gap-2 rounded-lg px-3 py-2 text-sm font-medium transition-colors" as const;
 
 const NAVIGATION_ACTIVE_CLASS =
 	"bg-amber-100 text-amber-900 dark:bg-candlelight-300/15 dark:text-candlelight-200" as const;
@@ -77,7 +77,7 @@ function UserMenu({ user, userDisplayName, userIconURL }: UserMenuProps) {
 
 	return (
 		<Menu.Root modal={false}>
-			<Menu.Trigger className="flex min-w-0 items-center gap-3 rounded-lg p-2 transition-colors hover:bg-gray-100 dark:hover:bg-gray-800">
+			<Menu.Trigger className="group flex min-w-0 items-center gap-3 rounded-lg p-2 transition-colors hover:bg-gray-100 dark:hover:bg-gray-800">
 				<div
 					aria-hidden="true"
 					className="h-8 w-8 shrink-0 rounded-full bg-cover bg-center"
@@ -88,7 +88,7 @@ function UserMenu({ user, userDisplayName, userIconURL }: UserMenuProps) {
 						{userDisplayName}
 					</span>
 				</div>
-				<ChevronDownIcon className="h-4 w-4 shrink-0 text-gray-600 transition-transform data-popup-open:rotate-180 dark:text-gray-400" />
+				<ChevronDownIcon className="h-4 w-4 shrink-0 text-gray-600 transition-transform group-data-popup-open:rotate-180 dark:text-gray-400" />
 			</Menu.Trigger>
 			<Menu.Portal>
 				<Menu.Positioner
@@ -98,7 +98,7 @@ function UserMenu({ user, userDisplayName, userIconURL }: UserMenuProps) {
 					side="bottom"
 					sideOffset={8}
 				>
-					<Menu.Popup className="max-h-(--available-height) w-48 overflow-y-auto rounded-lg border border-gray-200 bg-white py-1 shadow-lg dark:border-gray-700 dark:bg-gray-900">
+					<Menu.Popup className="max-h-(--available-height) w-48 overflow-y-auto rounded-lg border bg-white py-1 shadow-lg dark:bg-gray-900">
 						<DesktopUserContextMenuItem icon={MyAreaIcon} to="/me">
 							{t("my-area", { ns: "general" })}
 						</DesktopUserContextMenuItem>
@@ -117,7 +117,7 @@ function UserMenu({ user, userDisplayName, userIconURL }: UserMenuProps) {
 						<DesktopUserContextMenuItem icon={SettingsIcon} to="/me/settings">
 							{t("settings.name", { ns: "features" })}
 						</DesktopUserContextMenuItem>
-						<Menu.Separator className="my-1 border-t border-gray-200 dark:border-gray-700" />
+						<Menu.Separator className="my-1 border-t" />
 						<DesktopUserContextMenuItem
 							danger
 							icon={LogOutIcon}
@@ -267,7 +267,7 @@ function DesktopNavigation({
 					side="bottom"
 					sideOffset={8}
 				>
-					<NavigationMenu.Popup className="relative z-50 h-(--popup-height) max-h-(--available-height) w-(--popup-width) overflow-y-auto rounded-lg border border-gray-200 bg-white shadow-lg transition-[width,height] duration-150 dark:border-gray-700 dark:bg-gray-900">
+					<NavigationMenu.Popup className="relative z-50 h-(--popup-height) max-h-(--available-height) w-(--popup-width) overflow-y-auto rounded-lg border bg-white shadow-lg transition-[width,height] duration-150 dark:bg-gray-900">
 						<NavigationMenu.Viewport className="relative h-full w-full overflow-hidden" />
 					</NavigationMenu.Popup>
 				</NavigationMenu.Positioner>
@@ -286,7 +286,7 @@ function MobileNavigationLink({
 	onClose: () => void;
 }) {
 	const className = clsx(
-		"button-focus flex items-center gap-3 rounded-lg px-3 py-2 transition-colors",
+		"flex items-center gap-3 rounded-lg px-3 py-2 transition-colors",
 		current
 			? NAVIGATION_ACTIVE_CLASS
 			: "text-gray-700 hover:bg-gray-100 dark:text-gray-300 dark:hover:bg-gray-800",
@@ -350,7 +350,7 @@ function MobileMenu({ onClose, user, userDisplayName, userIconURL }: MobileMenuP
 					label: t("heart.history-title", { ns: "features" }),
 					to: "/me/heart-history",
 				},
-				{ icon: SettingsIcon, label: t("settings.name", { ns: "general" }), to: "/me/settings" },
+				{ icon: SettingsIcon, label: t("settings.name", { ns: "features" }), to: "/me/settings" },
 			]
 		: [];
 	const caelusItem: NavigationItem = {
@@ -381,8 +381,8 @@ function MobileMenu({ onClose, user, userDisplayName, userIconURL }: MobileMenuP
 		>
 			<Dialog.Portal>
 				<Dialog.Backdrop className="fixed inset-0 z-40 bg-black/20 backdrop-blur-xs" />
-				<Dialog.Popup className="fixed top-4 right-4 bottom-4 left-4 z-50 flex flex-col rounded-xl border border-gray-200 bg-white shadow-xl dark:border-gray-700 dark:bg-gray-900">
-					<div className="flex shrink-0 items-center justify-between border-b border-gray-200 p-4 dark:border-gray-700">
+				<Dialog.Popup className="fixed top-4 right-4 bottom-4 left-4 z-50 flex flex-col rounded-xl border bg-white shadow-xl dark:bg-gray-900">
+					<div className="flex shrink-0 items-center justify-between border-b p-4">
 						<Dialog.Title className={clsx(MAJOR_HEADING_CLASS, "text-gray-900 dark:text-gray-100")}>
 							{t("navigation.title", { ns: "general" })}
 						</Dialog.Title>
@@ -511,9 +511,7 @@ function SiteTopBarContent({ user, userDisplayName, userIconURL }: SiteTopBarPro
 				(group) =>
 					group.id !== "links" &&
 					group.items.some(
-						(item) =>
-							!item.external &&
-							location.pathname.startsWith(item.to.split("/").slice(0, 2).join("/")),
+						(item) => !item.external && matchPath({ path: item.to, end: false }, location.pathname),
 					),
 			)
 			.map((group) => group.id),
@@ -526,7 +524,7 @@ function SiteTopBarContent({ user, userDisplayName, userIconURL }: SiteTopBarPro
 				ref={topBarRef}
 				style={{ scrollbarGutter: "stable" }}
 			>
-				<div className="mx-auto max-w-7xl rounded-xl border border-gray-200 bg-white/90 p-4 shadow-lg backdrop-blur-md dark:border-gray-700 dark:bg-gray-900/90">
+				<div className="mx-auto max-w-7xl rounded-xl border bg-white/90 p-4 shadow-lg backdrop-blur-md dark:bg-gray-900/90">
 					<div className="flex items-center justify-between">
 						<div className="flex items-center gap-6">
 							<Link
@@ -594,7 +592,7 @@ export function SiteFooter() {
 	const navigationGroups = useNavigationGroups();
 
 	return (
-		<footer className="mt-4 w-full border-t border-gray-200 bg-gray-100 dark:border-gray-700 dark:bg-gray-900">
+		<footer className="mt-4 w-full border-t bg-gray-100 dark:bg-gray-900">
 			<div className="mx-auto max-w-7xl px-4 py-8">
 				<div className="grid grid-cols-1 gap-8 md:grid-cols-4">
 					<div className="col-span-1 md:col-span-2">

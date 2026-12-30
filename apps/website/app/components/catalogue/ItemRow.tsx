@@ -29,15 +29,10 @@ export function ItemRow({
 				"flex cursor-pointer items-center gap-3 rounded-lg border p-3 transition-colors",
 				owned
 					? COMPLETE_CARD_CLASS
-					: "border-gray-200 bg-gray-100 hover:bg-gray-100/50 dark:border-gray-700 dark:bg-gray-900 dark:hover:bg-gray-900/50",
+					: "bg-gray-100 hover:bg-gray-100/50 dark:bg-gray-900 dark:hover:bg-gray-900/50",
 			)}
 		>
-			<input
-				checked={owned}
-				className="button-focus size-4 shrink-0 accent-green-600"
-				onChange={toggle}
-				type="checkbox"
-			/>
+			<input checked={owned} onChange={toggle} type="checkbox" />
 			{emoji ? <EmojiIcon className="h-6 w-6" emoji={emoji} /> : null}
 			<span className="flex min-w-0 flex-1 flex-col gap-1">
 				<span className="text-sm text-gray-900 dark:text-gray-100">{itemName(item, t)}</span>

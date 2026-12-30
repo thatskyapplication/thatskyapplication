@@ -50,7 +50,7 @@ export function TimeTopBar({ className, compact, localTime, skyTime }: TimeTopBa
 			className={clsx("sticky z-20 flex gap-3", className)}
 			style={{ top: "calc(var(--site-top-bar-height, 0px) + 0.5rem)" }}
 		>
-			<div className="flex flex-1 items-center gap-3 rounded-xl border border-gray-200 bg-white/90 px-3 py-2 shadow-lg backdrop-blur-md dark:border-gray-700 dark:bg-gray-900/90">
+			<div className="flex flex-1 items-center gap-3 rounded-xl border bg-white/90 px-3 py-2 shadow-lg backdrop-blur-md dark:bg-gray-900/90">
 				<ClockIcon className="h-4 w-4 shrink-0 text-gray-500 dark:text-gray-400" />
 				<div>
 					<div className="font-mono text-sm leading-tight font-medium text-gray-900 dark:text-gray-100">
@@ -62,7 +62,7 @@ export function TimeTopBar({ className, compact, localTime, skyTime }: TimeTopBa
 				</div>
 			</div>
 			<div
-				className="flex items-center gap-2 rounded-xl border border-gray-200 bg-white/90 px-3 py-2 shadow-lg backdrop-blur-md dark:border-gray-700 dark:bg-gray-900/90"
+				className="flex items-center gap-2 rounded-xl border bg-white/90 px-3 py-2 shadow-lg backdrop-blur-md dark:bg-gray-900/90"
 				title={skyTimeLabel}
 			>
 				{skyIcon}

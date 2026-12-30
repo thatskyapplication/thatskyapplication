@@ -6,7 +6,6 @@ import { ActionButton } from "~/components/ActionButton.js";
 import { CheckIcon, UploadIcon } from "~/components/InterfaceIcons.js";
 import type { action } from "~/routes/admin.daily-guides.js";
 import {
-	CHECKBOX_CLASS,
 	CHECKBOX_LABEL_CLASS,
 	FIELD_BORDER_CLASS,
 	FIELD_ERROR_BORDER_CLASS,
@@ -119,9 +118,9 @@ function DailyGuidesTravellingRockFields({
 			<button
 				aria-describedby={imageError ? "travelling-rock-error" : undefined}
 				className={clsx(
-					"button-focus flex min-h-48 w-full flex-col items-center justify-center gap-3 overflow-hidden rounded-lg border bg-white text-center shadow-sm transition-colors dark:bg-gray-800",
+					"flex min-h-48 w-full flex-col items-center justify-center gap-3 overflow-hidden rounded-lg border bg-white text-center shadow-sm transition-colors dark:bg-gray-800",
 					imageError ? FIELD_ERROR_BORDER_CLASS : FIELD_BORDER_CLASS,
-					disabled && "cursor-not-allowed opacity-60",
+					disabled && "opacity-60",
 				)}
 				disabled={disabled}
 				onClick={() => imageInputRef.current?.click()}
@@ -151,7 +150,6 @@ function DailyGuidesTravellingRockFields({
 			<label className={clsx(CHECKBOX_LABEL_CLASS, "w-fit")}>
 				<input
 					checked={notSpawned}
-					className={CHECKBOX_CLASS}
 					disabled={disabled}
 					name="travelling-rock-not-spawned"
 					onChange={(event) => {

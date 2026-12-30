@@ -30,10 +30,10 @@ export function InviteTable({
 	timeZoneEstimated: boolean;
 }) {
 	return (
-		<div className="overflow-x-auto rounded-lg border border-gray-200 bg-gray-100 shadow-md dark:border-gray-700 dark:bg-gray-900">
+		<div className="overflow-x-auto rounded-lg border bg-gray-100 shadow-md dark:bg-gray-900">
 			<table className="w-full border-collapse">
 				<thead>
-					<tr className="border-b border-gray-200 dark:border-gray-700">
+					<tr className="border-b">
 						<th className={HEADER_CLASS} scope="col">
 							Name
 						</th>
@@ -56,10 +56,7 @@ export function InviteTable({
 				</thead>
 				<tbody>
 					{invites.map((invite) => (
-						<tr
-							className="border-b border-gray-200 last:border-b-0 dark:border-gray-700"
-							key={invite.code}
-						>
+						<tr className="border-b last:border-b-0" key={invite.code}>
 							<td className={CELL_CLASS}>
 								<InviteName code={invite.code} name={invite.name} />
 							</td>

@@ -12,7 +12,7 @@ import {
 } from "~/utility/calendar";
 
 const OPTION_CLASS =
-	"button-focus inline-flex h-8 flex-1 items-center justify-center rounded-md px-3 text-sm font-medium transition-colors" as const;
+	"inline-flex h-8 flex-1 items-center justify-center rounded-md px-3 text-sm font-medium transition-colors" as const;
 
 const OPTION_INACTIVE_CLASS =
 	"text-gray-600 hover:bg-gray-100 dark:text-gray-300 dark:hover:bg-gray-800" as const;
@@ -38,7 +38,7 @@ function SettingsGroup({
 			</p>
 			<div
 				aria-labelledby={labelId}
-				className="flex items-center rounded-lg border border-gray-200 bg-white p-0.5 dark:border-gray-700 dark:bg-gray-900"
+				className="flex items-center rounded-lg border bg-white p-0.5 dark:bg-gray-900"
 				role="group"
 			>
 				{options.map((option) => (
@@ -95,7 +95,7 @@ export function CalendarSettings({
 					side="bottom"
 					sideOffset={6}
 				>
-					<Popover.Popup className="flex max-h-(--available-height) w-60 flex-col gap-3 overflow-y-auto rounded-xl border border-gray-200 bg-white p-3 shadow-xl dark:border-gray-700 dark:bg-gray-900">
+					<Popover.Popup className="flex max-h-(--available-height) w-60 flex-col gap-3 overflow-y-auto rounded-xl border bg-white p-3 shadow-xl dark:bg-gray-900">
 						<SettingsGroup
 							label={t("calendar.view-label", { ns: "features" })}
 							options={[

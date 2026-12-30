@@ -37,7 +37,7 @@ export function CalendarEntryBar({
 			<Popover.Root>
 				<Popover.Trigger
 					className={clsx(
-						"mb-0.5 flex min-w-0 items-center gap-1 rounded px-1 text-left font-medium transition hover:brightness-110",
+						"mb-0.5 flex min-w-0 items-center gap-1 rounded px-1 text-left font-medium transition hover:brightness-110 focus-visible:-outline-offset-2",
 						view === CalendarView.Week ? "py-0.5 text-xs sm:py-1 sm:text-sm" : "py-0.5 text-xs",
 						presentation.bar,
 						segment.continuesBefore && "rounded-s-none",
@@ -61,7 +61,7 @@ export function CalendarEntryBar({
 						side="bottom"
 						sideOffset={6}
 					>
-						<Popover.Popup className="max-h-(--available-height) w-72 max-w-[calc(100vw-1rem)] overflow-y-auto rounded-xl border border-gray-200 bg-white p-4 shadow-xl dark:border-gray-700 dark:bg-gray-900">
+						<Popover.Popup className="max-h-(--available-height) w-72 max-w-[calc(100vw-1rem)] overflow-y-auto rounded-xl border bg-white p-4 shadow-xl dark:bg-gray-900">
 							<div className="flex items-center gap-2">
 								<span className={clsx("h-2.5 w-2.5 shrink-0 rounded-full", presentation.swatch)} />
 								<span className="text-xs font-medium text-gray-500 dark:text-gray-400">

@@ -367,6 +367,7 @@ function SkyProfilesFilters({
 					className={clsx(SEARCH_INPUT_CLASS, SEARCH_INPUT_SURFACE_CLASS, "pl-3")}
 					defaultValue={name ?? ""}
 					id="sky-profile-name-search"
+					key={name}
 					name="name"
 					placeholder={t("sky-profile.search-by-name", { ns: "features" })}
 					ref={searchRef}

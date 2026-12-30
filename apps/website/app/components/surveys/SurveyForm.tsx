@@ -204,7 +204,7 @@ export function SurveyForm({
 			)}
 			{signInURL !== null && (
 				<div
-					className="flex flex-wrap items-center justify-between gap-3 rounded-lg border border-gray-200 bg-white px-4 py-3 dark:border-gray-700 dark:bg-gray-800"
+					className="flex flex-wrap items-center justify-between gap-3 rounded-lg border bg-white px-4 py-3 dark:bg-gray-800"
 					hidden={currentPage !== 0}
 				>
 					<div className="min-w-0 flex-1 text-sm text-gray-700 dark:text-gray-300">

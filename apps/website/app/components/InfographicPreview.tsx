@@ -134,7 +134,7 @@ export function InfographicPreview({
 					<Dialog.Popup
 						aria-label={title}
 						className={clsx(
-							"fixed top-1/2 left-1/2 z-50 flex w-[calc(100vw-2rem)] max-w-5xl -translate-x-1/2 -translate-y-1/2 flex-col overflow-hidden rounded-2xl border-2 border-gray-200 bg-white p-4 shadow-2xl dark:border-gray-700 dark:bg-gray-900",
+							"fixed top-1/2 left-1/2 z-50 flex w-[calc(100vw-2rem)] max-w-5xl -translate-x-1/2 -translate-y-1/2 flex-col overflow-hidden rounded-2xl border-2 bg-white p-4 shadow-2xl dark:bg-gray-900",
 							fullSizeLabel
 								? "h-[min(calc(100vw+5rem),calc(100dvh-2rem))] sm:max-w-[calc(100dvh-6rem)] sm:min-w-96"
 								: "h-[calc(100dvh-2rem)] sm:h-[calc(100dvh-3rem)]",
@@ -151,7 +151,7 @@ export function InfographicPreview({
 	return (
 		<aside
 			aria-label={title}
-			className="sticky top-[calc(var(--site-top-bar-height,0px)+1rem)] hidden max-h-[calc(100svh-var(--site-top-bar-height,0px)-2rem)] w-[min(42vw,40rem)] shrink-0 flex-col overflow-hidden rounded-2xl border-2 border-gray-200 bg-white p-4 shadow-2xl lg:flex dark:border-gray-700 dark:bg-gray-900"
+			className="sticky top-[calc(var(--site-top-bar-height,0px)+1rem)] hidden max-h-[calc(100svh-var(--site-top-bar-height,0px)-2rem)] w-[min(42vw,40rem)] shrink-0 flex-col overflow-hidden rounded-2xl border-2 bg-white p-4 shadow-2xl lg:flex dark:bg-gray-900"
 		>
 			{content}
 		</aside>
