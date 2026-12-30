@@ -3146,8 +3146,7 @@ export default {
 			"edit-channel-channel-select-menu-placeholder": "Select a channel.",
 			"edit-role-role-select-menu-placeholder": "Select a role.",
 			"edit-offset-string-select-menu-placeholder": "Select an offset.",
-			"push-description":
-				"Choose what this device notifies you about. Some activities repeat as often as every 15 minutes.",
+			"push-description": "Choose what this device notifies you about.",
 			"push-offset-now": "When it starts",
 			"push-offset-minutes_one": "{{count}} minute before",
 			"push-offset-minutes_other": "{{count}} minutes before",
