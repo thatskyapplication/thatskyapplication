@@ -1,6 +1,6 @@
 import { clsx } from "clsx";
 import { useLocation } from "react-router";
-import { PuzzlesBanner } from "~/components/PuzzlesBanner.js";
+import { NotificationsBanner } from "~/components/NotificationsBanner.js";
 import { SiteFooter, SiteTopBar } from "~/components/SiteNavigation";
 import { EXCLUDE_TOP_BAR_AND_FOOTER } from "~/utility/constants";
 import type { DiscordUser } from "~/utility/types";
@@ -43,7 +43,7 @@ export default function ConditionalLayout({
 				shouldShowNavigation || shouldShowFooter ? "min-h-screen" : "min-h-svh",
 			)}
 		>
-			<PuzzlesBanner />
+			<NotificationsBanner />
 			{shouldShowNavigation && (
 				<SiteTopBar user={user} userDisplayName={userDisplayName} userIconURL={userIconURL} />
 			)}

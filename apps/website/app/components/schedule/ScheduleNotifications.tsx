@@ -1,13 +1,18 @@
 import { Dialog } from "@base-ui/react/dialog";
 import { clsx } from "clsx";
-import { useState, useSyncExternalStore } from "react";
+import { useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
+import { useSearchParams } from "react-router";
 import { type NotificationTypes, REPEATING_NOTIFICATION_TYPES } from "@thatskyapplication/utility";
 import { ActionButton } from "~/components/ActionButton.js";
 import { BellIcon, CloseIcon } from "~/components/InterfaceIcons.js";
 import { ScheduleNotificationRow } from "~/components/schedule/ScheduleNotificationRow.js";
 import { ScheduleNotificationWindow } from "~/components/schedule/ScheduleNotificationWindow.js";
 import { Sparkles } from "~/components/Sparkles.js";
+import {
+	markPushNotificationsSeen,
+	usePushNotificationsUpsell,
+} from "~/hooks/use-push-notifications-upsell.js";
 import { usePushNotifications } from "~/hooks/use-push-notifications.js";
 import {
 	PUSH_NOTIFICATION_GROUPS,
@@ -25,8 +30,6 @@ import {
 } from "~/utility/styles.js";
 import type { TimePreferences } from "~/utility/time.js";
 
-const NOTIFICATIONS_SEEN_STORAGE_KEY = "push-notifications-seen" as const;
-
 const PushNotificationsStatusToLocaleKey = {
 	blocked: "notifications.push-blocked",
 	failed: "notifications.push-error",
@@ -42,19 +45,6 @@ const PushNotificationsSaveErrorToLocaleKey = {
 	refused: "notifications.push-refused",
 } as const;
 
-function subscribeToStorage(onChange: () => void) {
-	window.addEventListener("storage", onChange);
-	return () => window.removeEventListener("storage", onChange);
-}
-
-function hasSeenNotifications() {
-	try {
-		return localStorage.getItem(NOTIFICATIONS_SEEN_STORAGE_KEY) === "true";
-	} catch {
-		return true;
-	}
-}
-
 export function ScheduleNotifications({
 	initialCount,
 	preferences,
@@ -65,13 +55,17 @@ export function ScheduleNotifications({
 	vapidPublicKey: string;
 }) {
 	const { t } = useTranslation();
+	const popupRef = useRef<HTMLDivElement>(null);
 	const { state, saving, saveError, load, save } = usePushNotifications(
 		vapidPublicKey,
 		preferences.timeZone,
 	);
 
-	const seen = useSyncExternalStore(subscribeToStorage, hasSeenNotifications, () => true);
+	const [searchParams, setSearchParams] = useSearchParams();
+	const linked = searchParams.has("notifications");
+	const [opensOnceLoaded, setOpensOnceLoaded] = useState(linked);
 	const [open, setOpen] = useState(false);
+	const showSparkles = usePushNotificationsUpsell() && !open;
 	const [choices, setChoices] = useState<ReadonlyMap<NotificationTypes, PushNotification | null>>(
 		new Map(),
 	);
@@ -82,8 +76,6 @@ export function ScheduleNotifications({
 	const savedTimeWindow = state.status === "ready" ? state.timeWindow : null;
 	const timeWindow = timeWindowChoice === undefined ? savedTimeWindow : timeWindowChoice;
 	const draft: PushNotification[] = [];
-	const showSparkles =
-		!seen && saved.length === 0 && (state.status === "ready" || state.status === "install");
 
 	for (const type of PUSH_NOTIFICATION_TYPES) {
 		const choice = choices.get(type);
@@ -99,6 +91,11 @@ export function ScheduleNotifications({
 
 	const hasRepeating = draft.some(({ type }) => REPEATING_NOTIFICATION_TYPES.has(type));
 
+	if (opensOnceLoaded && state.status !== "loading") {
+		setOpensOnceLoaded(false);
+		setOpen(true);
+	}
+
 	async function saveDraft() {
 		const settings = { notifications: draft, timeWindow: draft.length > 0 ? timeWindow : null };
 		setOpen(!(await save(settings)));
@@ -111,13 +108,19 @@ export function ScheduleNotifications({
 					setChoices(new Map());
 					setTimeWindowChoice(undefined);
 					load();
-
-					try {
-						localStorage.setItem(NOTIFICATIONS_SEEN_STORAGE_KEY, "true");
-					} catch {}
 				}
 
 				setOpen(nextOpen);
+			}}
+			onOpenChangeComplete={(nextOpen) => {
+				if (nextOpen) {
+					markPushNotificationsSeen();
+				} else if (linked) {
+					setSearchParams(
+						{},
+						{ defaultShouldRevalidate: false, preventScrollReset: true, replace: true },
+					);
+				}
 			}}
 			open={open}
 		>
@@ -139,8 +142,10 @@ export function ScheduleNotifications({
 				<Dialog.Popup
 					className={clsx(
 						DIALOGUE_POPUP_CLASS,
-						"max-h-[calc(100dvh-var(--status-bar-allowance,0px)-2rem)] w-[min(28rem,calc(100vw-2rem))]",
+						"max-h-[calc(100dvh-var(--status-bar-allowance,0px)-2rem)] w-[min(28rem,calc(100vw-2rem))] outline-none",
 					)}
+					initialFocus={linked ? popupRef : undefined}
+					ref={popupRef}
 				>
 					<div className="flex items-start justify-between gap-2 px-4 py-3">
 						<div>

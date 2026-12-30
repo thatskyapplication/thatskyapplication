@@ -55,6 +55,18 @@ export const PUSH_NOTIFICATION_GROUPS = PUSH_NOTIFICATION_GROUP_LABELS.map((labe
 	types: PUSH_NOTIFICATION_TYPES.filter((type) => NotificationTypeToGroupLabel[type] === label),
 }));
 
+export function pushNotificationsObstacle() {
+	if (!("serviceWorker" in navigator && "PushManager" in window && "Notification" in window)) {
+		const { maxTouchPoints, userAgent } = navigator;
+
+		return /iPhone|iPad/.test(userAgent) || (userAgent.includes("Macintosh") && maxTouchPoints > 1)
+			? "install"
+			: "unsupported";
+	}
+
+	return Notification.permission === "denied" ? "blocked" : null;
+}
+
 export interface PushNotification {
 	type: NotificationTypes;
 	offset: number;

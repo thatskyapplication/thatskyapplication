@@ -291,6 +291,7 @@ export interface Users {
   discord_user_id: string;
   email_unsubscribe_token: string | null;
   locale_upsell_seen_at: Timestamp | null;
+  push_notifications_upsell_seen_at: Timestamp | null;
   supporter: boolean | null;
   translator: boolean | null;
 }

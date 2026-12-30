@@ -5,6 +5,7 @@ import { cookieStoreSet } from "~/utility/cookie-store.client.js";
 import {
 	PUSH_NOTIFICATION_COUNT_COOKIE,
 	type PushNotification,
+	pushNotificationsObstacle,
 	type PushSettings,
 	type TimeWindow,
 } from "~/utility/push-notifications.js";
@@ -122,19 +123,10 @@ async function fetchPushSettings(vapidPublicKey: string) {
 }
 
 async function loadPushNotifications(vapidPublicKey: string): Promise<PushNotificationsState> {
-	if (!("serviceWorker" in navigator && "PushManager" in window && "Notification" in window)) {
-		const { maxTouchPoints, userAgent } = navigator;
+	const obstacle = pushNotificationsObstacle();
 
-		return {
-			status:
-				/iPhone|iPad/.test(userAgent) || (userAgent.includes("Macintosh") && maxTouchPoints > 1)
-					? "install"
-					: "unsupported",
-		};
-	}
-
-	if (Notification.permission === "denied") {
-		return { status: "blocked" };
+	if (obstacle) {
+		return { status: obstacle };
 	}
 
 	try {

@@ -96,6 +96,7 @@ import {
 	isNotificationType,
 	setupResponse,
 } from "../features/notifications.js";
+import { pushNotificationsUpsell } from "../features/push-notifications-upsell.js";
 import { scheduleDetailedBreakdown, scheduleOverview } from "../features/schedule.js";
 import { browse, resolveShardEruptionDate, today } from "../features/shard-eruption.js";
 import { shopSuggestionModal, shopSuggestionSubmission } from "../features/shop.js";
@@ -438,9 +439,11 @@ export default {
 			}
 
 			try {
-				await surveyUpsell(data);
+				if (!(await pushNotificationsUpsell(data))) {
+					await surveyUpsell(data);
+				}
 			} catch (error) {
-				pino.error(error, "Failed to send the survey upsell.");
+				pino.error(error, "Failed to send the upsell.");
 			}
 
 			return;
