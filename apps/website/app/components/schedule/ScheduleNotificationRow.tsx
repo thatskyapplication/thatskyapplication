@@ -10,12 +10,14 @@ import {
 } from "@thatskyapplication/utility";
 import { ChevronDownIcon } from "~/components/InterfaceIcons.js";
 import type { PushNotification } from "~/utility/push-notifications.js";
-import { SELECT_BORDER_CLASS, SELECT_SURFACE_CLASSES } from "~/utility/styles.js";
-
-const CHECKBOX_LABEL_CLASS =
-	"flex min-h-9 cursor-pointer items-center gap-2 rounded-lg px-2 py-1 text-sm hover:bg-gray-100 has-focus-visible:outline-2 has-focus-visible:outline-blue-500 dark:hover:bg-gray-800" as const;
-
-const CHECKBOX_CLASS = "size-4 shrink-0 accent-blue-600" as const;
+import {
+	CHECKBOX_CLASS,
+	CHECKBOX_LABEL_CLASS,
+	NATIVE_SELECT_CLASS,
+	NATIVE_SELECT_ICON_CLASS,
+	SELECT_BORDER_CLASS,
+	SELECT_SURFACE_CLASSES,
+} from "~/utility/styles.js";
 
 export function ScheduleNotificationRow({
 	type,
@@ -48,7 +50,8 @@ export function ScheduleNotificationRow({
 						<select
 							aria-label={label}
 							className={clsx(
-								"h-8 min-w-44 cursor-pointer appearance-none rounded-lg border ps-2 pe-7 text-base text-gray-900 tabular-nums focus-visible:outline-2 focus-visible:outline-blue-500 sm:text-sm dark:text-gray-100",
+								"min-w-44",
+								NATIVE_SELECT_CLASS,
 								SELECT_BORDER_CLASS,
 								SELECT_SURFACE_CLASSES.card,
 							)}
@@ -65,7 +68,7 @@ export function ScheduleNotificationRow({
 								</option>
 							))}
 						</select>
-						<ChevronDownIcon className="pointer-events-none absolute inset-y-0 end-2 my-auto size-4 text-gray-600 dark:text-gray-400" />
+						<ChevronDownIcon className={NATIVE_SELECT_ICON_CLASS} />
 					</div>
 				)}
 			</div>

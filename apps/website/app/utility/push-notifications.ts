@@ -40,6 +40,10 @@ const NotificationTypeToGroupLabel = {
 	Record<NotificationTypes, (typeof PUSH_NOTIFICATION_GROUP_LABELS)[number] | null>
 >;
 
+export const TIME_WINDOW_TIMES = Array.from({ length: 24 }, (_, hour) =>
+	String(hour).padStart(2, "0"),
+).flatMap((hour) => [`${hour}:00:00`, `${hour}:30:00`]);
+
 export const PUSH_NOTIFICATION_TYPES = NOTIFICATION_TYPE_VALUES.filter(
 	(type) => NotificationTypeToGroupLabel[type] !== null,
 );
@@ -53,4 +57,14 @@ export interface PushNotification {
 	type: NotificationTypes;
 	offset: number;
 	pausedUntil: number | null;
+}
+
+export interface TimeWindow {
+	start: string;
+	end: string;
+}
+
+export interface PushSettings {
+	notifications: readonly PushNotification[];
+	timeWindow: TimeWindow | null;
 }

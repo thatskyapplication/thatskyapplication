@@ -3154,6 +3154,9 @@ export default {
 			"push-done-today": "Done today",
 			"push-done-today-confirmation":
 				"You won't be notified about this again until the daily reset.",
+			"push-window": "Limit repeating activities to certain hours",
+			"push-window-start": "From",
+			"push-window-end": "Until",
 			"push-install":
 				"To get notifications on an iPhone or iPad, add this website to your Home Screen first:",
 			"push-install-step-safari": "Open this page in Safari.",

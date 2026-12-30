@@ -752,7 +752,12 @@ export default function Schedule({ loaderData }: Route.ComponentProps) {
 								)}
 								{index === 0 && (
 									<div className="ms-auto flex items-center">
-										{vapidPublicKey && <ScheduleNotifications vapidPublicKey={vapidPublicKey} />}
+										{vapidPublicKey && (
+											<ScheduleNotifications
+												preferences={preferences}
+												vapidPublicKey={vapidPublicKey}
+											/>
+										)}
 										<ScheduleFilters id={FILTERS_ID} hidden={hidden} onChange={changeFilters} />
 									</div>
 								)}

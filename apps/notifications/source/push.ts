@@ -12,8 +12,10 @@ import {
 import {
 	NotificationType,
 	NotificationTypeToLocaleKey,
+	type Packet,
 	type PushMessage,
 	REPEATING_NOTIFICATION_TYPES,
+	skyNow,
 	WEBSITE_URL,
 } from "@thatskyapplication/utility";
 import database from "./database.js";
@@ -110,6 +112,22 @@ function pushPayload(notification: NotificationsData, locale: string, tag: strin
 	} satisfies PushMessage);
 }
 
+function isWithinWindow({
+	window_start,
+	window_end,
+	time_zone,
+}: Pick<Packet<"notifications_push">, "window_start" | "window_end" | "time_zone">) {
+	if (window_start === null || window_end === null || time_zone === null) {
+		return true;
+	}
+
+	const time = skyNow().withTimeZone(time_zone).toPlainTime().toString({ smallestUnit: "second" });
+
+	return window_start < window_end
+		? time >= window_start && time < window_end
+		: time >= window_start || time < window_end;
+}
+
 async function deliverPushNotification(
 	subscription: PushSubscription,
 	payload: string,
@@ -147,7 +165,15 @@ async function sendPushNotification(notification: NotificationsData, vapidKeys: 
 				"notifications_push.endpoint",
 				"notifications_push_types.endpoint",
 			)
-			.select(["notifications_push.endpoint", "p256dh", "auth", "locale"])
+			.select([
+				"notifications_push.endpoint",
+				"p256dh",
+				"auth",
+				"locale",
+				"window_start",
+				"window_end",
+				"time_zone",
+			])
 			.where("type", "=", type)
 			.where("offset", "=", timeUntilStart)
 			.where((eb) => eb.or([eb("muted_until", "is", null), eb("muted_until", "<=", new Date())]))
@@ -163,13 +189,20 @@ async function sendPushNotification(notification: NotificationsData, vapidKeys: 
 		const payloads = new Map<string, string>();
 		const expiredEndpoints: string[] = [];
 		const errors: unknown[] = [];
+		let outsideWindow = 0;
 
 		await Promise.all(
-			subscriptions.map(async ({ endpoint, p256dh, auth, locale }) => {
+			subscriptions.map(async (subscription) => {
+				const { endpoint, p256dh, auth, locale } = subscription;
 				const payload = payloads.get(locale) ?? pushPayload(notification, locale, tag);
 				payloads.set(locale, payload);
 
 				try {
+					if (REPEATING_NOTIFICATION_TYPES.has(type) && !isWithinWindow(subscription)) {
+						outsideWindow++;
+						return;
+					}
+
 					await deliverPushNotification({ endpoint, keys: { p256dh, auth } }, payload, {
 						headers: vapidHeadersFor(endpoint, vapidKeys),
 						timeout: 10_000,
@@ -193,6 +226,10 @@ async function sendPushNotification(notification: NotificationsData, vapidKeys: 
 			}),
 		);
 
+		if (outsideWindow === subscriptions.length) {
+			return;
+		}
+
 		if (expiredEndpoints.length > 0) {
 			await database
 				.deleteFrom("notifications_push")
@@ -200,7 +237,9 @@ async function sendPushNotification(notification: NotificationsData, vapidKeys: 
 				.execute();
 		}
 
-		const delivered = subscriptions.length - expiredEndpoints.length - errors.length;
+		const delivered =
+			subscriptions.length - outsideWindow - expiredEndpoints.length - errors.length;
+
 		const message = `Push notification ${type} (${timeUntilStart} mins until) delivered to ${delivered === 1 ? `${delivered} device` : `${delivered} devices`}.`;
 
 		if (errors.length > 0) {

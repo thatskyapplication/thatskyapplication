@@ -5,7 +5,7 @@ import { PRODUCTION, SUPPORT_SERVER_GUILD_ID, TEMPORARY_USER_ID } from "~/config
 import database from "~/database.server.js";
 import discord from "~/discord.js";
 import pino from "~/pino.js";
-import type { PushNotification } from "~/utility/push-notifications.js";
+import type { PushSettings } from "~/utility/push-notifications.js";
 
 const PUSH_NOTIFICATIONS_ROLE_ID = "1276563823121141760" as const;
 const ACCESS_CACHE_TIME_TO_LIVE_MINUTES = 5 as const;
@@ -21,9 +21,9 @@ interface ReplacePushSubscriptionOptions extends PushSubscriptionOptions {
 	previousEndpoint: string;
 }
 
-interface SavePushNotificationsOptions extends ReplacePushSubscriptionOptions {
+interface SavePushSettingsOptions extends ReplacePushSubscriptionOptions, PushSettings {
 	locale: string;
-	notifications: readonly PushNotification[];
+	timeZone: string;
 }
 
 export async function hasPushNotificationsAccess(userId: string | undefined) {
@@ -64,31 +64,48 @@ export async function hasPushNotificationsAccess(userId: string | undefined) {
 	return access;
 }
 
-export async function fetchPushNotifications(endpoint: string): Promise<PushNotification[]> {
-	const notificationsPushTypesPackets = await database
-		.selectFrom("notifications_push_types")
-		.select(["type", "offset", "muted_until"])
-		.where("endpoint", "=", endpoint)
-		.$narrowType<{ type: NotificationTypes }>()
-		.execute();
+export async function fetchPushSettings(endpoint: string, timeZone: string): Promise<PushSettings> {
+	const [notificationsPushTypesPackets, notificationsPushPacket] = await Promise.all([
+		database
+			.selectFrom("notifications_push_types")
+			.select(["type", "offset", "muted_until"])
+			.where("endpoint", "=", endpoint)
+			.$narrowType<{ type: NotificationTypes }>()
+			.execute(),
+		// The hours follow a device to another time zone.
+		database
+			.updateTable("notifications_push")
+			.set({ time_zone: timeZone })
+			.where("endpoint", "=", endpoint)
+			.where("time_zone", "is not", null)
+			.returning(["window_start as start", "window_end as end"])
+			.$narrowType<{ start: string; end: string }>()
+			.executeTakeFirst(),
+	]);
 
 	const now = Date.now();
 
-	return notificationsPushTypesPackets.map(({ type, offset, muted_until }) => ({
-		type,
-		offset,
-		pausedUntil: muted_until !== null && muted_until.getTime() > now ? muted_until.getTime() : null,
-	}));
+	return {
+		notifications: notificationsPushTypesPackets.map(({ type, offset, muted_until }) => ({
+			type,
+			offset,
+			pausedUntil:
+				muted_until !== null && muted_until.getTime() > now ? muted_until.getTime() : null,
+		})),
+		timeWindow: notificationsPushPacket ?? null,
+	};
 }
 
-export async function savePushNotifications({
+export async function savePushSettings({
 	previousEndpoint,
 	endpoint,
 	p256dh,
 	auth,
 	locale,
 	notifications,
-}: SavePushNotificationsOptions) {
+	timeWindow,
+	timeZone,
+}: SavePushSettingsOptions) {
 	await database.transaction().execute(async (transaction) => {
 		await transaction
 			.deleteFrom("notifications_push")
@@ -98,12 +115,23 @@ export async function savePushNotifications({
 
 		await transaction
 			.insertInto("notifications_push")
-			.values({ endpoint, p256dh, auth, locale })
+			.values({
+				endpoint,
+				p256dh,
+				auth,
+				locale,
+				window_start: timeWindow?.start ?? null,
+				window_end: timeWindow?.end ?? null,
+				time_zone: timeWindow && timeZone,
+			})
 			.onConflict((oc) =>
 				oc.column("endpoint").doUpdateSet((eb) => ({
 					p256dh: eb.ref("excluded.p256dh"),
 					auth: eb.ref("excluded.auth"),
 					locale: eb.ref("excluded.locale"),
+					window_start: eb.ref("excluded.window_start"),
+					window_end: eb.ref("excluded.window_end"),
+					time_zone: eb.ref("excluded.time_zone"),
 				})),
 			)
 			.execute();

@@ -2,14 +2,20 @@ import { ECDH } from "node:crypto";
 import { data } from "react-router";
 import { NotificationOffsetToMaximumValues } from "@thatskyapplication/utility";
 import { getLocale } from "~/middleware/i18next.js";
-import { PUSH_NOTIFICATION_TYPES, type PushNotification } from "~/utility/push-notifications.js";
+import {
+	PUSH_NOTIFICATION_TYPES,
+	type PushNotification,
+	TIME_WINDOW_TIMES,
+} from "~/utility/push-notifications.js";
 import {
 	deletePushSubscription,
-	fetchPushNotifications,
+	fetchPushSettings,
 	pausePushNotification,
 	replacePushSubscription,
-	savePushNotifications,
+	savePushSettings,
 } from "~/utility/push-notifications.server.js";
+import { isValidTimeZone } from "~/utility/time-zone.js";
+import { resolvePreferredTimeZone } from "~/utility/time-zone.server.js";
 import type { Route } from "./+types/push-notifications.js";
 
 const PUSH_SERVICE_HOSTS = [
@@ -115,6 +121,35 @@ function requireNotifications(formData: FormData) {
 	return notifications;
 }
 
+function requireWindowTime(value: FormDataEntryValue | null) {
+	const time = TIME_WINDOW_TIMES.find((timeWindowTime) => timeWindowTime === value);
+
+	if (time === undefined) {
+		throw data(null, { status: 400 });
+	}
+
+	return time;
+}
+
+function requireTimeWindow(formData: FormData) {
+	if (!formData.has("window-start")) {
+		return null;
+	}
+
+	return {
+		start: requireWindowTime(formData.get("window-start")),
+		end: requireWindowTime(formData.get("window-end")),
+	};
+}
+
+function deviceTimeZone(request: Request, formData: FormData) {
+	const timeZone = formData.get("time-zone");
+
+	return typeof timeZone === "string" && isValidTimeZone(timeZone)
+		? timeZone
+		: resolvePreferredTimeZone(request).timeZone;
+}
+
 export const loader = () => {
 	throw data(null, { status: 404 });
 };
@@ -125,7 +160,7 @@ export const action = async ({ request, context }: Route.ActionArgs) => {
 
 	switch (formData.get("intent")) {
 		case "read":
-			return Response.json(await fetchPushNotifications(endpoint));
+			return Response.json(await fetchPushSettings(endpoint, deviceTimeZone(request, formData)));
 		case "save": {
 			const notifications = requireNotifications(formData);
 
@@ -134,12 +169,14 @@ export const action = async ({ request, context }: Route.ActionArgs) => {
 				break;
 			}
 
-			await savePushNotifications({
+			await savePushSettings({
 				previousEndpoint: requireEndpoint(formData.get("previous-endpoint")),
 				endpoint,
 				...requireKeys(formData),
 				locale: getLocale(context),
 				notifications,
+				timeWindow: requireTimeWindow(formData),
+				timeZone: deviceTimeZone(request, formData),
 			});
 
 			break;

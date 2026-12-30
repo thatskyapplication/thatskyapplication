@@ -1,17 +1,19 @@
 import { captureException } from "@sentry/react-router";
 import { useEffect, useState } from "react";
 import type { NotificationTypes } from "@thatskyapplication/utility";
-import type { PushNotification } from "~/utility/push-notifications.js";
+import type { PushNotification, PushSettings, TimeWindow } from "~/utility/push-notifications.js";
+import { getBrowserTimeZone } from "~/utility/time-zone.js";
 
 const PUSH_NOTIFICATIONS_KEY = "push-notifications" as const;
 
 type PushNotificationsState =
 	| { status: "blocked" | "failed" | "install" | "loading" | "unsupported" }
-	| { status: "ready"; notifications: readonly PushNotification[] };
+	| ({ status: "ready" } & PushSettings);
 
 interface PushDevice {
 	endpoint: string;
 	notifications: readonly PushNotification[];
+	timeWindow?: TimeWindow | null;
 }
 
 function rememberedDevice() {
@@ -78,33 +80,39 @@ async function subscribe(vapidPublicKey: string, renew: boolean) {
 	}
 }
 
-async function readPushNotifications() {
+async function readPushSettings(): Promise<PushSettings> {
 	const subscription = await currentSubscription();
 
 	if (!subscription) {
-		return [];
+		return { notifications: [], timeWindow: null };
 	}
 
-	const response = await postPushNotifications({ intent: "read", endpoint: subscription.endpoint });
-	return (await response.json()) as PushNotification[];
+	const response = await postPushNotifications({
+		intent: "read",
+		endpoint: subscription.endpoint,
+		"time-zone": getBrowserTimeZone() ?? "",
+	});
+
+	return (await response.json()) as PushSettings;
 }
 
-async function fetchPushNotifications(vapidPublicKey: string) {
-	const savedNotifications = await readPushNotifications();
+async function fetchPushSettings(vapidPublicKey: string) {
+	const savedSettings = await readPushSettings();
 
-	if (savedNotifications.length > 0) {
-		return savedNotifications;
+	if (savedSettings.notifications.length > 0) {
+		return savedSettings;
 	}
 
 	// iOS can lose a subscription without telling the service worker.
-	const notifications = rememberedDevice()?.notifications ?? [];
+	const device = rememberedDevice();
 
-	if (notifications.length === 0 || Notification.permission !== "granted") {
-		return [];
+	if (!device || Notification.permission !== "granted") {
+		return savedSettings;
 	}
 
-	const result = await savePushNotifications(notifications, vapidPublicKey, true);
-	return result === "saved" ? notifications : null;
+	const settings = { notifications: device.notifications, timeWindow: device.timeWindow ?? null };
+	const result = await savePushSettings(settings, vapidPublicKey, true);
+	return result === "saved" ? settings : null;
 }
 
 async function loadPushNotifications(vapidPublicKey: string): Promise<PushNotificationsState> {
@@ -124,19 +132,19 @@ async function loadPushNotifications(vapidPublicKey: string): Promise<PushNotifi
 	}
 
 	try {
-		const notifications = await navigator.locks.request(PUSH_NOTIFICATIONS_KEY, () =>
-			fetchPushNotifications(vapidPublicKey),
+		const settings = await navigator.locks.request(PUSH_NOTIFICATIONS_KEY, () =>
+			fetchPushSettings(vapidPublicKey),
 		);
 
-		return notifications ? { status: "ready", notifications } : { status: "failed" };
+		return settings ? { status: "ready", ...settings } : { status: "failed" };
 	} catch (error) {
 		captureException(error);
 		return { status: "failed" };
 	}
 }
 
-async function savePushNotifications(
-	notifications: readonly PushNotification[],
+async function savePushSettings(
+	{ notifications, timeWindow }: PushSettings,
 	vapidPublicKey: string,
 	renew: boolean,
 ): Promise<"failed" | "refused" | "saved"> {
@@ -171,7 +179,13 @@ async function savePushNotifications(
 			endpoint,
 			p256dh,
 			auth,
+			"time-zone": getBrowserTimeZone() ?? "",
 		};
+
+		if (timeWindow) {
+			fields["window-start"] = timeWindow.start;
+			fields["window-end"] = timeWindow.end;
+		}
 
 		for (const { type, offset, pausedUntil } of notifications) {
 			fields[`offset-${type}`] = String(offset);
@@ -186,6 +200,7 @@ async function savePushNotifications(
 		rememberDevice({
 			endpoint,
 			notifications: notifications.map(({ type, offset }) => ({ type, offset, pausedUntil: null })),
+			timeWindow,
 		});
 
 		return "saved";
@@ -197,7 +212,7 @@ async function savePushNotifications(
 
 async function readDoneToday(type: NotificationTypes) {
 	try {
-		const notifications = await readPushNotifications();
+		const { notifications } = await readPushSettings();
 		const notification = notifications.find((savedNotification) => savedNotification.type === type);
 
 		if (!notification) {
@@ -260,11 +275,11 @@ export function usePushNotifications(vapidPublicKey: string) {
 		void loadPushNotifications(vapidPublicKey).then(setState);
 	}
 
-	async function save(notifications: readonly PushNotification[]) {
+	async function save(settings: PushSettings) {
 		setSaveError(null);
 
 		const permission =
-			notifications.length > 0 ? await Notification.requestPermission() : "granted";
+			settings.notifications.length > 0 ? await Notification.requestPermission() : "granted";
 
 		if (permission === "denied") {
 			setState({ status: "blocked" });
@@ -279,8 +294,8 @@ export function usePushNotifications(vapidPublicKey: string) {
 		setSaving(true);
 
 		const result = await navigator.locks.request(PUSH_NOTIFICATIONS_KEY, () =>
-			savePushNotifications(
-				notifications,
+			savePushSettings(
+				settings,
 				vapidPublicKey,
 				state.status === "ready" && state.notifications.length === 0,
 			),
@@ -293,7 +308,7 @@ export function usePushNotifications(vapidPublicKey: string) {
 			return false;
 		}
 
-		setState({ status: "ready", notifications });
+		setState({ status: "ready", ...settings });
 		return true;
 	}
 

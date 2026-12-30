@@ -2,15 +2,17 @@ import { Dialog } from "@base-ui/react/dialog";
 import { clsx } from "clsx";
 import { useState, useSyncExternalStore } from "react";
 import { useTranslation } from "react-i18next";
-import type { NotificationTypes } from "@thatskyapplication/utility";
+import { type NotificationTypes, REPEATING_NOTIFICATION_TYPES } from "@thatskyapplication/utility";
 import { BellIcon, CloseIcon } from "~/components/InterfaceIcons.js";
 import { ScheduleNotificationRow } from "~/components/schedule/ScheduleNotificationRow.js";
+import { ScheduleNotificationWindow } from "~/components/schedule/ScheduleNotificationWindow.js";
 import { Sparkles } from "~/components/Sparkles.js";
 import { usePushNotifications } from "~/hooks/use-push-notifications.js";
 import {
 	PUSH_NOTIFICATION_GROUPS,
 	PUSH_NOTIFICATION_TYPES,
 	type PushNotification,
+	type TimeWindow,
 } from "~/utility/push-notifications.js";
 import {
 	COUNT_BADGE_CLASS,
@@ -20,6 +22,7 @@ import {
 	FORM_ERROR_BANNER_CLASS,
 	SECTION_HEADER_BUTTON_CLASS,
 } from "~/utility/styles.js";
+import type { TimePreferences } from "~/utility/time.js";
 
 const NOTIFICATIONS_SEEN_STORAGE_KEY = "push-notifications-seen" as const;
 
@@ -51,7 +54,13 @@ function hasSeenNotifications() {
 	}
 }
 
-export function ScheduleNotifications({ vapidPublicKey }: { vapidPublicKey: string }) {
+export function ScheduleNotifications({
+	preferences,
+	vapidPublicKey,
+}: {
+	preferences: TimePreferences;
+	vapidPublicKey: string;
+}) {
 	const { t } = useTranslation();
 	const { state, saving, saveError, load, save } = usePushNotifications(vapidPublicKey);
 	const seen = useSyncExternalStore(subscribeToStorage, hasSeenNotifications, () => true);
@@ -59,8 +68,11 @@ export function ScheduleNotifications({ vapidPublicKey }: { vapidPublicKey: stri
 	const [choices, setChoices] = useState<ReadonlyMap<NotificationTypes, PushNotification | null>>(
 		new Map(),
 	);
+	const [timeWindowChoice, setTimeWindowChoice] = useState<TimeWindow | null | undefined>();
 
 	const saved = state.status === "ready" ? state.notifications : [];
+	const savedTimeWindow = state.status === "ready" ? state.timeWindow : null;
+	const timeWindow = timeWindowChoice === undefined ? savedTimeWindow : timeWindowChoice;
 	const draft: PushNotification[] = [];
 	const showSparkles =
 		!seen && saved.length === 0 && (state.status === "ready" || state.status === "install");
@@ -78,7 +90,7 @@ export function ScheduleNotifications({ vapidPublicKey }: { vapidPublicKey: stri
 	}
 
 	async function saveDraft() {
-		setOpen(!(await save(draft)));
+		setOpen(!(await save({ notifications: draft, timeWindow })));
 	}
 
 	return (
@@ -86,6 +98,7 @@ export function ScheduleNotifications({ vapidPublicKey }: { vapidPublicKey: stri
 			onOpenChange={(nextOpen) => {
 				if (nextOpen) {
 					setChoices(new Map());
+					setTimeWindowChoice(undefined);
 					load();
 
 					try {
@@ -152,29 +165,43 @@ export function ScheduleNotifications({ vapidPublicKey }: { vapidPublicKey: stri
 					)}
 					{(state.status === "loading" || state.status === "ready") && (
 						<>
-							<div className="overflow-y-auto overscroll-contain border-y border-gray-200 px-3 py-3 dark:border-gray-700">
-								<fieldset
-									className="min-w-0 space-y-3"
-									disabled={saving || state.status === "loading"}
-								>
-									{PUSH_NOTIFICATION_GROUPS.map(({ label, types }) => (
-										<div aria-label={t(label)} key={label} role="group">
-											<p className="px-2 pb-1 text-sm font-semibold">{t(label)}</p>
-											{types.map((type) => (
-												<ScheduleNotificationRow
-													key={type}
-													notification={
-														draft.find((notification) => notification.type === type) ?? null
-													}
-													onChange={(notification) =>
-														setChoices(new Map(choices).set(type, notification))
-													}
-													type={type}
-												/>
-											))}
-										</div>
-									))}
-								</fieldset>
+							<div className="flex flex-col overflow-y-auto overscroll-contain border-y border-gray-200 dark:border-gray-700">
+								<div className="overscroll-contain px-3 py-3 [@media(min-height:32rem)]:overflow-y-auto">
+									<fieldset
+										className="min-w-0 space-y-3"
+										disabled={saving || state.status === "loading"}
+									>
+										{PUSH_NOTIFICATION_GROUPS.map(({ label, types }) => (
+											<div aria-label={t(label)} key={label} role="group">
+												<p className="px-2 pb-1 text-sm font-semibold">{t(label)}</p>
+												{types.map((type) => (
+													<ScheduleNotificationRow
+														key={type}
+														notification={
+															draft.find((notification) => notification.type === type) ?? null
+														}
+														onChange={(notification) =>
+															setChoices(new Map(choices).set(type, notification))
+														}
+														type={type}
+													/>
+												))}
+											</div>
+										))}
+									</fieldset>
+								</div>
+								{draft.some(({ type }) => REPEATING_NOTIFICATION_TYPES.has(type)) && (
+									<fieldset
+										className="min-w-0 shrink-0 border-t border-gray-200 px-3 py-2 dark:border-gray-700"
+										disabled={saving}
+									>
+										<ScheduleNotificationWindow
+											onChange={setTimeWindowChoice}
+											preferences={preferences}
+											timeWindow={timeWindow}
+										/>
+									</fieldset>
+								)}
 							</div>
 							{saveError && (
 								<p className={clsx(FORM_ERROR_BANNER_CLASS, "mx-4 mt-3")} role="alert">
@@ -186,9 +213,10 @@ export function ScheduleNotifications({ vapidPublicKey }: { vapidPublicKey: stri
 									<button
 										className="regular-link min-h-9"
 										disabled={saving}
-										onClick={() =>
-											setChoices(new Map(PUSH_NOTIFICATION_TYPES.map((type) => [type, null])))
-										}
+										onClick={() => {
+											setChoices(new Map(PUSH_NOTIFICATION_TYPES.map((type) => [type, null])));
+											setTimeWindowChoice(null);
+										}}
 										type="button"
 									>
 										{t("clear", { ns: "general" })}

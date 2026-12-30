@@ -100,6 +100,17 @@ export function textFieldClass(hasError: boolean, size: keyof typeof TEXT_FIELD_
 	);
 }
 
+export const CHECKBOX_LABEL_CLASS =
+	"flex min-h-9 cursor-pointer items-center gap-2 rounded-lg px-2 py-1 text-sm hover:bg-gray-100 has-focus-visible:outline-2 has-focus-visible:outline-blue-500 dark:hover:bg-gray-800" as const;
+
+export const CHECKBOX_CLASS = "size-4 shrink-0 accent-blue-600" as const;
+
+export const NATIVE_SELECT_CLASS =
+	"h-8 cursor-pointer appearance-none rounded-lg border ps-2 pe-7 text-base text-gray-900 tabular-nums focus-visible:outline-2 focus-visible:outline-blue-500 sm:text-sm dark:text-gray-100" as const;
+
+export const NATIVE_SELECT_ICON_CLASS =
+	"pointer-events-none absolute inset-y-0 end-2 my-auto size-4 text-gray-600 dark:text-gray-400" as const;
+
 export const SELECT_SURFACE_CLASSES = {
 	card: "bg-white dark:bg-gray-800",
 	page: "bg-gray-100 dark:bg-gray-900",

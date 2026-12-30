@@ -175,6 +175,9 @@ export interface NotificationsPush {
   endpoint: string;
   locale: string;
   p256dh: string;
+  time_zone: string | null;
+  window_end: string | null;
+  window_start: string | null;
 }
 
 export interface NotificationsPushTypes {
