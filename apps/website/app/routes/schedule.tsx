@@ -50,7 +50,6 @@ import { cardContainer } from "~/utility/discord-component-embed.server.js";
 import { DyeTypeToEmoji } from "~/utility/emojis.js";
 import { hexColour } from "~/utility/functions.js";
 import { fetchNestingWorkshopProps } from "~/utility/nesting-workshop.server.js";
-import { hasPushNotificationsAccess } from "~/utility/push-notifications.server.js";
 import { formatCountdownSeconds, inFinalMinute } from "~/utility/relative-time.js";
 import {
 	DOUBLE_HEART_PERIODS,
@@ -429,7 +428,6 @@ export const loader = async ({ request, context, url }: Route.LoaderArgs) => {
 		},
 	);
 
-	const pushNotificationsAccess = await hasPushNotificationsAccess(discordUser?.id);
 	const title = t("schedule.name", { ns: "features" });
 
 	const discordComponentEmbed = cardContainer({
@@ -455,7 +453,7 @@ export const loader = async ({ request, context, url }: Route.LoaderArgs) => {
 			]),
 			nestingWorkshop,
 			title,
-			vapidPublicKey: (pushNotificationsAccess && VAPID_PUBLIC_KEY) || null,
+			vapidPublicKey: VAPID_PUBLIC_KEY,
 		},
 		{ headers: { "Cache-Control": "no-store" } },
 	);
