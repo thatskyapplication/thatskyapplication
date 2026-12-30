@@ -25,6 +25,7 @@ import {
 	MenuIcon,
 	SettingsIcon,
 	CloseIcon,
+	SparkleIcon,
 } from "./InterfaceIcons.js";
 import { MobileUserContextMenuItem } from "./MobileUserContextMenuItem";
 import {
@@ -41,7 +42,7 @@ const NAVIGATION_TRIGGER_CLASS =
 	"button-focus flex items-center gap-2 rounded-lg px-3 py-2 text-sm font-medium transition-colors" as const;
 
 const NAVIGATION_ACTIVE_CLASS =
-	"bg-amber-100 text-amber-900 underline decoration-2 underline-offset-4 dark:bg-candlelight-300/15 dark:text-candlelight-200" as const;
+	"bg-amber-100 text-amber-900 dark:bg-candlelight-300/15 dark:text-candlelight-200" as const;
 
 const NAVIGATION_INACTIVE_CLASS =
 	"text-gray-600 hover:bg-gray-100 dark:text-gray-400 dark:hover:bg-gray-800" as const;
@@ -184,6 +185,26 @@ function DesktopNavigationLink({ item }: { item: NavigationItem }) {
 	);
 }
 
+function NavigationLabel({ active, children }: { active: boolean; children: string }) {
+	const line = <span className="h-px flex-1 rounded-[50%] bg-current" />;
+
+	return (
+		<span className="relative">
+			{children}
+			{active && (
+				<span
+					aria-hidden="true"
+					className="pointer-events-none absolute inset-x-0 -bottom-1.5 flex items-center gap-px"
+				>
+					{line}
+					<SparkleIcon className="size-2 shrink-0" />
+					{line}
+				</span>
+			)}
+		</span>
+	);
+}
+
 function DesktopNavigation({
 	activeGroupIds,
 	groups,
@@ -207,7 +228,7 @@ function DesktopNavigation({
 						render={<Link to="/caelus" />}
 					>
 						<CaelusIcon className="h-5 w-5" />
-						<span>{APPLICATION_NAME}</span>
+						<NavigationLabel active={isCaelusActive}>{APPLICATION_NAME}</NavigationLabel>
 					</NavigationMenu.Link>
 				</NavigationMenu.Item>
 				{groups.map((group) => {
@@ -222,7 +243,7 @@ function DesktopNavigation({
 									isActive ? NAVIGATION_ACTIVE_CLASS : NAVIGATION_INACTIVE_CLASS,
 								)}
 							>
-								<span>{group.label}</span>
+								<NavigationLabel active={isActive}>{group.label}</NavigationLabel>
 								<NavigationMenu.Icon
 									className={(state) => clsx("transition-transform", state.open && "rotate-180")}
 								>
