@@ -789,6 +789,10 @@ export const PATCH_NOTES: readonly PatchNote[] = [
 		identifier: "p356",
 		url: "https://thatgamecompany.helpshift.com/hc/en/17-sky-children-of-the-light/faq/1481-hotfix-35-6---november-26-2026---ios-android-huawei-playstation-steam",
 	},
+	{
+		date: "2027-01-05",
+		identifier: "p360",
+	},
 ];
 
 export function isPublishedPatchNote(patchNote: PatchNote): patchNote is PublishedPatchNote {
