@@ -6,6 +6,7 @@ import {
 	isRouteErrorResponse,
 	type ShouldRevalidateFunctionArgs,
 	useLocation,
+	useRouteLoaderData,
 } from "react-router";
 import {
 	CDN,
@@ -34,6 +35,7 @@ import { ExternalLink } from "~/components/ExternalLink";
 import {
 	ChevronLeftIcon,
 	PencilIcon,
+	PlusIcon,
 	GlobeIcon,
 	MapPinIcon,
 	TrophyIcon,
@@ -57,6 +59,7 @@ import { useRegionDisplayNames } from "~/hooks/use-region-display-names.js";
 import { getInstance, getLocale } from "~/middleware/i18next.js";
 import { getRequestSession } from "~/middleware/session";
 import pino from "~/pino.js";
+import type { loader as rootLoader } from "~/root";
 import { getCDNURLFromMatches } from "~/utility/cdn.js";
 import { WEBSITE_COLOUR } from "~/utility/constants.js";
 import { fitsDiscordComponentEmbed } from "~/utility/discord-component-embed.server.js";
@@ -75,10 +78,13 @@ interface RecognitionBadgeData {
 	label: string;
 }
 
-export function ErrorBoundary({ error }: Route.ErrorBoundaryProps) {
+export function ErrorBoundary({ error, params }: Route.ErrorBoundaryProps) {
 	const { t } = useTranslation();
+	const discordUser = useRouteLoaderData<typeof rootLoader>("root")?.user;
 
 	if (isRouteErrorResponse(error) && error.status === 404) {
+		const isOwner = discordUser?.id === params.userId;
+
 		return (
 			<CentredSitePage>
 				<div className="max-w-lg text-center">
@@ -87,25 +93,35 @@ export function ErrorBoundary({ error }: Route.ErrorBoundaryProps) {
 							<SkyProfilesIcon className="h-12 w-12 text-gray-400 dark:text-gray-500" />
 						</div>
 						<h1 className="mb-4 text-3xl font-bold text-gray-900 dark:text-gray-100">
-							Unknown Sky Kid
+							{isOwner ? t("sky-profile.name", { ns: "features" }) : "Unknown Sky Kid"}
 						</h1>
 						<p className="mb-2 text-lg text-gray-600 dark:text-gray-300">
-							This Sky kid seems to have flown away... and hit a wall.
+							{isOwner
+								? t("sky-profile.no-sky-profile-invoker", { ns: "features" })
+								: "This Sky kid seems to have flown away... and hit a wall."}
 						</p>
 					</div>
 					<div className="flex flex-col justify-center gap-3 sm:flex-row">
-						<ActionLink size="large" to="/sky-profiles" variant="primary">
+						{isOwner && (
+							<ActionLink size="large" to="/me/sky-profile" variant="primary">
+								<PlusIcon className="h-5 w-5" />
+								{t("sky-profile.create", { ns: "features" })}
+							</ActionLink>
+						)}
+						<ActionLink size="large" to="/sky-profiles" variant={isOwner ? "secondary" : "primary"}>
 							<ChevronLeftIcon className="h-5 w-5" />
 							{t("sky-profile.name-plural", { ns: "features" })}
 						</ActionLink>
-						<ActionLink size="large" to="/sky-profiles/random" variant="secondary">
-							<EmojiIcon
-								className="h-5 w-5"
-								emoji={MISCELLANEOUS_EMOJIS.QuestionMark}
-								label="Question mark icon."
-							/>
-							{t("sky-profile.random", { ns: "features" })}
-						</ActionLink>
+						{!isOwner && (
+							<ActionLink size="large" to="/sky-profiles/random" variant="secondary">
+								<EmojiIcon
+									className="h-5 w-5"
+									emoji={MISCELLANEOUS_EMOJIS.QuestionMark}
+									label="Question mark icon."
+								/>
+								{t("sky-profile.random", { ns: "features" })}
+							</ActionLink>
+						)}
 					</div>
 				</div>
 			</CentredSitePage>
