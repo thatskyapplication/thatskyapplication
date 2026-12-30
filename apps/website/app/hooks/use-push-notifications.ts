@@ -1,7 +1,13 @@
 import { captureException } from "@sentry/react-router";
 import { useEffect, useState } from "react";
 import type { NotificationTypes } from "@thatskyapplication/utility";
-import type { PushNotification, PushSettings, TimeWindow } from "~/utility/push-notifications.js";
+import { cookieStoreSet } from "~/utility/cookie-store.client.js";
+import {
+	PUSH_NOTIFICATION_COUNT_COOKIE,
+	type PushNotification,
+	type PushSettings,
+	type TimeWindow,
+} from "~/utility/push-notifications.js";
 import { getBrowserTimeZone } from "~/utility/time-zone.js";
 
 const PUSH_NOTIFICATIONS_KEY = "push-notifications" as const;
@@ -269,6 +275,20 @@ export function usePushNotifications(vapidPublicKey: string, timeZone: string) {
 	useEffect(() => {
 		void loadPushNotifications(vapidPublicKey).then(setState);
 	}, [vapidPublicKey, timeZone]);
+
+	useEffect(() => {
+		if (state.status === "loading" || state.status === "failed") {
+			return;
+		}
+
+		const count = state.status === "ready" ? state.notifications.length : 0;
+
+		void cookieStoreSet({
+			name: PUSH_NOTIFICATION_COUNT_COOKIE,
+			value: String(count),
+			maxAge: count > 0 ? 31536000 : 0,
+		});
+	}, [state]);
 
 	function load() {
 		setSaveError(null);

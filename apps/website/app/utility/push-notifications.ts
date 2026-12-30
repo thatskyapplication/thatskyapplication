@@ -4,6 +4,8 @@ import {
 	type NotificationTypes,
 } from "@thatskyapplication/utility";
 
+export const PUSH_NOTIFICATION_COUNT_COOKIE = "push_notification_count" as const;
+
 const PUSH_NOTIFICATION_GROUP_LABELS = [
 	"general:light",
 	"features:schedule.filter-activities",

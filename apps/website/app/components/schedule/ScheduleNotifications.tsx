@@ -56,9 +56,11 @@ function hasSeenNotifications() {
 }
 
 export function ScheduleNotifications({
+	initialCount,
 	preferences,
 	vapidPublicKey,
 }: {
+	initialCount: number;
 	preferences: TimePreferences;
 	vapidPublicKey: string;
 }) {
@@ -76,6 +78,7 @@ export function ScheduleNotifications({
 	const [timeWindowChoice, setTimeWindowChoice] = useState<TimeWindow | null | undefined>();
 
 	const saved = state.status === "ready" ? state.notifications : [];
+	const count = state.status === "loading" ? initialCount : saved.length;
 	const savedTimeWindow = state.status === "ready" ? state.timeWindow : null;
 	const timeWindow = timeWindowChoice === undefined ? savedTimeWindow : timeWindowChoice;
 	const draft: PushNotification[] = [];
@@ -129,7 +132,7 @@ export function ScheduleNotifications({
 					{showSparkles && <Sparkles className="-scale-x-100" />}
 				</span>
 				<span className="max-sm:sr-only">{t("notifications.title", { ns: "features" })}</span>
-				{saved.length > 0 && <span className={COUNT_BADGE_CLASS}>{saved.length}</span>}
+				{count > 0 && <span className={COUNT_BADGE_CLASS}>{count}</span>}
 			</Dialog.Trigger>
 			<Dialog.Portal>
 				<Dialog.Backdrop className={DIALOGUE_BACKDROP_CLASS} />

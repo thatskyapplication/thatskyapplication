@@ -50,6 +50,7 @@ import { cardContainer } from "~/utility/discord-component-embed.server.js";
 import { DyeTypeToEmoji } from "~/utility/emojis.js";
 import { hexColour } from "~/utility/functions.js";
 import { fetchNestingWorkshopProps } from "~/utility/nesting-workshop.server.js";
+import { PUSH_NOTIFICATION_COUNT_COOKIE } from "~/utility/push-notifications.js";
 import { formatCountdownSeconds, inFinalMinute } from "~/utility/relative-time.js";
 import {
 	DOUBLE_HEART_PERIODS,
@@ -420,6 +421,7 @@ export const loader = async ({ request, context, url }: Route.LoaderArgs) => {
 	const preferences = getTimePreferences(request, context);
 	const t = getInstance(context).getFixedT(getLocale(context));
 	const discordUser = getRequestSession(context).get("discord_user");
+	const cookies = parseCookie(request.headers.get("Cookie") ?? "");
 
 	const nestingWorkshop = await fetchNestingWorkshopProps(now.toPlainDate(), discordUser?.id).catch(
 		(error: unknown) => {
@@ -444,9 +446,8 @@ export const loader = async ({ request, context, url }: Route.LoaderArgs) => {
 			initialTimestamp,
 			...preferences,
 			initialView: buildScheduleView(initialTimestamp, preferences, t, nestingWorkshop),
-			initialHidden: parseHiddenSchedules(
-				parseCookie(request.headers.get("Cookie") ?? "")[HIDDEN_SCHEDULES_COOKIE],
-			),
+			initialHidden: parseHiddenSchedules(cookies[HIDDEN_SCHEDULES_COOKIE]),
+			initialNotificationCount: Number(cookies[PUSH_NOTIFICATION_COUNT_COOKIE] ?? 0),
 			transitions: shardEruption(now)?.timestamps.flatMap(({ start, end }) => [
 				start.epochMilliseconds,
 				end.epochMilliseconds,
@@ -675,6 +676,7 @@ export default function Schedule({ loaderData }: Route.ComponentProps) {
 		hour12,
 		initialView,
 		initialHidden,
+		initialNotificationCount,
 		transitions,
 		nestingWorkshop,
 		vapidPublicKey,
@@ -752,6 +754,7 @@ export default function Schedule({ loaderData }: Route.ComponentProps) {
 									<div className="ms-auto flex items-center">
 										{vapidPublicKey && (
 											<ScheduleNotifications
+												initialCount={initialNotificationCount}
 												preferences={preferences}
 												vapidPublicKey={vapidPublicKey}
 											/>
