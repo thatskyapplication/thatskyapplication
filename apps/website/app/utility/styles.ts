@@ -101,7 +101,7 @@ export function textFieldClass(hasError: boolean, size: keyof typeof TEXT_FIELD_
 }
 
 export const CHECKBOX_LABEL_CLASS =
-	"flex min-h-9 cursor-pointer items-center gap-2 rounded-lg px-2 py-1 text-sm hover:bg-gray-100 has-focus-visible:outline-2 has-focus-visible:outline-blue-500 dark:hover:bg-gray-800" as const;
+	"flex min-h-9 items-center gap-2 rounded-lg px-2 py-1 text-sm has-focus-visible:outline-2 has-focus-visible:outline-blue-500 has-enabled:cursor-pointer has-enabled:hover:bg-gray-100 dark:has-enabled:hover:bg-gray-800" as const;
 
 export const CHECKBOX_CLASS = "size-4 shrink-0 accent-blue-600" as const;
 

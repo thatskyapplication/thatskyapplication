@@ -263,13 +263,22 @@ export default function App({ loaderData }: Route.ComponentProps) {
 	}, [locale, i18n]);
 
 	useEffect(() => {
-		const browserTimeZone = getBrowserTimeZone();
+		let knownTimeZone = timeZoneEstimated ? null : timeZone;
 
-		if (!browserTimeZone || (!timeZoneEstimated && browserTimeZone === timeZone)) {
-			return;
+		function updateTimeZone() {
+			const browserTimeZone = getBrowserTimeZone();
+
+			if (!browserTimeZone || browserTimeZone === knownTimeZone) {
+				return;
+			}
+
+			knownTimeZone = browserTimeZone;
+			void persistBrowserTimeZone(browserTimeZone).then(revalidate);
 		}
 
-		void persistBrowserTimeZone(browserTimeZone).then(revalidate);
+		updateTimeZone();
+		document.addEventListener("visibilitychange", updateTimeZone);
+		return () => document.removeEventListener("visibilitychange", updateTimeZone);
 	}, [timeZone, timeZoneEstimated, revalidate]);
 
 	return (

@@ -260,14 +260,15 @@ export function useDoneToday(type: NotificationTypes, start: string) {
 	return { status, markDone };
 }
 
-export function usePushNotifications(vapidPublicKey: string) {
+export function usePushNotifications(vapidPublicKey: string, timeZone: string) {
 	const [state, setState] = useState<PushNotificationsState>({ status: "loading" });
 	const [saving, setSaving] = useState(false);
 	const [saveError, setSaveError] = useState<"dismissed" | "failed" | "refused" | null>(null);
 
+	// Loading also moves the saved hours to the device's current time zone.
 	useEffect(() => {
 		void loadPushNotifications(vapidPublicKey).then(setState);
-	}, [vapidPublicKey]);
+	}, [vapidPublicKey, timeZone]);
 
 	function load() {
 		setSaveError(null);

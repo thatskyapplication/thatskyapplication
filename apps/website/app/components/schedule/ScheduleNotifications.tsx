@@ -62,7 +62,11 @@ export function ScheduleNotifications({
 	vapidPublicKey: string;
 }) {
 	const { t } = useTranslation();
-	const { state, saving, saveError, load, save } = usePushNotifications(vapidPublicKey);
+	const { state, saving, saveError, load, save } = usePushNotifications(
+		vapidPublicKey,
+		preferences.timeZone,
+	);
+
 	const seen = useSyncExternalStore(subscribeToStorage, hasSeenNotifications, () => true);
 	const [open, setOpen] = useState(false);
 	const [choices, setChoices] = useState<ReadonlyMap<NotificationTypes, PushNotification | null>>(
@@ -89,8 +93,11 @@ export function ScheduleNotifications({
 		}
 	}
 
+	const hasRepeating = draft.some(({ type }) => REPEATING_NOTIFICATION_TYPES.has(type));
+
 	async function saveDraft() {
-		setOpen(!(await save({ notifications: draft, timeWindow })));
+		const settings = { notifications: draft, timeWindow: draft.length > 0 ? timeWindow : null };
+		setOpen(!(await save(settings)));
 	}
 
 	return (
@@ -190,18 +197,19 @@ export function ScheduleNotifications({
 										))}
 									</fieldset>
 								</div>
-								{draft.some(({ type }) => REPEATING_NOTIFICATION_TYPES.has(type)) && (
-									<fieldset
-										className="min-w-0 shrink-0 border-t border-gray-200 px-3 py-2 dark:border-gray-700"
-										disabled={saving}
-									>
-										<ScheduleNotificationWindow
-											onChange={setTimeWindowChoice}
-											preferences={preferences}
-											timeWindow={timeWindow}
-										/>
-									</fieldset>
-								)}
+								<fieldset
+									className={clsx(
+										"min-w-0 shrink-0 border-t border-gray-200 px-3 py-2 dark:border-gray-700",
+										!hasRepeating && "*:opacity-60",
+									)}
+									disabled={saving || state.status === "loading" || !hasRepeating}
+								>
+									<ScheduleNotificationWindow
+										onChange={setTimeWindowChoice}
+										preferences={preferences}
+										timeWindow={timeWindow}
+									/>
+								</fieldset>
 							</div>
 							{saveError && (
 								<p className={clsx(FORM_ERROR_BANNER_CLASS, "mx-4 mt-3")} role="alert">
