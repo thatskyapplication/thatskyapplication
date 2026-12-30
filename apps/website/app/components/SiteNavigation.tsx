@@ -16,6 +16,7 @@ import { APPLICATION_NAME, INVITE_SUPPORT_SERVER_URL } from "~/utility/constants
 import { avatarURL } from "~/utility/functions";
 import { MAJOR_HEADING_CLASS, NOTE_CLASS } from "~/utility/styles.js";
 import type { DiscordUser } from "~/utility/types";
+import { ActionLink } from "./ActionButton.js";
 import { DesktopUserContextMenuItem } from "./DesktopUserContextMenuItem";
 import {
 	ChevronDownIcon,
@@ -37,10 +38,10 @@ import {
 } from "./SkyIcons.js";
 
 const NAVIGATION_TRIGGER_CLASS =
-	"flex items-center gap-2 rounded-lg px-3 py-2 text-sm font-medium transition-colors" as const;
+	"button-focus flex items-center gap-2 rounded-lg px-3 py-2 text-sm font-medium transition-colors" as const;
 
 const NAVIGATION_ACTIVE_CLASS =
-	"bg-blue-100 text-blue-700 dark:bg-blue-900/30 dark:text-blue-300" as const;
+	"bg-amber-100 text-amber-900 underline decoration-2 underline-offset-4 dark:bg-candlelight-300/15 dark:text-candlelight-200" as const;
 
 const NAVIGATION_INACTIVE_CLASS =
 	"text-gray-600 hover:bg-gray-100 dark:text-gray-400 dark:hover:bg-gray-800" as const;
@@ -136,13 +137,14 @@ function LoginButton() {
 	const { t } = useTranslation();
 
 	return (
-		<Link
-			className="flex items-center gap-2 rounded-lg bg-discord-button px-3 py-2 text-sm font-medium text-white transition-colors hover:bg-blue-700"
+		<ActionLink
+			size="small"
+			variant="secondary"
 			to={`/login?returnTo=${encodeURIComponent(currentPath)}`}
 		>
 			<LogInIcon className="h-4 w-4" />
 			<span className="hidden sm:inline">{t("sign-in", { ns: "general" })}</span>
-		</Link>
+		</ActionLink>
 	);
 }
 
@@ -214,6 +216,7 @@ function DesktopNavigation({
 					return (
 						<NavigationMenu.Item key={group.id}>
 							<NavigationMenu.Trigger
+								aria-current={isActive ? "true" : undefined}
 								className={clsx(
 									NAVIGATION_TRIGGER_CLASS,
 									isActive ? NAVIGATION_ACTIVE_CLASS : NAVIGATION_INACTIVE_CLASS,
@@ -346,14 +349,15 @@ function MobileMenu({ onClose, user, userDisplayName, userIconURL }: MobileMenuP
 							</div>
 						) : (
 							<div className="mb-4">
-								<Link
-									className="flex w-full items-center justify-center gap-2 rounded-lg bg-discord-button px-3 py-2 text-sm font-medium text-white transition-colors hover:bg-blue-700"
+								<ActionLink
+									className="w-full"
+									variant="secondary"
 									onClick={onClose}
 									to={`/login?returnTo=${encodeURIComponent(currentPath)}`}
 								>
 									<LogInIcon className="h-4 w-4" />
 									{t("sign-in-with-discord", { ns: "general" })}
-								</Link>
+								</ActionLink>
 							</div>
 						)}
 
@@ -559,13 +563,10 @@ export function SiteFooter() {
 						<p className="mb-6 max-w-md text-gray-600 dark:text-gray-400">
 							{t("website-description", { ns: "general" })}
 						</p>
-						<Link
-							className="mb-6 inline-flex items-center gap-2 rounded-lg border border-pink-300 bg-pink-500 px-4 py-2 text-sm font-medium text-white shadow-sm transition-colors hover:border-pink-200 hover:bg-pink-600"
-							to="/donate"
-						>
-							<DonateIcon className="h-4 w-4 text-pink-100" />
+						<ActionLink className="mb-6" to="/donate" variant="primary">
+							<DonateIcon className="h-4 w-4" />
 							{t("donate", { ns: "general" })}
-						</Link>
+						</ActionLink>
 						<div className="flex gap-4">
 							<a
 								aria-label={t("navigation.join-discord-server", { ns: "general" })}

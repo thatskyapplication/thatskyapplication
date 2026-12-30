@@ -6,6 +6,7 @@ import {
 	NotificationTypeToLocaleKey,
 	REPEATING_NOTIFICATION_TYPES,
 } from "@thatskyapplication/utility";
+import { ActionButton } from "~/components/ActionButton.js";
 import { CheckIcon } from "~/components/InterfaceIcons.js";
 import { useDoneToday } from "~/hooks/use-push-notifications.js";
 import { FIELD_ERROR_CLASS } from "~/utility/styles.js";
@@ -47,14 +48,14 @@ function Banner({
 			{status === "done" ? (
 				<CheckIcon className="size-5 shrink-0 text-green-700 dark:text-green-400" />
 			) : (
-				<button
-					className="min-h-9 shrink-0 rounded-lg bg-blue-600 px-4 text-sm font-medium text-white hover:bg-blue-700 disabled:opacity-60"
+				<ActionButton
+					className="shrink-0"
 					disabled={status === "saving"}
 					onClick={() => void markDone()}
-					type="button"
+					variant="primary"
 				>
 					{t("notifications.push-done-today", { ns: "features" })}
-				</button>
+				</ActionButton>
 			)}
 		</div>
 	);

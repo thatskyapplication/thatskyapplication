@@ -1,6 +1,7 @@
 import { SiDiscord } from "@icons-pack/react-simple-icons";
 import { useTranslation } from "react-i18next";
 import { Link } from "react-router";
+import { ActionAnchor } from "~/components/ActionButton.js";
 import { SitePage } from "~/components/PageLayout";
 import { caelusLinks } from "~/utility/caelus";
 import {
@@ -28,15 +29,16 @@ export default function CaelusIndex() {
 						The Discord application for Sky: Children of the Light.
 					</p>
 					<div className="mt-8 flex gap-3">
-						<a
-							className="inline-flex items-center gap-2 rounded-xl bg-discord-button px-6 py-3 font-semibold text-white no-underline transition-colors hover:bg-discord-button/80"
+						<ActionAnchor
 							href={INVITE_APPLICATION_URL}
 							rel="noopener noreferrer"
+							size="large"
 							target="_blank"
+							variant="primary"
 						>
 							<SiDiscord className="h-5 w-5" />
 							Add to server
-						</a>
+						</ActionAnchor>
 					</div>
 				</div>
 

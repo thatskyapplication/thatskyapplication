@@ -145,9 +145,9 @@ function DailyGuidesNestingWorkshopFields({
 								<button
 									aria-pressed={selected}
 									className={clsx(
-										"inline-flex cursor-pointer items-center gap-1.5 rounded-full border py-1 pr-3 pl-1 text-xs font-medium transition disabled:cursor-not-allowed disabled:opacity-50",
+										"button-focus inline-flex cursor-pointer items-center gap-1.5 rounded-full border py-1 pr-3 pl-1 text-xs font-medium transition disabled:cursor-not-allowed disabled:opacity-50",
 										selected
-											? "border-transparent bg-gray-900 text-gray-50 hover:bg-gray-800 dark:bg-gray-100 dark:text-gray-900 dark:hover:bg-gray-300"
+											? "candlelight-button"
 											: "border-gray-300 bg-transparent text-gray-700 hover:bg-black/5 dark:border-gray-600 dark:text-gray-300 dark:hover:bg-white/10",
 									)}
 									disabled={disabled || (full && !selected)}

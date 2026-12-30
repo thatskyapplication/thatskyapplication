@@ -27,6 +27,7 @@ import {
 	CatalogueCollection,
 	CatalogueCollectionToLocaleKey,
 } from "@thatskyapplication/utility";
+import { ActionButton, ActionLink } from "~/components/ActionButton.js";
 import { EmojiIcon } from "~/components/EmojiIcon.js";
 import { ChevronRightIcon, ReceiptIcon } from "~/components/InterfaceIcons.js";
 import { CARD_CLASS, eventAnchor, LINK_CARD_CLASS } from "~/utility/catalogue.js";
@@ -228,14 +229,11 @@ export function StartView({
 				<ChevronRightIcon className="size-4 shrink-0 text-gray-600 dark:text-gray-400" />
 			</Link>
 
-			<Link
-				className="inline-flex w-fit items-center gap-2 rounded-lg border border-gray-200 bg-gray-100 px-4 py-2.5 text-sm font-medium text-gray-900 transition-colors hover:bg-gray-100/50 dark:border-gray-700 dark:bg-gray-900 dark:text-gray-100 dark:hover:bg-gray-900/50"
-				to="?view=total-spent"
-			>
+			<ActionLink className="w-fit" to="?view=total-spent" variant="neutral">
 				<ReceiptIcon className="h-4 w-4 text-gray-600 dark:text-gray-400" />
 				{t("catalogue.total-spent", { ns: "features" })}
 				<ChevronRightIcon className="h-4 w-4 text-gray-600 dark:text-gray-400" />
-			</Link>
+			</ActionLink>
 
 			<div className={clsx(CARD_CLASS, "flex flex-wrap items-center justify-between gap-3")}>
 				<p className="text-sm text-gray-600 dark:text-gray-400">
@@ -244,19 +242,15 @@ export function StartView({
 				<fetcher.Form method="post">
 					<input name="intent" type="hidden" value="settings-everything" />
 					<input name="enabled" type="hidden" value={String(!optimisticShowEverythingButton)} />
-					<button
-						className={clsx(
-							"rounded-md px-3 py-1.5 text-sm font-medium text-white transition-colors",
-							optimisticShowEverythingButton
-								? "bg-red-600 hover:bg-red-700"
-								: "bg-green-600 hover:bg-green-700",
-						)}
+					<ActionButton
+						size="small"
 						type="submit"
+						variant={optimisticShowEverythingButton ? "danger" : "primary"}
 					>
 						{optimisticShowEverythingButton
 							? t("catalogue.settings-button-label-disable", { ns: "features" })
 							: t("catalogue.settings-button-label-enable", { ns: "features" })}
-					</button>
+					</ActionButton>
 				</fetcher.Form>
 			</div>
 		</>

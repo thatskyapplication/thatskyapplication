@@ -435,10 +435,10 @@ export default function AdminFriendshipActions({ actionData, loaderData }: Route
 									<button
 										aria-pressed={!hidden}
 										className={clsx(
-											"inline-flex cursor-pointer items-center rounded-full border px-2 py-1 text-xs font-medium transition",
+											"button-focus inline-flex cursor-pointer items-center rounded-full border px-2 py-1 text-xs font-medium transition",
 											hidden
 												? "border-gray-300 bg-transparent text-gray-600 line-through hover:bg-black/5 dark:border-gray-600 dark:text-gray-400 dark:hover:bg-white/10"
-												: "border-transparent bg-gray-900 text-gray-50 hover:bg-gray-800 dark:bg-gray-100 dark:text-gray-900 dark:hover:bg-gray-300",
+												: "candlelight-button",
 										)}
 										onClick={() => toggleType(group.type)}
 										type="button"

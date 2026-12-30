@@ -1,4 +1,5 @@
-import { Link, useNavigate } from "react-router";
+import { useNavigate } from "react-router";
+import { ActionLink } from "./ActionButton.js";
 import { ArrowLeftIcon } from "./InterfaceIcons.js";
 
 export function BackButton({
@@ -13,8 +14,8 @@ export function BackButton({
 	const navigate = useNavigate();
 
 	return (
-		<Link
-			className="inline-flex w-fit items-center gap-1.5 rounded-lg border border-gray-200 bg-gray-100 px-3 py-1.5 text-sm font-medium text-gray-900 transition-colors hover:bg-gray-100/50 dark:border-gray-700 dark:bg-gray-900 dark:text-gray-100 dark:hover:bg-gray-900/50"
+		<ActionLink
+			className="w-fit"
 			onClick={(event) => {
 				if (
 					restorePreviousLocation &&
@@ -28,10 +29,12 @@ export function BackButton({
 					void navigate(-1);
 				}
 			}}
+			size="small"
 			to={to}
+			variant="neutral"
 		>
 			<ArrowLeftIcon aria-hidden="true" className="h-4 w-4" />
 			{label}
-		</Link>
+		</ActionLink>
 	);
 }

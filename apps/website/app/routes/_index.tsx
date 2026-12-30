@@ -6,6 +6,7 @@ import { Fragment } from "react";
 import { useTranslation } from "react-i18next";
 import { Link } from "react-router";
 import { CROWDIN_URL, WEBSITE_URL } from "@thatskyapplication/utility";
+import { ActionLink } from "~/components/ActionButton.js";
 import {
 	CaelusIcon,
 	CalendarIcon,
@@ -501,13 +502,10 @@ export default function Index() {
 							<social.Icon className="h-4 w-4" />
 						</a>
 					))}
-					<Link
-						className="inline-flex items-center gap-2 rounded-lg border border-pink-300 bg-pink-500 px-4 py-2 text-sm font-medium text-white shadow-sm transition-colors hover:border-pink-200 hover:bg-pink-600"
-						to="/donate"
-					>
-						<DonateIcon className="h-4 w-4 text-pink-100" />
+					<ActionLink to="/donate" variant="primary">
+						<DonateIcon className="h-4 w-4" />
 						{t("donate", { ns: "general" })}
-					</Link>
+					</ActionLink>
 				</div>
 				<div className="flex flex-wrap items-center justify-center gap-x-3 gap-y-1 text-[0.7rem] text-sky-200/60 sm:text-xs">
 					{footerLinks.map((link, index) => (
