@@ -366,7 +366,7 @@ function MobileMenu({ onClose, user, userDisplayName, userIconURL }: MobileMenuP
 		caelusItem,
 		...navigationGroups.flatMap(({ items }) => items.filter((item) => !item.external)),
 	]
-		.toSorted((a, b) => b.to.length - a.to.length)
+		.sort((a, b) => b.to.length - a.to.length)
 		.find(({ to }) => matchPath({ path: to, end: false }, location.pathname));
 	const current = currentItem && matchPath(currentItem.to, location.pathname) ? "page" : "location";
 
