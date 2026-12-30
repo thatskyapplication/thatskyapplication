@@ -58,7 +58,7 @@ test("Families are indexed newest first.", () => {
 
 test("A family names itself after its latest occurrence.", () => {
 	for (const family of skyEventFamilies().values()) {
-		const [firstName] = [...family.names.keys()];
+		const firstName = family.names.firstKey();
 
 		ok(
 			firstName === family.latest.name,

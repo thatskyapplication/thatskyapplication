@@ -410,13 +410,13 @@ function eventEntries(context: ViewContext) {
 
 	const eventTicketsToggle = checklistToggle(checklist, "event_tickets", t, eventsWithTickets.size);
 
-	const currentEvents = skyCurrentEvents(now).toSorted((a, b) =>
+	const currentEvents = [...skyCurrentEvents(now).values()].sort((a, b) =>
 		Temporal.ZonedDateTime.compare(a.end, b.end),
 	);
 
 	const entries: ActiveEntry[] = [];
 
-	for (const event of currentEvents.values()) {
+	for (const event of currentEvents) {
 		const { dailyEventTicketsLeft, poolEventTicketsLeft } = event.remainingEventTickets(
 			checklist?.event_tickets ? nextDailyReset(now) : now,
 		);

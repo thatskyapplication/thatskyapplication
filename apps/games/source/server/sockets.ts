@@ -173,14 +173,16 @@ export async function broadcast(instanceId: string) {
 	const primaryUserId = primaryFor(instanceId);
 	const shared = new Map<Locales, SharedState>();
 
+	const locales = new Set(instance.values().map((connection) => connection.locale));
+
 	await Promise.all(
-		[...new Set([...instance].map((connection) => connection.locale))].map(async (locale) => {
+		locales.values().map(async (locale) => {
 			shared.set(locale, await sharedStateFor(primaryUserId, instanceId, locale));
 		}),
 	);
 
 	await Promise.all(
-		[...instance].map(async (connection) => {
+		instance.values().map(async (connection) => {
 			if (connection.socket.readyState !== connection.socket.OPEN) {
 				return;
 			}

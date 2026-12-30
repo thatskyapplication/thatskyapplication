@@ -122,7 +122,7 @@ function MeSkyProfileEditor({ loaderData, actionData, showSuccess }: MeSkyProfil
 		() => Temporal.Instant.fromEpochMilliseconds(nowMillis).toZonedDateTimeISO(TIME_ZONE),
 		[nowMillis],
 	);
-	const availableSeasonIds = [...skySeasons(now).keys()];
+	const availableSeasons = skySeasons(now);
 	const editor = useSkyProfileEditor({
 		imageInvalidMessage: t("asset-image-invalid", {
 			ns: "general",
@@ -172,7 +172,7 @@ function MeSkyProfileEditor({ loaderData, actionData, showSuccess }: MeSkyProfil
 		name: displayNames.of(country) ?? country,
 		value: country,
 	})).sort((a, b) => a.name.localeCompare(b.name, i18n.language));
-	const spiritOptions = [...spirits(now).values()]
+	const spiritOptions = spirits(now)
 		.map((spirit) => ({
 			label: t(`spirits.${spirit.id}`, { ns: "general" }),
 			value: spirit.id.toString(),
@@ -586,7 +586,7 @@ function MeSkyProfileEditor({ loaderData, actionData, showSuccess }: MeSkyProfil
 									<div className="rounded-xl border border-gray-300 bg-white/60 p-2 dark:border-gray-600 dark:bg-gray-800/40">
 										<div className="hide-scrollbar max-h-80 overflow-y-auto">
 											<div className="grid grid-cols-1 gap-2 sm:grid-cols-2">
-												{availableSeasonIds.map((season) => {
+												{availableSeasons.map(({ id: season }) => {
 													const selected = seasonValues.includes(season);
 													const seasonEmoji = SeasonIdToSeasonalEmoji[season];
 

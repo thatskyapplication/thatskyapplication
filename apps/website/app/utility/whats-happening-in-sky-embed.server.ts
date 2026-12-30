@@ -87,11 +87,9 @@ export function whatsHappeningInSkyDiscordEmbed({
 		);
 	}
 
-	const events = [
-		...skyCurrentEvents(now)
-			.toSorted((a, b) => Temporal.ZonedDateTime.compare(a.end, b.end))
-			.values(),
-	];
+	const events = [...skyCurrentEvents(now).values()].sort((a, b) =>
+		Temporal.ZonedDateTime.compare(a.end, b.end),
+	);
 
 	const nextEvent = skyUpcomingEvents(now)
 		.toSorted((a, b) => Temporal.ZonedDateTime.compare(a.start, b.start))

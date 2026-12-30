@@ -48,36 +48,34 @@ test("Each elder is the registered elder of its realm.", () => {
 
 test("Each realm's roster matches the standard spirits that resolve to it.", () => {
 	for (const realm of KINGDOM.realms.values()) {
-		const derived = [...KINGDOM.standardSpirits.values()].filter(
-			(spirit) => spirit.realm === realm.name,
-		);
+		const derived = KINGDOM.standardSpirits.filter((spirit) => spirit.realm === realm.name);
 
-		equal(realm.spirits.size, derived.length);
+		equal(realm.spirits.size, derived.size);
 
-		for (const spirit of derived) {
+		for (const spirit of derived.values()) {
 			ok(realm.spirits.has(spirit.id));
 		}
 	}
 });
 
 test("groupFor returns the collection a spirit belongs to, or null.", () => {
-	const standard = [...KINGDOM.standardSpirits.values()][0]!;
+	const standard = KINGDOM.standardSpirits.first()!;
 	equal(KINGDOM.groupFor(standard.id), KINGDOM.realms.get(standard.realm)!.spirits);
 
-	const elder = [...KINGDOM.elderSpirits.values()][0]!;
+	const elder = KINGDOM.elderSpirits.first()!;
 	equal(KINGDOM.groupFor(elder.id), KINGDOM.elderSpirits);
 
-	const season = [...SEASONS.values()].find((season) => season.spirits.size > 0)!;
+	const season = SEASONS.find((season) => season.spirits.size > 0)!;
 	equal(KINGDOM.groupFor(season.guide.id), season.spiritsWithGuide);
 
-	const seasonal = [...season.spirits.values()][0]!;
+	const seasonal = season.spirits.first()!;
 	equal(KINGDOM.groupFor(seasonal.id), season.spiritsWithGuide);
 
 	equal(KINGDOM.groupFor(UNKNOWN_SPIRIT_ID), null);
 });
 
 test("adjacentSpirits walks a group and clamps at both ends.", () => {
-	const realm = [...KINGDOM.realms.values()].find((realm) => realm.spirits.size >= 3)!;
+	const realm = KINGDOM.realms.find((realm) => realm.spirits.size >= 3)!;
 	const members = [...realm.spirits.values()];
 	const lastIndex = members.length - 1;
 
@@ -93,18 +91,18 @@ test("adjacentSpirits walks a group and clamps at both ends.", () => {
 	equal(KINGDOM.adjacentSpirits(UNKNOWN_SPIRIT_ID).previous, null);
 	equal(KINGDOM.adjacentSpirits(UNKNOWN_SPIRIT_ID).next, null);
 
-	const season = [...SEASONS.values()].find((season) => season.spirits.size > 0)!;
+	const season = SEASONS.find((season) => season.spirits.size > 0)!;
 	equal(KINGDOM.adjacentSpirits(season.guide.id).previous, null);
-	equal(KINGDOM.adjacentSpirits(season.guide.id).next, [...season.spirits.values()][0]);
+	equal(KINGDOM.adjacentSpirits(season.guide.id).next, season.spirits.first());
 });
 
 test("seasonOf resolves seasonal and guide spirits to their season, others to null.", () => {
-	const season = [...SEASONS.values()].find((season) => season.spirits.size > 0)!;
+	const season = SEASONS.find((season) => season.spirits.size > 0)!;
 	equal(KINGDOM.seasonOf(season.guide.id), season);
-	equal(KINGDOM.seasonOf([...season.spirits.values()][0]!.id), season);
+	equal(KINGDOM.seasonOf(season.spirits.first()!.id), season);
 
-	equal(KINGDOM.seasonOf([...KINGDOM.standardSpirits.values()][0]!.id), null);
-	equal(KINGDOM.seasonOf([...KINGDOM.elderSpirits.values()][0]!.id), null);
+	equal(KINGDOM.seasonOf(KINGDOM.standardSpirits.first()!.id), null);
+	equal(KINGDOM.seasonOf(KINGDOM.elderSpirits.first()!.id), null);
 	equal(KINGDOM.seasonOf(UNKNOWN_SPIRIT_ID), null);
 });
 
@@ -149,7 +147,7 @@ test("skySeasonsBetween gathers every season overlapping the range.", () => {
 });
 
 test("skySeasonsBetween treats the range as half-open.", () => {
-	const { id, start, end } = [...SEASONS.values()].at(-1)!;
+	const { id, start, end } = SEASONS.last()!;
 
 	ok(
 		!skySeasonsBetween(start.subtract({ days: 1 }), start).has(id),

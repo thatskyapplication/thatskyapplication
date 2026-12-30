@@ -66,7 +66,7 @@ const environments = [true, false].map((production) => {
 	return { matches: ids.filter((id) => current.has(id)).length, production, tables };
 });
 
-const environment = environments.toSorted((a, b) => b.matches - a.matches)[0]!;
+const environment = environments.sort((a, b) => b.matches - a.matches)[0]!;
 const desired = new Map<string, Target>();
 const missing = [];
 
@@ -95,7 +95,12 @@ if (missing.length > 0) {
 	);
 }
 
-const holders = new Map([...current].map(([id, name]) => [name, id]));
+const holders = new Map<string, string>();
+
+for (const [id, name] of current) {
+	holders.set(name, id);
+}
+
 const wanted = new Map<string, string>();
 const conflictingNames = new Set<string>();
 const conflicts = [];

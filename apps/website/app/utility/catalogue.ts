@@ -39,14 +39,20 @@ export const TREE_COLUMN_LABEL_CLASS =
 	"line-clamp-2 min-h-10 text-sm font-medium text-gray-900 transition-colors hover:text-gray-600 dark:text-gray-100 dark:hover:text-gray-300" as const;
 
 export function seasonFriendshipTrees(season: Season, seasonal: boolean) {
-	return [...season.spiritsWithGuide.values()].flatMap((spirit) => {
+	const friendshipTrees = [];
+
+	for (const spirit of season.spiritsWithGuide.values()) {
 		const tree = friendshipTreeFor(
 			spirit,
 			seasonal ? "seasonal" : displayFriendshipTreeVariant(spirit),
 		);
 
-		return tree && tree.length > 0 ? [{ spirit, tree }] : [];
-	});
+		if (tree && tree.length > 0) {
+			friendshipTrees.push({ spirit, tree });
+		}
+	}
+
+	return friendshipTrees;
 }
 
 export function seasonItemsOutsideFriendshipTrees(

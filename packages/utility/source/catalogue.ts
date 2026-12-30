@@ -465,13 +465,21 @@ export function catalogueWingBuffNavigation(
 	const next = members.slice(index + 1).find(matches);
 	let returnTo = matches(current) ? current : (next ?? previous);
 
-	if (!returnTo) {
-		const spiritsFor = (group: Realm | Season) => [...group.spirits.values()];
-		returnTo =
-			origins
-				.slice(originIndex + 1)
-				.flatMap(spiritsFor)
-				.find(matches) ?? origins.slice(0, originIndex).flatMap(spiritsFor).findLast(matches);
+	for (let position = originIndex + 1; position < origins.length && !returnTo; position++) {
+		for (const spirit of origins[position]!.spirits.values()) {
+			if (matches(spirit)) {
+				returnTo = spirit;
+				break;
+			}
+		}
+	}
+
+	for (let position = originIndex - 1; position >= 0 && !returnTo; position--) {
+		for (const spirit of origins[position]!.spirits.values()) {
+			if (matches(spirit)) {
+				returnTo = spirit;
+			}
+		}
 	}
 
 	return { filter, previous, next, returnTo };
@@ -687,7 +695,7 @@ export function catalogueSearchEntries(
 ): readonly CatalogueSearchEntry[] {
 	const entries: CatalogueSearchEntry[] = [];
 
-	for (const season of skySeasons(date).toReversed().values()) {
+	for (const season of [...skySeasons(date).values()].reverse()) {
 		const name = resolveName(`seasons.${season.id}`);
 		const target = { type: CatalogueSearchType.Season, season } as const;
 		entries.push({ name, keywords: [], cosmeticDisplay: null, target });
@@ -707,7 +715,7 @@ export function catalogueSearchEntries(
 		}
 	}
 
-	for (const event of skyEvents(date).toReversed().values()) {
+	for (const event of [...skyEvents(date).values()].reverse()) {
 		const name = groupEventFamilies ? null : resolveName(event.name);
 		const target = { type: CatalogueSearchType.Event, event } as const;
 

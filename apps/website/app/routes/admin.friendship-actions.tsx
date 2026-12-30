@@ -265,7 +265,7 @@ export const action = async ({ context, request, url }: Route.ActionArgs) => {
 	}
 
 	const parsedUsers = parseUserIds(users);
-	let parsedUserIds: readonly Snowflake[] | null = null;
+	let parsedUserIds: Snowflake[] | null = null;
 
 	if ("error" in parsedUsers) {
 		errors.users = parsedUsers.error;
@@ -305,7 +305,7 @@ export const action = async ({ context, request, url }: Route.ActionArgs) => {
 	}
 
 	const friendshipActionType = type as FriendshipActionTypes;
-	const validatedUserIds = parsedUserIds as readonly Snowflake[];
+	const validatedUserIds = parsedUserIds as Snowflake[];
 	const validatedUpload = validatedAsset as { buffer: Buffer; square: boolean };
 
 	const asset = createHash("md5").update(validatedUpload.buffer).digest("hex");
@@ -327,8 +327,8 @@ export const action = async ({ context, request, url }: Route.ActionArgs) => {
 			.values({
 				asset,
 				type: friendshipActionType,
-				users: [...validatedUserIds],
-				pending_users: [...validatedUserIds],
+				users: validatedUserIds,
+				pending_users: validatedUserIds,
 				square: validatedUpload.square,
 				skip: false,
 				reference,

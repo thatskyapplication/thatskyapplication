@@ -25,7 +25,6 @@ export function SeasonsView({
 
 			<div className="grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-3">
 				{skySeasons(now)
-					.toReversed()
 					.map((season) => (
 						<SectionCard
 							emoji={SeasonIdToSeasonalEmoji[season.id]}
@@ -36,7 +35,8 @@ export function SeasonsView({
 							title={t(`seasons.${season.id}`, { ns: "general" })}
 							to={`?view=season&season=${season.id}`}
 						/>
-					))}
+					))
+					.reverse()}
 			</div>
 		</>
 	);

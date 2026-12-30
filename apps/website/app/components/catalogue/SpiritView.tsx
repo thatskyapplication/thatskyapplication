@@ -33,12 +33,10 @@ export function SpiritView({
 	const isGuideSpirit = spirit.isGuideSpirit();
 
 	const variants = friendshipTreeVariants(spirit);
-	const friendshipTrees = (wingBuffNavigation ? variants.toReversed() : variants).map(
-		(variant) => ({
-			variant,
-			tree: friendshipTreeFor(spirit, variant)!,
-		}),
-	);
+	const friendshipTrees = (wingBuffNavigation ? variants.reverse() : variants).map((variant) => ({
+		variant,
+		tree: friendshipTreeFor(spirit, variant)!,
+	}));
 
 	const items = friendshipTrees.flatMap(({ tree }) => friendshipTreeToItems(tree));
 	const spiritName = t(`spirits.${spirit.id}`, { ns: "general" });

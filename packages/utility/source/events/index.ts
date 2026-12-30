@@ -58,7 +58,7 @@ export function skyEvents(date = skyNow()): ReadonlyCollection<EventIds, Event> 
 export function skyEventFamilies(date = skyNow()): ReadonlyCollection<EventFamilyIds, EventFamily> {
 	const grouped = new Collection<EventFamilyIds, [Event, ...Event[]]>();
 
-	for (const event of skyEvents(date).toReversed().values()) {
+	for (const event of [...skyEvents(date).values()].reverse()) {
 		const occurrences = grouped.get(event.family);
 
 		if (occurrences) {

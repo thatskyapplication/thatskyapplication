@@ -17,7 +17,7 @@ export function EventsView({
 	now: Temporal.ZonedDateTime;
 }) {
 	const { t } = useTranslation();
-	const families = useMemo(() => [...skyEventFamilies(now).values()], [now]);
+	const families = useMemo(() => skyEventFamilies(now), [now]);
 
 	return (
 		<>
