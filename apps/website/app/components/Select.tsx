@@ -4,15 +4,16 @@ import { clsx } from "clsx";
 import { useTranslation } from "react-i18next";
 import { PASSWORD_MANAGER_IGNORE_ATTRIBUTES } from "~/utility/password-manager.js";
 import {
+	FIELD_BORDER_CLASS,
+	FIELD_ERROR_BORDER_CLASS,
 	FIELD_ERROR_CLASS,
-	SELECT_BORDER_CLASS,
 	SELECT_EMPTY_CLASS,
 	SELECT_ICON_BUTTON_CLASS,
 	SELECT_POPUP_CLASS,
 	SELECT_SURFACE_CLASSES,
 	selectItemClass,
 } from "~/utility/styles.js";
-import { ChevronDownIcon, CloseIcon } from "./InterfaceIcons.js";
+import { CheckIcon, ChevronDownIcon, CloseIcon } from "./InterfaceIcons.js";
 
 interface SelectOption {
 	value: string;
@@ -38,7 +39,7 @@ interface SelectProps {
 }
 
 const CONTROL_CLASS =
-	"min-h-10 w-full rounded-lg border py-2.5 pl-3 text-sm text-gray-900 placeholder:text-gray-600 focus-visible:outline-2 focus-visible:outline-offset-2 disabled:cursor-not-allowed dark:text-gray-100 dark:placeholder:text-gray-400" as const;
+	"button-focus min-h-10 w-full rounded-lg border py-2.5 pl-3 text-sm text-gray-900 placeholder:text-gray-600 disabled:cursor-not-allowed dark:text-gray-100 dark:placeholder:text-gray-400" as const;
 
 export default function Select({
 	ariaDescribedBy,
@@ -102,7 +103,7 @@ export default function Select({
 							className={clsx(
 								CONTROL_CLASS,
 								SELECT_SURFACE_CLASSES[surface],
-								error ? "border-red-600" : SELECT_BORDER_CLASS,
+								error ? FIELD_ERROR_BORDER_CLASS : FIELD_BORDER_CLASS,
 								showClearButton ? "pr-16" : "pr-8",
 							)}
 							placeholder={placeholder}
@@ -119,6 +120,8 @@ export default function Select({
 								</Combobox.Clear>
 							)}
 							<Combobox.Trigger
+								aria-label={ariaLabel ?? label}
+								aria-labelledby={ariaLabelledBy}
 								className={(state) =>
 									clsx(SELECT_ICON_BUTTON_CLASS, "transition-transform", state.open && "rotate-180")
 								}
@@ -147,7 +150,10 @@ export default function Select({
 											key={option.value}
 											value={option}
 										>
-											{option.label}
+											<span className="min-w-0 wrap-anywhere">{option.label}</span>
+											<Combobox.ItemIndicator className="ms-auto shrink-0">
+												<CheckIcon className="size-4" />
+											</Combobox.ItemIndicator>
 										</Combobox.Item>
 									)}
 								</Combobox.List>

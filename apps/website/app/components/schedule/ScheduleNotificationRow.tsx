@@ -15,7 +15,6 @@ import {
 	CHECKBOX_LABEL_CLASS,
 	NATIVE_SELECT_CLASS,
 	NATIVE_SELECT_ICON_CLASS,
-	SELECT_BORDER_CLASS,
 	SELECT_SURFACE_CLASSES,
 } from "~/utility/styles.js";
 
@@ -49,12 +48,7 @@ export function ScheduleNotificationRow({
 					<div className="relative shrink-0">
 						<select
 							aria-label={label}
-							className={clsx(
-								"min-w-44",
-								NATIVE_SELECT_CLASS,
-								SELECT_BORDER_CLASS,
-								SELECT_SURFACE_CLASSES.card,
-							)}
+							className={clsx("min-w-44", NATIVE_SELECT_CLASS, SELECT_SURFACE_CLASSES.card)}
 							onChange={(event) =>
 								onChange({ ...notification, offset: Number(event.currentTarget.value) })
 							}

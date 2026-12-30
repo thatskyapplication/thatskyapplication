@@ -298,6 +298,7 @@ function MeSkyProfileEditor({ loaderData, actionData, showSuccess }: MeSkyProfil
 						name="banner"
 						onChange={onBannerChange}
 						ref={bannerInputRef}
+						tabIndex={-1}
 						type="file"
 					/>
 					<input
@@ -310,6 +311,7 @@ function MeSkyProfileEditor({ loaderData, actionData, showSuccess }: MeSkyProfil
 						name="icon"
 						onChange={onIconChange}
 						ref={iconInputRef}
+						tabIndex={-1}
 						type="file"
 					/>
 
@@ -536,7 +538,7 @@ function MeSkyProfileEditor({ loaderData, actionData, showSuccess }: MeSkyProfil
 															})}
 														</span>
 													</div>
-													<span className="text-[11px] font-medium text-gray-500 uppercase dark:text-gray-400">
+													<span className="text-[11px] font-medium text-gray-600 uppercase dark:text-gray-300">
 														{SkyProfilePersonalityToMBTI[personality]}
 													</span>
 												</div>

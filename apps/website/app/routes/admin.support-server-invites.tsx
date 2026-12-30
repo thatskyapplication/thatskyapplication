@@ -30,6 +30,8 @@ import { requireAdminAccess } from "~/utility/functions.server.js";
 import { PASSWORD_MANAGER_IGNORE_ATTRIBUTES } from "~/utility/password-manager.js";
 import {
 	characterCountClass,
+	CHECKBOX_CLASS,
+	CHECKBOX_LABEL_CLASS,
 	FIELD_ERROR_CLASS,
 	FIELD_FOOTER_CLASS,
 	textFieldClass,
@@ -624,9 +626,9 @@ export default function AdminSupportServerInvites({
 									</div>
 
 									<div className="flex flex-col gap-2">
-										<label className="flex items-center gap-2 text-sm text-gray-600 dark:text-gray-400">
+										<label className={CHECKBOX_LABEL_CLASS}>
 											<input
-												className="h-4 w-4"
+												className={CHECKBOX_CLASS}
 												disabled={isCreating}
 												name="temporary"
 												type="checkbox"
@@ -634,9 +636,9 @@ export default function AdminSupportServerInvites({
 											/>
 											<span>Temporary</span>
 										</label>
-										<label className="flex items-center gap-2 text-sm text-gray-600 dark:text-gray-400">
+										<label className={CHECKBOX_LABEL_CLASS}>
 											<input
-												className="h-4 w-4"
+												className={CHECKBOX_CLASS}
 												defaultChecked
 												disabled={isCreating}
 												name="unique"

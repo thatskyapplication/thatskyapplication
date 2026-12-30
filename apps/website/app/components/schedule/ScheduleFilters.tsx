@@ -12,6 +12,8 @@ import {
 	type ScheduleFilter,
 } from "~/utility/schedule.js";
 import {
+	CHECKBOX_CLASS,
+	CHECKBOX_LABEL_CLASS,
 	COUNT_BADGE_CLASS,
 	DIALOGUE_BACKDROP_CLASS,
 	DIALOGUE_POPUP_CLASS,
@@ -114,10 +116,10 @@ export function ScheduleFilters({
 										role="group"
 									>
 										<div className="flex items-center justify-between gap-2 border-b border-gray-100 text-sm font-semibold dark:border-gray-800">
-											<label className="flex min-h-9 flex-1 cursor-pointer items-center gap-2 rounded-lg px-2 hover:bg-gray-100 has-focus-visible:outline-2 has-focus-visible:outline-blue-500 dark:hover:bg-gray-800">
+											<label className={clsx(CHECKBOX_LABEL_CLASS, "flex-1")}>
 												<input
 													checked={hiddenCount === 0}
-													className="size-4 shrink-0 accent-blue-600"
+													className={CHECKBOX_CLASS}
 													onChange={(event) => setVisible(types, event.currentTarget.checked)}
 													ref={(input) => {
 														if (input) {
@@ -144,12 +146,12 @@ export function ScheduleFilters({
 										<div className="grid ps-3 min-[22rem]:grid-cols-2 sm:grid-cols-1 sm:ps-6">
 											{types.map((type) => (
 												<label
-													className="flex min-h-9 cursor-pointer items-center gap-2 rounded-lg px-2 py-1 text-sm wrap-anywhere hover:bg-gray-100 has-focus-visible:outline-2 has-focus-visible:outline-blue-500 sm:min-h-8 dark:hover:bg-gray-800"
+													className={clsx(CHECKBOX_LABEL_CLASS, "wrap-anywhere sm:min-h-8")}
 													key={type}
 												>
 													<input
 														checked={!draft.includes(type)}
-														className="size-4 shrink-0 accent-blue-600"
+														className={CHECKBOX_CLASS}
 														onChange={(event) => setVisible([type], event.currentTarget.checked)}
 														type="checkbox"
 													/>

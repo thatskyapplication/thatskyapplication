@@ -3,6 +3,7 @@ import type { CSSProperties, ReactNode } from "react";
 import { useTranslation } from "react-i18next";
 import { Form, Link, useSearchParams } from "react-router";
 import { PASSWORD_MANAGER_IGNORE_ATTRIBUTES } from "~/utility/password-manager.js";
+import { ActionButton, ActionLink } from "./ActionButton.js";
 import {
 	ChevronLeftIcon,
 	ChevronRightIcon,
@@ -26,16 +27,13 @@ interface PaginationProps {
 
 const EMPTY_SEARCH_PARAMETERS: readonly string[] = [];
 
-const CONTROL_CLASS_NAME =
-	"inline-flex h-10 w-10 items-center justify-center rounded-lg border border-gray-200 bg-gray-100 p-0 text-sm font-medium shadow-md transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 focus-visible:ring-offset-2 sm:h-12 sm:w-auto sm:px-3 sm:text-base dark:border-gray-600 dark:bg-gray-900 dark:focus-visible:ring-blue-300 dark:focus-visible:ring-offset-gray-950" as const;
+const CONTROL_CLASS_NAME = "min-h-10 min-w-10 sm:min-h-12 sm:w-auto sm:px-3" as const;
 
-const ENABLED_CONTROL_CLASS_NAME =
-	"hover:bg-gray-100/50 hover:shadow-lg dark:hover:bg-gray-900/50" as const;
-
-const DISABLED_CONTROL_CLASS_NAME = "cursor-not-allowed opacity-50" as const;
+const CURRENT_PAGE_CLASS_NAME =
+	"h-11 rounded-full border border-candlelight-700 bg-candlelight-300 text-base leading-normal font-semibold text-slate-900 tabular-nums shadow-sm sm:h-14 sm:px-4 sm:text-lg dark:border-amber-100/80" as const;
 
 const PAGE_LINK_CLASS_NAME =
-	"inline-flex h-9 min-w-(--pagination-page-width) items-center justify-center rounded-full px-2 text-sm font-medium tabular-nums transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 focus-visible:ring-offset-2 hover:bg-gray-100/75 hover:shadow-lg sm:h-10 sm:min-w-(--pagination-page-width-sm) sm:px-3 sm:text-base dark:focus-visible:ring-blue-300 dark:focus-visible:ring-offset-gray-950 dark:hover:bg-gray-900/50" as const;
+	"button-focus inline-flex h-9 min-w-(--pagination-page-width) items-center justify-center rounded-full px-2 text-sm font-medium tabular-nums transition-colors hover:bg-white sm:h-10 sm:min-w-(--pagination-page-width-sm) sm:px-3 sm:text-base dark:hover:bg-slate-700" as const;
 
 interface PaginationControlProps {
 	"aria-label": string;
@@ -52,24 +50,27 @@ function PaginationControl({
 	preventScrollReset = false,
 	to,
 }: PaginationControlProps) {
-	const className = clsx(
-		CONTROL_CLASS_NAME,
-		disabled ? DISABLED_CONTROL_CLASS_NAME : ENABLED_CONTROL_CLASS_NAME,
-	);
-
 	return disabled ? (
-		<button aria-label={ariaLabel} className={className} disabled type="button">
-			{children}
-		</button>
-	) : (
-		<Link
+		<ActionButton
 			aria-label={ariaLabel}
-			className={className}
-			preventScrollReset={preventScrollReset}
-			to={to}
+			className={CONTROL_CLASS_NAME}
+			disabled
+			size="icon"
+			variant="neutral"
 		>
 			{children}
-		</Link>
+		</ActionButton>
+	) : (
+		<ActionLink
+			aria-label={ariaLabel}
+			className={CONTROL_CLASS_NAME}
+			preventScrollReset={preventScrollReset}
+			size="icon"
+			to={to}
+			variant="neutral"
+		>
+			{children}
+		</ActionLink>
 	);
 }
 
@@ -136,7 +137,7 @@ export default function Pagination({
 			className="mt-6 flex justify-center sm:mt-8"
 			style={paginationStyle}
 		>
-			<ul className="flex max-w-full flex-wrap items-center justify-center gap-1.5 sm:gap-2">
+			<ul className="flex max-w-full flex-wrap items-center justify-center gap-1 sm:gap-2">
 				<li>
 					<PaginationControl
 						aria-label={t(
@@ -148,7 +149,7 @@ export default function Pagination({
 						to={createPageURL(minimumPage)}
 					>
 						<ChevronsLeftIcon aria-hidden="true" className="h-5 w-5 sm:h-6 sm:w-6" />
-						<span className="ml-1 hidden md:block">
+						<span className="hidden md:block">
 							{t(dates ? "pagination.earliest" : "pagination.start", { ns: "general" })}
 						</span>
 					</PaginationControl>
@@ -196,7 +197,10 @@ export default function Pagination({
 					{dates ? (
 						<span
 							aria-current="page"
-							className="inline-flex h-11 items-center justify-center rounded-full border border-gray-400 bg-gray-100 px-3 text-base leading-normal font-medium tabular-nums shadow-sm sm:h-14 sm:px-4 sm:text-lg dark:border-gray-600 dark:bg-gray-900"
+							className={clsx(
+								CURRENT_PAGE_CLASS_NAME,
+								"inline-flex items-center justify-center px-2",
+							)}
 						>
 							{dates.label(currentPage)}
 						</span>
@@ -232,7 +236,10 @@ export default function Pagination({
 									minimum: minimumPage,
 									ns: "general",
 								})}
-								className="h-11 w-(--pagination-current-width) rounded-full border border-gray-400 bg-gray-100 px-2 text-center text-base leading-normal font-medium tabular-nums shadow-sm focus-visible:ring-2 focus-visible:ring-blue-500 focus-visible:ring-offset-2 focus-visible:outline-none sm:h-14 sm:w-(--pagination-current-width-sm) sm:px-4 sm:text-lg dark:border-gray-600 dark:bg-gray-900 dark:focus-visible:ring-blue-300 dark:focus-visible:ring-offset-gray-950"
+								className={clsx(
+									CURRENT_PAGE_CLASS_NAME,
+									"button-focus w-(--pagination-current-width) px-2 text-center sm:w-(--pagination-current-width-sm)",
+								)}
 								defaultValue={currentPage}
 								inputMode="numeric"
 								key={currentPage}
@@ -305,7 +312,7 @@ export default function Pagination({
 						preventScrollReset={preventScrollReset}
 						to={createPageURL(maximumPage)}
 					>
-						<span className="mr-1 hidden md:block">
+						<span className="hidden md:block">
 							{t(dates ? "pagination.latest" : "pagination.end", { ns: "general" })}
 						</span>
 						<ChevronsRightIcon aria-hidden="true" className="h-5 w-5 sm:h-6 sm:w-6" />

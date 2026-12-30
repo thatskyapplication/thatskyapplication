@@ -8,7 +8,6 @@ import {
 	CHECKBOX_LABEL_CLASS,
 	NATIVE_SELECT_CLASS,
 	NATIVE_SELECT_ICON_CLASS,
-	SELECT_BORDER_CLASS,
 	SELECT_SURFACE_CLASSES,
 } from "~/utility/styles.js";
 import type { TimePreferences } from "~/utility/time.js";
@@ -48,11 +47,7 @@ export function ScheduleNotificationWindow({
 							<div className="relative">
 								<select
 									aria-label={t(`notifications.push-window-${edge}`, { ns: "features" })}
-									className={clsx(
-										NATIVE_SELECT_CLASS,
-										SELECT_BORDER_CLASS,
-										SELECT_SURFACE_CLASSES.card,
-									)}
+									className={clsx(NATIVE_SELECT_CLASS, SELECT_SURFACE_CLASSES.card)}
 									onChange={(event) =>
 										onChange({ ...timeWindow, [edge]: event.currentTarget.value })
 									}

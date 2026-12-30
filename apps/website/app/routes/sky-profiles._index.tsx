@@ -19,6 +19,8 @@ import Pagination from "~/components/Pagination";
 import { PlatformBadges } from "~/components/PlatformBadges.js";
 import { SeasonEmojiBadges } from "~/components/SeasonEmojiBadges.js";
 import Select from "~/components/Select";
+import { SkyProfileConstellation } from "~/components/sky-profile/SkyProfileConstellation.js";
+import { SkyProfileImages } from "~/components/SkyProfileHeaderCard.js";
 import database from "~/database.server";
 import { publicProfilesQuery } from "~/features/sky-profile/sky-profile-repository.server.js";
 import { useCDN } from "~/hooks/use-cdn-url.js";
@@ -40,6 +42,8 @@ import { PASSWORD_MANAGER_IGNORE_ATTRIBUTES } from "~/utility/password-manager.j
 import {
 	MAJOR_HEADING_CLASS,
 	PAGE_TITLE_CLASS,
+	SEARCH_INPUT_CLASS,
+	SEARCH_INPUT_SURFACE_CLASS,
 	SEARCH_SHORTCUT_HINT_CLASS,
 } from "~/utility/styles.js";
 import type { DiscordUser } from "~/utility/types";
@@ -200,31 +204,13 @@ function SkyProfileCard({ priority, profile, returnTo }: SkyProfileCardProps) {
 			state={{ returnTo }}
 			to={`/sky-profiles/${profile.user_id}`}
 		>
-			<div className="relative">
-				{profile.banner ? (
-					<img
-						alt={`Banner of ${profile.name}.`}
-						className="pointer-events-none aspect-17/6 w-full object-cover"
-						fetchPriority={priority ? "high" : undefined}
-						loading={priority ? "eager" : "lazy"}
-						src={cdn.skyProfileBannerURL(profile.user_id, profile.banner)}
-					/>
-				) : (
-					<div
-						aria-label="No banner."
-						className="aspect-17/6 w-full bg-gray-200 dark:bg-gray-600"
-						role="img"
-					/>
-				)}
-				{profile.icon && (
-					<img
-						alt={`Icon of ${profile.name}.`}
-						className="pointer-events-none absolute -bottom-8 left-4 h-16 w-16 rounded-full border-4 border-white object-cover"
-						loading="lazy"
-						src={cdn.skyProfileIconURL(profile.user_id, profile.icon)}
-					/>
-				)}
-			</div>
+			<SkyProfileImages
+				bannerURL={profile.banner ? cdn.skyProfileBannerURL(profile.user_id, profile.banner) : null}
+				compact
+				iconURL={profile.icon ? cdn.skyProfileIconURL(profile.user_id, profile.icon) : null}
+				name={profile.name}
+				priority={priority}
+			/>
 			<div className="flex-1 overflow-hidden px-4 pt-10 pb-4">
 				<h2 className={MAJOR_HEADING_CLASS}>{profile.name!}</h2>
 				{profile.seasons && profile.seasons.length > 0 && (
@@ -309,6 +295,7 @@ export default function SkyProfiles({ loaderData }: Route.ComponentProps) {
 					</div>
 				) : (
 					<div className="py-12 text-center">
+						<SkyProfileConstellation icon={SearchIcon} />
 						<p className="my-4 text-gray-600 dark:text-gray-400">
 							{t("sky-profile.search-none", { ns: "features" })}
 						</p>
@@ -377,7 +364,7 @@ function SkyProfilesFilters({
 			</label>
 			<div className="relative w-64">
 				<input
-					className="peer w-full rounded-lg border border-gray-200 bg-gray-100 py-2.5 pr-14 pl-3 text-sm text-gray-900 not-placeholder-shown:pr-3 placeholder:text-gray-600 focus-visible:outline-2 focus-visible:outline-offset-2 dark:border-gray-700 dark:bg-gray-900 dark:text-gray-100 dark:placeholder:text-gray-400 pointer-coarse:pr-3"
+					className={clsx(SEARCH_INPUT_CLASS, SEARCH_INPUT_SURFACE_CLASS, "pl-3")}
 					defaultValue={name ?? ""}
 					id="sky-profile-name-search"
 					name="name"
@@ -419,31 +406,29 @@ function SkyProfilesFilters({
 				surface="page"
 				value={country ?? ""}
 			/>
-			<ActionButton disabled={searching} type="submit" variant="primary">
-				<SearchIcon aria-hidden="true" className="h-5 w-5" />
-				<span>{t("search-label", { ns: "general" })}</span>
-			</ActionButton>
-			<ActionLink to="/sky-profiles/random" variant="secondary">
-				<EmojiIcon
-					className="h-5 w-5"
-					emoji={MISCELLANEOUS_EMOJIS.QuestionMark}
-					label="Question mark icon."
-				/>
-				<span>{t("sky-profile.random", { ns: "features" })}</span>
-			</ActionLink>
-			{discordUser && (
-				<ActionLink to={`/sky-profiles/${discordUser.id}`} variant="secondary">
-					<div
-						aria-label="Sky kid icon."
-						className="h-5 w-5 bg-cover bg-center"
-						role="img"
-						style={{
-							backgroundImage: `url(${SKY_KID_PATH})`,
-						}}
-					/>
-					<span>{t("sky-profile.me", { ns: "features" })}</span>
+			<div className="flex flex-wrap justify-center gap-4">
+				<ActionButton disabled={searching} type="submit" variant="primary">
+					<SearchIcon aria-hidden="true" className="h-5 w-5" />
+					<span>{t("search-label", { ns: "general" })}</span>
+				</ActionButton>
+				<ActionLink to="/sky-profiles/random" variant="secondary">
+					<EmojiIcon className="h-5 w-5" emoji={MISCELLANEOUS_EMOJIS.QuestionMark} />
+					<span>{t("sky-profile.random", { ns: "features" })}</span>
 				</ActionLink>
-			)}
+				{discordUser && (
+					<ActionLink to={`/sky-profiles/${discordUser.id}`} variant="secondary">
+						<div
+							aria-label="Sky kid icon."
+							className="h-5 w-5 bg-cover bg-center"
+							role="img"
+							style={{
+								backgroundImage: `url(${SKY_KID_PATH})`,
+							}}
+						/>
+						<span>{t("sky-profile.me", { ns: "features" })}</span>
+					</ActionLink>
+				)}
+			</div>
 		</Form>
 	);
 }

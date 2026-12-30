@@ -44,6 +44,7 @@ import { CentredSitePage, SitePage } from "~/components/PageLayout";
 import { PlatformBadges } from "~/components/PlatformBadges.js";
 import { SeasonEmojiBadges } from "~/components/SeasonEmojiBadges.js";
 import { ShareButton } from "~/components/ShareButton.js";
+import { SkyProfileConstellation } from "~/components/sky-profile/SkyProfileConstellation.js";
 import { SkyProfileReportDialogue } from "~/components/sky-profile/SkyProfileReportDialogue.js";
 import { CatalogueIcon, SkyProfilesIcon } from "~/components/SkyIcons.js";
 import SkyProfileHeaderCard from "~/components/SkyProfileHeaderCard";
@@ -89,10 +90,8 @@ export function ErrorBoundary({ error, params }: Route.ErrorBoundaryProps) {
 			<CentredSitePage>
 				<div className="max-w-lg text-center">
 					<div className="mb-8">
-						<div className="mb-6 inline-flex h-24 w-24 items-center justify-center rounded-full border-4 border-gray-300 bg-linear-to-br from-gray-100 to-gray-200 dark:border-gray-600 dark:from-gray-800 dark:to-gray-700">
-							<SkyProfilesIcon className="h-12 w-12 text-gray-400 dark:text-gray-500" />
-						</div>
-						<h1 className="mb-4 text-3xl font-bold text-gray-900 dark:text-gray-100">
+						<SkyProfileConstellation icon={SkyProfilesIcon} />
+						<h1 className="mt-6 mb-4 text-3xl font-bold text-gray-900 dark:text-gray-100">
 							{isOwner ? t("sky-profile.name", { ns: "features" }) : "Unknown Sky Kid"}
 						</h1>
 						<p className="mb-2 text-lg text-gray-600 dark:text-gray-300">
@@ -114,11 +113,7 @@ export function ErrorBoundary({ error, params }: Route.ErrorBoundaryProps) {
 						</ActionLink>
 						{!isOwner && (
 							<ActionLink size="large" to="/sky-profiles/random" variant="secondary">
-								<EmojiIcon
-									className="h-5 w-5"
-									emoji={MISCELLANEOUS_EMOJIS.QuestionMark}
-									label="Question mark icon."
-								/>
+								<EmojiIcon className="h-5 w-5" emoji={MISCELLANEOUS_EMOJIS.QuestionMark} />
 								{t("sky-profile.random", { ns: "features" })}
 							</ActionLink>
 						)}
@@ -590,7 +585,6 @@ export default function SkyProfile({ loaderData }: Route.ComponentProps) {
 						<EmojiIcon
 							className="mr-2 h-6 w-6 shrink-0"
 							emoji={MISCELLANEOUS_EMOJIS.QuestionMark}
-							label="Question mark icon."
 						/>
 						<span className="truncate">{t("sky-profile.random", { ns: "features" })}</span>
 					</ActionLink>

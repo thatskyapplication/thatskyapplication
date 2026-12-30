@@ -17,6 +17,9 @@ import {
 	SEARCH_INPUT_CLASS,
 	SEARCH_INPUT_SURFACE_CLASS,
 	SEARCH_SHORTCUT_HINT_CLASS,
+	SELECT_EMPTY_CLASS,
+	SELECT_POPUP_CLASS,
+	selectItemClass,
 } from "~/utility/styles.js";
 
 const CATALOGUE_SEARCH_RESULT_LIMIT = 100 as const;
@@ -68,7 +71,7 @@ export function CatalogueSearchAutocomplete<
 				<SearchIcon className={SEARCH_ICON_CLASS} />
 				<Autocomplete.Input
 					aria-label={t("search-label", { ns: "general" })}
-					className={clsx(SEARCH_INPUT_CLASS, SEARCH_INPUT_SURFACE_CLASS)}
+					className={clsx(SEARCH_INPUT_CLASS, SEARCH_INPUT_SURFACE_CLASS, "pl-9")}
 					placeholder={placeholder}
 					ref={searchRef}
 					{...PASSWORD_MANAGER_IGNORE_ATTRIBUTES}
@@ -87,9 +90,9 @@ export function CatalogueSearchAutocomplete<
 					side="bottom"
 					sideOffset={8}
 				>
-					<Autocomplete.Popup className="max-h-[min(20rem,var(--available-height))] w-(--anchor-width) overflow-y-auto rounded-lg border border-gray-200 bg-gray-100 shadow-lg dark:border-gray-700 dark:bg-gray-900">
+					<Autocomplete.Popup className={SELECT_POPUP_CLASS}>
 						<Autocomplete.Empty>
-							<p className="px-3 py-2.5 text-sm text-gray-600 dark:text-gray-400">
+							<p className={SELECT_EMPTY_CLASS}>
 								{t("catalogue.search-no-results", { ns: "features" })}
 							</p>
 						</Autocomplete.Empty>
@@ -104,12 +107,7 @@ export function CatalogueSearchAutocomplete<
 											name: entry.name,
 											detail,
 										})}
-										className={(itemState) =>
-											clsx(
-												"flex cursor-pointer items-center gap-2 px-3 py-2.5 text-sm transition-colors",
-												itemState.highlighted && "bg-gray-300 font-medium dark:bg-gray-700",
-											)
-										}
+										className={(itemState) => selectItemClass(itemState.highlighted, false)}
 										key={`${to}${entry.name}`}
 										render={
 											<Link

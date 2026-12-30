@@ -34,7 +34,7 @@ export function ItemRow({
 		>
 			<input
 				checked={owned}
-				className="h-4 w-4 shrink-0 accent-green-600"
+				className="button-focus size-4 shrink-0 accent-green-600"
 				onChange={toggle}
 				type="checkbox"
 			/>

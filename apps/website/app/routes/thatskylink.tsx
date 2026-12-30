@@ -278,7 +278,7 @@ export default function Thatskylink() {
 						</label>
 						<SearchIcon className={SEARCH_ICON_CLASS} />
 						<input
-							className={clsx(SEARCH_INPUT_CLASS, FLOATING_SURFACE_CLASS)}
+							className={clsx(SEARCH_INPUT_CLASS, FLOATING_SURFACE_CLASS, "pl-9")}
 							id="thatskylink-search"
 							onChange={(event) => setQuery(event.target.value)}
 							placeholder={t("thatskylink.search-placeholder", { ns: "features" })}

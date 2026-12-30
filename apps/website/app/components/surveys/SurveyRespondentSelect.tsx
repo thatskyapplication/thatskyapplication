@@ -9,7 +9,7 @@ import { USER_CHIP_SHAPE_CLASS, type UserChipUser } from "~/components/UserChip.
 import { UserChipLabel } from "~/components/UserChipLabel.js";
 import { PASSWORD_MANAGER_IGNORE_ATTRIBUTES } from "~/utility/password-manager.js";
 import {
-	SELECT_BORDER_CLASS,
+	FIELD_BORDER_CLASS,
 	SELECT_EMPTY_CLASS,
 	SELECT_ICON_BUTTON_CLASS,
 	SELECT_POPUP_CLASS,
@@ -56,9 +56,9 @@ export function SurveyRespondentSelect({
 			>
 				<Combobox.Chips
 					className={clsx(
-						"relative flex min-h-10 w-full flex-wrap items-center gap-1.5 rounded-lg border py-1.5 pr-16 pl-1.5 text-sm has-[input:focus-visible]:outline-2 has-[input:focus-visible]:outline-offset-2 has-[input:focus-visible]:outline-[color:-webkit-focus-ring-color]",
+						"relative flex min-h-10 w-full flex-wrap items-center gap-1.5 rounded-lg border py-1.5 pr-16 pl-1.5 text-sm has-[input:focus-visible]:outline-2 has-[input:focus-visible]:outline-offset-2 has-[input:focus-visible]:outline-candlelight-700 dark:has-[input:focus-visible]:outline-candlelight-200",
 						SELECT_SURFACE_CLASSES.page,
-						SELECT_BORDER_CLASS,
+						FIELD_BORDER_CLASS,
 					)}
 					ref={chipsReference}
 				>
@@ -71,7 +71,7 @@ export function SurveyRespondentSelect({
 							<UserChipLabel user={respondent} />
 							<Combobox.ChipRemove
 								aria-label={`Remove ${respondent.name ?? respondent.id}`}
-								className="cursor-pointer rounded-full p-0.5 text-gray-500 transition-colors hover:text-gray-900 dark:text-gray-400 dark:hover:text-gray-100"
+								className="button-focus cursor-pointer rounded-full p-0.5 text-gray-500 transition-colors hover:text-gray-900 dark:text-gray-400 dark:hover:text-gray-100"
 							>
 								<CloseIcon aria-hidden="true" className="h-3 w-3" />
 							</Combobox.ChipRemove>
@@ -92,6 +92,7 @@ export function SurveyRespondentSelect({
 							</Combobox.Clear>
 						)}
 						<Combobox.Trigger
+							aria-label="Select respondents"
 							className={(state) =>
 								clsx(SELECT_ICON_BUTTON_CLASS, "transition-transform", state.open && "rotate-180")
 							}
@@ -116,12 +117,7 @@ export function SurveyRespondentSelect({
 							<Combobox.List>
 								{(respondent: UserChipUser) => (
 									<Combobox.Item
-										className={(state) =>
-											clsx(
-												selectItemClass(state.highlighted, state.selected),
-												"flex items-center gap-2",
-											)
-										}
+										className={(state) => selectItemClass(state.highlighted, state.selected)}
 										key={respondent.id}
 										value={respondent}
 									>

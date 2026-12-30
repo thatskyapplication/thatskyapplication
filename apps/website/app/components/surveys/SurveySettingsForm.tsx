@@ -6,6 +6,8 @@ import { CheckIcon, PencilIcon, SaveIcon } from "~/components/InterfaceIcons.js"
 import { useIsSaving } from "~/hooks/use-is-saving.js";
 import { PASSWORD_MANAGER_IGNORE_ATTRIBUTES } from "~/utility/password-manager.js";
 import {
+	CHECKBOX_CLASS,
+	CHECKBOX_LABEL_CLASS,
 	FORM_ERROR_BANNER_CLASS,
 	NOTE_CLASS,
 	SECTION_CARD_CLASS,
@@ -230,12 +232,9 @@ export function SurveySettingsForm({
 						<legend className={clsx("mb-2 p-0", SETTING_LABEL_CLASS)}>Banner paths</legend>
 						<div className="grid grid-cols-1 gap-2 sm:grid-cols-2 lg:grid-cols-3">
 							{SURVEY_BANNER_PATHS.map((path) => (
-								<label
-									className="flex items-center gap-2 text-sm text-gray-900 dark:text-gray-100"
-									key={path}
-								>
+								<label className={CHECKBOX_LABEL_CLASS} key={path}>
 									<input
-										className="h-4 w-4"
+										className={CHECKBOX_CLASS}
 										defaultChecked={bannerPaths.includes(path)}
 										disabled={isSaving}
 										name="banner_path"
@@ -250,9 +249,9 @@ export function SurveySettingsForm({
 
 					<fieldset className="m-0 flex min-w-0 flex-col gap-2 border-0 p-0">
 						<legend className={clsx("mb-2 p-0", SETTING_LABEL_CLASS)}>Caelus upsell</legend>
-						<label className="flex items-center gap-2 text-sm text-gray-900 dark:text-gray-100">
+						<label className={CHECKBOX_LABEL_CLASS}>
 							<input
-								className="h-4 w-4"
+								className={CHECKBOX_CLASS}
 								defaultChecked={caelusUpsell}
 								disabled={isSaving}
 								name="caelus_upsell"
@@ -276,12 +275,9 @@ export function SurveySettingsForm({
 						)}
 						<div className="grid grid-cols-1 gap-2 sm:grid-cols-2 lg:grid-cols-3">
 							{caelusCommands.map(({ id, label }) => (
-								<label
-									className="flex items-center gap-2 text-sm text-gray-900 dark:text-gray-100"
-									key={id}
-								>
+								<label className={CHECKBOX_LABEL_CLASS} key={id}>
 									<input
-										className="h-4 w-4"
+										className={CHECKBOX_CLASS}
 										defaultChecked={caelusUpsellCommandIds.includes(id)}
 										disabled={isSaving}
 										name="caelus_upsell_command_id"

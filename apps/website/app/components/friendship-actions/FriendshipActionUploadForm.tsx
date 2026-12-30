@@ -11,6 +11,8 @@ import { useIsSaving } from "~/hooks/use-is-saving.js";
 import { FriendshipActionTypeToLabel } from "~/utility/friendship-actions.js";
 import { PASSWORD_MANAGER_IGNORE_ATTRIBUTES } from "~/utility/password-manager.js";
 import {
+	FIELD_BORDER_CLASS,
+	FIELD_ERROR_BORDER_CLASS,
 	FIELD_ERROR_CLASS,
 	FORM_ERROR_BANNER_CLASS,
 	SECTION_CARD_CLASS,
@@ -152,16 +154,15 @@ export function FriendshipActionUploadForm({
 								}}
 								ref={assetInputRef}
 								required
+								tabIndex={-1}
 								type="file"
 							/>
 							<div className="flex justify-center">
 								<button
 									aria-describedby={errors.asset ? "asset-error" : undefined}
 									className={clsx(
-										"flex aspect-square w-full max-w-64 flex-col items-center justify-center gap-3 overflow-hidden rounded-lg border text-center shadow-sm transition-colors",
-										errors.asset
-											? "border-red-500 bg-white dark:border-red-500 dark:bg-gray-800"
-											: "border-gray-300 bg-white hover:border-blue-500 dark:border-gray-600 dark:bg-gray-800 dark:hover:border-blue-400",
+										"button-focus flex aspect-square w-full max-w-64 flex-col items-center justify-center gap-3 overflow-hidden rounded-lg border bg-white text-center shadow-sm transition-colors dark:bg-gray-800",
+										errors.asset ? FIELD_ERROR_BORDER_CLASS : FIELD_BORDER_CLASS,
 										isSaving && "cursor-not-allowed opacity-60",
 									)}
 									disabled={isSaving}

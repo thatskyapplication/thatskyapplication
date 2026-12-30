@@ -5,7 +5,7 @@ import { SiCrowdin, SiDiscord, SiGithub } from "@icons-pack/react-simple-icons";
 import { clsx } from "clsx";
 import { useEffect, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
-import { Link, useLocation } from "react-router";
+import { Link, matchPath, useLocation } from "react-router";
 import { CROWDIN_URL } from "@thatskyapplication/utility";
 import {
 	type NavigationGroup,
@@ -276,12 +276,99 @@ function DesktopNavigation({
 	);
 }
 
+function MobileNavigationLink({
+	current,
+	item,
+	onClose,
+}: {
+	current: "page" | "location" | undefined;
+	item: NavigationItem;
+	onClose: () => void;
+}) {
+	const className = clsx(
+		"button-focus flex items-center gap-3 rounded-lg px-3 py-2 transition-colors",
+		current
+			? NAVIGATION_ACTIVE_CLASS
+			: "text-gray-700 hover:bg-gray-100 dark:text-gray-300 dark:hover:bg-gray-800",
+	);
+	const content = (
+		<>
+			<span className="flex size-5 shrink-0 items-center justify-center">{item.icon}</span>
+			<div className="min-w-0">
+				<div className="font-medium">{item.label}</div>
+				<div className={clsx("text-sm", !current && "text-gray-500 dark:text-gray-400")}>
+					{item.description}
+				</div>
+			</div>
+			{current && <SparkleIcon className="ms-auto size-4 shrink-0" />}
+		</>
+	);
+
+	return item.external ? (
+		<a
+			className={className}
+			href={item.to}
+			onClick={onClose}
+			rel="noopener noreferrer"
+			target="_blank"
+		>
+			{content}
+		</a>
+	) : (
+		<Link aria-current={current} className={className} onClick={onClose} to={item.to}>
+			{content}
+		</Link>
+	);
+}
+
 function MobileMenu({ onClose, user, userDisplayName, userIconURL }: MobileMenuProps) {
 	const location = useLocation();
 	const currentPath = location.pathname + location.search;
 	const { t } = useTranslation();
 	const navigationGroups = useNavigationGroups();
 	const imageURL = user ? (userIconURL ?? avatarURL(user)) : null;
+	const accountItems = user
+		? [
+				{ icon: MyAreaIcon, label: t("my-area", { ns: "general" }), to: "/me" },
+				{
+					icon: SkyProfilesIcon,
+					label: t("sky-profile.name", { ns: "features" }),
+					to: `/sky-profiles/${user.id}`,
+				},
+				{
+					icon: CatalogueIcon,
+					label: t("catalogue.main-title", { ns: "features" }),
+					to: "/me/catalogue",
+				},
+				{
+					icon: ChecklistIcon,
+					label: t("checklist.title", { ns: "features" }),
+					to: "/me/checklist",
+				},
+				{
+					icon: HeartHistoryIcon,
+					label: t("heart.history-title", { ns: "features" }),
+					to: "/me/heart-history",
+				},
+				{ icon: SettingsIcon, label: t("settings.name", { ns: "general" }), to: "/me/settings" },
+			]
+		: [];
+	const caelusItem: NavigationItem = {
+		description: t("navigation.caelus-constellation-description", { ns: "general" }),
+		icon: <CaelusIcon className="size-5" />,
+		label: APPLICATION_NAME,
+		to: "/caelus",
+	};
+
+	// Prefer the most specific path and the account shortcut for duplicate destinations.
+	const currentItem = [
+		...accountItems,
+		caelusItem,
+		...navigationGroups.flatMap(({ items }) => items.filter((item) => !item.external)),
+	]
+		.toSorted((a, b) => b.to.length - a.to.length)
+		.find(({ to }) => matchPath({ path: to, end: false }, location.pathname));
+	const current = currentItem && matchPath(currentItem.to, location.pathname) ? "page" : "location";
 
 	return (
 		<Dialog.Root
@@ -320,44 +407,17 @@ function MobileMenu({ onClose, user, userDisplayName, userIconURL }: MobileMenuP
 									</span>
 								</div>
 								<div className="space-y-2">
-									<MobileUserContextMenuItem icon={MyAreaIcon} onClick={onClose} to="/me">
-										{t("my-area", { ns: "general" })}
-									</MobileUserContextMenuItem>
-									<MobileUserContextMenuItem
-										icon={SkyProfilesIcon}
-										onClick={onClose}
-										to={`/sky-profiles/${user.id}`}
-									>
-										{t("sky-profile.name", { ns: "features" })}
-									</MobileUserContextMenuItem>
-									<MobileUserContextMenuItem
-										icon={CatalogueIcon}
-										onClick={onClose}
-										to="/me/catalogue"
-									>
-										{t("catalogue.main-title", { ns: "features" })}
-									</MobileUserContextMenuItem>
-									<MobileUserContextMenuItem
-										icon={ChecklistIcon}
-										onClick={onClose}
-										to="/me/checklist"
-									>
-										{t("checklist.title", { ns: "features" })}
-									</MobileUserContextMenuItem>
-									<MobileUserContextMenuItem
-										icon={HeartHistoryIcon}
-										onClick={onClose}
-										to="/me/heart-history"
-									>
-										{t("heart.history-title", { ns: "features" })}
-									</MobileUserContextMenuItem>
-									<MobileUserContextMenuItem
-										icon={SettingsIcon}
-										onClick={onClose}
-										to="/me/settings"
-									>
-										{t("settings.name", { ns: "features" })}
-									</MobileUserContextMenuItem>
+									{accountItems.map((item) => (
+										<MobileUserContextMenuItem
+											current={item === currentItem ? current : undefined}
+											icon={item.icon}
+											key={item.to}
+											onClick={onClose}
+											to={item.to}
+										>
+											{item.label}
+										</MobileUserContextMenuItem>
+									))}
 									<MobileUserContextMenuItem
 										danger
 										icon={LogOutIcon}
@@ -383,65 +443,25 @@ function MobileMenu({ onClose, user, userDisplayName, userIconURL }: MobileMenuP
 						)}
 
 						<nav className="space-y-4">
-							{/* Caelus. This is not a group. */}
-							<Link
-								className="flex items-center gap-3 rounded-lg px-3 py-2 text-gray-700 transition-colors hover:bg-gray-100 dark:text-gray-300 dark:hover:bg-gray-800"
-								onClick={onClose}
-								to="/caelus"
-							>
-								<CaelusIcon className="h-5 w-5 shrink-0" />
-								<div>
-									<div className="font-medium">{APPLICATION_NAME}</div>
-									<div className="text-sm text-gray-500 dark:text-gray-400">
-										{t("navigation.caelus-constellation-description", { ns: "general" })}
-									</div>
-								</div>
-							</Link>
+							<MobileNavigationLink
+								current={caelusItem === currentItem ? current : undefined}
+								item={caelusItem}
+								onClose={onClose}
+							/>
 							{navigationGroups.map((group) => (
 								<div key={group.id}>
 									<h4 className="mb-2 px-3 text-sm font-semibold tracking-wider text-gray-500 uppercase dark:text-gray-400">
 										{group.label}
 									</h4>
 									<div className="space-y-1">
-										{group.items.map((item) =>
-											"external" in item ? (
-												<a
-													className="flex items-center gap-3 rounded-lg px-3 py-2 text-gray-700 transition-colors hover:bg-gray-100 dark:text-gray-300 dark:hover:bg-gray-800"
-													href={item.to}
-													key={item.to}
-													onClick={onClose}
-													rel="noopener noreferrer"
-													target="_blank"
-												>
-													<span className="flex h-5 w-5 shrink-0 items-center justify-center">
-														{item.icon}
-													</span>
-													<div className="min-w-0">
-														<div className="font-medium">{item.label}</div>
-														<div className="text-sm text-gray-500 dark:text-gray-400">
-															{item.description}
-														</div>
-													</div>
-												</a>
-											) : (
-												<Link
-													className="flex items-center gap-3 rounded-lg px-3 py-2 text-gray-700 transition-colors hover:bg-gray-100 dark:text-gray-300 dark:hover:bg-gray-800"
-													key={item.to}
-													onClick={onClose}
-													to={item.to}
-												>
-													<span className="flex h-5 w-5 shrink-0 items-center justify-center">
-														{item.icon}
-													</span>
-													<div className="min-w-0">
-														<div className="font-medium">{item.label}</div>
-														<div className="text-sm text-gray-500 dark:text-gray-400">
-															{item.description}
-														</div>
-													</div>
-												</Link>
-											),
-										)}
+										{group.items.map((item) => (
+											<MobileNavigationLink
+												current={item === currentItem ? current : undefined}
+												item={item}
+												key={item.to}
+												onClose={onClose}
+											/>
+										))}
 									</div>
 								</div>
 							))}

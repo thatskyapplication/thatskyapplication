@@ -206,7 +206,7 @@ export default function Settings({ loaderData }: Route.ComponentProps) {
 											<span className="text-sm leading-tight font-semibold text-gray-900 dark:text-gray-100">
 												{t(`settings.time-format-${choice.key}`, { ns: "features" })}
 											</span>
-											<span className="font-mono text-[11px] font-medium text-gray-500 dark:text-gray-400">
+											<span className="font-mono text-[11px] font-medium text-gray-600 dark:text-gray-300">
 												{previewTime(choice.hour12)}
 											</span>
 										</div>
