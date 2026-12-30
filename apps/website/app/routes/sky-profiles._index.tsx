@@ -11,6 +11,7 @@ import {
 	useSubmit,
 } from "react-router";
 import { type Country, type Packet, WEBSITE_URL } from "@thatskyapplication/utility";
+import { ActionButton, ActionLink } from "~/components/ActionButton.js";
 import { EmojiIcon } from "~/components/EmojiIcon.js";
 import { SearchIcon } from "~/components/InterfaceIcons.js";
 import { SitePage } from "~/components/PageLayout";
@@ -48,9 +49,6 @@ const NO_COUNTRY_VALUE = "none" as const;
 const PROFILES_PER_PAGE = 24 as const;
 const RECENT_PROFILES_LIMIT = 9 as const;
 const VIEW_ALL = "all" as const;
-
-const FILTER_BUTTON_CLASS =
-	"flex items-center rounded-lg border border-gray-200 bg-gray-100 px-4 py-2 shadow-md hover:bg-gray-100/50 hover:shadow-lg disabled:cursor-not-allowed disabled:opacity-60 dark:border-gray-700 dark:bg-gray-900 dark:hover:bg-gray-900/50" as const;
 
 export const meta: Route.MetaFunction = ({ loaderData, location }) => {
 	const url = String(new URL(location.pathname, WEBSITE_URL));
@@ -318,9 +316,9 @@ export default function SkyProfiles({ loaderData }: Route.ComponentProps) {
 				)}
 				{recent && (
 					<div className="mt-8 flex justify-center">
-						<Link className={FILTER_BUTTON_CLASS} to={`?view=${VIEW_ALL}`}>
+						<ActionLink to={`?view=${VIEW_ALL}`} variant="secondary">
 							{t("sky-profile.explore-all", { ns: "features" })}
-						</Link>
+						</ActionLink>
 					</div>
 				)}
 			</div>
@@ -365,7 +363,7 @@ function SkyProfilesFilters({
 
 	return (
 		<Form
-			className="flex flex-wrap items-center justify-center gap-4"
+			className="flex flex-wrap justify-center gap-4"
 			method="get"
 			onSubmit={(event) => {
 				event.preventDefault();
@@ -421,30 +419,30 @@ function SkyProfilesFilters({
 				surface="page"
 				value={country ?? ""}
 			/>
-			<button className={FILTER_BUTTON_CLASS} disabled={searching} type="submit">
-				<SearchIcon aria-hidden="true" className="mr-2 h-5 w-5" />
+			<ActionButton disabled={searching} type="submit" variant="primary">
+				<SearchIcon aria-hidden="true" className="h-5 w-5" />
 				<span>{t("search-label", { ns: "general" })}</span>
-			</button>
-			<Link className={FILTER_BUTTON_CLASS} to="/sky-profiles/random">
+			</ActionButton>
+			<ActionLink to="/sky-profiles/random" variant="secondary">
 				<EmojiIcon
-					className="mr-2 h-6 w-6"
+					className="h-5 w-5"
 					emoji={MISCELLANEOUS_EMOJIS.QuestionMark}
 					label="Question mark icon."
 				/>
 				<span>{t("sky-profile.random", { ns: "features" })}</span>
-			</Link>
+			</ActionLink>
 			{discordUser && (
-				<Link className={FILTER_BUTTON_CLASS} to={`/sky-profiles/${discordUser.id}`}>
+				<ActionLink to={`/sky-profiles/${discordUser.id}`} variant="secondary">
 					<div
 						aria-label="Sky kid icon."
-						className="mr-2 h-6 w-6 bg-cover bg-center"
+						className="h-5 w-5 bg-cover bg-center"
 						role="img"
 						style={{
 							backgroundImage: `url(${SKY_KID_PATH})`,
 						}}
 					/>
 					<span>{t("sky-profile.me", { ns: "features" })}</span>
-				</Link>
+				</ActionLink>
 			)}
 		</Form>
 	);

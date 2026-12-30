@@ -1,6 +1,7 @@
 import { SiDiscord } from "@icons-pack/react-simple-icons";
 import { clsx } from "clsx";
 import { redirect } from "react-router";
+import { ActionAnchor } from "~/components/ActionButton.js";
 import { Breadcrumb } from "~/components/Breadcrumb";
 import { SitePage } from "~/components/PageLayout";
 import { caelusInGuild } from "~/utility/caelus.server.js";
@@ -61,15 +62,16 @@ export default function ServerDashboard({ loaderData }: Route.ComponentProps) {
 									<p className="mt-4 mb-6 text-lg text-gray-600 dark:text-gray-400">
 										{APPLICATION_NAME} is not in this server. Why not spread the love?
 									</p>
-									<a
-										className="inline-flex items-center gap-2 rounded-full bg-linear-to-r from-blue-500 to-purple-600 px-6 py-3 text-white shadow-lg transition-shadow hover:shadow-xl"
+									<ActionAnchor
 										href={INVITE_APPLICATION_URL}
 										rel="noopener noreferrer"
+										size="large"
 										target="_blank"
+										variant="primary"
 									>
-										<SiDiscord className="h-5 w-5 text-white" />
-										<span className="font-medium">Invite {APPLICATION_NAME}</span>
-									</a>
+										<SiDiscord className="h-5 w-5" />
+										Invite {APPLICATION_NAME}
+									</ActionAnchor>
 								</div>
 							)}
 						</div>

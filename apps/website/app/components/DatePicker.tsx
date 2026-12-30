@@ -18,15 +18,15 @@ const DatePickerMode = {
 type DatePickerModes = (typeof DatePickerMode)[keyof typeof DatePickerMode];
 
 const NAVIGATION_CLASS =
-	"inline-flex h-7 w-7 items-center justify-center rounded-md text-gray-600 transition-colors hover:bg-gray-100 focus-visible:ring-2 focus-visible:ring-blue-500 focus-visible:outline-none dark:text-gray-300 dark:hover:bg-gray-800 dark:focus-visible:ring-blue-300" as const;
+	"button-focus inline-flex h-7 w-7 items-center justify-center rounded-md text-gray-600 transition-colors hover:bg-gray-100 dark:text-gray-300 dark:hover:bg-gray-800" as const;
 
 const HEADER_CLASS =
-	"rounded-md px-2 py-1 text-sm font-semibold text-gray-900 focus-visible:ring-2 focus-visible:ring-blue-500 focus-visible:outline-none dark:text-gray-100 dark:focus-visible:ring-blue-300" as const;
+	"button-focus rounded-md px-2 py-1 text-sm font-semibold text-gray-900 dark:text-gray-100" as const;
 
 const CELL_CLASS =
-	"inline-flex items-center justify-center rounded-md text-sm transition-colors focus-visible:ring-2 focus-visible:ring-blue-500 focus-visible:outline-none dark:focus-visible:ring-blue-300" as const;
+	"button-focus inline-flex items-center justify-center rounded-md text-sm transition-colors focus-visible:outline-offset-0" as const;
 
-const SELECTED_CLASS = "bg-discord-button font-semibold text-white" as const;
+const SELECTED_CLASS = "candlelight-button border font-semibold" as const;
 
 const ANCHORED_CLASS =
 	"bg-gray-200 font-semibold text-gray-900 dark:bg-gray-700 dark:text-gray-100" as const;
@@ -284,10 +284,11 @@ export function DatePicker({
 										);
 									}
 
+									const currentMonth = entry.year === today.year && entry.month === today.month;
 									const monthClassName = clsx(
 										CELL_CLASS,
 										"h-9",
-										entry.year === today.year && entry.month === today.month
+										currentMonth
 											? SELECTED_CLASS
 											: entry.year === anchor.year && entry.month === anchor.month
 												? ANCHORED_CLASS
@@ -297,6 +298,7 @@ export function DatePicker({
 									if (monthOpensDays) {
 										return (
 											<button
+												aria-current={currentMonth ? "date" : undefined}
 												className={clsx(monthClassName, "cursor-pointer")}
 												key={monthLabel}
 												onClick={() => {
@@ -320,7 +322,12 @@ export function DatePicker({
 											key={monthLabel}
 											nativeButton={false}
 											render={
-												<Link className={monthClassName} preventScrollReset to={getDateURL(date)} />
+												<Link
+													aria-current={currentMonth ? "date" : undefined}
+													className={monthClassName}
+													preventScrollReset
+													to={getDateURL(date)}
+												/>
 											}
 										>
 											{monthLabel}
@@ -333,6 +340,7 @@ export function DatePicker({
 							<div className="grid grid-cols-3 gap-1">
 								{years.map((year) => (
 									<button
+										aria-current={year === today.year ? "date" : undefined}
 										className={clsx(
 											CELL_CLASS,
 											"h-9 cursor-pointer",

@@ -4,7 +4,6 @@ import { useTranslation } from "react-i18next";
 import {
 	data,
 	isRouteErrorResponse,
-	Link,
 	type ShouldRevalidateFunctionArgs,
 	useLocation,
 } from "react-router";
@@ -94,27 +93,19 @@ export function ErrorBoundary({ error }: Route.ErrorBoundaryProps) {
 							This Sky kid seems to have flown away... and hit a wall.
 						</p>
 					</div>
-					<div className="space-y-4">
-						<div className="flex flex-col justify-center gap-3 sm:flex-row">
-							<Link
-								className="inline-flex items-center justify-center gap-2 rounded-lg bg-blue-600 px-6 py-3 font-medium text-white transition-colors hover:bg-blue-700"
-								to="/sky-profiles"
-							>
-								<ChevronLeftIcon className="h-5 w-5" />
-								{t("sky-profile.name-plural", { ns: "features" })}
-							</Link>
-							<Link
-								className="inline-flex items-center justify-center gap-2 rounded-lg bg-gray-200 px-6 py-3 font-medium text-gray-900 transition-colors hover:bg-gray-300 dark:bg-gray-700 dark:text-gray-100 dark:hover:bg-gray-600"
-								to="/sky-profiles/random"
-							>
-								<EmojiIcon
-									className="h-5 w-5"
-									emoji={MISCELLANEOUS_EMOJIS.QuestionMark}
-									label="Question mark icon."
-								/>
-								{t("sky-profile.random", { ns: "features" })}
-							</Link>
-						</div>
+					<div className="flex flex-col justify-center gap-3 sm:flex-row">
+						<ActionLink size="large" to="/sky-profiles" variant="primary">
+							<ChevronLeftIcon className="h-5 w-5" />
+							{t("sky-profile.name-plural", { ns: "features" })}
+						</ActionLink>
+						<ActionLink size="large" to="/sky-profiles/random" variant="secondary">
+							<EmojiIcon
+								className="h-5 w-5"
+								emoji={MISCELLANEOUS_EMOJIS.QuestionMark}
+								label="Question mark icon."
+							/>
+							{t("sky-profile.random", { ns: "features" })}
+						</ActionLink>
 					</div>
 				</div>
 			</CentredSitePage>

@@ -79,11 +79,12 @@ function CalendarWeekRow({
 				return (
 					<Fragment key={day.date}>
 						<Link
+							aria-current={isToday ? "date" : undefined}
 							aria-label={t("calendar.view-date", { ns: "features", date: day.fullLabel })}
 							className={clsx(
-								"border-s border-b border-gray-100 transition-colors first:border-s-0 hover:bg-sky-50 dark:border-gray-800 dark:hover:bg-sky-950/40",
+								"button-focus border-s border-b border-gray-100 transition-colors first:border-s-0 hover:bg-sky-50 focus-visible:-outline-offset-4 dark:border-gray-800 dark:hover:bg-sky-950/40",
 								isToday
-									? "bg-discord-button/10 ring-2 ring-discord-button ring-inset dark:bg-discord-button/20"
+									? "bg-candlelight-300/20 ring-2 ring-candlelight-700 ring-inset dark:bg-candlelight-300/10 dark:ring-candlelight-300"
 									: day.outsideFocus && "bg-gray-50 dark:bg-gray-950/40",
 							)}
 							preventScrollReset
@@ -98,7 +99,7 @@ function CalendarWeekRow({
 								className={clsx(
 									"inline-flex h-6 min-w-6 items-center justify-center rounded-full px-1 text-xs font-medium",
 									isToday
-										? "bg-discord-button text-white"
+										? "bg-candlelight-300 text-slate-900"
 										: day.outsideFocus
 											? "text-gray-400 dark:text-gray-600"
 											: "text-gray-700 dark:text-gray-300",

@@ -3,24 +3,25 @@ import type { ButtonHTMLAttributes, ComponentProps } from "react";
 import { Link } from "react-router";
 
 const ACTION_BUTTON_CLASS_NAME =
-	"inline-flex min-w-0 cursor-pointer items-center justify-center gap-2 rounded-sm border font-medium shadow-md transition-colors duration-300 hover:shadow-lg disabled:cursor-not-allowed disabled:shadow-md" as const;
+	"button-focus inline-flex min-w-0 cursor-pointer items-center justify-center gap-2 rounded-lg border font-medium shadow-sm transition-colors disabled:cursor-not-allowed disabled:opacity-70 aria-disabled:cursor-wait" as const;
 
 const ACTION_BUTTON_SIZE_CLASS_NAMES = {
 	icon: "size-8",
 	large: "px-5 py-2.5 text-base",
 	medium: "px-4 py-2 text-sm",
+	small: "px-3 py-1.5 text-sm",
 } as const;
 
 const ACTION_BUTTON_VARIANT_CLASS_NAMES = {
 	danger:
-		"border-gray-300 bg-red-600 text-white hover:bg-red-700 disabled:bg-red-600/60 disabled:text-white/80 dark:border-gray-600",
+		"border-red-700 bg-red-600 text-white hover:bg-red-700 disabled:bg-red-600 aria-disabled:bg-red-600 dark:border-red-300/75",
 	neutral:
-		"border-gray-200 bg-gray-100 hover:bg-gray-100/50 dark:border-gray-600 dark:bg-gray-900 dark:hover:bg-gray-900/50",
+		"border-slate-500/90 bg-slate-50 text-slate-800 hover:bg-slate-100 dark:border-slate-400/75 dark:bg-slate-900 dark:text-slate-100 dark:hover:bg-slate-800",
 	primary:
-		"border-gray-300 bg-green-600 text-white hover:bg-green-700 disabled:bg-green-600/60 disabled:text-white/80 dark:border-gray-600",
+		"candlelight-button bg-linear-to-b from-white/30 to-transparent shadow-amber-900/10 dark:shadow-amber-200/20",
 	secondary:
-		"border-gray-300 bg-gray-200 text-gray-900 hover:bg-gray-300 disabled:bg-gray-200/70 disabled:text-gray-900/70 dark:border-gray-600 dark:bg-gray-700 dark:text-gray-100 dark:hover:bg-gray-600 dark:disabled:bg-gray-700/70 dark:disabled:text-gray-100/70",
-	success: "border-green-600 bg-green-500 hover:bg-green-600",
+		"border-sky-900/65 bg-sky-50 text-sky-950 hover:bg-sky-100 disabled:bg-sky-50 dark:border-sky-200/35 dark:bg-slate-700 dark:text-sky-50 dark:hover:bg-slate-600 dark:disabled:bg-slate-700",
+	success: "border-green-700 bg-green-700 text-white hover:bg-green-800 dark:border-green-300/75",
 } as const;
 
 type ActionButtonVariant = keyof typeof ACTION_BUTTON_VARIANT_CLASS_NAMES;

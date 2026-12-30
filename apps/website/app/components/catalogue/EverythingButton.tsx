@@ -6,6 +6,7 @@ import {
 	type Item,
 	resolveAllCosmeticsFromItems,
 } from "@thatskyapplication/utility";
+import { ActionButton } from "~/components/ActionButton.js";
 import { EmojiIcon } from "~/components/EmojiIcon.js";
 import { MISCELLANEOUS_EMOJIS } from "~/utility/emojis.js";
 
@@ -33,14 +34,15 @@ export function EverythingButton({
 				type="hidden"
 				value={JSON.stringify(resolveAllCosmeticsFromItems(items))}
 			/>
-			<button
-				className="inline-flex w-fit items-center gap-2 rounded-md bg-green-600 px-3 py-1.5 text-sm font-medium text-white transition-colors hover:bg-green-700 disabled:cursor-not-allowed disabled:opacity-50"
+			<ActionButton
 				disabled={catalogueComplete(progress) || fetcher.state !== "idle"}
+				size="small"
 				type="submit"
+				variant="primary"
 			>
 				<EmojiIcon emoji={MISCELLANEOUS_EMOJIS.ConstellationFlag} />
 				{t("catalogue.i-have-everything-button-label", { ns: "features" })}
-			</button>
+			</ActionButton>
 		</fetcher.Form>
 	);
 }

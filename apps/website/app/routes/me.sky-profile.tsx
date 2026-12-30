@@ -592,10 +592,10 @@ function MeSkyProfileEditor({ loaderData, actionData, showSuccess }: MeSkyProfil
 														<button
 															aria-pressed={selected}
 															className={clsx(
-																"flex w-full items-center gap-3 rounded-lg border bg-white px-3 py-2 text-left shadow-sm transition-colors hover:border-gray-400 hover:bg-gray-50 focus-visible:border-blue-500 focus-visible:ring-2 focus-visible:ring-blue-500/30 disabled:cursor-not-allowed disabled:border-gray-200 disabled:bg-gray-100 disabled:opacity-60 dark:border-gray-600 dark:bg-gray-800 dark:hover:border-gray-500 dark:hover:bg-gray-700/80 dark:disabled:border-gray-700 dark:disabled:bg-gray-900",
+																"button-focus flex w-full items-center gap-3 rounded-lg border px-3 py-2 text-left shadow-sm transition-colors disabled:cursor-not-allowed disabled:border-gray-200 disabled:bg-gray-100 disabled:opacity-60 dark:disabled:border-gray-700 dark:disabled:bg-gray-900",
 																selected
-																	? "border-blue-600 bg-blue-100 dark:border-blue-400 dark:bg-blue-950/70"
-																	: "border-gray-300",
+																	? "border-candlelight-700 bg-amber-50 hover:bg-amber-100 dark:border-candlelight-300 dark:bg-candlelight-300/10 dark:hover:bg-candlelight-300/20"
+																	: "border-gray-300 bg-white hover:border-gray-400 hover:bg-gray-50 dark:border-gray-600 dark:bg-gray-800 dark:hover:border-gray-500 dark:hover:bg-gray-700/80",
 															)}
 															disabled={isSaving}
 															key={season}
@@ -626,7 +626,7 @@ function MeSkyProfileEditor({ loaderData, actionData, showSuccess }: MeSkyProfil
 																className={clsx(
 																	"flex h-5 w-5 shrink-0 items-center justify-center rounded-full border transition-colors",
 																	selected
-																		? "border-blue-600 bg-blue-600 text-white dark:border-blue-400 dark:bg-blue-400 dark:text-gray-950"
+																		? "border-candlelight-700 bg-candlelight-300 text-slate-900 dark:border-candlelight-200"
 																		: "border-gray-300 bg-transparent text-transparent dark:border-gray-500",
 																)}
 															>

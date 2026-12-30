@@ -3,6 +3,7 @@ import { clsx } from "clsx";
 import { useState, useSyncExternalStore } from "react";
 import { useTranslation } from "react-i18next";
 import { type NotificationTypes, REPEATING_NOTIFICATION_TYPES } from "@thatskyapplication/utility";
+import { ActionButton } from "~/components/ActionButton.js";
 import { BellIcon, CloseIcon } from "~/components/InterfaceIcons.js";
 import { ScheduleNotificationRow } from "~/components/schedule/ScheduleNotificationRow.js";
 import { ScheduleNotificationWindow } from "~/components/schedule/ScheduleNotificationWindow.js";
@@ -230,14 +231,14 @@ export function ScheduleNotifications({
 										{t("clear", { ns: "general" })}
 									</button>
 								)}
-								<button
-									className="ms-auto min-h-9 rounded-lg bg-blue-600 px-4 text-white hover:bg-blue-700 disabled:opacity-60"
+								<ActionButton
+									className="ms-auto"
 									disabled={saving || state.status === "loading"}
 									onClick={() => void saveDraft()}
-									type="button"
+									variant="primary"
 								>
 									{t(saving ? "saving" : "save", { ns: "general" })}
-								</button>
+								</ActionButton>
 							</div>
 						</>
 					)}

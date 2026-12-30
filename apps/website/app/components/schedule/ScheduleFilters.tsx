@@ -3,6 +3,7 @@ import { clsx } from "clsx";
 import { useState } from "react";
 import { useTranslation } from "react-i18next";
 import { ScheduleType, ScheduleTypeToLocaleKey } from "@thatskyapplication/utility";
+import { ActionButton } from "~/components/ActionButton.js";
 import { CloseIcon, FilterIcon } from "~/components/InterfaceIcons.js";
 import type { ScheduleFilterUpdate } from "~/hooks/use-schedule-filters.js";
 import {
@@ -177,8 +178,8 @@ export function ScheduleFilters({
 							{t("hide-all", { ns: "general" })}
 						</button>
 						<Dialog.Close
-							className="ms-auto min-h-9 rounded-lg bg-blue-600 px-4 text-white hover:bg-blue-700"
 							onClick={() => onChange(applyChoices)}
+							render={<ActionButton className="ms-auto" variant="primary" />}
 						>
 							{t("save", { ns: "general" })}
 						</Dialog.Close>

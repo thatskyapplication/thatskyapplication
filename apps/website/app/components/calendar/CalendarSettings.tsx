@@ -12,12 +12,12 @@ import {
 } from "~/utility/calendar";
 
 const OPTION_CLASS =
-	"inline-flex h-8 flex-1 items-center justify-center rounded-md px-3 text-sm font-medium transition-colors" as const;
+	"button-focus inline-flex h-8 flex-1 items-center justify-center rounded-md px-3 text-sm font-medium transition-colors" as const;
 
 const OPTION_INACTIVE_CLASS =
 	"text-gray-600 hover:bg-gray-100 dark:text-gray-300 dark:hover:bg-gray-800" as const;
 
-const OPTION_ACTIVE_CLASS = "bg-discord-button text-white" as const;
+const OPTION_ACTIVE_CLASS = "candlelight-button border" as const;
 
 function SettingsGroup({
 	label,
