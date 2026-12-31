@@ -30,6 +30,10 @@ async function request<Result>(path: string, init: RequestInit = {}) {
 				...init,
 				signal: AbortSignal.timeout(REQUEST_TIMEOUT_MILLISECONDS),
 			});
+
+			if (response.ok) {
+				return await response.json<Result>();
+			}
 		} catch (error) {
 			if (delay === undefined) {
 				throw error;
@@ -37,10 +41,6 @@ async function request<Result>(path: string, init: RequestInit = {}) {
 
 			await setTimeout(delay);
 			continue;
-		}
-
-		if (response.ok) {
-			return response.json<Result>();
 		}
 
 		const body = await response
@@ -153,6 +153,7 @@ export async function uploadVideo(agent: VideoAgent, { body, size, mimeType, nam
 	);
 
 	const jobBody = JSON.stringify({ jobId });
+	let finished: { completedJobId: string; jobStatus: JobStatus };
 
 	try {
 		let partNumber = 1;
@@ -169,6 +170,12 @@ export async function uploadVideo(agent: VideoAgent, { body, size, mimeType, nam
 
 			partNumber++;
 		}
+
+		finished = await request("app.bsky.video.finishUpload", {
+			method: "POST",
+			headers: jsonHeaders,
+			body: jobBody,
+		});
 	} catch (error) {
 		// Unfinished uploads count towards the account's daily limit.
 		await request("app.bsky.video.abortUpload", {
@@ -180,10 +187,5 @@ export async function uploadVideo(agent: VideoAgent, { body, size, mimeType, nam
 		throw error;
 	}
 
-	const { completedJobId, jobStatus } = await request<{
-		completedJobId: string;
-		jobStatus: JobStatus;
-	}>("app.bsky.video.finishUpload", { method: "POST", headers: jsonHeaders, body: jobBody });
-
-	return processedVideo(completedJobId, jobStatus);
+	return processedVideo(finished.completedJobId, finished.jobStatus);
 }

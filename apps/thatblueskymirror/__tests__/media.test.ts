@@ -300,6 +300,19 @@ test("Propagates a failed attachment upload even when a link preview is availabl
 	deepEqual(requests, [image.url]);
 });
 
+test("Fails instead of posting a link without its thumbnail when the upload fails.", async (t) => {
+	const { upload } = mockMedia(t);
+	await rejects(
+		prepareEmbeds([], [{ ...card, thumbnail }], {
+			...upload,
+			async image() {
+				throw new Error("Upload failed");
+			},
+		}),
+		/Upload failed/,
+	);
+});
+
 test("Loads a thumbnail from its own address and keeps the link if the thumbnail is gone.", async (t) => {
 	const responses = [new Response(png), new Response(null, { status: 404 })];
 	const { requests, uploads, upload } = mockMedia(t, () => responses.shift()!);

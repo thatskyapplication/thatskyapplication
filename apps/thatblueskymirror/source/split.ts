@@ -30,11 +30,15 @@ function isHeading(text: string, offset: number) {
 	const lineStart = text.lastIndexOf("\n", offset - 1) + 1;
 	const line = text.slice(lineStart, offset).trim();
 
+	if (line.endsWith(":")) {
+		return true;
+	}
+
 	if (line.length > MAXIMUM_HEADING_LENGTH) {
 		return false;
 	}
 
-	if (line.endsWith(":") || /^(\p{Extended_Pictographic}\S*)\s+.+\s+\1$/u.test(line)) {
+	if (/^(\p{Extended_Pictographic}\S*)\s+.+\s+\1$/u.test(line)) {
 		return true;
 	}
 

@@ -13,6 +13,8 @@ const MAXIMUM_BODY_BYTES = 1_048_576 as const;
 const MAXIMUM_SIGNATURE_AGE_SECONDS = 300 as const;
 const JOB_DELAY_SECONDS = 1 as const;
 const JOB_RETRY_DELAY_SECONDS = 10 as const;
+// Discord accepts a reply for 15 minutes.
+const JOB_RETRY_WINDOW_MILLISECONDS = 450_000 as const;
 export const JOB_MAXIMUM_RETRIES = 2 as const;
 
 export interface Job {
@@ -28,7 +30,10 @@ interface JobBindings {
 	JOBS: Pick<Queue<Job>, "send">;
 }
 
-type JobMessage = Pick<MessageBatch<Job>["messages"][number], "body" | "attempts" | "retry">;
+type JobMessage = Pick<
+	MessageBatch<Job>["messages"][number],
+	"body" | "attempts" | "timestamp" | "retry"
+>;
 
 interface JobBatch {
 	messages: readonly JobMessage[];
@@ -117,7 +122,10 @@ export function createApp<Bindings extends JobBindings>({
 		} catch (error) {
 			reportError("publish", error);
 
-			if (message.attempts <= JOB_MAXIMUM_RETRIES) {
+			if (
+				message.attempts <= JOB_MAXIMUM_RETRIES &&
+				Date.now() - message.timestamp.getTime() < JOB_RETRY_WINDOW_MILLISECONDS
+			) {
 				message.retry({ delaySeconds: JOB_RETRY_DELAY_SECONDS });
 				return;
 			}

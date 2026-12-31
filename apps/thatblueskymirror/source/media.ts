@@ -1,5 +1,11 @@
 import { Buffer } from "node:buffer";
-import type { AppBskyEmbedImages, AppBskyEmbedVideo, AppBskyFeedPost, BlobRef } from "@atproto/api";
+import type {
+	AppBskyEmbedExternal,
+	AppBskyEmbedImages,
+	AppBskyEmbedVideo,
+	AppBskyFeedPost,
+	BlobRef,
+} from "@atproto/api";
 import type { APIAttachment, APIEmbed } from "discord-api-types/v10";
 import { imageSize } from "image-size";
 import type { Video } from "./video.js";
@@ -114,16 +120,11 @@ function imageInformation(data: Buffer) {
 	};
 }
 
-async function uploadImage(
-	data: Buffer,
-	upload: Uploads["image"],
-	images: ImagesBinding | undefined,
-	maximumBytes: number,
-) {
-	const { mimeType, aspectRatio } = imageInformation(data);
+async function prepareImage(data: Buffer, images: ImagesBinding | undefined, maximumBytes: number) {
+	const information = imageInformation(data);
 
 	if (data.length <= maximumBytes) {
-		return { image: await upload(data, mimeType), aspectRatio };
+		return { data, ...information };
 	}
 
 	if (!images) {
@@ -146,12 +147,7 @@ async function uploadImage(
 		const resized = Buffer.from(await output.response().arrayBuffer());
 
 		if (resized.length <= maximumBytes) {
-			const information = imageInformation(resized);
-
-			return {
-				image: await upload(resized, information.mimeType),
-				aspectRatio: information.aspectRatio,
-			};
+			return { data: resized, ...imageInformation(resized) };
 		}
 	}
 
@@ -219,22 +215,23 @@ async function linkEmbed(
 		return null;
 	}
 
-	const external = { uri: card.url, title: card.title, description: card.description ?? "" };
+	const external: AppBskyEmbedExternal.External = {
+		uri: card.url,
+		title: card.title,
+		description: card.description ?? "",
+	};
+
 	// Discord's image proxy refuses requests from Workers.
 	const preview = card.thumbnail?.url ?? card.image?.url;
 
 	if (preview) {
-		try {
-			const { image } = await uploadImage(
-				await downloadImage(preview, MAXIMUM_THUMBNAIL_INPUT_BYTES, "follow"),
-				upload,
-				images,
-				MAXIMUM_THUMBNAIL_BYTES,
-			);
+		// A missing thumbnail shouldn't block publication.
+		const thumbnail = await downloadImage(preview, MAXIMUM_THUMBNAIL_INPUT_BYTES, "follow")
+			.then((data) => prepareImage(data, images, MAXIMUM_THUMBNAIL_BYTES))
+			.catch(() => null);
 
-			return { $type: "app.bsky.embed.external", external: { ...external, thumb: image } };
-		} catch {
-			// A missing thumbnail shouldn't block publication.
+		if (thumbnail) {
+			external.thumb = await upload(thumbnail.data, thumbnail.mimeType);
 		}
 	}
 
@@ -276,9 +273,13 @@ async function imagesEmbed(
 	const images: AppBskyEmbedImages.Image[] = [];
 
 	for (const { url, description } of attachments) {
-		const data = await downloadImage(url, MAXIMUM_IMAGE_INPUT_BYTES);
-		const uploaded = await uploadImage(data, upload, binding, MAXIMUM_IMAGE_BYTES);
-		images.push({ ...uploaded, alt: description ?? "" });
+		const { data, mimeType, aspectRatio } = await prepareImage(
+			await downloadImage(url, MAXIMUM_IMAGE_INPUT_BYTES),
+			binding,
+			MAXIMUM_IMAGE_BYTES,
+		);
+
+		images.push({ image: await upload(data, mimeType), alt: description ?? "", aspectRatio });
 	}
 
 	if (images.length <= MAXIMUM_IMAGES_EMBED) {

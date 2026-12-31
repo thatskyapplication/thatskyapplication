@@ -105,10 +105,11 @@ function fixture(overrides: Partial<Parameters<typeof createApp>[0]> = {}) {
 		return response.json();
 	}
 
-	async function consume(attempts = 1) {
+	async function consume(attempts = 1, age = 0) {
 		const messages = jobs.map((body) => ({
 			body,
 			attempts,
+			timestamp: new Date(Date.now() - age),
 			retry(options: unknown) {
 				retries.push(options);
 			},
@@ -323,4 +324,22 @@ test("Retries a failed job, then shows the reason on the last attempt.", async (
 		edit(`Could not mirror this announcement: ${error.message}`),
 	]);
 	deepEqual(retries, [retry]);
+});
+
+test("Shows the reason instead of retrying when Discord would stop accepting the reply.", async () => {
+	const { calls, consume, retries, run } = fixture({
+		async publish() {
+			throw new Error("Bluesky is still processing the video.");
+		},
+	});
+
+	await run();
+	await consume(1, 440_000);
+	deepEqual(retries, [retry]);
+	await consume(1, 450_000);
+	deepEqual(retries, [retry]);
+	deepEqual(
+		calls.at(-1),
+		edit("Could not mirror this announcement: Bluesky is still processing the video."),
+	);
 });

@@ -111,6 +111,7 @@ test("Sends the same part again after a temporary failure.", async (t) => {
 				throw new TypeError("Connection lost.");
 			},
 			() => new Response(null, { status: 503 }),
+			() => new Response("{"),
 		],
 	});
 
@@ -118,7 +119,7 @@ test("Sends the same part again after a temporary failure.", async (t) => {
 
 	deepEqual(
 		requests.filter(({ method }) => method === "uploadPart").map(({ body }) => body),
-		["0123", "0123", "0123", "4567", "89"],
+		["0123", "0123", "0123", "0123", "4567", "89"],
 	);
 });
 
@@ -161,6 +162,15 @@ test("Includes Bluesky's reason when a request keeps failing.", async (t) => {
 	await rejects(upload(t), {
 		message: "Bluesky video request failed (HTTP 503): At capacity.",
 	});
+});
+
+test("Aborts an upload that Bluesky does not finish.", async (t) => {
+	const requests = mockService(t, {
+		finishUpload: [() => Response.json({ error: "MissingParts" }, { status: 400 })],
+	});
+
+	await rejects(upload(t), { message: "Bluesky video request failed (HTTP 400): MissingParts" });
+	equal(requests.at(-1)?.method, "abortUpload");
 });
 
 test("Shows why processing failed, but accepts a video Bluesky already has.", async (t) => {

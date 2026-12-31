@@ -219,6 +219,12 @@ test("Keeps a heading, an introduction and a list number with what follows.", ()
 	const rest = `Then ${line(140)}`;
 	deepEqual(split(`${opening} ${rest}`), [opening, rest]);
 
+	const lead = "You can join in with any of these fun community activities right here:";
+	deepEqual(split(`${line(100)}\n\n${lead}\n\n${line(140)}`), [
+		line(100),
+		`${lead}\n\n${line(140)}`,
+	]);
+
 	const steps = `1. ${line(130)}\n2. ${line(130)}`;
 	const step = `3. Find ${"the setting ".repeat(8)}here.`;
 	deepEqual(split(`${steps}\n${step}`), [steps, step]);
