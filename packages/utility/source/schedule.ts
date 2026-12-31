@@ -145,11 +145,21 @@ const PASSAGE_SCHEDULE_START_DATE = skyDate(2023, 5, 1);
 /**
  * The finale ran every 4 hours from 00:00 on 12 December 2023, with the last show at 20:00 on
  * 17 December 2023. From 2024, it returns on the first day of each month on the same rotation.
+ * It also runs every hour over New Year, from 02:00 on 31 December to 03:00 on 1 January.
+ *
+ * @remarks Entry opens at these times, and the show starts 10 minutes later.
  *
  * @see {@link https://thatgamecompany.helpshift.com/hc/en/17-sky-children-of-the-light/faq/1259-patch-notes---december-11-2023---0-23-5-238437-android-huawei-ios-switch-238018-playstation}
  */
 export const AVIARYS_FIREWORK_FESTIVAL_START_DATE = skyDate(2023, 12, 12);
-const AVIARYS_FIREWORK_FESTIVAL_FINALE_LAST_SHOW_DATE = skyDate(2023, 12, 17, 20);
+const AVIARYS_FIREWORK_FESTIVAL_FINALE_LAST_DATE = skyDate(2023, 12, 17);
+const AVIARYS_FIREWORK_FESTIVAL_HOURS = [0, 4, 8, 12, 16, 20] as const;
+const AVIARYS_FIREWORK_FESTIVAL_NEW_YEARS_EVE_HOURS = [
+	2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23,
+] as const;
+const AVIARYS_FIREWORK_FESTIVAL_NEW_YEARS_DAY_HOURS = [0, 1, 2, 3, 4, 8, 12, 16, 20] as const;
+const AVIARYS_FIREWORK_FESTIVAL_DELAY = { minutes: 10 } as const;
+const AVIARYS_FIREWORK_FESTIVAL_DURATION = { minutes: 10 } as const;
 /**
  * Introduced with the Season of Nesting on 15 April 2024, opening on Mondays. From 6 March 2026,
  * it swapped to Fridays.
@@ -496,27 +506,53 @@ export function passageSchedule(date: Temporal.ZonedDateTime) {
 	return Temporal.ZonedDateTime.compare(start, PASSAGE_SCHEDULE_START_DATE) < 0 ? null : { start };
 }
 
+function aviarysFireworkFestivalHours(startOfDay: Temporal.ZonedDateTime): readonly number[] {
+	const { month, day } = startOfDay;
+
+	if (month === 12 && day === 31) {
+		return AVIARYS_FIREWORK_FESTIVAL_NEW_YEARS_EVE_HOURS;
+	}
+
+	if (month === 1 && day === 1) {
+		return AVIARYS_FIREWORK_FESTIVAL_NEW_YEARS_DAY_HOURS;
+	}
+
+	return day === 1 ||
+		Temporal.ZonedDateTime.compare(startOfDay, AVIARYS_FIREWORK_FESTIVAL_FINALE_LAST_DATE) <= 0
+		? AVIARYS_FIREWORK_FESTIVAL_HOURS
+		: [];
+}
+
 export function aviarysFireworkFestivalSchedule(date: Temporal.ZonedDateTime) {
 	if (Temporal.ZonedDateTime.compare(date, AVIARYS_FIREWORK_FESTIVAL_START_DATE) < 0) {
 		return null;
 	}
 
-	const { day, hour, minute } = date;
-	const targetHour = hour % 4 === 0 ? (minute < 10 ? hour : hour + 4) : hour + (4 - (hour % 4));
+	const currentShowEnd = startOfHour(date)
+		.add(AVIARYS_FIREWORK_FESTIVAL_DELAY)
+		.add(AVIARYS_FIREWORK_FESTIVAL_DURATION);
 
-	const nextShow =
-		targetHour <= 20
-			? startOfHour(date.with({ hour: targetHour }))
-			: date.add({ days: 1 }).startOfDay();
+	const earliestHour =
+		Temporal.ZonedDateTime.compare(date, currentShowEnd) < 0 ? date.hour : date.hour + 1;
 
-	const start =
-		Temporal.ZonedDateTime.compare(nextShow, AVIARYS_FIREWORK_FESTIVAL_FINALE_LAST_SHOW_DATE) <=
-			0 ||
-		(day === 1 && targetHour <= 20)
-			? nextShow
-			: date.add({ months: 1 }).with({ day: 1 }).startOfDay();
+	let startOfDay = date.startOfDay();
+	let hour = aviarysFireworkFestivalHours(startOfDay).find((hour) => hour >= earliestHour);
 
-	const end = start.add({ minutes: 10 });
+	if (hour === undefined) {
+		const tomorrow = startOfDay.add({ days: 1 });
+
+		startOfDay =
+			aviarysFireworkFestivalHours(tomorrow).length > 0
+				? tomorrow
+				: startOfDay.month === 12
+					? startOfDay.with({ day: 31 })
+					: startOfDay.add({ months: 1 }).with({ day: 1 });
+
+		hour = aviarysFireworkFestivalHours(startOfDay)[0]!;
+	}
+
+	const start = startOfDay.with({ hour }).add(AVIARYS_FIREWORK_FESTIVAL_DELAY);
+	const end = start.add(AVIARYS_FIREWORK_FESTIVAL_DURATION);
 	return { start, end, active: isActive(start, end, date) };
 }
 

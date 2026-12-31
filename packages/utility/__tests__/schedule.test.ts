@@ -515,67 +515,116 @@ const SCHEDULES = [
 		schedule: aviarysFireworkFestivalSchedule,
 		cases: [
 			{
-				label: "active on the finale's first show",
+				label: "upcoming while entry is open for the finale's first show",
 				input: skyDate(2023, 12, 12),
-				start: "2023-12-12T00:00:00-08:00[America/Los_Angeles]",
-				end: "2023-12-12T00:10:00-08:00[America/Los_Angeles]",
-				active: true,
+				start: "2023-12-12T00:10:00-08:00[America/Los_Angeles]",
+				end: "2023-12-12T00:20:00-08:00[America/Los_Angeles]",
+				active: false,
 			},
 			{
 				label: "rolls into the next day during the finale",
 				input: skyDate(2023, 12, 14, 22),
-				start: "2023-12-15T00:00:00-08:00[America/Los_Angeles]",
-				end: "2023-12-15T00:10:00-08:00[America/Los_Angeles]",
+				start: "2023-12-15T00:10:00-08:00[America/Los_Angeles]",
+				end: "2023-12-15T00:20:00-08:00[America/Los_Angeles]",
 				active: false,
 			},
 			{
 				label: "active on the finale's last show",
-				input: skyDate(2023, 12, 17, 20, 5),
-				start: "2023-12-17T20:00:00-08:00[America/Los_Angeles]",
-				end: "2023-12-17T20:10:00-08:00[America/Los_Angeles]",
+				input: skyDate(2023, 12, 17, 20, 15),
+				start: "2023-12-17T20:10:00-08:00[America/Los_Angeles]",
+				end: "2023-12-17T20:20:00-08:00[America/Los_Angeles]",
 				active: true,
 			},
 			{
-				label: "waits for the monthly rotation once the finale is over",
-				input: skyDate(2023, 12, 17, 20, 10),
-				start: "2024-01-01T00:00:00-08:00[America/Los_Angeles]",
-				end: "2024-01-01T00:10:00-08:00[America/Los_Angeles]",
+				label: "waits for New Year once the finale is over",
+				input: skyDate(2023, 12, 17, 20, 20),
+				start: "2023-12-31T02:10:00-08:00[America/Los_Angeles]",
+				end: "2023-12-31T02:20:00-08:00[America/Los_Angeles]",
 				active: false,
 			},
 			{
 				label: "skips a day that is not the first of the month",
 				input: skyDate(2024, 1, 2),
-				start: "2024-02-01T00:00:00-08:00[America/Los_Angeles]",
-				end: "2024-02-01T00:10:00-08:00[America/Los_Angeles]",
+				start: "2024-02-01T00:10:00-08:00[America/Los_Angeles]",
+				end: "2024-02-01T00:20:00-08:00[America/Los_Angeles]",
 				active: false,
 			},
 			{
 				label: "leaves the first of the month once its last show is over",
-				input: skyDate(2025, 6, 1, 20, 10),
-				start: "2025-07-01T00:00:00-07:00[America/Los_Angeles]",
-				end: "2025-07-01T00:10:00-07:00[America/Los_Angeles]",
+				input: skyDate(2025, 6, 1, 20, 20),
+				start: "2025-07-01T00:10:00-07:00[America/Los_Angeles]",
+				end: "2025-07-01T00:20:00-07:00[America/Los_Angeles]",
 				active: false,
 			},
 			{
 				label: "active on the first of the month",
-				input: skyDate(2025, 6, 1, 12, 5),
-				start: "2025-06-01T12:00:00-07:00[America/Los_Angeles]",
-				end: "2025-06-01T12:10:00-07:00[America/Los_Angeles]",
+				input: skyDate(2025, 6, 1, 12, 10),
+				start: "2025-06-01T12:10:00-07:00[America/Los_Angeles]",
+				end: "2025-06-01T12:20:00-07:00[America/Los_Angeles]",
 				active: true,
 			},
 			{
 				label: "upcoming on the first of the month",
-				input: skyDate(2025, 6, 1, 9, 0),
-				start: "2025-06-01T12:00:00-07:00[America/Los_Angeles]",
-				end: "2025-06-01T12:10:00-07:00[America/Los_Angeles]",
+				input: skyDate(2025, 6, 1, 9),
+				start: "2025-06-01T12:10:00-07:00[America/Los_Angeles]",
+				end: "2025-06-01T12:20:00-07:00[America/Los_Angeles]",
 				active: false,
 			},
 			{
 				label: "active on a fall-back first of the month",
-				input: skyDate(2026, 11, 1, 0, 5),
-				start: "2026-11-01T00:00:00-07:00[America/Los_Angeles]",
-				end: "2026-11-01T00:10:00-07:00[America/Los_Angeles]",
+				input: skyDate(2026, 11, 1, 0, 15),
+				start: "2026-11-01T00:10:00-07:00[America/Los_Angeles]",
+				end: "2026-11-01T00:20:00-07:00[America/Los_Angeles]",
 				active: true,
+			},
+			{
+				label: "waits for New Year's Eve after the first of December",
+				input: skyDate(2026, 12, 1, 20, 20),
+				start: "2026-12-31T02:10:00-08:00[America/Los_Angeles]",
+				end: "2026-12-31T02:20:00-08:00[America/Los_Angeles]",
+				active: false,
+			},
+			{
+				label: "upcoming before New Year's first show",
+				input: skyDate(2026, 12, 31),
+				start: "2026-12-31T02:10:00-08:00[America/Los_Angeles]",
+				end: "2026-12-31T02:20:00-08:00[America/Los_Angeles]",
+				active: false,
+			},
+			{
+				label: "active during an hourly show on New Year's Eve",
+				input: skyDate(2026, 12, 31, 5, 19, 59),
+				start: "2026-12-31T05:10:00-08:00[America/Los_Angeles]",
+				end: "2026-12-31T05:20:00-08:00[America/Los_Angeles]",
+				active: true,
+			},
+			{
+				label: "upcoming an hour later on New Year's Eve",
+				input: skyDate(2026, 12, 31, 5, 20),
+				start: "2026-12-31T06:10:00-08:00[America/Los_Angeles]",
+				end: "2026-12-31T06:20:00-08:00[America/Los_Angeles]",
+				active: false,
+			},
+			{
+				label: "rolls into New Year's Day",
+				input: skyDate(2026, 12, 31, 23, 30),
+				start: "2027-01-01T00:10:00-08:00[America/Los_Angeles]",
+				end: "2027-01-01T00:20:00-08:00[America/Los_Angeles]",
+				active: false,
+			},
+			{
+				label: "active during New Year's last hourly show",
+				input: skyDate(2027, 1, 1, 3, 15),
+				start: "2027-01-01T03:10:00-08:00[America/Los_Angeles]",
+				end: "2027-01-01T03:20:00-08:00[America/Los_Angeles]",
+				active: true,
+			},
+			{
+				label: "returns to every four hours after New Year's last hourly show",
+				input: skyDate(2027, 1, 1, 4, 30),
+				start: "2027-01-01T08:10:00-08:00[America/Los_Angeles]",
+				end: "2027-01-01T08:20:00-08:00[America/Los_Angeles]",
+				active: false,
 			},
 		],
 	},
@@ -1176,6 +1225,26 @@ test("Two-hourly events keep their wall clock minute across both transitions.", 
 				);
 			}
 		}
+	}
+});
+
+test("Aviary's Firework Festival runs every hour over every New Year.", () => {
+	for (const year of [2023, 2026, 2030]) {
+		deepEqual(
+			occurrencesForDay(aviarysFireworkFestivalSchedule, skyDate(year, 12, 31)).map(
+				({ start }) => start.hour,
+			),
+			[2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23],
+			`31 December ${year}`,
+		);
+
+		deepEqual(
+			occurrencesForDay(aviarysFireworkFestivalSchedule, skyDate(year + 1, 1, 1)).map(
+				({ start }) => start.hour,
+			),
+			[0, 1, 2, 3, 4, 8, 12, 16, 20],
+			`1 January ${year + 1}`,
+		);
 	}
 });
 

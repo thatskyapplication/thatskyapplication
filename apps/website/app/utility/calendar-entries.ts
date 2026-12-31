@@ -5,6 +5,7 @@ import {
 	communityEventsBetween,
 	isInternationalSpaceStationDate,
 	nextNestingWorkshop,
+	nextScheduleOccurrences,
 	KINGDOM,
 	MAINTENANCE_PERIODS,
 	NEW_YEAR_FIREWORKS_PERIODS,
@@ -464,19 +465,24 @@ export function calendarEntriesBetween({
 				);
 			}
 
-			const aviarysFireworkFestival = aviarysFireworkFestivalSchedule(skyDate.with({ hour: 20 }));
+			const aviarysFireworkFestivalShows = nextScheduleOccurrences(
+				aviarysFireworkFestivalSchedule,
+				skyDate,
+				Infinity,
+				skyDate.add({ days: 1 }),
+			);
 
-			if (
-				aviarysFireworkFestival?.start.toPlainDate().equals(skyDate.toPlainDate()) &&
-				overlapsRange(skyDate, aviarysFireworkFestival.end)
-			) {
+			const firstShow = aviarysFireworkFestivalShows[0];
+			const lastShow = aviarysFireworkFestivalShows.at(-1);
+
+			if (firstShow && lastShow && overlapsRange(firstShow.start, lastShow.end)) {
 				entries.push(
 					createCalendarEntry({
 						key: `aviarys-firework-festival-${date}`,
 						kind: CalendarEntryKind.AviarysFireworkFestival,
 						label: aviarysFireworkFestivalLabel,
-						start: skyDate,
-						end: aviarysFireworkFestival.end,
+						start: firstShow.start,
+						end: lastShow.end,
 						wikiURL: aviarysFireworkFestivalWikiURL,
 					}),
 				);

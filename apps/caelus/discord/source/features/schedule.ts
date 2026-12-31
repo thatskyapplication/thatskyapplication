@@ -760,8 +760,7 @@ function aviarysFireworkFestivalDetailedBreakdown(
 	now: Temporal.ZonedDateTime,
 	locale: Locale,
 ): APIComponentInContainer[] {
-	const startOfDay =
-		now.day === 1 ? now.startOfDay() : now.add({ months: 1 }).with({ day: 1 }).startOfDay();
+	const startOfDay = aviarysFireworkFestivalSchedule(now)!.start.startOfDay();
 
 	const timestamps = occurrenceTimestamps(
 		aviarysFireworkFestivalSchedule,
@@ -778,7 +777,7 @@ function aviarysFireworkFestivalDetailedBreakdown(
 			content: t("schedule.detailed-breakdown-aviarys-firework-festival-message", {
 				lng: locale,
 				ns: "features",
-				timestamp: `<t:${epochSeconds(startOfDay)}:f>`,
+				timestamp: `<t:${epochSeconds(aviarysFireworkFestivalSchedule(startOfDay)!.start)}:f>`,
 				timestamps: timestamps.join("\n"),
 				status: aviarysFireworkFestival.now
 					? t("schedule.event-ongoing", { lng: locale, ns: "features" })
