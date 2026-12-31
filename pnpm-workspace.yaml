@@ -3,6 +3,7 @@ packages:
   - "apps/caelus/*"
   - "packages/*"
 catalog:
+  "@actions/core": ^3.0.1
   "@aws-sdk/client-s3": ^3.1181.0
   "@discordjs/collection": 3.0.0-dev.1797681710-c792602b4
   "@discordjs/core": 3.0.0-dev.1797681710-c792602b4

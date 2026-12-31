@@ -10,6 +10,9 @@
 		"apps/socials": {
 			"entry": "source/sentry.ts"
 		},
+		"apps/thatblueskymirror": {
+			"entry": ["cloudflare.config.ts", "source/index.ts"]
+		},
 		"apps/caelus/discord": {
 			"entry": "source/sentry.ts",
 			"ignoreMembers": ["StandardSpirits", "Elders", "SeasonalSpirits", "Events"]

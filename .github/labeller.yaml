@@ -19,6 +19,9 @@ a:sky-links:
 a:socials:
   - changed-files:
       - any-glob-to-any-file: apps/socials/**/*
+a:thatblueskymirror:
+  - changed-files:
+      - any-glob-to-any-file: apps/thatblueskymirror/**/*
 a:thatskylink:
   - changed-files:
       - any-glob-to-any-file: apps/thatskylink/**/*

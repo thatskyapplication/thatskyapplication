@@ -43,7 +43,7 @@
 		"zod": "catalog:"
 	},
 	"devDependencies": {
-		"@actions/core": "^3.0.1",
+		"@actions/core": "catalog:",
 		"@types/node": "catalog:",
 		"@types/pg": "catalog:",
 		"oxfmt": "catalog:",

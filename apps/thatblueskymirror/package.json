@@ -1,0 +1,39 @@
+{
+	"name": "@thatskyapplication/thatblueskymirror",
+	"private": true,
+	"type": "module",
+	"scripts": {
+		"build": "cf workers types && cf build",
+		"deploy": "cf deploy",
+		"deploy-commands": "node --import tsx --env-file-if-exists=.env.development source/deploy-commands.ts",
+		"dev": "cf dev --mode development",
+		"format": "oxlint --fix . && oxfmt .",
+		"lint": "oxfmt --check . && oxlint .",
+		"test": "pnpm run build && tsc --noEmit && node --import tsx --test __tests__/*.test.ts",
+		"types": "cf workers types"
+	},
+	"dependencies": {
+		"@atproto/api": "^0.34.3",
+		"@atproto/common-web": "^0.5.23",
+		"@atproto/lex-cbor": "^0.1.13",
+		"@atproto/lex-json": "^0.2.1",
+		"@sentry/cloudflare": "^11.30.0",
+		"discord-api-types": "catalog:",
+		"image-size": "^2.0.4"
+	},
+	"devDependencies": {
+		"@actions/core": "catalog:",
+		"@cloudflare/vite-plugin": "2.2.3",
+		"@discordjs/core": "catalog:",
+		"@discordjs/rest": "catalog:",
+		"@types/node": "catalog:",
+		"cf": "1.4.0",
+		"oxfmt": "catalog:",
+		"oxlint": "catalog:",
+		"oxlint-tsgolint": "catalog:",
+		"sharp": "catalog:",
+		"tsx": "catalog:",
+		"typescript": "catalog:",
+		"vite": "catalog:"
+	}
+}

@@ -1,0 +1,24 @@
+name: Deploy commands (thatblueskymirror)
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  deploy:
+    name: Deploy commands
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1.
+
+      - name: Install pnpm and Node.js
+        uses: pnpm/setup@731dfb6463bbd11c11fd0ee11fe00ed0e36d48a1 # v3.2.0.
+        with:
+          install: false
+
+      - name: Install dependencies
+        run: pnpm --filter @thatskyapplication/thatblueskymirror install
+
+      - name: Deploy commands
+        run: pnpm --filter @thatskyapplication/thatblueskymirror run deploy-commands
+        env:
+          DISCORD_TOKEN: ${{ secrets.DISCORD_TOKEN_THATBLUESKYMIRROR }}
