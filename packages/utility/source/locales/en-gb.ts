@@ -3253,7 +3253,7 @@ export default {
 			"detailed-breakdown-passage-message":
 				"Available every 15 minutes from {{timestamp}}.\n\n{{timestamps}}\n\n{{status}}",
 			"detailed-breakdown-aviarys-firework-festival-message":
-				"Available every 4 hours from {{timestamp}} lasting 10 minutes only on the 1st of a month. See below for a list of dates:\n{{timestamps}}\n\n{{status}}",
+				"Available from {{timestamp}} lasting 10 minutes, every 4 hours on the 1st of a month. Over New Year, it runs from midnight in Kiribati, repeating hourly until midnight on Howland Island. See below for a list of dates:\n{{timestamps}}\n\n{{status}}",
 			"detailed-breakdown-meteor-shower-message":
 				"Available during Days of Love every hour from {{timestamp1}} and {{timestamp2}} lasting 10 minutes.\n\n{{timestamps}}\n\n{{status}}",
 			"detailed-breakdown-meteor-shower-message-unavailable":
