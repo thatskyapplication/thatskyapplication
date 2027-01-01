@@ -25,7 +25,7 @@ export function EmojiIcon({
 				media="(prefers-reduced-motion: no-preference)"
 				srcSet={formatEmojiURL(emoji.id, true)}
 			/>
-			<img alt={label ?? ""} className="size-full object-contain" src={url} />
+			<img alt={label ?? ""} className="size-full object-contain" draggable={false} src={url} />
 		</picture>
 	);
 }
