@@ -122,10 +122,7 @@ export function ScheduleNotifications({
 				if (nextOpen) {
 					markPushNotificationsSeen();
 				} else if (linked) {
-					setSearchParams(
-						{},
-						{ defaultShouldRevalidate: false, preventScrollReset: true, replace: true },
-					);
+					setSearchParams({}, { preventScrollReset: true, replace: true });
 				}
 			}}
 			open={open}
