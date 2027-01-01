@@ -30,7 +30,7 @@
 		"money": "Dinero",
 		"candles": "Velas",
 		"hearts": "Corazones",
-		"ascended-candles": "Velas Ascendidas",
+		"ascended-candles": "",
 		"loyalty-points": "Puntos de Fidelidad",
 		"seasonal-candles": "Velas de Temporada",
 		"double-seasonal-candles": "",
@@ -58,7 +58,7 @@
 			"double-treasure-candles_other": ""
 		},
 		"error-timed-out": "",
-		"event-tickets": "Tickets de evento",
+		"event-tickets": "",
 		"realms": {
 			"Isle of Dawn": "Isla del Amanecer",
 			"Daylight Prairie": "Planicie Luz de Día",
@@ -143,8 +143,8 @@
 			"4": "Géiser Contaminado",
 			"5": "Abuela",
 			"6": "Tortuga",
-			"7": "Fragmentación Regular",
-			"8": "Fragmentación Fuerte",
+			"7": "",
+			"8": "",
 			"10": "",
 			"13": "",
 			"14": "Taller acogedor"
@@ -333,7 +333,7 @@
 			"179": "Cambia tus pantalones",
 			"180": "Mira un recuerdo compartido en un altar de pasarela",
 			"181": "Graba un recuerdo compartido en un altar de pasarela",
-			"206": "Ayuda al Pescador ansioso o al Estudiante gruñona a buscar tesoros en el desierto Luz de Estrellas",
+			"206": "",
 			"207": "Ayuda al Cañonero tentado o al Explorador risueño a buscar tesoros en las Islas Santuario",
 			"208": "Ayuda al Contramaestre torpe o al Guía del Ensamblaje a buscar tesoros en el Bosque Escondido",
 			"209": "Ayuda al Capitán de navío cesante o al Guardabosques soñador a buscar tesoros en la Aldea de los Sueños",
@@ -341,7 +341,7 @@
 			"211": "Ayuda al Cañonero tentado o al Explorador risueño a buscar tesoros en el desierto Luz de Estrellas",
 			"212": "Ayuda al Contramaestre torpe o al Guía del ensamblaje a buscar tesoros en las Islas Santuario",
 			"213": "Ayuda al Capitán de navío cesante o al Guardabosques soñador a buscar tesoros en el Bosque Escondido",
-			"214": "Ayuda al Pescador ansioso o al Estudiante gruñona a buscar tesoros en la aldea de los sueños",
+			"214": "",
 			"215": "Ayuda al Cañonero tentado o al Explorador risueño a buscar tesoros en el Coral del tesoro",
 			"216": "Ayuda al Contramaestre torpe o al Guía del Ensamblaje a buscar tesoros en el desierto Luz de Estrellas",
 			"217": "Ayuda al Capitán de navío cesante o al Guardabosques soñador a buscar tesoros en las Islas Santuario",
@@ -776,7 +776,7 @@
 			"125": "Luz ancestral (medusa)",
 			"126": "Luz ancestral (manta)",
 			"127": "Oscuridad ancestral (planta)",
-			"128": "Oscuridad ancestral (dragon)",
+			"128": "",
 			"129": "AURORA",
 			"130": "Viajero corredor",
 			"131": "Minero consciente",
@@ -2171,7 +2171,7 @@
 			"search": {
 				"command-description": "Revelar información sobre un espíritu.",
 				"command-option-query-name": "consulta",
-				"command-option-query-description": "El nombre, temporada, expresión, postura o llamada del espíritu."
+				"command-option-query-description": ""
 			}
 		}
 	},
@@ -2504,7 +2504,7 @@
 			"hug-self": "¡Comparte el amor! ¡Abraza a alguien que no seas tú!",
 			"hug-missing-external-apps-permission": "",
 			"hug-not-in-server": "{{user}} no está en el servidor para recibir tu abrazo.",
-			"hug-not-around": "{{user}} no está aquí para recibir el abrazo!",
+			"hug-not-around": "",
 			"hug-app": "{{user}} es un bot. No tiene emociones. Es inmune a los abrazos, diría yo.",
 			"hug-message": "{{user}}, ¡{{invoker}} te ha abrazado!",
 			"high-five-self": "",
@@ -2700,8 +2700,8 @@
 					"message-future": "¡La patinadora de la Aldea de los Sueños practicará {{timestamp}}!"
 				},
 				"14": {
-					"message-now": "¡El stock en el Taller de Anidación se ha actualizado!",
-					"message-future": "¡El stock en el Taller de Anidación se actualizará {{timestamp}}!"
+					"message-now": "",
+					"message-future": ""
 				},
 				"15": {
 					"message-now": "",

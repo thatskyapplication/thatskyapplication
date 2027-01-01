@@ -134,7 +134,7 @@
 		"occurrences": {
 			"0": "每日重置",
 			"2": "太空站",
-			"3": "冥龍",
+			"3": "",
 			"4": "汙染間歇泉",
 			"5": "祖母",
 			"6": "海龜",
@@ -1207,7 +1207,7 @@
 			"185": "界限",
 			"207": "光圈",
 			"227": "鋼琴",
-			"254": "低音",
+			"254": "",
 			"288": "煙火杖",
 			"292": "喇叭",
 			"342": "桌子",
@@ -1642,7 +1642,7 @@
 			"2276": "幸運蠟燭掛旗",
 			"2277": "幸運盆栽",
 			"2278": "幸運折扇",
-			"2279": "幸運蛇頭巾",
+			"2279": "",
 			"2280": "幸運蛇斗篷",
 			"2286": "紫色水晶",
 			"2287": "辮子",
@@ -1779,7 +1779,7 @@
 			"2746": "燭台",
 			"2750": "迷人小生靈服飾",
 			"2751": "迷人小生靈頭飾",
-			"2752": "海浪面紗禮包",
+			"2752": "",
 			"2792": "飛艇",
 			"2817": "春日幸運草小苗",
 			"2823": "尋寶金幣斗篷",
@@ -1987,7 +1987,7 @@
 			},
 			"event-tickets": {
 				"command-name": "活動票券",
-				"command-description": "計算獲得一定數量的活動票卷所需的天數。",
+				"command-description": "",
 				"command-option-start-description": "活動票券的起始數量。",
 				"command-option-goal-description": "所需的活動票券數量。"
 			},
@@ -2047,24 +2047,24 @@
 			"command-name": "",
 			"command-description": "與其他人分享一個好友互動動作！",
 			"hair-tousle": {
-				"command-name": "弄亂頭髮",
+				"command-name": "",
 				"command-description": "弄亂某人的頭髮！",
 				"command-option-user-description": "頭髮將會被弄亂的人。"
 			},
 			"high-five": {
 				"command-name": "擊掌",
 				"command-description": "擊掌慶祝！",
-				"command-option-user-description": "和某人擊掌了。"
+				"command-option-user-description": ""
 			},
 			"hug": {
 				"command-name": "擁抱",
 				"command-description": "擁抱某人！",
-				"command-option-user-description": "某人被擁抱了。"
+				"command-option-user-description": ""
 			},
 			"krill": {
 				"command-name": "冥龍",
 				"command-description": "冥龍某人！",
-				"command-option-user-description": "某人被冥龍了。"
+				"command-option-user-description": ""
 			},
 			"play-fight": {
 				"command-name": "打鬧",
@@ -2085,7 +2085,7 @@
 			"gift": {
 				"command-name": "贈送",
 				"command-description": "選擇要贈送愛心的人！",
-				"command-option-user-description": "贈送愛心的用戶。"
+				"command-option-user-description": ""
 			},
 			"history": {
 				"command-description": "展現你獲得愛心的歷史紀錄！"
@@ -2140,12 +2140,12 @@
 			},
 			"explore": {
 				"command-name": "探索",
-				"command-description": "探索其他人的天空個人資料！",
+				"command-description": "",
 				"command-option-name-description": "透過姓名搜尋 Sky 個人資料！"
 			},
 			"show": {
 				"command-name": "展示",
-				"command-description": "顯示某人的天空個人資料。",
+				"command-description": "",
 				"command-option-user-description": "您希望查看其 Sky 個人資料的使用者。"
 			}
 		},
@@ -2207,7 +2207,7 @@
 			"goal": "目標: ",
 			"required": "必需: ",
 			"ascended-candles": {
-				"no-source": "你一定有獲得昇華蠟燭的來源！",
+				"no-source": "",
 				"title": "昇華蠟燭計算器",
 				"goal-first-achievable": "此目標將於 {{date}} ({{relative}}) 首次實現。",
 				"minimum-time-beginning": "最短時間由以下公式得出：",
@@ -2234,7 +2234,7 @@
 				"total": "總數",
 				"wedge-next": "下個等級: {{amount}}",
 				"title": "翼光計算器",
-				"wedge-total_other": "{{count}} 個"
+				"wedge-total_other": ""
 			}
 		},
 		"calendar": {
@@ -2282,7 +2282,7 @@
 			"wing-buff-none-missing": "",
 			"wing-buff-view-tree": "",
 			"elders": "長老",
-			"starter-packs": "入門包",
+			"starter-packs": "",
 			"secret-area": "秘密區域",
 			"clothing-shop": "服飾店",
 			"loyalty": "酬賓商店",
@@ -2491,7 +2491,7 @@
 			"high-five-app": "{{user}}是個機器人，相當冷漠。我猜他們對擊掌免疫。",
 			"high-five-message": "{{user}}，{{invoker}}和你擊掌了！",
 			"hair-tousle-self": "去弄亂別人的頭髮吧！",
-			"hair-tousle-missing-external-apps-permission": "您缺少「使用外部應用程式」權限，因此 {{user}} 無法弄亂頭髮。需要有人調整權限！",
+			"hair-tousle-missing-external-apps-permission": "",
 			"hair-tousle-not-in-server": "{{user}}不在此伺服器中，無法摸摸頭。",
 			"hair-tousle-not-around": "{{user}}不在附近，沒辦法摸摸頭！",
 			"hair-tousle-app": "{{user}}是個機器人，相當冷漠。我猜他們對摸摸頭免疫。",
@@ -2542,7 +2542,7 @@
 				"error-no-game-to-end": "目前沒有可結束的遊戲。",
 				"error-not-authenticated": "你尚未登入。",
 				"error-not-connected": "你尚未連線至此活動。",
-				"error-not-in-control": "只有目前掌控權的玩家才能執行此操作。",
+				"error-not-in-control": "",
 				"error-rate-limited": "操作太快了，請稍後再試。",
 				"error-someone-else-in-control": "目前由其他玩家掌控中。",
 				"error-target-in-game": "該玩家已經有一場進行中的遊戲。",
@@ -2710,8 +2710,8 @@
 					"message-future": "{{heart}}雙倍愛心活動將於{{timestamp}}開始！準備好分享你的愛吧！{{heart}}"
 				},
 				"20": {
-					"message-now": "{{seasonalCandle}}雙倍季節之光已經開始！快去收集額外的季節燭堆吧！{{seasonalCandle}}",
-					"message-future": "{{seasonalCandle}}雙倍季節之光將於{{timestamp}}開始！額外的季節燭堆即將登場！{{seasonalCandle}}"
+					"message-now": "",
+					"message-future": ""
 				},
 				"21": {
 					"message-now": "寶藏蠟燭正閃耀著光芒！各領域現在有更多寶藏蠟燭了！",
@@ -2803,7 +2803,7 @@
 			"detailed-breakdown-aurora-message": "自{{timestamp}}起每2小時開放一次，每次持續48分鐘。\n\n{{timestamps}}\n\n{{status}}",
 			"detailed-breakdown-passage-wiki-button-url": "https://sky-children-of-the-light.fandom.com/zh/wiki/夜行季#先靈記憶任務",
 			"detailed-breakdown-passage-message": "自{{timestamp}}起每15分鐘開放一次。\n\n{{timestamps}}\n\n{{status}}",
-			"detailed-breakdown-aviarys-firework-festival-message": "僅於每月1日自{{timestamp}}起每4小時開放一次，每次持續10分鐘。請見下方日期列表：\n{{timestamps}}\n\n{{status}}",
+			"detailed-breakdown-aviarys-firework-festival-message": "",
 			"detailed-breakdown-meteor-shower-message": "於愛之慶典期間，自{{timestamp1}}與{{timestamp2}}起每小時開放一次，每次持續10分鐘。\n\n{{timestamps}}\n\n{{status}}",
 			"detailed-breakdown-meteor-shower-message-unavailable": "此活動僅於愛之慶典期間開放。",
 			"detailed-breakdown-new-year-fireworks-message": "自{{timestamp1}}至{{timestamp2}}期間每小時開放一次，每次持續4分鐘。\n\n{{timestamps}}\n\n{{status}}",
@@ -3115,7 +3115,7 @@
 			"edit-modal-label-welcome-message-description": "在此輸入你的歡迎訊息。",
 			"edit-modal-label-welcome-message-text-input-placeholder": "歡迎加入伺服器，{{user}}！",
 			"edit-modal-label-accent-colour-label": "強調色",
-			"edit-modal-label-accent-colour-description": "可使用十六進位色碼為容器左側上色。",
+			"edit-modal-label-accent-colour-description": "",
 			"edit-modal-label-hug-label": "顯示擁抱按鈕",
 			"edit-modal-label-hug-description": "可在歡迎訊息中附加一個擁抱按鈕！",
 			"edit-modal-label-asset-label": "媒體",

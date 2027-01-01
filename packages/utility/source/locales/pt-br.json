@@ -23,7 +23,7 @@
 		"travelling-spirit": "Espírito viajante",
 		"returning-spirits": "Espíritos Retornantes",
 		"wing-buffs": "Melhorias aladas",
-		"dye-workshop": "Oficina de Tingimento",
+		"dye-workshop": "",
 		"note": "Nota",
 		"currency": "Moeda",
 		"cost": "Custo",
@@ -33,7 +33,7 @@
 		"ascended-candles": "Velas ascendidas",
 		"loyalty-points": "Pontos de Fidelidade",
 		"seasonal-candles": "Velas de temporada",
-		"double-seasonal-candles": "Velas do tesouro sazonais em dobro",
+		"double-seasonal-candles": "",
 		"jump-to-date": "Ir para uma data",
 		"none": "Nada",
 		"reset": "Redefinir",
@@ -44,7 +44,7 @@
 			"event-ends-today": "{{name}} termina hoje.",
 			"event-end-unconfirmed": "{{name}}: data de término não confirmada.",
 			"double-hearts-ends-today": "Corações em dobro termina hoje.",
-			"double-seasonal-light-ends-today": "As luzes sazonais em dobro terminam amanhã.",
+			"double-seasonal-light-ends-today": "",
 			"double-treasure-candles-ends-today": "As velas do tesouro em dobro terminam hoje.",
 			"season_one": "{{count}} dia restante na temporada.",
 			"season_other": "{{count}} dias restantes na temporada.",
@@ -57,7 +57,7 @@
 			"double-treasure-candles_one": "Falta {{count}} dia para o fim das velas do tesouro em dobro.",
 			"double-treasure-candles_other": "Faltam {{count}} dias para o fim das velas do tesouro em dobro."
 		},
-		"error-timed-out": "O tempo limite expirou.",
+		"error-timed-out": "",
 		"event-tickets": "Tíquetes de Evento",
 		"realms": {
 			"Isle of Dawn": "Ilha do Alvorecer",
@@ -143,8 +143,8 @@
 			"4": "Gêiser poluído",
 			"5": "Vovó",
 			"6": "Tartaruga",
-			"7": "Explosão de fragmentos (regular)",
-			"8": "Explosão de fragmentos (forte)",
+			"7": "",
+			"8": "",
 			"10": "Passagem",
 			"13": "Patinadora dos sonhos",
 			"14": "Oficina do Ninho"
@@ -324,7 +324,7 @@
 			"167": "Voe até a torre com Cinnamoroll na Aldeia Aviária",
 			"168": "Pule na água com Cinnamoroll na Aldeia Aviária",
 			"169": "Jogue qualquer esporte do torneio",
-			"173": "O Músico Meloso precisa de ajuda com algo no Teatro da Vila",
+			"173": "",
 			"174": "Trocar de corte de cabelo",
 			"175": "Troque o colar",
 			"176": "Troque os apetrechos",
@@ -1123,7 +1123,7 @@
 			"29": "Acessório facial supremo",
 			"30": "Cabelo supremo",
 			"31": "Acessório de Cabelo Supremo",
-			"32": "Acessório de Cabelo Supremo",
+			"32": "",
 			"33": "Máscara Suprema",
 			"34": "Traje supremo",
 			"35": "Apetrecho Supremo",
@@ -1362,7 +1362,7 @@
 			"1276": "Capa Roxa do Florescer",
 			"1277": "Conjunto de Chá do Florescer Roxo",
 			"1289": "Aperto de mãos 1",
-			"1291": "Capacete",
+			"1291": "",
 			"1292": "Passo a Passo",
 			"1295": "Aperto de mãos 2",
 			"1321": "Guitarra Elétrica",
@@ -1438,7 +1438,7 @@
 			"1614": "Túnica de Jardinagem do Florescer",
 			"1615": "Cesta de Piquenique do Florescer",
 			"1658": "Ocarina de arraia",
-			"1666": "Capa da Escola da Natureza",
+			"1666": "",
 			"1667": "Pacote Óculos da Natureza",
 			"1668": "Concha Sonora da Natureza",
 			"1670": "Máscara de serau",
@@ -1492,7 +1492,7 @@
 			"1833": "Máscara de Gratidão ao Pardal",
 			"1840": "Snowboard de Festa de Inverno",
 			"1841": "Grampo de Cabelo de Pinha de Inverno",
-			"1842": "Adereço de Criação de Curso",
+			"1842": "",
 			"1843": "Botas confortáveis do Iéti",
 			"1844": "Capa acolchoada de inverno",
 			"1846": "Presente do Cervo de Nove Cores",
@@ -1515,7 +1515,7 @@
 			"1924": "Guarda-chuva de Vitória-Régia",
 			"1925": "Companion Cube",
 			"1927": "Banqueta de Pedra",
-			"1968": "Banco único de pedra",
+			"1968": "",
 			"1969": "Forno a lenha de pedra",
 			"1970": "Cubo Alto de Pedra",
 			"1971": "Cama de solteiro de pedra",
@@ -1568,7 +1568,7 @@
 			"2027": "Reprodutor de músicas",
 			"2028": "Caixa Vazia de Pedra",
 			"2029": "Espelho de Parede de Pedra",
-			"2030": "Tapete de Argila Médio",
+			"2030": "",
 			"2031": "Máscara de Arco-Íris Escuro",
 			"2032": "Corte Colorido e Glamouroso",
 			"2033": "Loafer arco-íris escuro",
@@ -1612,7 +1612,7 @@
 			"2130": "Gravata Elegante Estilosa",
 			"2132": "Companheiro de ombro hattifattener",
 			"2133": "Chapéu pontudo do Snufkin",
-			"2134": "Roupão Itinerante do Snufkin",
+			"2134": "",
 			"2135": "Cachecol Itinerante do Snufkin",
 			"2136": "Orelhas do Mumintroll",
 			"2137": "Cauda do Mumintroll",
@@ -1705,8 +1705,8 @@
 			"2475": "Vestido de Aniversário",
 			"2476": "Sapatilhas de Aniversário",
 			"2477": "Capa do smoking de aniversário",
-			"2478": "Prêmio Sky de Criadores",
-			"2487": "Xale Ensolarada",
+			"2478": "",
+			"2487": "",
 			"2488": "Projetor de Ondas Ensolarado",
 			"2489": "Vestido Ensolarado",
 			"2490": "Chapéu Ensolarado de Água-viva",
@@ -1783,8 +1783,8 @@
 			"2743": "Brincos de Girassol do Florescer",
 			"2746": "Castiçal de Pedra",
 			"2750": "Traje de Criaturas Encantadoras",
-			"2751": "Acessório de Cabeça do Véu do Oceano",
-			"2752": "Pacote Véu do Oceano",
+			"2751": "",
+			"2752": "",
 			"2792": "Dirigível",
 			"2817": "Broto de Trevo da Primavera",
 			"2823": "Capa de Moedas do Tesouro",
@@ -1795,7 +1795,7 @@
 			"2834": "Reverência em Dueto 3",
 			"2835": "Reverência em Dueto 4",
 			"2837": "Pipa de Borboleta",
-			"2840": "Boina Caranguejo",
+			"2840": "",
 			"2841": "Pipa de Pássaro",
 			"2842": "Pipa de Arraia",
 			"2843": "Pipa de Água-Viva",
@@ -1829,7 +1829,7 @@
 			"2961": "Véu do Luar",
 			"2962": "",
 			"2963": "Calçados de Bruxa Traquina",
-			"2964": "Presente do Cervo de Nove Cores máscara",
+			"2964": "",
 			"2965": "Tiara de Girassol",
 			"2966": "Gravata de Girassol",
 			"2967": "Vestido de Girassol",
@@ -1901,7 +1901,7 @@
 		"maintenance-description-many-with-times": "Sky pode ficar indisponível durante esses períodos.\n{{times}}",
 		"navigation-back": "Retornar",
 		"navigation-next": "Avançar",
-		"close": "Fechado",
+		"close": "",
 		"active": "Ativo",
 		"upcoming": "Está por vir",
 		"now": "Agora",
@@ -1980,7 +1980,7 @@
 		},
 		"calculate": {
 			"command-name": "calcular",
-			"command-description": "O comando contém varias calculadoras.",
+			"command-description": "",
 			"ascended-candles": {
 				"command-name": "velas-ascendidas",
 				"command-description": "Calcular o número de dias necessários para conseguir uma certa quantidade de velas ascendidas.",
@@ -2006,7 +2006,7 @@
 			"winged-light": {
 				"command-description": "Calcula quanta luz alada deveria ter.",
 				"command-option-wing-buffs-name": "melhorias-aladas",
-				"command-option-wing-buffs-description": "O número de melhoria nas asas (quantidade total coletada de espíritos ascendidos)."
+				"command-option-wing-buffs-description": ""
 			}
 		},
 		"catalogue": {
@@ -2159,11 +2159,11 @@
 			"command-name": "espíritos",
 			"command-description": "Busque informações sobre um espírito!",
 			"history": {
-				"command-description": "Veja um histórico dos espíritos que já visitaram, inclusive espíritos não visitam há bastante tempo.",
+				"command-description": "",
 				"command-option-order-name": "ordem",
 				"command-option-order-description": "Escolha um tipo de ordem para os espíritos.",
 				"command-option-order-choice-name": {
-					"0": "Ordenar por aparência (ordem cronológica).",
+					"0": "",
 					"1": "Ordenar por raridade (espíritos que não retornam há bastante tempo).",
 					"2": "Ordenar por custo (árvores de amizade mais caras primeiro)."
 				}
@@ -2171,7 +2171,7 @@
 			"search": {
 				"command-description": "Revela uma informação sobre um espírito.",
 				"command-option-query-name": "consulta",
-				"command-option-query-description": "O nome, temporada, expressão, pose ou chamado do espírito."
+				"command-option-query-description": "O nome, a temporada ou a ação de amizade do espírito."
 			}
 		}
 	},
@@ -2189,14 +2189,14 @@
 			"translating": "Tradução",
 			"translating-description": "Quer ajudar a traduzir? Encontrou algum erro de tradução? Nós traduzimos tudo pelo [Crowdin]({{crowdinURL}}), e suas contribuições ajudarão a todos!",
 			"daily-guides-description": "Você consulta os guias diários? Eles são preenchidos manualmente todos os dias no reset. Que tal se tornar uma dessas pessoas incríveis?",
-			"friendship-actions-description": "As animações que você vê para abraçar, bagunçar o cabelo, krillar etc. são todos contribuídos pela comunidade. Envie os seus também!",
+			"friendship-actions-description": "",
 			"reporting-issues-and-giving-feedback": "Reportando problemas e dando feedback",
 			"reporting-issues-and-giving-feedback-description": "Encontrou um bug? Quer dar algum feedback? Entre no [servidor de suporte]({{supportServerInviteURL}}) e conte tudo pra gente!",
 			"sponsoring": "Patrocínio",
 			"sponsoring-description": "Você pode ajudar a manter o Caelus funcionando ao patrocinar! Você pode patrocinar pelo [GitHub]({{githubSponsorsURL}}) ou diretamente no Discord através do botão abaixo!",
 			"magical-companion": "Seu companheiro mágico para [Sky: Children of the Light]({{url}}).",
 			"links": "[Convidar]({{applicationInviteURL}}) | [Suporte]({{supportServerInviteURL}}) | [Website]({{websiteURL}})",
-			"final-message": "Entre no servidor de suporte]({{url}}) se você estiver interessado em qualquer coisa aqui! Estamos sempre aqui para dar uma mãozinha! 🩵"
+			"final-message": ""
 		},
 		"acknowledgements": {
 			"name": "Agradecimentos",
@@ -2217,13 +2217,13 @@
 				"title": "Calculadora de velas ascendidas",
 				"goal-first-achievable": "Esse objetivo é primeiro conquistado em {{date}} ({{relative}}).",
 				"minimum-time-beginning": "Tempo mínimo calculado por:",
-				"minimum-time-eye-of-eden": "Olho das estátuas do Éden"
+				"minimum-time-eye-of-eden": ""
 			},
 			"event-tickets": {
 				"no-event": "No momento, não há eventos ativos com tíquetes.",
 				"no-tickets": "Não há mais tíquetes para o evento.",
-				"result-emoji": "{{emoji}} Restam {{total}} por dia.",
-				"result-event": "{{event}}: Restam {{total}} por dia.",
+				"result-emoji": "",
+				"result-event": "",
 				"result-pool": "No momento, há um total de {{pool}}!",
 				"title": "Calculadora de tíquetes de evento"
 			},
@@ -2240,7 +2240,7 @@
 				"started-with": "Começar com",
 				"reborn-with": "Renascer com",
 				"total": "Total",
-				"wedge-next": "Próximo nivel: {{amount}}",
+				"wedge-next": "",
 				"title": "Calculadora de Luz Alada",
 				"wedge-total_one": "Nível {{count}}",
 				"wedge-total_other": "Nível {{count}}"
@@ -2347,13 +2347,13 @@
 			"items": "Itens",
 			"remaining-currency": "Moedas restantes",
 			"total-spent": "Total gasto",
-			"total-spent-subtext": "Isso mostra os_preços_atuais dos cosméticos obtidos.",
+			"total-spent-subtext": "",
 			"main-total-spent-nothing": "Nada por enquanto",
 			"total-spent-file-description": "O custo total foi grande demais para ser exibido no Discord, então foi preciso gerar um arquivo.",
 			"total-spent-file-standard-currency": "Moeda padrão",
 			"total-spent-file-seasonal-currency": "Moeda sazonal",
 			"share-image-title": "Compartilhar progresso",
-			"share-image-heading": "progresso da {{name}}",
+			"share-image-heading": "",
 			"share-image-year": "{{year}} no Sky",
 			"share-image-date": "Compartilhado em {{date}}",
 			"share-image-alt": "Seu progresso em {{name}}.",
@@ -2372,7 +2372,7 @@
 			"none-available": "",
 			"description": "Acompanhe suas atividades em Sky, {{user}}!",
 			"description-short": "Acompanhe suas atividades em Sky.",
-			"complete": "Completo",
+			"complete": "",
 			"daily-quests-message-incomplete": "Você já completou as missões diárias?",
 			"daily-quests-message-complete": "Missões diárias completas! Bom trabalho!",
 			"daily-quests-show-button-label": "Exibir missões diárias",
@@ -2384,7 +2384,7 @@
 			"shard-eruptions-message-incomplete": "Limpou as erupções de fragmentos hoje?",
 			"shard-eruptions-message-complete": "Missão cumprida: os fragmentos foram limpos! Parabéns!",
 			"shard-eruptions-show-button-label": "Exibir erupções de fragmentos",
-			"event-tickets-message-incomplete": "Coletou todos os tíquetes evento hoje?",
+			"event-tickets-message-incomplete": "",
 			"event-tickets-message-incomplete-all-events": "Coletou todos os tíquetes de todos os eventos hoje?",
 			"event-tickets-message-complete": "Você coletou todos os tíquetes de evento! Parabéns!",
 			"dye-workshop-message-incomplete": "Você já visitou a Oficina de Tingimento esta semana?",
@@ -2407,7 +2407,7 @@
 			"title": "Cosméticos",
 			"description-short": "Ver todos os cosméticos.",
 			"highlight-owned": "Destacar itens que possuo",
-			"no-source": "Sem resultados.",
+			"no-source": "",
 			"part-of": "Parte de {{name}}",
 			"search-placeholder": "Buscar cosméticos...",
 			"sections": {
@@ -2423,8 +2423,8 @@
 				"large-placeable-props": "Apetrechos grandes",
 				"small-placeable-props": "Apetrechos pequenos"
 			},
-			"source_one": "Resultado",
-			"source_other": "Resultados"
+			"source_one": "",
+			"source_other": ""
 		},
 		"daily-guides": {
 			"name": "Guias diários",
@@ -2545,15 +2545,15 @@
 				"answer": "Resposta:",
 				"your-guess": "Seu palpite:",
 				"too-late": "Você demorou muito para responder!",
-				"leaderboard-nothing": "Não há nada no leaderboard. Que tal ser o primeiro?",
-				"leaderboard-title": "Leaderboard - {{type}}",
+				"leaderboard-nothing": "",
+				"leaderboard-title": "",
 				"leaderboard-you": "Você: #{{rank}} ({{streak}})",
 				"leaderboard-unnamed": "Anônimo",
 				"leaderboard-label": "Classificação",
 				"choose-mode": "Escolha um modo",
 				"name-required": "Para começar a jogar, informe um nome.",
 				"name-placeholder": "Seu nome",
-				"name-invalid": "Esse nome não será aceito. Tente usar de 1 com {{maximum}} caracteres.",
+				"name-invalid": "",
 				"error-authentication-failed": "Falha na autenticação.",
 				"error-code-required": "É necessário um código.",
 				"error-control-during-game": "Não é possível trocar quem está no controle durante o jogo.",
@@ -2569,7 +2569,7 @@
 				"error-rate-limited": "Foi rápido demais. Tente de novo em instantes.",
 				"error-someone-else-in-control": "Outra pessoa está no controle.",
 				"error-target-in-game": "Esse jogador já tem um jogo em andamento.",
-				"error-target-name-required": "O jogador precisa de um perfil Sky para jogar.",
+				"error-target-name-required": "",
 				"error-target-not-connected": "O jogador não está conectado a esta atividade.",
 				"error-unknown-answer": "Uma resposta estranha foi dada.",
 				"error-unknown-instance": "Foi fornecida uma instância desconhecida.",
@@ -2600,8 +2600,8 @@
 			"gift-not-in-server": "{{user}} não está nesse servidor para presentear um {{emoji}}.",
 			"gift-not-around": "{{user}} não está por aqui para receber um {{emoji}}!",
 			"gift-app": "{{user}} É só um bot — sem emoções. Acho que é imune ao amor.",
-			"gift-duplicate-user": "Você já enviou um {{emoji}} para {{user}} hoje! Poderá enviar outro em {{timestamp}}.",
-			"gift-no-hearts-left": "Você não tem mais {{emoji}} para presentear hoje. Você poderá presentear novamente em {{timestamp}}.",
+			"gift-duplicate-user": "",
+			"gift-no-hearts-left": "",
 			"gift-messages": [
 				"{{gifter}} enviou um coração para {{giftee}}. Que sorte!",
 				"{{gifter}} enviou um coração para {{giftee}}! Que gentileza da parte deles!",
@@ -2610,7 +2610,7 @@
 				"{{gifter}} enviou um coração para {{giftee}}. Que gesto bonito de {{gifter}}!",
 				"{{gifter}} enviou um coração para {{giftee}}. Eles são muito sortudos!",
 				"{{gifter}} enviou para {{giftee}} um coração. {{giftee}} tem sorte de ter um amigo como você!",
-				"{{gifter}}, enviando um coração por dia mantém o dragão sombrio longe de {{giftee}}!",
+				"",
 				"Um coração carinhoso enviado para {{giftee}} por {{gifter}}!"
 			],
 			"gift-message-heart-result": "{{user}} agora tem {{number}}{{emoji}}.",
@@ -2687,7 +2687,7 @@
 				},
 				"8": {
 					"message-now": "Uma erupção de fragmentos forte vai cair em {{location}} e ser limpa {{timestampEnd}}!",
-					"message-future": "Uma erupção de cristais forte vai cair em {{location}} {{timestampStart}} e ser limpa em {{timestampEnd}}!"
+					"message-future": ""
 				},
 				"9": {
 					"message-now": "O concerto da AURORA está começando! Leve seus amigos!",
@@ -2695,7 +2695,7 @@
 				},
 				"10": {
 					"message-now": "As missões da Temporada da Passagem estão começando!",
-					"message-future": "As missões da Temporada da Passagem vai começar {{timestamp}}!"
+					"message-future": ""
 				},
 				"11": {
 					"message-now": "O Festival de Fogos do Aviário está começando!",
@@ -2719,11 +2719,11 @@
 				},
 				"16": {
 					"message-now": "Está na hora, Crianças da Luz! {{event}} está aqui!",
-					"message-future": "{{event}} estará aqui em {{timestamp}}!"
+					"message-future": ""
 				},
 				"17": {
 					"message-now": "{{dyesStart}} O evento do Resplendor começou! {{dyesEnd}}",
-					"message-future": "{{dyesStart}} O evento do Resplendor começara em {{timestamp}}! {{dyesEnd}}"
+					"message-future": ""
 				},
 				"18": {
 					"message-now": "Um novo capítulo começa. {{season}} está aqui!",
@@ -2731,11 +2731,11 @@
 				},
 				"19": {
 					"message-now": "{{heart}} Os corações em dobro começaram! Compartilhe o amor! {{heart}}",
-					"message-future": "“{{heart}} Corações em dobro começarão em {{timestamp}}! Está quase na hora de compartilhar o amor! {{heart}}”"
+					"message-future": ""
 				},
 				"20": {
 					"message-now": "{{seasonalCandle}} A luz sazonal em dobro começou! Colete os agrupamentos extras de velas sazonais! {{seasonalCandle}}",
-					"message-future": "{{seasonalCandle}} A luz sazonal em dobro começará em {{timestamp}}! Agrupamentos extras de velas sazonais estão chegando! {{seasonalCandle}}"
+					"message-future": ""
 				},
 				"21": {
 					"message-now": "As velas do tesouro estão reluzindo intensamente! Agora há mais delas nos reinos!",
@@ -2743,7 +2743,7 @@
 				},
 				"22": {
 					"message-now": "Bem-vindo de volta a Sky, {{spirits}}!",
-					"message-future": "Prepare-se para dar as boas-vindas a {{spirits}} de volta ao Sky em {{timestamp}}!"
+					"message-future": ""
 				}
 			},
 			"edit-information": "Escolha um canal para que a notificação seja enviada, um cargo para ser mencionado e um intervalo que indica quantos minutos antes do evento a notificação será enviada.",
@@ -2813,7 +2813,7 @@
 			"detailed-breakdown-travelling-spirit-view-spirit-button-label": "Ver espírito viajante",
 			"detailed-breakdown-travelling-spirit-history-button-label": "Ver histórico",
 			"detailed-breakdown-returning-spirits-wiki-button-url": "https://sky-filhos-da-luz.fandom.com/pt-br/wiki/Espíritos_Retornantes",
-			"detailed-breakdown-returning-spirits-message-now": "Os seguintes espíritos que estão retornando estão visitando atualmente: {{spirits}}\nEles partirão em {{timestamp}}.",
+			"detailed-breakdown-returning-spirits-message-now": "",
 			"detailed-breakdown-returning-spirits-message-future": "Os seguintes espíritos que estão retornando estão programados para chegar em {{start}} e partir em {{end}}:\n{{spirits}}",
 			"detailed-breakdown-returning-spirits-message-none": "No momento, não há espíritos anunciados para retornar.",
 			"detailed-breakdown-polluted-geyser-wiki-button-url": "https://sky-filhos-da-luz.fandom.com/pt-br/wiki/Fontes_de_Luz_Adicionais#G%C3%AAiser_Polu%C3%ADdo",
@@ -2828,8 +2828,8 @@
 			"detailed-breakdown-aurora-message": "Disponível a cada 2 horas a partir de {{timestamp}}, com duração de 48 minutos.\n\n{{timestamps}}\n\n{{status}}",
 			"detailed-breakdown-passage-wiki-button-url": "https://sky-filhos-da-luz.fandom.com/pt-br/wiki/Temporada_da_Passagem#Miss%C3%B5es_de_Mem%C3%B3ria_Espiritual",
 			"detailed-breakdown-passage-message": "Disponível a cada 15 minutos a partir de {{timestamp}}.\n\n{{timestamps}}\n\n{{status}}",
-			"detailed-breakdown-aviarys-firework-festival-message": "Disponível a cada 4 horas a partir de {{timestamp}}, com duração de 10 minutos, somente no primeiro dia do mês. Veja abaixo a lista de datas:\n{{timestamps}}\n\n{{status}}",
-			"detailed-breakdown-meteor-shower-message": "Dispovível durante os Dias de Amor a cada hora, de {{timestamp1}} a {{timestamp2}}, com duração de 10 minutos.\n\n{{timestamps}}\n\n{{status}}",
+			"detailed-breakdown-aviarys-firework-festival-message": "",
+			"detailed-breakdown-meteor-shower-message": "",
 			"detailed-breakdown-meteor-shower-message-unavailable": "Este evento estará ativo somente durante os Dias de Amor.",
 			"detailed-breakdown-new-year-fireworks-message": "Disponível a cada hora, de {{timestamp1}} a {{timestamp2}}, com duração de 4 minutos.\n\n{{timestamps}}\n\n{{status}}",
 			"detailed-breakdown-new-year-fireworks-message-unavailable": "Este evento só fica ativo no Ano Novo.",
@@ -2858,10 +2858,10 @@
 		},
 		"shard-eruption": {
 			"name-plural": "Erupções de Fragmentos",
-			"description-short": "Ver a programação de explosão de fragmentos.",
+			"description-short": "",
 			"browse-description": "Você está atualmente navegando erupções de fragmentos. Abra os menus de seleção para ver informações por um maior período. Selecione uma data para ver mais informações.",
-			"no-shard-eruptions-today": "Não haverá erupções de cristais hoje.",
-			"no-shard-eruptions-not-today": "Não há erupções de cristais nesse dia.",
+			"no-shard-eruptions-today": "",
+			"no-shard-eruptions-not-today": "",
 			"browse-no-shard": "Sem erupções de fragmentos.",
 			"browse": "Procurar",
 			"realm-area": "$t(general:realms.{{realm}}) ($t(general:areas.{{area}}))",
@@ -2889,7 +2889,7 @@
 			"clear-memories": "Limpar memórias",
 			"local-windows": "Horários das erupções",
 			"view-map": "Ver mapa",
-			"map-title": "Mapa da localização da {{area}}",
+			"map-title": "",
 			"full-size": "Abrir em tamanho real",
 			"schedule-changes": "Alterações da {{version}}"
 		},
@@ -2915,7 +2915,7 @@
 			"line-breaks-disallowed": "Por favor, escreva tudo em uma única linha!",
 			"unknown-profile-edit-type": "Erro ao editar o perfil. Tente novamente!",
 			"unknown-profile-reset-type": "Erro ao redefinir o perfil. Tente novamente!",
-			"no-sky-profile-sky-kid": "Esse Filho da Luz ainda não tem um perfil Sky. Que tal convidá-la a criar um?",
+			"no-sky-profile-sky-kid": "",
 			"no-sky-profile-edit": "Você ainda não tem um perfil Sky. Crie um agora!\nOs perfis Sky também aparecem em {{url}}!",
 			"edit-placeholder": "O que você gostaria de editar?",
 			"no-sky-profile-application": "Aplicativos têm perfil Sky? Hm... Quem sabe?",
@@ -2925,9 +2925,9 @@
 			"explore-title": "Explorador de Perfis Sky",
 			"explore-description": "Você pode explorar os perfis Sky que os outros criaram!\n\nVocê pode {{emoji}} um perfil Sky para acompanhá-lo, e reportar qualquer perfil que não tenha o espírito de Sky.\n\nDivirta-se explorando!",
 			"explore-likes-button": "Veja as curtidas",
-			"no-sky-profile-explore-user": "Esse Filho da Luz ainda não tem um perfil Sky. Talvez deva convidá-la a criar um!",
+			"no-sky-profile-explore-user": "",
 			"explore-profile-like-button-like": "Gostei",
-			"explore-profile-like-button-unlike": "Não Gostei",
+			"explore-profile-like-button-unlike": "",
 			"explore-profile-explore-button": "Explorar",
 			"explore-likes-none": "Não há perfis Sky dos quais você tenha gostado.",
 			"explore-likes-description": "Você {{emoji}} esses perfis Sky!",
@@ -2972,7 +2972,7 @@
 			},
 			"edit-modal-label-name-description": "Qual o seu nome no jogo?",
 			"edit-modal-label-description-description": "Digite algo bonito sobre seu Filho da Luz!",
-			"edit-modal-label-icon-description": "Faça o uploade de um ícone para o seu Filho da Luz!",
+			"edit-modal-label-icon-description": "",
 			"edit-modal-label-banner-description": "Faça o upload de um banner para o seu Filho da Luz! Essa imagem será usada somente no site.",
 			"edit-winged-light-description": "Você pode escolher como exibir sua luz alada.\n\nInferindo pelo catálogo, sua luz alada máxima será a soma de toda a sua luz alada, juntamente com os bônus de asas que escolheu no catálogo. Também é possível optar por não usar a capa.",
 			"edit-winged-light-string-select-menu-placeholder": "Como você gostaria que sua Luz Alada fosse exibida?",
@@ -3027,7 +3027,7 @@
 			"crowdin-support-server": "Esse Sky kid é um {{role}}! Você pode ajudar no {{crowdin}} também!",
 			"crowdin-other-server": "Esse Sky kid ajuda a traduzir o que você vê! Você pode ajudar no {{crowdin}} também!",
 			"artist-support-server": "Este filho da luz é um(a) {{role}}! Tem estilos incríveis!",
-			"artist-other-server": "Esse filho da luz cria artes incríveis! Eles têm estilos incríveis!",
+			"artist-other-server": "",
 			"supporter-support-server": "Esse Sky kid é um {{role}}! Que legal da parte dele apoiar o desenvolvimento!",
 			"supporter-other-server": "Esse Sky kid está apoiando o desenvolvimento! Que legal da parte dele!",
 			"missing-name": "Defina seu nome!",
@@ -3038,7 +3038,7 @@
 			"missing-country-text": "Use o comando para selecionar seu país!",
 			"missing-winged-light": "Defina a quantidade de luz alada que você possui!",
 			"missing-seasons": "Use o menu de seleção para mostrar em quais temporadas você participou!",
-			"missing-platforms": "Use o menu de seleção para mostrar em quais temporadas você joga!",
+			"missing-platforms": "",
 			"missing-spirit-mention": "Use {{mention}} para escolher seu espírito favorito!",
 			"missing-spirit-text": "Use o comando para escolher seu espírito favorito!",
 			"missing-hangout": "Indique o lugar onde você gosta de passar o tempo!",
@@ -3074,7 +3074,7 @@
 				"1": "Raridade de espíritos",
 				"2": "Custo do espírito"
 			},
-			"order-natural": "Ordenar por aparência",
+			"order-natural": "",
 			"order-label": "Ordem por histórico de espíritos",
 			"order-rarity": "Ordenar por raridade",
 			"order-cost": "Ordenar por custo",
@@ -3142,7 +3142,7 @@
 			"edit-modal-label-welcome-message-description": "Digite sua mensagem de boas-vindas aqui.",
 			"edit-modal-label-welcome-message-text-input-placeholder": "Bem-vindo ao servidor, {{user}}!",
 			"edit-modal-label-accent-colour-label": "Cor de realce",
-			"edit-modal-label-accent-colour-description": "Você pode mudar a cor da barrinha lateral da mensagem com um código hexadecimal.",
+			"edit-modal-label-accent-colour-description": "",
 			"edit-modal-label-hug-label": "Exibir botão de abraço",
 			"edit-modal-label-hug-description": "Um botão de abraço pode ser anexado à mensagem de boas-vindas!",
 			"edit-modal-label-asset-label": "Mídia",
@@ -3171,7 +3171,7 @@
 			"sign-in-prompt": "Entre na sua conta para ver o que está faltando.",
 			"catalogue-prompt": "Marque os itens que você possui no seu catálogo para ver o que está faltando.",
 			"upcoming-season": "Próxima temporada",
-			"latest-updates": "Ultimas atualizações",
+			"latest-updates": "",
 			"this-month-in-sky": "Este Mês em Sky",
 			"days-left_one": "{{count}} dia restante",
 			"days-left_other": "{{count}} dias restantes",
