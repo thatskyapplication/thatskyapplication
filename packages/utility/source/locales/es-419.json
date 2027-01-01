@@ -2437,7 +2437,7 @@
 			"distribution-type-description": {
 				"0": "Un formato compacto y fácil de leer.",
 				"1": "Todo el contenido multimedia se muestra en el mensaje, así que ocupará bastante espacio.",
-				"2": "Todo el contenido multimedia se incluye en el mensaje, pero permanece oculto hasta que lo despliegues."
+				"2": ""
 			},
 			"setup-description": "¡Configura el envío de guías diarias en tu servidor! Usa los menús de abajo para elegir un canal y, si quieres, un formato.",
 			"setup-no-channel-selected": "No se seleccionó ningún canal.",
