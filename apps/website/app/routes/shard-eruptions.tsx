@@ -224,7 +224,9 @@ export default function ShardEruptions({ loaderData }: Route.ComponentProps) {
 	const clocks = initial ? initialClocks : formatClockTimes(now, { locale, timeZone, hour12 });
 	const { automatic, detail, outsideFilters, outsideRange, visible } = shardView(
 		loaderData,
-		params.has("date") || params.has("today") ? selectedDate : null,
+		params.has("date") || params.has("today") || Number(params.get("page")) !== page
+			? selectedDate
+			: null,
 		filters,
 		now,
 	);
