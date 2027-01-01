@@ -38,7 +38,7 @@ export interface SuccessfulUpload {
 }
 
 export const MAXIMUM_FRIENDSHIP_ACTIONS_ASSET_BYTES_SIZE = 5_000_000 as const;
-export const MAXIMUM_FRIENDSHIP_ACTIONS_DIMENSION_SIZE = 512 as const;
+export const MAXIMUM_FRIENDSHIP_ACTIONS_DIMENSION_SIZE = 768 as const;
 export const MAXIMUM_FRIENDSHIP_ACTIONS_USERS = 5 as const;
 
 const FIELD_LABEL_CLASS = "text-sm text-gray-600 dark:text-gray-400" as const;
