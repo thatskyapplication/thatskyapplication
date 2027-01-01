@@ -265,7 +265,9 @@ export default function HeartHistory({ loaderData }: Route.ComponentProps) {
 									<div className="flex min-w-0 flex-1 flex-col justify-between gap-2 self-stretch">
 										<div className="min-w-0">
 											<p className="text-sm text-gray-700 dark:text-gray-300">
-												{gifted ? "Gifted" : "Received"}{" "}
+												{t(gifted ? "heart.history-gifted" : "heart.history-received", {
+													ns: "features",
+												})}{" "}
 												{heartPacket.count.toLocaleString(i18n.language)}
 												<span
 													aria-label="Heart"
