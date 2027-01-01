@@ -176,7 +176,12 @@ async function sendPushNotification(notification: NotificationsData, vapidKeys: 
 			])
 			.where("type", "=", type)
 			.where("offset", "=", timeUntilStart)
-			.where((eb) => eb.or([eb("muted_until", "is", null), eb("muted_until", "<=", new Date())]))
+			.where((eb) =>
+				eb.or([
+					eb("muted_until", "is", null),
+					eb("muted_until", "<=", new Date(notification.start.epochMilliseconds)),
+				]),
+			)
 			.execute();
 
 		if (subscriptions.length === 0) {
