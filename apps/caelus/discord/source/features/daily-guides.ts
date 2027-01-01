@@ -99,6 +99,7 @@ import {
 	LOCALE_OPTIONS,
 	MAXIMUM_AUTOCOMPLETE_CHOICES_LIMIT,
 	MAXIMUM_AUTOCOMPLETE_NAME_LIMIT,
+	MAXIMUM_STRING_SELECT_MENU_OPTION_LABEL_LENGTH,
 } from "../utility/constants.js";
 import { CustomId } from "../utility/custom-id.js";
 import { EMOJIS, MISCELLANEOUS_EMOJIS } from "../utility/emojis.js";
@@ -1030,10 +1031,13 @@ export async function interactive(
 			continue;
 		}
 
-		questOptions.push({
-			label: dailyQuestLabel(quest, t, { lng: locale }),
-			value: quest.toString(),
-		});
+		let label = dailyQuestLabel(quest, t, { lng: locale });
+
+		if (label.length > MAXIMUM_STRING_SELECT_MENU_OPTION_LABEL_LENGTH) {
+			label = `${label.slice(0, MAXIMUM_STRING_SELECT_MENU_OPTION_LABEL_LENGTH - 3)}...`;
+		}
+
+		questOptions.push({ label, value: quest.toString() });
 	}
 
 	const containerComponents: APIComponentInContainer[] = [];
