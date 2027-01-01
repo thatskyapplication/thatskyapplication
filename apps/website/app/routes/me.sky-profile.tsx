@@ -246,6 +246,7 @@ function MeSkyProfileEditor({ loaderData, actionData, showSuccess }: MeSkyProfil
 				</div>
 
 				<Form
+					className="**:scroll-mb-40"
 					encType="multipart/form-data"
 					method="post"
 					onReset={(event) => {
