@@ -37,7 +37,9 @@ export function shardCountdown(
 	}
 	const relative = inFinalMinute(remaining)
 		? formatCountdownSeconds(remaining, locale)
-		: formatRelativeTime(timestamp, now, locale, timeZone);
+		: minutes >= 1440
+			? new Intl.RelativeTimeFormat(locale).format(Math.round(minutes / 1440), "day")
+			: formatRelativeTime(timestamp, now, locale, timeZone);
 	return t(ending ? "shard-eruption.ends" : "shard-eruption.starts", {
 		ns: "features",
 		relative,
