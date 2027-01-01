@@ -43,10 +43,10 @@ export function ScheduleNotificationRow({
 					{label}
 				</label>
 				{notification && (
-					<div className="relative shrink-0">
+					<div className="relative max-w-full min-w-[min(11rem,100%)]">
 						<select
 							aria-label={label}
-							className={clsx("min-w-44", NATIVE_SELECT_CLASS, SELECT_SURFACE_CLASSES.card)}
+							className={clsx("w-full", NATIVE_SELECT_CLASS, SELECT_SURFACE_CLASSES.card)}
 							onChange={(event) =>
 								onChange({ ...notification, offset: Number(event.currentTarget.value) })
 							}
