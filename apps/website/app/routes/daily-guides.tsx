@@ -142,7 +142,7 @@ export const loader = async ({ request, context, url }: Route.LoaderArgs) => {
 			date,
 			emojis: EMOJIS,
 			locale,
-			nestingWorkshopItems: nestingWorkshop.map(({ item }) => item),
+			nestingWorkshopItems: nestingWorkshop?.map(({ item }) => item) ?? null,
 			shardEruptionButton: {
 				type: ComponentType.Button,
 				style: ButtonStyle.Link,

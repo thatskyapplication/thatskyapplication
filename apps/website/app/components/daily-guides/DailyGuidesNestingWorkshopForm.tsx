@@ -35,7 +35,7 @@ interface DailyGuidesNestingWorkshopCategory {
 
 export interface DailyGuidesNestingWorkshop {
 	categories: readonly DailyGuidesNestingWorkshopCategory[];
-	cosmetics: readonly number[];
+	cosmetics: readonly number[] | null;
 	loaded: string;
 	rotation: string;
 	rotationLabel: string;
@@ -47,10 +47,10 @@ function DailyGuidesNestingWorkshopFields({
 	disabled,
 }: {
 	categories: readonly DailyGuidesNestingWorkshopCategory[];
-	cosmetics: readonly number[];
+	cosmetics: readonly number[] | null;
 	disabled: boolean;
 }) {
-	const [cosmetics, setCosmetics] = useState(loadedCosmetics);
+	const [cosmetics, setCosmetics] = useState(loadedCosmetics ?? []);
 	const full = cosmetics.length >= NESTING_WORKSHOP_MAXIMUM_PROPS;
 	const props = new Map<number, DailyGuidesNestingWorkshopProp>();
 
@@ -61,6 +61,7 @@ function DailyGuidesNestingWorkshopFields({
 	}
 
 	const unchanged =
+		loadedCosmetics !== null &&
 		cosmetics.length === loadedCosmetics.length &&
 		cosmetics.every((cosmetic, index) => cosmetic === loadedCosmetics[index]);
 
@@ -166,11 +167,15 @@ function DailyGuidesNestingWorkshopFields({
 
 			<ActionButton
 				className="sm:w-fit"
-				disabled={disabled || unchanged || cosmetics.length === 0}
+				disabled={disabled || unchanged}
 				type="submit"
 				variant="primary"
 			>
-				{disabled ? "Saving..." : "Save Nesting Workshop"}
+				{disabled
+					? "Saving..."
+					: cosmetics.length === 0
+						? "Save as empty"
+						: "Save Nesting Workshop"}
 			</ActionButton>
 		</>
 	);

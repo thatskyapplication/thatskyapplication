@@ -13,7 +13,7 @@ import { shardEruptionTimestampLabels, type TimePreferences } from "~/utility/ti
 interface DailyGuidesCardDataOptions extends TimePreferences {
 	dailyGuides: Awaited<ReturnType<typeof fetchDailyGuides>>;
 	date: Temporal.PlainDate;
-	nestingWorkshop: readonly NestingWorkshopProp[];
+	nestingWorkshop: readonly NestingWorkshopProp[] | null;
 	t: TFunction;
 	timeZoneEstimated: boolean;
 	today: Temporal.PlainDate;

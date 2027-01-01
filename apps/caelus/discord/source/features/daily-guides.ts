@@ -740,7 +740,8 @@ async function distributionData({
 			date: day,
 			emojis: EMOJIS,
 			locale,
-			nestingWorkshopItems: resolveNestingWorkshopItems(nestingWorkshopPacket?.cosmetics ?? []),
+			nestingWorkshopItems:
+				nestingWorkshopPacket && resolveNestingWorkshopItems(nestingWorkshopPacket.cosmetics),
 			shardEruptionButton: {
 				type: ComponentType.Button,
 				style: ButtonStyle.Secondary,
@@ -1299,7 +1300,10 @@ export async function logDailyGuidesModification(modification: APIPostDailyGuide
 		case DailyGuidesModificationType.NestingWorkshopSet:
 			return logModification({
 				user: modification.user,
-				content: "set the Nesting Workshop props.",
+				content:
+					modification.next.length === 0
+						? "marked the Nesting Workshop as empty."
+						: "set the Nesting Workshop props.",
 				diff: diffJSON({ cosmetics: modification.previous }, { cosmetics: modification.next }),
 			});
 		case DailyGuidesModificationType.NestingWorkshopReorder:
@@ -1539,7 +1543,8 @@ export async function setNestingWorkshop(
 		),
 	);
 
-	const oldCosmetics = (await fetchNestingWorkshop(database, now.toPlainDate()))?.cosmetics ?? [];
+	const nestingWorkshopPacket = await fetchNestingWorkshop(database, now.toPlainDate());
+	const oldCosmetics = nestingWorkshopPacket?.cosmetics ?? [];
 
 	const cosmetics = [
 		...oldCosmetics.filter((cosmetic) => selected.has(cosmetic)),
@@ -1547,15 +1552,6 @@ export async function setNestingWorkshop(
 			(cosmetic) => selected.has(cosmetic) && !oldCosmetics.includes(cosmetic),
 		),
 	];
-
-	if (cosmetics.length === 0) {
-		await client.api.interactions.reply(interaction.id, interaction.token, {
-			content: "No props were selected.",
-			flags: MessageFlags.Ephemeral,
-		});
-
-		return;
-	}
 
 	if (cosmetics.length > NESTING_WORKSHOP_MAXIMUM_PROPS) {
 		await client.api.interactions.reply(interaction.id, interaction.token, {
@@ -1567,6 +1563,7 @@ export async function setNestingWorkshop(
 	}
 
 	if (
+		nestingWorkshopPacket &&
 		oldCosmetics.length === cosmetics.length &&
 		cosmetics.every((cosmetic) => oldCosmetics.includes(cosmetic))
 	) {

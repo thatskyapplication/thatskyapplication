@@ -171,7 +171,7 @@ export const loader = async ({ context, request, url }: Route.LoaderArgs) => {
 		timeZone: TIME_ZONE,
 	});
 	const currentQuests = dailyQuests(dailyGuides);
-	const currentCosmetics = nestingWorkshopPacket?.cosmetics ?? [];
+	const currentCosmetics = nestingWorkshopPacket?.cosmetics ?? null;
 
 	const quests: DailyGuidesQuests = {
 		loaded: JSON.stringify(currentQuests),
@@ -399,10 +399,6 @@ async function saveNestingWorkshop(
 		return failure("nesting-workshop", INVALID_REQUEST_ERROR, 400);
 	}
 
-	if (cosmetics.length === 0) {
-		return failure("nesting-workshop", "No props were selected.", 422);
-	}
-
 	if (cosmetics.length > NESTING_WORKSHOP_MAXIMUM_PROPS) {
 		return failure(
 			"nesting-workshop",
@@ -412,7 +408,7 @@ async function saveNestingWorkshop(
 	}
 
 	const today = now.toPlainDate();
-	const previous = (await fetchNestingWorkshop(database, today))?.cosmetics ?? [];
+	const previous = (await fetchNestingWorkshop(database, today))?.cosmetics ?? null;
 
 	if (formData.get("loaded") !== JSON.stringify(previous)) {
 		return failure(
@@ -423,14 +419,14 @@ async function saveNestingWorkshop(
 	}
 
 	if (
-		previous.length === cosmetics.length &&
+		previous?.length === cosmetics.length &&
 		cosmetics.every((cosmetic, index) => cosmetic === previous[index])
 	) {
 		return failure("nesting-workshop", NO_CHANGES_ERROR, 422);
 	}
 
 	const reordered =
-		previous.length === cosmetics.length &&
+		previous?.length === cosmetics.length &&
 		cosmetics.every((cosmetic) => previous.includes(cosmetic));
 
 	const logged = await logDailyGuidesModification({
@@ -438,7 +434,7 @@ async function saveNestingWorkshop(
 			? DailyGuidesModificationType.NestingWorkshopReorder
 			: DailyGuidesModificationType.NestingWorkshopSet,
 		user,
-		previous,
+		previous: previous ?? [],
 		next: cosmetics,
 	});
 

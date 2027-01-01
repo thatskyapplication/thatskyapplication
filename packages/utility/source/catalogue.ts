@@ -868,8 +868,13 @@ export function nestingWorkshopPropsTextDisplay(
 	formatting: MessageFormatting,
 	data?: ReadonlySet<number>,
 ): APITextDisplayComponent {
+	const props =
+		items.length > 0
+			? nestingWorkshopPropsLine(items, formatting, data)
+			: formatting.t("none", { lng: formatting.locale, ns: "general" });
+
 	return {
 		type: ComponentType.TextDisplay,
-		content: `### ${heading}\n\n${nestingWorkshopPropsLine(items, formatting, data)}`,
+		content: `### ${heading}\n\n${props}`,
 	};
 }

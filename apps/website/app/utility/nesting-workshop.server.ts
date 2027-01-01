@@ -16,8 +16,11 @@ export async function fetchNestingWorkshopProps(
 		userId && nestingWorkshopDate(date) ? getSkyProfileCatalogueData(userId) : null,
 	]);
 
-	return resolveNestingWorkshopItems(nestingWorkshopPacket?.cosmetics ?? []).map((item) => ({
-		item,
-		owned: item.cosmetics.every((cosmetic) => catalogue?.has(cosmetic)),
-	}));
+	return (
+		nestingWorkshopPacket &&
+		resolveNestingWorkshopItems(nestingWorkshopPacket.cosmetics).map((item) => ({
+			item,
+			owned: item.cosmetics.every((cosmetic) => catalogue?.has(cosmetic)),
+		}))
+	);
 }

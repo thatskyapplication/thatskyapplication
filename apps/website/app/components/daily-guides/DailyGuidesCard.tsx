@@ -91,7 +91,7 @@ export interface DailyGuidesCardData {
 	hour12: boolean | undefined;
 	isToday: boolean;
 	locale: string;
-	nestingWorkshop: readonly NestingWorkshopProp[];
+	nestingWorkshop: readonly NestingWorkshopProp[] | null;
 	shard: DailyGuidesShardEruption | null;
 	shardEruptionExists: boolean;
 	timeZone: string;
@@ -730,7 +730,7 @@ export function DailyGuidesCard({
 						{editors?.travellingRock}
 					</div>
 				)}
-				{(editors?.nestingWorkshop || nestingWorkshop.length > 0) && (
+				{(editors?.nestingWorkshop || nestingWorkshop) && (
 					<div className="mb-5">
 						<div className="mb-3 flex items-center justify-between gap-3">
 							<h2 className="text-sm font-semibold text-gray-900 dark:text-white">
@@ -741,13 +741,18 @@ export function DailyGuidesCard({
 								<ArrowRightIcon className="h-3 w-3" />
 							</Link>
 						</div>
-						{nestingWorkshop.length > 0 && (
-							<NestingWorkshopProps
-								locale={locale}
-								nestingWorkshop={nestingWorkshop}
-								now={currentDateTime}
-							/>
-						)}
+						{nestingWorkshop &&
+							(nestingWorkshop.length > 0 ? (
+								<NestingWorkshopProps
+									locale={locale}
+									nestingWorkshop={nestingWorkshop}
+									now={currentDateTime}
+								/>
+							) : (
+								<p className="my-4 text-sm text-gray-500 dark:text-gray-400">
+									{t("none", { ns: "general" })}
+								</p>
+							))}
 						{editors?.nestingWorkshop}
 					</div>
 				)}

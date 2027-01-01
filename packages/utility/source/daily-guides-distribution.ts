@@ -77,7 +77,7 @@ interface DailyGuidesContainerData extends MessageFormatting {
 	currentTime: Temporal.ZonedDateTime;
 	dailyGuides: Awaited<ReturnType<typeof fetchDailyGuides>>;
 	date: Temporal.PlainDate;
-	nestingWorkshopItems: readonly Item[];
+	nestingWorkshopItems: readonly Item[] | null;
 	shardEruptionButton: APIButtonComponentWithCustomId | APIButtonComponentWithURL;
 	upcomingUpdate: { date: string; version: string } | null;
 	url: string;
@@ -734,7 +734,7 @@ export function dailyGuidesContainer(
 		missingTravellingRock = true;
 	}
 
-	if (nestingWorkshopItems.length > 0) {
+	if (nestingWorkshopItems) {
 		containerComponents.push(
 			nestingWorkshopPropsTextDisplay(
 				t(ScheduleTypeToLocaleKey[ScheduleType.NestingWorkshop], { lng: locale }),

@@ -423,12 +423,11 @@ export const loader = async ({ request, context, url }: Route.LoaderArgs) => {
 	const discordUser = getRequestSession(context).get("discord_user");
 	const cookies = parseCookie(request.headers.get("Cookie") ?? "");
 
-	const nestingWorkshop = await fetchNestingWorkshopProps(now.toPlainDate(), discordUser?.id).catch(
-		(error: unknown) => {
+	const nestingWorkshop =
+		(await fetchNestingWorkshopProps(now.toPlainDate(), discordUser?.id).catch((error: unknown) => {
 			pino.error(error, "Failed to fetch the Nesting Workshop.");
-			return [];
-		},
-	);
+			return null;
+		})) ?? [];
 
 	const title = t("schedule.name", { ns: "features" });
 
