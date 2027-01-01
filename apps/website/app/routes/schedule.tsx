@@ -730,7 +730,7 @@ export default function Schedule({ loaderData }: Route.ComponentProps) {
 					localTime={timeZoneEstimated ? <SkeletonText>{localTime}</SkeletonText> : localTime}
 					skyTime={skyTime}
 				/>
-				<DoneTodayBanner className="shadow-xl" />
+				<DoneTodayBanner className="shadow-xl" key={initialTimestamp} />
 				{maintenances.length > 0 && !hidden.includes(ScheduleType.Maintenance) && (
 					<MaintenanceBanner
 						className="shadow-xl"

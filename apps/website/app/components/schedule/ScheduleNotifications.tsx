@@ -2,7 +2,7 @@ import { Dialog } from "@base-ui/react/dialog";
 import { clsx } from "clsx";
 import { useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
-import { useSearchParams } from "react-router";
+import { useRevalidator, useSearchParams } from "react-router";
 import { type NotificationTypes, REPEATING_NOTIFICATION_TYPES } from "@thatskyapplication/utility";
 import { ActionButton } from "~/components/ActionButton.js";
 import { BellIcon, CloseIcon } from "~/components/InterfaceIcons.js";
@@ -61,6 +61,7 @@ export function ScheduleNotifications({
 		preferences.timeZone,
 	);
 
+	const { revalidate } = useRevalidator();
 	const [searchParams, setSearchParams] = useSearchParams();
 	const linked = searchParams.has("notifications");
 	const [opensOnceLoaded, setOpensOnceLoaded] = useState(linked);
@@ -98,7 +99,12 @@ export function ScheduleNotifications({
 
 	async function saveDraft() {
 		const settings = { notifications: draft, timeWindow: draft.length > 0 ? timeWindow : null };
-		setOpen(!(await save(settings)));
+		const saved = await save(settings);
+		setOpen(!saved);
+
+		if (saved) {
+			void revalidate();
+		}
 	}
 
 	return (

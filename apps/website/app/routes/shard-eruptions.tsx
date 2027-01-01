@@ -314,7 +314,7 @@ export default function ShardEruptions({ loaderData }: Route.ComponentProps) {
 						/>
 					</div>
 				</header>
-				<DoneTodayBanner className="shadow-sm" />
+				<DoneTodayBanner className="shadow-sm" key={initialTimestamp} />
 				<div className="grid items-start gap-5 lg:grid-cols-[minmax(0,2fr)_minmax(0,3fr)] lg:gap-7">
 					<div
 						className="flex min-w-0 flex-col gap-3 lg:top-[calc(var(--site-top-bar-height,0px)+0.5rem)] lg:data-sticky:sticky"
