@@ -824,7 +824,7 @@ function meteorShowerDetailedBreakdown(
 
 	const timestamps = [];
 	const startOfDay = now.startOfDay();
-	const startOfEvent = startOfDay.add({ minutes: 15 });
+	const startOfEvent = startOfDay.add({ minutes: 5 });
 	const tomorrow = startOfDay.add({ days: 1 });
 
 	for (
