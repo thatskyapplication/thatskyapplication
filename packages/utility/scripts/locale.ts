@@ -209,6 +209,102 @@ const MAPPINGS: LocaleMapping[] = [
 		jsonPath: "features.catalogue.friendship-tree-node-level-badge",
 	},
 	{
+		upstreamKey: "title_tgcoffice_01",
+		jsonPath: "features.catalogue.secret-area",
+	},
+	{
+		upstreamKey: "name_portal_deer",
+		jsonPath: "features.schedule.type.13",
+	},
+	{
+		upstreamKey: "personality_infj_name",
+		jsonPath: "features.sky-profile.personality-types.0",
+	},
+	{
+		upstreamKey: "personality_enfp_name",
+		jsonPath: "features.sky-profile.personality-types.1",
+	},
+	{
+		upstreamKey: "personality_enfj_name",
+		jsonPath: "features.sky-profile.personality-types.2",
+	},
+	{
+		upstreamKey: "personality_infp_name",
+		jsonPath: "features.sky-profile.personality-types.3",
+	},
+	{
+		upstreamKey: "personality_intp_name",
+		jsonPath: "features.sky-profile.personality-types.4",
+	},
+	{
+		upstreamKey: "personality_entj_name",
+		jsonPath: "features.sky-profile.personality-types.5",
+	},
+	{
+		upstreamKey: "personality_intj_name",
+		jsonPath: "features.sky-profile.personality-types.6",
+	},
+	{
+		upstreamKey: "personality_entp_name",
+		jsonPath: "features.sky-profile.personality-types.7",
+	},
+	{
+		upstreamKey: "personality_estp_name",
+		jsonPath: "features.sky-profile.personality-types.8",
+	},
+	{
+		upstreamKey: "personality_isfp_name",
+		jsonPath: "features.sky-profile.personality-types.9",
+	},
+	{
+		upstreamKey: "personality_esfp_name",
+		jsonPath: "features.sky-profile.personality-types.10",
+	},
+	{
+		upstreamKey: "personality_istp_name",
+		jsonPath: "features.sky-profile.personality-types.11",
+	},
+	{
+		upstreamKey: "personality_istj_name",
+		jsonPath: "features.sky-profile.personality-types.12",
+	},
+	{
+		upstreamKey: "personality_estj_name",
+		jsonPath: "features.sky-profile.personality-types.13",
+	},
+	{
+		upstreamKey: "personality_isfj_name",
+		jsonPath: "features.sky-profile.personality-types.14",
+	},
+	{
+		upstreamKey: "personality_esfj_name",
+		jsonPath: "features.sky-profile.personality-types.15",
+	},
+	{
+		upstreamKey: "name_questfeast2",
+		jsonPath: "general.occurrences.5",
+	},
+	{
+		upstreamKey: "name_dusk",
+		jsonPath: "general.realms.Golden Wasteland",
+	},
+	{
+		upstreamKey: "name_rain",
+		jsonPath: "general.realms.Hidden Forest",
+	},
+	{
+		upstreamKey: "name_dawn",
+		jsonPath: "general.realms.Isle of Dawn",
+	},
+	{
+		upstreamKey: "name_sunset",
+		jsonPath: "general.realms.Valley of Triumph",
+	},
+	{
+		upstreamKey: "name_night",
+		jsonPath: "general.realms.Vault of Knowledge",
+	},
+	{
 		upstreamKey: "title_dawn_01",
 		tsKey: "AreaName.DawnCircle",
 	},
@@ -5131,6 +5227,10 @@ const MAPPINGS: LocaleMapping[] = [
 		tsKey: "Cosmetic.WondrousWinterSnowflake",
 	},
 	{
+		upstreamKey: "lootbox_name_color_yellow",
+		tsKey: "Cosmetic.SternShepherdYellowDye",
+	},
+	{
 		upstreamKey: "commerce_item_name_fortune_pack",
 		tsKey: "CosmeticPackName.DaysOfFortunePack",
 	},
@@ -5361,6 +5461,14 @@ const MAPPINGS: LocaleMapping[] = [
 			},
 		},
 		tsKey: "CosmeticCommon.YellowDye",
+	},
+	{
+		upstreamKey: "item_lootbox",
+		tsKey: "CosmeticCommon.Blessing",
+	},
+	{
+		upstreamKey: "currency_type_name_heart",
+		tsKey: "CosmeticCommon.Heart",
 	},
 ];
 
