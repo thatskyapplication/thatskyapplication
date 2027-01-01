@@ -717,9 +717,9 @@ const SCHEDULES = [
 			},
 			{
 				label: "active during the last show",
-				input: skyDate(2027, 1, 1, 3, 2),
-				start: "2027-01-01T03:00:00-08:00[America/Los_Angeles]",
-				end: "2027-01-01T03:04:00-08:00[America/Los_Angeles]",
+				input: skyDate(2027, 1, 1, 4, 2),
+				start: "2027-01-01T04:00:00-08:00[America/Los_Angeles]",
+				end: "2027-01-01T04:04:00-08:00[America/Los_Angeles]",
 				active: true,
 			},
 			{
@@ -1105,9 +1105,9 @@ test("New Year fireworks run every hour from the first show to the end of the la
 	}
 });
 
-test("New Year fireworks list 22 shows on 31 December and 4 on 1 January.", () => {
+test("New Year fireworks list 22 shows on 31 December and 5 on 1 January.", () => {
 	equal(occurrencesForDay(newYearFireworksSchedule, skyDate(2026, 12, 31)).length, 22);
-	equal(occurrencesForDay(newYearFireworksSchedule, skyDate(2027, 1, 1)).length, 4);
+	equal(occurrencesForDay(newYearFireworksSchedule, skyDate(2027, 1, 1)).length, 5);
 });
 
 const SPRING_FORWARD = skyDate(2026, 3, 8);

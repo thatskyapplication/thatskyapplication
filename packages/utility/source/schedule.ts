@@ -195,7 +195,7 @@ const NEW_YEAR_FIREWORKS = [
 	// https://thatgamecompany.helpshift.com/hc/en/13-sky-beta/faq/591-patch-notes---december-5-2019---0-7-5-143839
 	// https://discord.com/channels/575762611111592007/575827782144098304/661867085873283083
 	{ start: skyDate(2019, 12, 31, 3), end: skyDate(2020, 1, 1, 3) },
-	// Every end is exclusive: the 04:00 show announced for Howland Island never ran.
+	// Every end is exclusive: the 04:00 show announced for Howland Island did not run.
 	// https://thatgamecompany.helpshift.com/hc/en/17-sky-children-of-the-light/faq/745-patch-notes---december-15-2020---0-12-0-159154
 	// https://discord.com/channels/575762611111592007/585339436322259003/794537358150205480
 	{ start: skyDate(2020, 12, 31, 3), end: skyDate(2021, 1, 1, 4) },
@@ -211,8 +211,9 @@ const NEW_YEAR_FIREWORKS = [
 	{ start: skyDate(2024, 12, 31, 2), end: skyDate(2025, 1, 1, 4) },
 	// https://www.thatskygame.com/news/this-month-in-sky-december-2025-edition/
 	{ start: skyDate(2025, 12, 31, 2), end: skyDate(2026, 1, 1, 4) },
+	// The 04:00 show ran.
 	// https://www.thatskygame.com/news/this-month-in-sky-december-2026-edition/
-	{ start: skyDate(2026, 12, 31, 2), end: skyDate(2027, 1, 1, 4) },
+	{ start: skyDate(2026, 12, 31, 2), end: skyDate(2027, 1, 1, 5) },
 ] as const;
 
 export const NEW_YEAR_FIREWORKS_PERIODS = NEW_YEAR_FIREWORKS.map(({ start, end }) => ({
