@@ -1,5 +1,5 @@
 import { clsx } from "clsx";
-import { type SyntheticEvent, useMemo } from "react";
+import { type SyntheticEvent, useMemo, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { data, Form } from "react-router";
 import {
@@ -47,6 +47,7 @@ import {
 	characterCountClass,
 	FIELD_ERROR_CLASS,
 	FIELD_FOOTER_CLASS,
+	FORM_ERROR_BANNER_CLASS,
 	PAGE_TITLE_CLASS,
 	SAVE_BAR_CLASS,
 	SELECTABLE_OPTION_CARD_CLASS,
@@ -123,6 +124,7 @@ function MeSkyProfileEditor({ loaderData, actionData, showSuccess }: MeSkyProfil
 		[nowMillis],
 	);
 	const availableSeasons = skySeasons(now);
+	const [dismissedActionData, setDismissedActionData] = useState<typeof actionData>();
 	const editor = useSkyProfileEditor({
 		imageInvalidMessage: t("asset-image-invalid", {
 			ns: "general",
@@ -194,16 +196,15 @@ function MeSkyProfileEditor({ loaderData, actionData, showSuccess }: MeSkyProfil
 	const isSaving = useIsSaving();
 	const optionLabelClass = selectableOptionLabelClass(isSaving);
 
-	const bannerError =
-		clientBannerError ?? (actionData?.ok === false ? actionData.errors.banner : undefined);
+	const errors =
+		actionData?.ok === false && actionData !== dismissedActionData ? actionData.errors : undefined;
 
-	const iconError =
-		clientIconError ?? (actionData?.ok === false ? actionData.errors.icon : undefined);
-
-	const nameError = actionData?.ok === false ? actionData.errors.name : undefined;
-	const descriptionError = actionData?.ok === false ? actionData.errors.description : undefined;
-	const spiritError = actionData?.ok === false ? actionData.errors.spirit : undefined;
-	const hangoutError = actionData?.ok === false ? actionData.errors.hangout : undefined;
+	const bannerError = clientBannerError ?? errors?.banner;
+	const iconError = clientIconError ?? errors?.icon;
+	const nameError = errors?.name;
+	const descriptionError = errors?.description;
+	const spiritError = errors?.spirit;
+	const hangoutError = errors?.hangout;
 
 	const nameLength = nameValue.trim().length;
 	const descriptionLength = descriptionValue.trim().length;
@@ -217,12 +218,11 @@ function MeSkyProfileEditor({ loaderData, actionData, showSuccess }: MeSkyProfil
 		(hangoutLength > 0 && hangoutLength < SKY_PROFILE_MINIMUM_HANGOUT_LENGTH) ||
 		hangoutLength > SKY_PROFILE_MAXIMUM_HANGOUT_LENGTH;
 
-	const personalityError = actionData?.ok === false ? actionData.errors.personality : undefined;
-	const countryError = actionData?.ok === false ? actionData.errors.country : undefined;
-	const wingedLightError = actionData?.ok === false ? actionData.errors.wingedLight : undefined;
-	const catalogueProgressionError =
-		actionData?.ok === false ? actionData.errors.catalogueProgression : undefined;
-	const guessRankError = actionData?.ok === false ? actionData.errors.guessRank : undefined;
+	const personalityError = errors?.personality;
+	const countryError = errors?.country;
+	const wingedLightError = errors?.wingedLight;
+	const catalogueProgressionError = errors?.catalogueProgression;
+	const guessRankError = errors?.guessRank;
 
 	const handleSubmit = (event: SyntheticEvent<HTMLFormElement, SubmitEvent>) => {
 		if (!hasChanges) {
@@ -251,6 +251,7 @@ function MeSkyProfileEditor({ loaderData, actionData, showSuccess }: MeSkyProfil
 					onReset={(event) => {
 						event.preventDefault();
 						reset();
+						setDismissedActionData(actionData);
 					}}
 					onSubmit={handleSubmit}
 				>
@@ -909,6 +910,11 @@ function MeSkyProfileEditor({ loaderData, actionData, showSuccess }: MeSkyProfil
 								</ActionLink>
 							) : null}
 						</div>
+						{errors && (
+							<p className={clsx(FORM_ERROR_BANNER_CLASS, "whitespace-pre-line")} role="alert">
+								{Object.values(errors).join("\n")}
+							</p>
+						)}
 						<SaveConfirmation isSaving={isSaving} showSuccess={showSuccess} />
 					</div>
 				</Form>
