@@ -13,6 +13,9 @@
 		"apps/thatblueskymirror": {
 			"entry": ["cloudflare.config.ts", "source/index.ts"]
 		},
+		"apps/thatskylink": {
+			"entry": ["cloudflare.config.ts", "source/index.ts"]
+		},
 		"apps/caelus/discord": {
 			"entry": "source/sentry.ts",
 			"ignoreMembers": ["StandardSpirits", "Elders", "SeasonalSpirits", "Events"]

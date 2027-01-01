@@ -17,6 +17,7 @@ packages/utility/locales
 
 # Miscellaneous
 .cache
+.cloudflare
 .DS_Store
 .wrangler
 .react-router

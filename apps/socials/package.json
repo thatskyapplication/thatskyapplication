@@ -14,7 +14,7 @@
 		"test": "tsc --noEmit"
 	},
 	"dependencies": {
-		"@atproto/api": "^0.32.10",
+		"@atproto/api": "catalog:",
 		"@discordjs/core": "catalog:",
 		"@discordjs/rest": "catalog:",
 		"@sentry/node": "catalog:",

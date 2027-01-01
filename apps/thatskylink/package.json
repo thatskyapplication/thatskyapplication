@@ -3,24 +3,26 @@
 	"private": true,
 	"type": "module",
 	"scripts": {
-		"build": "wrangler deploy --dry-run --outdir distribution",
-		"deploy": "wrangler deploy",
-		"dev": "wrangler dev",
+		"build": "cf build",
+		"deploy": "cf deploy",
+		"dev": "cf dev",
 		"format": "oxlint --fix . && oxfmt .",
 		"lint": "oxfmt --check . && oxlint .",
-		"test": "wrangler types --check && tsc --noEmit",
-		"types": "wrangler types"
+		"test": "cf workers types && tsc --noEmit",
+		"types": "cf workers types"
 	},
 	"dependencies": {
-		"@sentry/cloudflare": "^11.21.0",
+		"@sentry/cloudflare": "catalog:",
 		"@thatskyapplication/sky-links": "workspace:^"
 	},
 	"devDependencies": {
+		"@cloudflare/vite-plugin": "catalog:",
 		"@types/node": "catalog:",
+		"cf": "catalog:",
 		"oxfmt": "catalog:",
 		"oxlint": "catalog:",
 		"oxlint-tsgolint": "catalog:",
 		"typescript": "catalog:",
-		"wrangler": "^4.169.1"
+		"vite": "catalog:"
 	}
 }

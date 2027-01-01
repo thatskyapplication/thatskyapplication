@@ -13,21 +13,21 @@
 		"types": "cf workers types"
 	},
 	"dependencies": {
-		"@atproto/api": "^0.34.3",
+		"@atproto/api": "catalog:",
 		"@atproto/common-web": "^0.5.23",
 		"@atproto/lex-cbor": "^0.1.13",
 		"@atproto/lex-json": "^0.2.1",
-		"@sentry/cloudflare": "^11.30.0",
+		"@sentry/cloudflare": "catalog:",
 		"discord-api-types": "catalog:",
 		"image-size": "^2.0.4"
 	},
 	"devDependencies": {
 		"@actions/core": "catalog:",
-		"@cloudflare/vite-plugin": "2.2.3",
+		"@cloudflare/vite-plugin": "catalog:",
 		"@discordjs/core": "catalog:",
 		"@discordjs/rest": "catalog:",
 		"@types/node": "catalog:",
-		"cf": "1.4.0",
+		"cf": "catalog:",
 		"oxfmt": "catalog:",
 		"oxlint": "catalog:",
 		"oxlint-tsgolint": "catalog:",

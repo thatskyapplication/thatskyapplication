@@ -22,7 +22,6 @@
 		"**/.react-router/**",
 		"**/build/**",
 		"**/distribution/**",
-		"**/worker-configuration.d.ts",
 		"packages/utility/source/database/schema.ts"
 	],
 	"options": {

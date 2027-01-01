@@ -3,6 +3,7 @@
 **/distribution
 **/build
 **/.cache
+**/.cloudflare
 **/.wrangler
 
 # Local-only files.

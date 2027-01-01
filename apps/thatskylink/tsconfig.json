@@ -9,16 +9,16 @@
 		"noUncheckedIndexedAccess": true,
 		"noUnusedLocals": true,
 		"noUnusedParameters": true,
-		"module": "NodeNext",
-		"resolveJsonModule": true,
+		"module": "ESNext",
+		"moduleResolution": "Bundler",
 		"verbatimModuleSyntax": true,
 		"newLine": "lf",
-		"rootDir": "source",
-		"outDir": "distribution",
+		"rootDir": ".",
 		"lib": ["ESNext"],
 		"target": "ESNext",
 		"skipLibCheck": true,
-		"types": ["./worker-configuration.d.ts", "node"],
+		"types": ["node"],
 		"noEmit": true
-	}
+	},
+	"include": ["source", "cloudflare.config.ts", "vite.config.ts", ".cloudflare/types"]
 }
