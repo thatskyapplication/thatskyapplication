@@ -423,7 +423,7 @@ export function FriendshipTree(props: FriendshipTreeProps) {
 					{complete ? (
 						<span className="inline-flex items-center gap-1 text-green-300">
 							<CheckedIcon aria-hidden="true" className="size-4" />
-							{t("catalogue.friendship-tree-complete", { ns: "features" })}
+							<span>{t("catalogue.friendship-tree-complete", { ns: "features" })}</span>
 						</span>
 					) : costs.length === 0 ? (
 						<span className="whitespace-nowrap">

@@ -27,7 +27,7 @@ export function CrosswordClueBar({ entry, onNext, onPrevious, ref }: CrosswordCl
 			>
 				<ChevronLeftIcon aria-hidden="true" className="h-5 w-5" />
 			</button>
-			<p className="min-w-0 flex-1 px-1 py-1.5">
+			<p className="min-w-0 flex-1 px-1 py-1.5" key={entry?.id}>
 				{entry ? (
 					<>
 						<span className="font-semibold">

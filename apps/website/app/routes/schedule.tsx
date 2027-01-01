@@ -643,11 +643,13 @@ function DisplayCardRow({
 					t("end-unconfirmed", { ns: "general" })
 				) : (
 					<>
-						{timeZoneEstimated && target != null ? (
-							<SkeletonText>{timestamp}</SkeletonText>
-						) : (
-							timestamp
-						)}{" "}
+						<span>
+							{timeZoneEstimated && target != null ? (
+								<SkeletonText>{timestamp}</SkeletonText>
+							) : (
+								timestamp
+							)}
+						</span>{" "}
 						{relative}
 					</>
 				)}

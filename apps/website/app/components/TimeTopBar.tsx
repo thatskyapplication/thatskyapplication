@@ -34,12 +34,12 @@ export function TimeTopBar({ className, compact, localTime, skyTime }: TimeTopBa
 				<div className="inline-flex items-center gap-1.5" title={localTimeNotice}>
 					<ClockIcon aria-hidden="true" className="size-4 shrink-0" />
 					<span className="sr-only">{localTimeNotice}</span>
-					{localTime}
+					<span>{localTime}</span>
 				</div>
 				<div className="inline-flex items-center gap-1.5" title={skyTimeLabel}>
 					{skyIcon}
 					<span className="sr-only">{skyTimeLabel}</span>
-					{skyTime}
+					<span>{skyTime}</span>
 				</div>
 			</div>
 		);

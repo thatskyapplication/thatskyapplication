@@ -78,7 +78,7 @@ export function RealmsView({
 								{t(`realms.${realm.name}`, { ns: "general" })}
 								{percentage !== null && (
 									<span className="text-sm font-normal text-gray-600 dark:text-gray-400">
-										({percentage}%)
+										{`(${percentage}%)`}
 									</span>
 								)}
 								<LinkIcon

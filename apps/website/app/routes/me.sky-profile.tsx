@@ -351,7 +351,7 @@ function MeSkyProfileEditor({ loaderData, actionData, showSuccess }: MeSkyProfil
 											nameValue !== initialProfile.name && nameOutOfRange,
 										)}
 									>
-										{nameLength}/{SKY_PROFILE_MAXIMUM_NAME_LENGTH}
+										{`${nameLength}/${SKY_PROFILE_MAXIMUM_NAME_LENGTH}`}
 									</span>
 								</div>
 							</div>
@@ -387,7 +387,7 @@ function MeSkyProfileEditor({ loaderData, actionData, showSuccess }: MeSkyProfil
 										<span />
 									)}
 									<span className={characterCountClass(descriptionOutOfRange)}>
-										{descriptionLength}/{SKY_PROFILE_MAXIMUM_DESCRIPTION_LENGTH}
+										{`${descriptionLength}/${SKY_PROFILE_MAXIMUM_DESCRIPTION_LENGTH}`}
 									</span>
 								</div>
 							</div>
@@ -576,7 +576,7 @@ function MeSkyProfileEditor({ loaderData, actionData, showSuccess }: MeSkyProfil
 										})}
 									</p>
 									<span className="shrink-0 rounded-full bg-white px-2.5 py-1 text-xs font-medium text-gray-600 shadow-sm dark:bg-gray-800 dark:text-gray-300">
-										{seasonValues.length} selected
+										{`${seasonValues.length} selected`}
 									</span>
 								</div>
 								<fieldset aria-describedby="seasons-description">
@@ -700,7 +700,7 @@ function MeSkyProfileEditor({ loaderData, actionData, showSuccess }: MeSkyProfil
 										<span />
 									)}
 									<span className={characterCountClass(hangoutOutOfRange)}>
-										{hangoutLength}/{SKY_PROFILE_MAXIMUM_HANGOUT_LENGTH}
+										{`${hangoutLength}/${SKY_PROFILE_MAXIMUM_HANGOUT_LENGTH}`}
 									</span>
 								</div>
 							</div>

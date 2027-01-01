@@ -229,10 +229,9 @@ export default function Me({ loaderData }: Route.ComponentProps) {
 									{t("checklist.progress", { ns: "features", ...checklist })}
 								</p>
 								<p aria-hidden="true" className={TOTAL_CLASS}>
-									{checklist.completed}
+									<span>{checklist.completed}</span>
 									<span className="text-xl font-medium text-gray-500 dark:text-gray-400">
-										{" "}
-										/ {checklist.total}
+										{` / ${checklist.total}`}
 									</span>
 								</p>
 								<div aria-hidden="true" className="flex gap-1">

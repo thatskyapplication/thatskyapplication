@@ -22,7 +22,7 @@ export function ExternalLink({
 			rel="noopener noreferrer"
 			target="_blank"
 		>
-			{children}
+			<span>{children}</span>
 			{icon && <ExternalLinkIcon aria-hidden="true" className={iconClassName ?? "h-4 w-4"} />}
 		</a>
 	);

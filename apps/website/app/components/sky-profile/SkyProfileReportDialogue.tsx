@@ -103,7 +103,7 @@ export function SkyProfileReportDialogue() {
 										<span />
 									)}
 									<span className={characterCountClass(reason.length > 0 && outOfRange)}>
-										{length}/{SKY_PROFILE_REPORT_MAXIMUM_LENGTH}
+										{`${length}/${SKY_PROFILE_REPORT_MAXIMUM_LENGTH}`}
 									</span>
 								</div>
 							</div>

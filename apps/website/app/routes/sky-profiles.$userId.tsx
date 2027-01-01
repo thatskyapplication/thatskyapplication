@@ -546,7 +546,7 @@ export default function SkyProfile({ loaderData }: Route.ComponentProps) {
 								<p className={NOTE_CLASS}>
 									{t(SkyProfileEditTypeToLocaleKey[SkyProfileEditType.CatalogueProgression])}
 								</p>
-								<p>{catalogueProgression}%</p>
+								<p>{`${catalogueProgression}%`}</p>
 							</div>
 						</div>
 					)}
@@ -557,21 +557,27 @@ export default function SkyProfile({ loaderData }: Route.ComponentProps) {
 						<div className="flex-1">
 							<p>
 								{t("sky-profile.guess-rank-spirits", { ns: "features" })}{" "}
-								{guessRank.spirits === null
-									? t("sky-profile.guess-rank-unranked", { ns: "features" })
-									: `#${guessRank.spirits}`}
+								<span>
+									{guessRank.spirits === null
+										? t("sky-profile.guess-rank-unranked", { ns: "features" })
+										: `#${guessRank.spirits}`}
+								</span>
 							</p>
 							<p>
 								{t("sky-profile.guess-rank-spirits-hard", { ns: "features" })}{" "}
-								{guessRank.spiritsHard === null
-									? t("sky-profile.guess-rank-unranked", { ns: "features" })
-									: `#${guessRank.spiritsHard}`}
+								<span>
+									{guessRank.spiritsHard === null
+										? t("sky-profile.guess-rank-unranked", { ns: "features" })
+										: `#${guessRank.spiritsHard}`}
+								</span>
 							</p>
 							<p>
 								{t("sky-profile.guess-rank-events", { ns: "features" })}{" "}
-								{guessRank.events === null
-									? t("sky-profile.guess-rank-unranked", { ns: "features" })
-									: `#${guessRank.events}`}
+								<span>
+									{guessRank.events === null
+										? t("sky-profile.guess-rank-unranked", { ns: "features" })
+										: `#${guessRank.events}`}
+								</span>
 							</p>
 						</div>
 					</div>

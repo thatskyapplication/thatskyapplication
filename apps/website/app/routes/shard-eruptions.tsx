@@ -333,6 +333,7 @@ export default function ShardEruptions({ loaderData }: Route.ComponentProps) {
 								day={detail}
 								filters={filters}
 								initialRelative={initial ? initialRelative : null}
+								key={detail.date}
 								locale={locale}
 								now={now}
 								outsideFilters={outsideFilters}

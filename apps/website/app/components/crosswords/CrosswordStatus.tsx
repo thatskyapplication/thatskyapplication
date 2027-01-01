@@ -14,7 +14,7 @@ export function CrosswordStatus({ solved, total }: CrosswordStatusProps) {
 		</div>
 	) : (
 		<p className="text-sm font-medium text-gray-700 dark:text-gray-300">
-			Solved: {solved}/{total}
+			{`Solved: ${solved}/${total}`}
 		</p>
 	);
 }

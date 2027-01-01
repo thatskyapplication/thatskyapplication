@@ -135,7 +135,7 @@ export function ShardDetail({
 												active ? "bg-emerald-500" : "bg-blue-500 dark:bg-blue-300",
 											)}
 										/>
-										{t(`shard-eruption.${label}`, { ns: "features" })}
+										<span>{t(`shard-eruption.${label}`, { ns: "features" })}</span>
 									</span>
 									<span className="tabular-nums">{relative}</span>
 								</div>

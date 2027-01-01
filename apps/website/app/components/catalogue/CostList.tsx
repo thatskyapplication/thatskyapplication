@@ -31,7 +31,7 @@ export function CostList({ costs, locale }: { costs: readonly CostEntry[]; local
 				if (entry.type === "money") {
 					return (
 						<span key={costEntryKey(entry)}>
-							${entry.amount.toLocaleString(locale, { minimumFractionDigits: 2 })}
+							{`$${entry.amount.toLocaleString(locale, { minimumFractionDigits: 2 })}`}
 						</span>
 					);
 				}
@@ -46,7 +46,7 @@ export function CostList({ costs, locale }: { costs: readonly CostEntry[]; local
 								label={t(COST_ENTRY_NAME_KEYS[entry.type], { ns: "general" })}
 							/>
 						) : null}
-						{entry.amount.toLocaleString(locale)}
+						<span>{entry.amount.toLocaleString(locale)}</span>
 					</span>
 				);
 			})}

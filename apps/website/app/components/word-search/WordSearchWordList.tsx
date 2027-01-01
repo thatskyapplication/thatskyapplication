@@ -39,7 +39,7 @@ export function WordSearchWordList({ found, signedIn }: WordSearchWordListProps)
 		</div>
 	) : (
 		<p className="text-sm font-medium text-gray-700 dark:text-gray-300">
-			Found: {found.size}/{WORD_SEARCH_WORDS.length}
+			{`Found: ${found.size}/${WORD_SEARCH_WORDS.length}`}
 		</p>
 	);
 

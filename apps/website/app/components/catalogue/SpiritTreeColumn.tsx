@@ -35,7 +35,7 @@ export function SpiritTreeColumn({
 				{t(`spirits.${spirit.id}`, { ns: "general" })}
 				{percentage !== null && (
 					<span className="ml-1.5 font-normal text-gray-600 dark:text-gray-400">
-						({percentage}%)
+						{`(${percentage}%)`}
 					</span>
 				)}
 			</Link>

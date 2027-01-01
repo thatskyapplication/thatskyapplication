@@ -200,7 +200,7 @@ export function SurveyQuestionField({
 					<span />
 				)}
 				<span className={characterCountClass(length > maximumLength)}>
-					{length}/{maximumLength}
+					{`${length}/${maximumLength}`}
 				</span>
 			</div>
 		</div>
