@@ -157,12 +157,6 @@ export function SurveyForm({
 			return;
 		}
 
-		if (currentPage < lastPage) {
-			event.preventDefault();
-			showNextPage();
-			return;
-		}
-
 		const { errors: answerErrors } = parseSurveyAnswers(pages, new FormData(event.currentTarget));
 
 		if (showFirstError(pages, answerErrors)) {
@@ -190,6 +184,11 @@ export function SurveyForm({
 			data-sentry-block
 			method="post"
 			noValidate
+			onKeyDown={(event) => {
+				if (event.key === "Enter" && event.target instanceof HTMLInputElement) {
+					event.preventDefault();
+				}
+			}}
 			onSubmit={submit}
 			ref={formReference}
 		>
