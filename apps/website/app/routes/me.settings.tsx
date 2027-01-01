@@ -175,7 +175,7 @@ export default function Settings({ loaderData }: Route.ComponentProps) {
 				<h1 className={PAGE_TITLE_CLASS}>{t("settings.name", { ns: "features" })}</h1>
 
 				<div className={SECTION_CLASS}>
-					<Form method="post">
+					<Form method="post" preventScrollReset>
 						<fieldset>
 							<legend className={clsx(SECTION_HEADING_CLASS, "mb-3")}>
 								{t("settings.time-format", { ns: "features" })}
@@ -225,7 +225,7 @@ export default function Settings({ loaderData }: Route.ComponentProps) {
 				</div>
 
 				<div className={SECTION_CLASS}>
-					<Form method="post">
+					<Form method="post" preventScrollReset>
 						<input name="intent" type="hidden" value={EMAIL_NOTIFICATIONS_INTENT} />
 						<fieldset>
 							<legend className={clsx(SECTION_HEADING_CLASS, "mb-1")}>
