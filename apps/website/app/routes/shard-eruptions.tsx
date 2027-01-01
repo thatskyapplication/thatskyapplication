@@ -269,7 +269,9 @@ export default function ShardEruptions({ loaderData }: Route.ComponentProps) {
 			) || 0;
 		const { top, bottom } = panel.getBoundingClientRect();
 		if (top < topBar || top > window.innerHeight / 2 || bottom > window.innerHeight) {
-			window.scrollTo({ top: 0 });
+			window.scrollTo({
+				top: bottom + window.scrollY > window.innerHeight ? top + window.scrollY - topBar : 0,
+			});
 		}
 		historyFocus.current.set(key, panel.id);
 		panel.focus({ preventScroll: true });
