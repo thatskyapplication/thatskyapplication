@@ -84,7 +84,6 @@ export function DatePicker({
 	const gridStart = month.subtract({ days: (month.dayOfWeek - weekStartsOn + 7) % 7 });
 
 	const days = Array.from({ length: DAY_COUNT }, (_, index) => gridStart.add({ days: index }));
-	const dayFormat = new Intl.DateTimeFormat(locale, { timeZone: "UTC", day: "numeric" });
 	const fullDateFormat = new Intl.DateTimeFormat(locale, { timeZone: "UTC", dateStyle: "full" });
 	const weekdayFormat = new Intl.DateTimeFormat(locale, { timeZone: "UTC", weekday: "narrow" });
 	const monthFormat = new Intl.DateTimeFormat(locale, { timeZone: "UTC", month: "short" });
@@ -225,7 +224,6 @@ export function DatePicker({
 								))}
 								{days.map((day) => {
 									const date = day.toString();
-									const dayLabel = dayFormat.format(plainDateEpoch(day));
 									const disabled =
 										Temporal.PlainDate.compare(day, minimum) < 0 ||
 										Temporal.PlainDate.compare(day, maximum) > 0;
@@ -233,7 +231,7 @@ export function DatePicker({
 									if (disabled) {
 										return (
 											<span className={clsx(CELL_CLASS, "h-8", DISABLED_CLASS)} key={date}>
-												{dayLabel}
+												{day.day}
 											</span>
 										);
 									}
@@ -262,7 +260,7 @@ export function DatePicker({
 												/>
 											}
 										>
-											{dayLabel}
+											{day.day}
 										</Popover.Close>
 									);
 								})}
