@@ -1,6 +1,6 @@
 import { clsx } from "clsx";
 import { sql } from "kysely";
-import { useRef } from "react";
+import { useEffect, useRef } from "react";
 import { useTranslation } from "react-i18next";
 import {
 	Form,
@@ -334,7 +334,15 @@ function SkyProfilesFilters({
 	const submit = useSubmit();
 	const formRef = useRef<HTMLFormElement>(null);
 	const searchRef = useRef<HTMLInputElement>(null);
+	const searchedName = useRef(name);
 	const searchShortcutHint = useSearchShortcut(searchRef);
+
+	useEffect(() => {
+		if (searchedName.current !== name) {
+			searchedName.current = name;
+			searchRef.current!.value = name ?? "";
+		}
+	}, [name]);
 
 	const submitFilters = (formData: FormData) => {
 		const parameters = new URLSearchParams();
@@ -345,6 +353,7 @@ function SkyProfilesFilters({
 			}
 		}
 
+		searchedName.current = parameters.get("name");
 		void submit(parameters, { method: "get" });
 	};
 
@@ -367,7 +376,6 @@ function SkyProfilesFilters({
 					className={clsx(SEARCH_INPUT_CLASS, SEARCH_INPUT_SURFACE_CLASS, "pl-3")}
 					defaultValue={name ?? ""}
 					id="sky-profile-name-search"
-					key={name}
 					name="name"
 					placeholder={t("sky-profile.search-by-name", { ns: "features" })}
 					ref={searchRef}
