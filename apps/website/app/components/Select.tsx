@@ -106,6 +106,7 @@ export default function Select({
 								error ? FIELD_ERROR_BORDER_CLASS : FIELD_BORDER_CLASS,
 								showClearButton ? "pr-16" : "pr-8",
 							)}
+							onClick={(event) => event.currentTarget.select()}
 							placeholder={placeholder}
 							{...PASSWORD_MANAGER_IGNORE_ATTRIBUTES}
 						/>
