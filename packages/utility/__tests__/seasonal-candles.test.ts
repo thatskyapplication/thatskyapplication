@@ -8439,6 +8439,141 @@ const SEASONAL_CANDLES_ROTATIONS = [
 				expected:
 					"https://cdn.thatskyapplication.com/daily_guides/seasonal_candles/daylight_prairie/1+2.avif",
 			},
+			{
+				date: skyDate(2026, 12, 5),
+				expected:
+					"https://cdn.thatskyapplication.com/daily_guides/seasonal_candles/hidden_forest/1+2.avif",
+			},
+			{
+				date: skyDate(2026, 12, 6),
+				expected:
+					"https://cdn.thatskyapplication.com/daily_guides/seasonal_candles/valley_of_triumph/1+2.avif",
+			},
+			{
+				date: skyDate(2026, 12, 7),
+				expected:
+					"https://cdn.thatskyapplication.com/daily_guides/seasonal_candles/golden_wasteland/1+2.avif",
+			},
+			{
+				date: skyDate(2026, 12, 8),
+				expected:
+					"https://cdn.thatskyapplication.com/daily_guides/seasonal_candles/vault_of_knowledge/1+2.avif",
+			},
+			{
+				date: skyDate(2026, 12, 9),
+				expected:
+					"https://cdn.thatskyapplication.com/daily_guides/seasonal_candles/daylight_prairie/1+2.avif",
+			},
+			{
+				date: skyDate(2026, 12, 10),
+				expected:
+					"https://cdn.thatskyapplication.com/daily_guides/seasonal_candles/hidden_forest/1+2.avif",
+			},
+			{
+				date: skyDate(2026, 12, 11),
+				expected:
+					"https://cdn.thatskyapplication.com/daily_guides/seasonal_candles/valley_of_triumph/1+2.avif",
+			},
+			{
+				date: skyDate(2026, 12, 12),
+				expected:
+					"https://cdn.thatskyapplication.com/daily_guides/seasonal_candles/golden_wasteland/1+2.avif",
+			},
+			{
+				date: skyDate(2026, 12, 13),
+				expected:
+					"https://cdn.thatskyapplication.com/daily_guides/seasonal_candles/vault_of_knowledge/1+2.avif",
+			},
+			{
+				date: skyDate(2026, 12, 14),
+				expected:
+					"https://cdn.thatskyapplication.com/daily_guides/seasonal_candles/daylight_prairie/1+2.avif",
+			},
+			{
+				date: skyDate(2026, 12, 15),
+				expected:
+					"https://cdn.thatskyapplication.com/daily_guides/seasonal_candles/hidden_forest/1+2.avif",
+			},
+			{
+				date: skyDate(2026, 12, 16),
+				expected:
+					"https://cdn.thatskyapplication.com/daily_guides/seasonal_candles/valley_of_triumph/1+2.avif",
+			},
+			{
+				date: skyDate(2026, 12, 17),
+				expected:
+					"https://cdn.thatskyapplication.com/daily_guides/seasonal_candles/golden_wasteland/1+2.avif",
+			},
+			{
+				date: skyDate(2026, 12, 18),
+				expected:
+					"https://cdn.thatskyapplication.com/daily_guides/seasonal_candles/vault_of_knowledge/1.avif",
+			},
+			{
+				date: skyDate(2026, 12, 19),
+				expected:
+					"https://cdn.thatskyapplication.com/daily_guides/seasonal_candles/daylight_prairie/2.avif",
+			},
+			{
+				date: skyDate(2026, 12, 20),
+				expected:
+					"https://cdn.thatskyapplication.com/daily_guides/seasonal_candles/hidden_forest/2.avif",
+			},
+			{
+				date: skyDate(2026, 12, 21),
+				expected:
+					"https://cdn.thatskyapplication.com/daily_guides/seasonal_candles/valley_of_triumph/2.avif",
+			},
+			{
+				date: skyDate(2026, 12, 22),
+				expected:
+					"https://cdn.thatskyapplication.com/daily_guides/seasonal_candles/golden_wasteland/1.avif",
+			},
+			{
+				date: skyDate(2026, 12, 23),
+				expected:
+					"https://cdn.thatskyapplication.com/daily_guides/seasonal_candles/vault_of_knowledge/2.avif",
+			},
+			{
+				date: skyDate(2026, 12, 24),
+				expected:
+					"https://cdn.thatskyapplication.com/daily_guides/seasonal_candles/daylight_prairie/1.avif",
+			},
+			{
+				date: skyDate(2026, 12, 25),
+				expected:
+					"https://cdn.thatskyapplication.com/daily_guides/seasonal_candles/hidden_forest/1.avif",
+			},
+			{
+				date: skyDate(2026, 12, 26),
+				expected:
+					"https://cdn.thatskyapplication.com/daily_guides/seasonal_candles/valley_of_triumph/1.avif",
+			},
+			{
+				date: skyDate(2026, 12, 27),
+				expected:
+					"https://cdn.thatskyapplication.com/daily_guides/seasonal_candles/golden_wasteland/2.avif",
+			},
+			{
+				date: skyDate(2026, 12, 28),
+				expected:
+					"https://cdn.thatskyapplication.com/daily_guides/seasonal_candles/vault_of_knowledge/1.avif",
+			},
+			{
+				date: skyDate(2026, 12, 29),
+				expected:
+					"https://cdn.thatskyapplication.com/daily_guides/seasonal_candles/daylight_prairie/2.avif",
+			},
+			{
+				date: skyDate(2026, 12, 30),
+				expected:
+					"https://cdn.thatskyapplication.com/daily_guides/seasonal_candles/hidden_forest/2.avif",
+			},
+			{
+				date: skyDate(2026, 12, 31),
+				expected:
+					"https://cdn.thatskyapplication.com/daily_guides/seasonal_candles/valley_of_triumph/2.avif",
+			},
 		],
 	},
 ] as const;
