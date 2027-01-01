@@ -114,20 +114,25 @@ export function SurveyQuestionField({
 						</label>
 					))}
 					{question.otherOption !== null && selectedValue === SURVEY_OTHER_OPTION_VALUE && (
-						<input
-							aria-describedby={error ? errorId : undefined}
-							aria-invalid={error ? true : undefined}
-							aria-label={question.otherOption}
-							className={textFieldClass(Boolean(error), "medium")}
-							maxLength={SURVEY_MAXIMUM_OTHER_ANSWER_LENGTH}
-							name={surveyOtherAnswerFieldName(name)}
-							onChange={(event) => setOtherAnswer(event.target.value)}
-							readOnly={disabled}
-							required
-							type="text"
-							value={otherAnswer}
-							{...PASSWORD_MANAGER_IGNORE_ATTRIBUTES}
-						/>
+						<>
+							<input
+								aria-describedby={error ? errorId : undefined}
+								aria-invalid={error ? true : undefined}
+								aria-label={question.otherOption}
+								className={textFieldClass(Boolean(error), "medium")}
+								maxLength={SURVEY_MAXIMUM_OTHER_ANSWER_LENGTH}
+								name={surveyOtherAnswerFieldName(name)}
+								onChange={(event) => setOtherAnswer(event.target.value)}
+								readOnly={disabled}
+								required
+								type="text"
+								value={otherAnswer}
+								{...PASSWORD_MANAGER_IGNORE_ATTRIBUTES}
+							/>
+							<span className={clsx(characterCountClass(false), "justify-self-end")}>
+								{`${otherAnswer.length}/${SURVEY_MAXIMUM_OTHER_ANSWER_LENGTH}`}
+							</span>
+						</>
 					)}
 				</div>
 				{(error || clearable) && (
