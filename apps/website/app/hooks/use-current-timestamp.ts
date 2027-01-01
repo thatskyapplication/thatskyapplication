@@ -14,9 +14,7 @@ export function useCurrentTimestamp(initialTimestamp: number, transitions?: read
 	const [currentTimestamp, setCurrentTimestamp] = useState(initialTimestamp);
 
 	useEffect(() => {
-		let timeout: ReturnType<typeof setTimeout> | null = null;
-
-		const updateTimestamp = () => setCurrentTimestamp(Date.now());
+		let timeout: ReturnType<typeof setTimeout> | undefined;
 
 		const scheduleNextUpdate = (immediate = false) => {
 			const now = Date.now();
@@ -29,18 +27,18 @@ export function useCurrentTimestamp(initialTimestamp: number, transitions?: read
 				remaining <= 60_000 ? Math.min(1000, remaining) : remaining - 60_000,
 			);
 
-			timeout = setTimeout(
-				() => {
-					updateTimestamp();
-					scheduleNextUpdate();
-				},
-				immediate ? 0 : delay,
-			);
+			clearTimeout(timeout);
+			timeout = setTimeout(update, immediate ? 0 : delay);
+		};
+
+		const update = () => {
+			setCurrentTimestamp(Date.now());
+			scheduleNextUpdate();
 		};
 
 		const handleVisibilityChange = () => {
 			if (document.visibilityState === "visible") {
-				updateTimestamp();
+				update();
 			}
 		};
 
@@ -50,15 +48,12 @@ export function useCurrentTimestamp(initialTimestamp: number, transitions?: read
 			Math.floor(now / 60_000) > Math.floor(initialTimestamp / 60_000) ||
 			transitions?.some((time) => time > initialTimestamp && time <= now);
 		scheduleNextUpdate(missedUpdate);
-		window.addEventListener("focus", updateTimestamp);
+		window.addEventListener("focus", update);
 		document.addEventListener("visibilitychange", handleVisibilityChange);
 
 		return () => {
-			if (timeout) {
-				clearTimeout(timeout);
-			}
-
-			window.removeEventListener("focus", updateTimestamp);
+			clearTimeout(timeout);
+			window.removeEventListener("focus", update);
 			document.removeEventListener("visibilitychange", handleVisibilityChange);
 		};
 	}, [initialTimestamp, transitions]);
