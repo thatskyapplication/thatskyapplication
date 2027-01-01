@@ -134,9 +134,12 @@ f:schedule:
   - changed-files:
       - any-glob-to-any-file:
           - apps/caelus/discord/source/commands/chat-inputs/schedule.ts
+          - apps/caelus/discord/source/features/push-notifications-upsell.ts
           - apps/caelus/discord/source/features/schedule.ts
           - apps/website/app/**/*push-notifications*
+          - apps/website/app/components/NotificationsBanner.tsx
           - apps/website/app/components/schedule/**/*
+          - apps/website/app/hooks/use-schedule-filters.ts
           - apps/website/app/routes/schedule.tsx
           - apps/website/app/service-worker.ts
           - apps/website/app/utility/schedule.ts
