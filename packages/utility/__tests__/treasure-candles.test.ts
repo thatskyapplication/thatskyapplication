@@ -6593,6 +6593,24 @@ const EXPECTED_ROTATIONS = [
 		date: skyDate(2026, 12, 31),
 		expected: [String(new URL("daily_guides/treasure_candles/golden_wasteland/2.avif", CDN_URL))],
 	},
+	{
+		date: skyDate(2027, 1, 1),
+		expected: [
+			String(new URL("daily_guides/treasure_candles/daylight_prairie/1.avif", CDN_URL)),
+			String(new URL("daily_guides/treasure_candles/daylight_prairie/2.avif", CDN_URL)),
+			String(new URL("daily_guides/treasure_candles/daylight_prairie/3.avif", CDN_URL)),
+			String(new URL("daily_guides/treasure_candles/hidden_forest/1.avif", CDN_URL)),
+			String(new URL("daily_guides/treasure_candles/hidden_forest/2.avif", CDN_URL)),
+			String(new URL("daily_guides/treasure_candles/hidden_forest/3.avif", CDN_URL)),
+			String(new URL("daily_guides/treasure_candles/valley_of_triumph/1.avif", CDN_URL)),
+			String(new URL("daily_guides/treasure_candles/valley_of_triumph/2.avif", CDN_URL)),
+			String(new URL("daily_guides/treasure_candles/golden_wasteland/1.avif", CDN_URL)),
+			String(new URL("daily_guides/treasure_candles/golden_wasteland/2.avif", CDN_URL)),
+			String(new URL("daily_guides/treasure_candles/golden_wasteland/3.avif", CDN_URL)),
+			String(new URL("daily_guides/treasure_candles/vault_of_knowledge/1.avif", CDN_URL)),
+			String(new URL("daily_guides/treasure_candles/vault_of_knowledge/2.avif", CDN_URL)),
+		],
+	},
 ] as const;
 
 function scheduleTestDates(reset: Temporal.ZonedDateTime) {

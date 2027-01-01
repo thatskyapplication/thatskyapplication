@@ -306,6 +306,8 @@ export const TREASURE_CANDLES_DOUBLE_CONFIGURATIONS = [
 			[RealmName.GoldenWasteland]: [3, 2, 1],
 		},
 	},
+	// All layouts in every realm. Handled by an override.
+	// Source: https://discord.com/channels/575762611111592007/575768778789617674/1585733815010074856
 	{
 		start: skyDate(2027, 1, 1),
 		end: skyDate(2027, 1, 2),
@@ -330,6 +332,22 @@ const TREASURE_CANDLES_BONANZA = [
 	{ url: treasureCandleURL(RealmName.ValleyOfTriumph, 1) },
 	{ url: treasureCandleURL(RealmName.ValleyOfTriumph, 2) },
 	{ url: treasureCandleURL(RealmName.GoldenWasteland, 1) },
+	{ url: treasureCandleURL(RealmName.GoldenWasteland, 3) },
+	{ url: treasureCandleURL(RealmName.VaultOfKnowledge, 1) },
+	{ url: treasureCandleURL(RealmName.VaultOfKnowledge, 2) },
+] as const satisfies readonly TreasureCandle[];
+
+const TREASURE_CANDLES_ALL_LAYOUTS = [
+	{ url: treasureCandleURL(RealmName.DaylightPrairie, 1) },
+	{ url: treasureCandleURL(RealmName.DaylightPrairie, 2) },
+	{ url: treasureCandleURL(RealmName.DaylightPrairie, 3) },
+	{ url: treasureCandleURL(RealmName.HiddenForest, 1) },
+	{ url: treasureCandleURL(RealmName.HiddenForest, 2) },
+	{ url: treasureCandleURL(RealmName.HiddenForest, 3) },
+	{ url: treasureCandleURL(RealmName.ValleyOfTriumph, 1) },
+	{ url: treasureCandleURL(RealmName.ValleyOfTriumph, 2) },
+	{ url: treasureCandleURL(RealmName.GoldenWasteland, 1) },
+	{ url: treasureCandleURL(RealmName.GoldenWasteland, 2) },
 	{ url: treasureCandleURL(RealmName.GoldenWasteland, 3) },
 	{ url: treasureCandleURL(RealmName.VaultOfKnowledge, 1) },
 	{ url: treasureCandleURL(RealmName.VaultOfKnowledge, 2) },
@@ -372,6 +390,11 @@ function treasureCandleURLs(date: Temporal.ZonedDateTime): TreasureCandle[] {
 	if (date.year === 2026 && date.month === 11 && date.day === 1) {
 		// No treasure candles were available on 1 November 2026.
 		return [];
+	}
+
+	if (date.year === 2027 && date.month === 1 && date.day === 1) {
+		// All layouts in every realm were available on 1 January 2027.
+		return [...TREASURE_CANDLES_ALL_LAYOUTS];
 	}
 
 	const rotation =
