@@ -477,7 +477,15 @@ function FinalMinute({
 }) {
 	const timestamp = useCurrentTimestamp(now, [target]);
 	// Preserve the server's spacing until the first tick. Intl varies across browsers.
-	return timestamp === now ? initial : formatCountdownSeconds(target - timestamp, locale);
+	return (
+		<ScheduleRelativeTime
+			relative={timestamp === now ? initial : formatCountdownSeconds(target - timestamp, locale)}
+		/>
+	);
+}
+
+function ScheduleRelativeTime({ relative }: { relative: string }) {
+	return <span className="text-gray-400 dark:text-gray-500">{`(${relative})`}</span>;
 }
 
 // Moving a row between sections remounts its controls. Only restore focus if the
@@ -556,7 +564,7 @@ function DisplayCardRow({
 				target={target}
 			/>
 		) : (
-			initialRelative
+			initialRelative && <ScheduleRelativeTime relative={initialRelative} />
 		);
 	const badge = item.badge === undefined ? undefined : BADGE_STYLES[item.badge];
 
@@ -641,7 +649,7 @@ function DisplayCardRow({
 						) : (
 							timestamp
 						)}{" "}
-						{relative && <span className="text-gray-400 dark:text-gray-500">({relative})</span>}
+						{relative}
 					</>
 				)}
 			</span>
