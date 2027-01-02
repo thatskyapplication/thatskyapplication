@@ -19,7 +19,7 @@
 		"infographic": "Инфографика",
 		"infographic-by": "Инфографика: {{acknowledgement}}.",
 		"infographics-by": "Инфографики: {{acknowledgement}}.",
-		"daily-quests": "Задания дня",
+		"daily-quests": "Ежедневные квесты",
 		"travelling-spirit": "Дух-путник",
 		"returning-spirits": "Возвращающиеся духи",
 		"wing-buffs": "Улучшения крыльев",
@@ -153,8 +153,8 @@
 			"4": "Гейзер",
 			"5": "Бабуля",
 			"6": "Черепаха",
-			"7": "Обрушение осколков (обычное)",
-			"8": "Обрушение осколков (сильное)",
+			"7": "Извержение осколков (Тёмные)",
+			"8": "Извержение осколков (Красные)",
 			"10": "Посвящение",
 			"13": "Юная фигуристка",
 			"14": "Мастерская Гнездования"
@@ -489,7 +489,7 @@
 			"12": "https://sky-children-of-the-light.fandom.com/ru/wiki/%D0%A1%D0%B5%D0%B7%D0%BE%D0%BD_%D0%BF%D1%80%D0%B5%D0%B4%D1%81%D1%82%D0%B0%D0%B2%D0%BB%D0%B5%D0%BD%D0%B8%D0%B9",
 			"13": "https://sky-children-of-the-light.fandom.com/ru/wiki/%D0%A1%D0%B5%D0%B7%D0%BE%D0%BD_%D0%BA%D1%80%D1%83%D1%88%D0%B5%D0%BD%D0%B8%D1%8F",
 			"14": "https://sky-children-of-the-light.fandom.com/ru/wiki/%D0%A1%D0%B5%D0%B7%D0%BE%D0%BD_AURORA",
-			"15": "https://sky-children-of-the-light.fandom.com/ru/wiki/Сезон_памяти",
+			"15": "https://sky-children-of-the-light.fandom.com/ru/wiki/Сезон_посвящения",
 			"16": "https://sky-children-of-the-light.fandom.com/ru/wiki/Сезон_посвящения",
 			"17": "https://sky-children-of-the-light.fandom.com/ru/wiki/Сезон_мгновений",
 			"18": "https://sky-children-of-the-light.fandom.com/ru/wiki/%D0%A1%D0%B5%D0%B7%D0%BE%D0%BD_%D0%B2%D0%BE%D0%B7%D1%80%D0%BE%D0%B6%D0%B4%D0%B5%D0%BD%D0%B8%D1%8F",
@@ -518,7 +518,7 @@
 			"days-of-feast": "Праздничные дни",
 			"lunar-new-year": "Лунный Новый год",
 			"days-of-love": "Дни любви",
-			"days-of-spring": "Весенние дни",
+			"days-of-spring": "Дни Цветения",
 			"days-of-nature": "Дни защиты природы",
 			"days-of-healing": "Дни Исцеления",
 			"days-of-rainbow": "Дни Радуги",
@@ -532,15 +532,15 @@
 			"kizuna-ai": "",
 			"harmony-hall-grand-opening": "Открытие Зала Гармонии",
 			"days-of-sunlight": "Солнечные дни",
-			"lazy-days": "Тёплые деньки",
+			"lazy-days": "Дни Лени",
 			"days-of-colour": "Цветные дни",
-			"days-of-music": "Музыкальные дни",
+			"days-of-music": "Дни музыки",
 			"aurora-encore-concerts": "Концерты AURORA на бис",
 			"days-of-style": "Дни Стиля",
 			"aviarys-firework-festival": "Фестиваль Фейерверков в Птичьей Деревне",
 			"spring-camping": "Весенний кемпинг",
 			"sky-x-cinnamoroll-pop-up-cafe": "Кафе Sky × Cinnamoroll",
-			"skyfest": "Праздник Sky",
+			"skyfest": "СкайФест",
 			"tournament-of-triumph": "Триумфальный турнир",
 			"days-of-moonlight": "Дни Лунного света",
 			"sky-x-alices-wonderland-cafe": "Sky × Алиса в кафе чудес",
@@ -654,7 +654,7 @@
 		},
 		"sky-profile-winged-light-types": {
 			"0": "Определить по каталогу",
-			"1": "Без накидки"
+			"1": "Без плаща"
 		},
 		"spirit-plural": "Духи",
 		"spirits": {
@@ -1105,8 +1105,8 @@
 			"1": "Улучшение крыльев {{number}}",
 			"2": "Благословение",
 			"3": "Благословение {{number}}",
-			"4": "Задание",
-			"5": "Задание {{number}}",
+			"4": "Квест",
+			"5": "Квест {{number}}",
 			"6": "Сердце",
 			"7": "Сердце {{number}}",
 			"8": "Подвеска",
@@ -2707,7 +2707,7 @@
 					"message-future": "Новый день начнётся {{timestamp}}!"
 				},
 				"1": {
-					"message-now": "Дети Неба могут вновь спасти статуи в Сердце Эдема!",
+					"message-now": "Скайкиды могут вновь спасти статуи в Сердце Эдема!",
 					"message-future": "Статуи в Сердце Эдема будут сброшены {{timestamp}}!"
 				},
 				"2": {
@@ -2723,8 +2723,8 @@
 					"message-future": "Загрязнённый гейзер начнёт извергаться {{timestamp}}!"
 				},
 				"5": {
-					"message-now": "Бабуля начала делиться светом!",
-					"message-future": "Бабуля поделится своим светом {{timestamp}}!"
+					"message-now": "Бабушка начала делиться светом!",
+					"message-future": "Бабушка поделится своим светом {{timestamp}}!"
 				},
 				"6": {
 					"message-now": "Черепахе требуется очищение от тьмы!",
@@ -2743,8 +2743,8 @@
 					"message-future": "Концерт AURORA начнётся {{timestamp}}! Зовите друзей!"
 				},
 				"10": {
-					"message-now": "Задания Сезона посвящения начались!",
-					"message-future": "Задания Сезона посвящения начнутся {{timestamp}}!"
+					"message-now": "Квесты сезона Посвящения начались!",
+					"message-future": "Квесты Сезона Посвящения начнутся {{timestamp}}!"
 				},
 				"11": {
 					"message-now": "Начинается Фестиваль Фейерверков в Птичьей Деревне!",

@@ -52,8 +52,8 @@
 			"event_other": "{{count}} dias restantes em {{name}}.",
 			"double-hearts_one": "Falta {{count}} dia para o fim dos corações em dobro.",
 			"double-hearts_other": "Faltam {{count}} dias para o fim dos corações em dobro.",
-			"double-seasonal-light_one": "Falta {{count}} dia para o fim da luz de temporada em dobro.",
-			"double-seasonal-light_other": "Faltam {{count}} dias para o fim da luz de temporada em dobro.",
+			"double-seasonal-light_one": "Falta {{count}} dia para o fim das velas sazonais em dobro.",
+			"double-seasonal-light_other": "Faltam {{count}} dias para o fim das velas sazonais em dobro.",
 			"double-treasure-candles_one": "Falta {{count}} dia para o fim das velas do tesouro em dobro.",
 			"double-treasure-candles_other": "Faltam {{count}} dias para o fim das velas do tesouro em dobro."
 		},
@@ -470,7 +470,7 @@
 			"3": "https://sky-filhos-da-luz.fandom.com/pt-br/wiki/Temporada_do_Ritmo",
 			"4": "https://sky-filhos-da-luz.fandom.com/pt-br/wiki/Temporada_dos_Encantos",
 			"5": "https://sky-filhos-da-luz.fandom.com/pt-br/wiki/Temporada_do_Santu%C3%A1rio",
-			"6": "https://sky-filhos-da-luz.fandom.com/pt-br/wiki/Temporada_da_Profecia",
+			"6": "https://sky-filhos-da-luz.fandom.com/pt-br/wiki/Temporada_do_Santu%C3%A1rio",
 			"7": "https://sky-filhos-da-luz.fandom.com/pt-br/wiki/Temporada_dos_Sonhos",
 			"8": "https://sky-filhos-da-luz.fandom.com/pt-br/wiki/Temporada_da_Uni%C3%A3o",
 			"9": "https://sky-filhos-da-luz.fandom.com/pt-br/wiki/Temporada_do_Pequeno_Pr%C3%ADncipe",
@@ -533,7 +533,7 @@
 			"skyfest": "SkyFest",
 			"tournament-of-triumph": "Torneio do Triunfo",
 			"days-of-moonlight": "Dias de Luar",
-			"sky-x-alices-wonderland-cafe": "Sky × Café das Maravilhas",
+			"sky-x-alices-wonderland-cafe": "Sky × Alice's Wonderland Café",
 			"days-of-treasure": "Dia de Tesouros",
 			"radiance-event": "Evento do Resplendor",
 			"aurora-homecoming": "AURORA: De Volta ao Lar",
@@ -626,8 +626,8 @@
 			"81": "https://sky-filhos-da-luz.fandom.com/pt-br/wiki/Dias_de_Presentear#Novembro_de_2025",
 			"82": "https://sky-filhos-da-luz.fandom.com/pt-br/wiki/Dias_de_Festa/2025",
 			"83": "https://sky-filhos-da-luz.fandom.com/pt-br/wiki/Evento_Quiz_de_Personalidade",
-			"84": "https://sky-filhos-da-luz.fandom.com/pt-br/wiki/Torneio_do_Triunfo#Janeiro_de_2026",
-			"85": "https://sky-filhos-da-luz.fandom.com/pt-br/wiki/Dias_de_Amor#Fevereiro_de_2026",
+			"84": "https://sky-filhos-da-luz.fandom.com/pt-br/wiki/Torneio_do_Triunfo#2026",
+			"85": "https://sky-filhos-da-luz.fandom.com/pt-br/wiki/Dias_de_Amor#2026",
 			"86": "https://sky-filhos-da-luz.fandom.com/pt-br/wiki/Dias_de_Felicidade/2026",
 			"87": "https://sky-filhos-da-luz.fandom.com/pt-br/wiki/Dias_do_Florescer/2026",
 			"88": "https://sky-filhos-da-luz.fandom.com/pt-br/wiki/Dias_da_Natureza/2026",
@@ -886,7 +886,7 @@
 			"15": "https://sky-filhos-da-luz.fandom.com/pt-br/wiki/Pioneiro_de_Esconde-Esconde",
 			"16": "https://sky-filhos-da-luz.fandom.com/pt-br/wiki/Porteiro_Mal-Humorado",
 			"17": "https://sky-filhos-da-luz.fandom.com/pt-br/wiki/Caçadora_Desmaiada",
-			"18": "https://sky-filhos-da-luz.fandom.com/pt-br/wiki/Lenhador_Apologético",
+			"18": "https://sky-filhos-da-luz.fandom.com/pt-br/wiki/Lenhador_Apologétick",
 			"19": "https://sky-filhos-da-luz.fandom.com/pt-br/wiki/Mineradora_de_Luz_Triste",
 			"20": "https://sky-filhos-da-luz.fandom.com/pt-br/wiki/Comunicador_de_Baleias",
 			"21": "https://sky-filhos-da-luz.fandom.com/pt-br/wiki/Anciã_da_Floresta",
@@ -977,7 +977,7 @@
 			"106": "https://sky-filhos-da-luz.fandom.com/pt-br/wiki/Soldado_Relaxado",
 			"107": "https://sky-filhos-da-luz.fandom.com/pt-br/wiki/Geógrafo_Espirrando",
 			"108": "https://sky-filhos-da-luz.fandom.com/pt-br/wiki/Contador_de_Estrelas",
-			"109": "https://sky-filhos-da-luz.fandom.com/pt-br/wiki/Guia_de_Voo",
+			"109": "https://sky-filhos-da-luz.fandom.com/pt-br/wiki/Contador_de_Estrelas",
 			"110": "https://sky-filhos-da-luz.fandom.com/pt-br/wiki/Navegante_Vigoroso",
 			"111": "https://sky-filhos-da-luz.fandom.com/pt-br/wiki/Domadora_de_Luzes",
 			"112": "https://sky-filhos-da-luz.fandom.com/pt-br/wiki/Forjadora_de_Sinos",
@@ -1059,7 +1059,7 @@
 			"188": "https://sky-filhos-da-luz.fandom.com/pt-br/wiki/Sentinela_Marcado",
 			"189": "https://sky-filhos-da-luz.fandom.com/pt-br/wiki/Pastor_Rigoroso",
 			"190": "https://sky-filhos-da-luz.fandom.com/pt-br/wiki/Recluso_Ingenioso",
-			"191": "https://sky-filhos-da-luz.fandom.com/pt-br/wiki/Companheiro_Cuidadoso",
+			"191": "https://sky-filhos-da-luz.fandom.com/pt-br/wiki/Acompanhante_Atencioso",
 			"192": "https://sky-filhos-da-luz.fandom.com/pt-br/wiki/Guia_da_Migração",
 			"193": "https://sky-filhos-da-luz.fandom.com/pt-br/wiki/Comunicador_da_Migração",
 			"194": "https://sky-filhos-da-luz.fandom.com/pt-br/wiki/Comunicador_de_Aves_Migratórias",
@@ -1091,8 +1091,8 @@
 		"time-range-end-unconfirmed": "De {{start}}",
 		"end-unconfirmed": "Data de término não confirmada.",
 		"cosmetic-common-names": {
-			"0": "Melhoria alada",
-			"1": "Melhoria alada {{number}}",
+			"0": "Bônus de Asa",
+			"1": "Bônus de Asa {{number}}",
 			"2": "Bênção",
 			"3": "Bênção {{number}}",
 			"4": "Missão",
@@ -1352,12 +1352,12 @@
 			"1247": "Semeando Travessuras",
 			"1259": "Máscara de Tigre dos Dias de Felicidade",
 			"1260": "Capa de Peixe dos Dias de Felicidade",
-			"1261": "Capuz de Peixe dos Dias de Felicidade",
+			"1261": "Capacete de Peixe dos Dias de Felicidade",
 			"1262": "Acessório de Peixe dos Dias de Felicidade",
 			"1265": "Coroa de Flores dos Dias de Amor",
 			"1266": "Pacote de Gôndola dos Dias de Amor",
 			"1270": "Cabelo da Kizuna AI",
-			"1271": "Laço da Kizuna AI",
+			"1271": "Arco da Kizuna AI",
 			"1272": "Capa da Kizuna AI",
 			"1276": "Capa Roxa do Florescer",
 			"1277": "Conjunto de Chá do Florescer Roxo",
@@ -1411,14 +1411,14 @@
 			"1513": "Voz da AURORA",
 			"1515": "Through the Eyes of a Child",
 			"1516": "Capa de Journey",
-			"1517": "Capuz de Journey",
+			"1517": "Capucho de Journey",
 			"1518": "Máscara de Journey",
 			"1519": "Capa da Rendição",
 			"1520": "Traje Ao Amor",
 			"1522": "Queendom",
 			"1525": "Asas da AURORA",
 			"1526": "Óculos de Festa",
-			"1527": "Apetrecho de Criança de Neve",
+			"1527": "Apetrecho de Snowkid",
 			"1528": "Conjunto Banquete de FuteSky",
 			"1529": "Capa Confortável do Iéti",
 			"1535": "Acessório de pescoço supremo",
@@ -1699,7 +1699,7 @@
 			"2463": "Arco de Balão",
 			"2466": "Pelúcia de peixe-boi",
 			"2467": "Cauda de Peixe-Boi Animada",
-			"2468": "Acessório de Cabeça de Peixe-Boi Animado",
+			"2468": "Acessório de Cabeça de Peixe-Boi Animada",
 			"2469": "Cauda de Vestígio dos Dragões Sombrios",
 			"2470": "Acessório de Cabeça de Vestígio dos Dragões Sombrios",
 			"2475": "Vestido de Aniversário",
@@ -1731,8 +1731,8 @@
 			"2588": "Baú de Quebra-Cabeça",
 			"2589": "Gaiola de Quebra-Cabeça",
 			"2603": "Capa de cachecol de inverno",
-			"2604": "Acessório de Cabelo das Roupas de Inverno Fofinhas",
-			"2605": "Sapatos das Roupas de Inverno Fofinhas",
+			"2604": "Acessórios de Cabelo de Inverno Fofinhos",
+			"2605": "Sapatos de Inverno Fofinhos",
 			"2606": "Acessório de criança de neve",
 			"2613": "Bloco de gelo horizontal",
 			"2614": "Bloco de gelo vertical",
@@ -1812,7 +1812,7 @@
 			"2858": "Moletom Estiloso Preto e Azul",
 			"2859": "Pelúcia de Mariposa",
 			"2860": "Chinelos do Oreo",
-			"2863": "Melhoria da Câmera dos Momentos",
+			"2863": "Melhoria da câmera de Momento",
 			"2864": "Boné do Prêmio Criadores de Sky",
 			"2865": "Capa do Campo de Trigo",
 			"2866": "Rosto da Noite Estrelada",
@@ -1897,7 +1897,7 @@
 		"view": "Exibir",
 		"more": "Mais",
 		"maintenance": "Manutenção",
-		"maintenance-description-singular": "Sky pode ficar indisponível de {{start}} a {{end}}.",
+		"maintenance-description-singular": "Sky ficará indisponível de {{start}} a {{end}}.",
 		"maintenance-description-many": "Sky pode ficar indisponível durante esses períodos.",
 		"maintenance-description-many-with-times": "Sky pode ficar indisponível durante esses períodos.\n{{times}}",
 		"navigation-back": "Retornar",
@@ -2206,7 +2206,7 @@
 			"friendship-actions-contributors": "Colaboradores das ações de amizade",
 			"friendship-actions-contributors-description": "Estas pessoas contribuíram com ações de amizade para que todos possam aproveitá-las.",
 			"translators": "Tradutores",
-			"translators-description": "Estas crianças de Sky ajudam a traduzir o que você vê! Você também pode ajudar no Crowdin!"
+			"translators-description": "Estas Crianças da Luz ajudam a traduzir o que você vê! Você também pode ajudar no Crowdin!"
 		},
 		"calculate": {
 			"goal-already-achieved": "Você já conquistou seu objetivo!",
@@ -2225,17 +2225,17 @@
 				"no-tickets": "Não há mais tíquetes para o evento.",
 				"result-emoji": "{{emoji}} Restam {{total}} tíquetes diários no total.",
 				"result-event": "{{event}}: restam {{total}} tíquetes diários no total.",
-				"result-pool": "No momento, há uma reserva de {{pool}}!",
+				"result-pool": "No momento, há um total de {{pool}}!",
 				"title": "Calculadora de tíquetes de evento"
 			},
 			"seasonal-candles": {
 				"no-season": "Não há temporada agora.",
 				"title": "Calculadora de Velas de Temporada",
-				"double-seasonal-light-calculation": "Evento de luz de temporada em dobro incluído no cálculo.\n{{start}}–{{end}} (termina {{relative}})",
+				"double-seasonal-light-calculation": "Evento de Luz Sazonal em Dobro incluído no cálculo.\n{{start}}–{{end}} (fim {{relative}})",
 				"day_one": "Resultado: {{count}} dia",
 				"day_other": "Resultado: {{count}} dias",
-				"day-season-pass_one": "({{count}} dia com o Passe da Temporada).",
-				"day-season-pass_other": "({{count}} dias com o Passe da Temporada)."
+				"day-season-pass_one": "({{count}} dia com o Passe de Temporada).",
+				"day-season-pass_other": "({{count}} dias com o Passe de Temporada)."
 			},
 			"winged-light": {
 				"started-with": "Começar com",
@@ -2309,7 +2309,7 @@
 			"settings-button-label-enable": "Habilitar",
 			"settings-button-label-disable": "Desabilitar",
 			"settings-everything": "Ativar ou desativar a exibição do botão para desbloquear tudo de uma vez.",
-			"realms-percentage-note": "As médias continuam sendo calculadas mesmo após a segunda melhoria alada.",
+			"realms-percentage-note": "As médias continuam sendo calculadas mesmo após o segundo buff de asas.",
 			"i-have-everything-button-label": "Eu tenho tudo!",
 			"seasons-description": "Contemple todas as temporadas! Escolha uma!",
 			"seasons-previous-seasons": "Temporadas anteriores",
@@ -2376,7 +2376,7 @@
 			"complete": "Concluir",
 			"daily-quests-message-incomplete": "Você já completou as missões diárias?",
 			"daily-quests-message-complete": "Missões diárias completas! Bom trabalho!",
-			"daily-quests-show-button-label": "Exibir guias diários",
+			"daily-quests-show-button-label": "Exibir missões diárias",
 			"seasonal-candles-message-incomplete": "Coletou todas as velas sazonais?",
 			"seasonal-candles-message-complete": "Você coletou todas as velas sazonais! Continue assim!",
 			"eye-of-eden-message-incomplete": "Acendeu as estátuas do Éden esta semana?",
@@ -2389,7 +2389,7 @@
 			"event-tickets-message-incomplete-all-events": "Coletou todos os tíquetes de todos os eventos hoje?",
 			"event-tickets-message-complete": "Você coletou todos os tíquetes de evento! Parabéns!",
 			"dye-workshop-message-incomplete": "Você já visitou o Ateliê de Tintas esta semana?",
-			"dye-workshop-message-complete": "Você visitou o Ateliê de Tintas esta semana!",
+			"dye-workshop-message-complete": "Você visitou a Oficina de Tingimento esta semana!",
 			"nesting-workshop-message-incomplete": "Observou os itens disponíveis na Oficina do Ninho esta semana?",
 			"nesting-workshop-message-complete": "Você já observou os itens disponíveis na Oficina do Ninho esta semana!",
 			"do-not-disturb-blessing": "Bênção ‘Não perturbe’",
@@ -2458,7 +2458,7 @@
 			"maintenance-tomorrow": "A manutenção começa às {{time}} amanhã.",
 			"update-releases-today": "A {{update}} lança hoje.",
 			"not-yet-updated": "Guias diários estão esperando por um incrível Filho da luz para atualizá-los. Tem as informações que precisamos? Junte-se ao [servidor de suporte]({{url}}) e atualize você mesmo para a comunidade!\n\nNo momento, estamos sem as seguintes informações:",
-			"not-yet-updated-support-server": "Os guias diários estão esperando por uma criança de Sky incrível para atualizá-los. Veja o {{channel}} para descobrir como atualizá-los para a comunidade!\n\nNo momento, estamos sem as seguintes informações:",
+			"not-yet-updated-support-server": "Guias diários estão esperando por um incrível Filho da luz para atualizá-los. Tem as informações que precisamos? Veja o {{channel}} para encontrar como atualizá-los você mesmo para a comunidade!\n\nNo momento, estamos sem as seguintes informações:",
 			"error-thread-archived": "O tópico foi arquivado.",
 			"error-thread-locked": "O tópico está bloqueado.",
 			"quest-unknown": "Uou, essa é uma missão diária que não conhecemos. Talvez tente outra?",
@@ -2467,8 +2467,8 @@
 			"season-upcoming_other": "A nova temporada inicia em {{count}} dias.",
 			"double-hearts-upcoming_one": "Os corações em dobro começarão amanhã.",
 			"double-hearts-upcoming_other": "Os corações em dobro começam em {{count}} dias.",
-			"double-seasonal-light-upcoming_one": "A luz de temporada em dobro começa amanhã.",
-			"double-seasonal-light-upcoming_other": "A luz de temporada em dobro começa em {{count}} dias.",
+			"double-seasonal-light-upcoming_one": "As luzes sazonais em dobro começarão amanhã.",
+			"double-seasonal-light-upcoming_other": "As luzes sazonais em dobro começam em {{count}} dias.",
 			"double-treasure-candles-upcoming_one": "As velas do tesouro em dobro começarão amanhã.",
 			"double-treasure-candles-upcoming_other": "As velas do tesouro em dobro começam em {{count}} dias.",
 			"returning-spirits-active-list_one": "{{returningSpirits}} partirão em {{count}} dia: {{spirits}}.",
@@ -2605,11 +2605,11 @@
 			"gift-no-hearts-left": "Você não tem mais {{emoji}} para dar hoje.\nVocê poderá dar mais {{timestamp}}.",
 			"gift-messages": [
 				"{{gifter}} enviou um coração para {{giftee}}. Que sorte!",
-				"Um coração de {{gifter}} para {{giftee}}. Que gentileza!",
+				"{{gifter}} enviou um coração para {{giftee}}! Que gentileza da parte deles!",
 				"Um coração está a caminho de {{gifter}} para {{giftee}}!",
 				"{{gifter}} enviou um coração para {{giftee}}! Que bom amigo!",
 				"{{gifter}} enviou um coração para {{giftee}}. Que gesto bonito de {{gifter}}!",
-				"{{gifter}} enviou um coração para {{giftee}}. Essa pessoa tem muita sorte!",
+				"{{gifter}} enviou um coração para {{giftee}}. Eles são muito sortudos!",
 				"{{gifter}} enviou para {{giftee}} um coração. {{giftee}} tem sorte de ter um amigo como você!",
 				"{{gifter}}, enviar um coração por dia mantém o Dragão Sombrio longe de {{giftee}}!",
 				"Um coração carinhoso enviado para {{giftee}} por {{gifter}}!"
@@ -2640,7 +2640,7 @@
 			"delete-bio-button-label": "Deletar bio",
 			"delete-avatar-button-label": "Deletar avatar",
 			"delete-banner-button-label": "Deletar banner",
-			"rate-limit": "As atualizações estão sendo realizadas rápido demais. Aguarde um momento antes de tentar novamente! {{emoji}}"
+			"rate-limit": "As atualizações estão sendo realizadas rapidamente. Aguarde um momento antes de tentar novamente! {{emoji}}"
 		},
 		"notifications": {
 			"title": "Notificações",
@@ -2651,7 +2651,7 @@
 			"setup-type-string-select-menu-placeholder": "Selecione o tipo de notificação.",
 			"edit-offset-now-description": "Notificar assim que o evento acontecer.",
 			"edit-channel-and-role-required": "É necessário um canal e um cargo.",
-			"edit-offset-required": "É necessário um intervalo.",
+			"edit-offset-required": "Você precisa definir um valor de offset.",
 			"error-cannot-mention-role": "Não é possível mencionar o cargo {{role}}. Certifique-se de que a permissão ‘Mencionar @everyone, @here e todos os cargos’ esteja ativada para {{me}} em {{channel}} ou torne o cargo mencionável.",
 			"messages": {
 				"0": {
@@ -2659,8 +2659,8 @@
 					"message-future": "Um novo dia começa {{timestamp}}!"
 				},
 				"1": {
-					"message-now": "As crianças de Sky podem salvar as estátuas no Olho de Éden de novo!",
-					"message-future": "As estátuas do Olho de Éden serão reiniciadas {{timestamp}}!"
+					"message-now": "Sky kids podem salvar as estátuas no Olho do Éden de novo!",
+					"message-future": "As estátuas do Olho do Éden serão redefinidas {{timestamp}}!"
 				},
 				"2": {
 					"message-now": "A Estação Espacial Internacional pode ser acessada!",
@@ -2683,11 +2683,11 @@
 					"message-future": "A Tartaruga vai precisar de uma limpeza de escuridão {{timestamp}}!"
 				},
 				"7": {
-					"message-now": "Uma erupção de fragmentos comum está caindo em {{location}} e termina {{timestampEnd}}!",
-					"message-future": "Uma erupção de fragmentos comum vai cair em {{location}} {{timestampStart}} e terminar {{timestampEnd}}!"
+					"message-now": "Uma erupção de fragmentos regular vai cair em {{location}} e ser limpa {{timestampEnd}}!",
+					"message-future": "Uma erupção de fragmentos regular vai cair em {{location}} {{timestampStart}} e ser limpa {{timestampEnd}}!"
 				},
 				"8": {
-					"message-now": "Uma erupção de fragmentos forte está caindo em {{location}} e termina {{timestampEnd}}!",
+					"message-now": "Uma erupção de fragmentos forte vai cair em {{location}} e ser limpa {{timestampEnd}}!",
 					"message-future": "Uma erupção de fragmentos forte vai cair em {{location}} {{timestampStart}} e terminar {{timestampEnd}}!"
 				},
 				"9": {
@@ -2699,8 +2699,8 @@
 					"message-future": "As missões da Temporada da Passagem vão começar {{timestamp}}!"
 				},
 				"11": {
-					"message-now": "O Festival Aviário de Fogos de Artifício está começando!",
-					"message-future": "O Festival Aviário de Fogos de Artifício vai começar {{timestamp}}!"
+					"message-now": "O Festival de Fogos do Aviário está começando!",
+					"message-future": "O Festival de Fogos do Aviário vai começar {{timestamp}}!"
 				},
 				"12": {
 					"message-now": "{{spirit}} chegou!",
@@ -2719,7 +2719,7 @@
 					"message-future": "A manutenção começará em {{timestampStart}} ({{timestampStartRelative}}) e está planejada para terminar em {{timestampEnd}} ({{timestampEndRelative}})."
 				},
 				"16": {
-					"message-now": "Está na hora, crianças de Sky! {{event}} está aqui!",
+					"message-now": "Está na hora, Crianças da Luz! {{event}} está aqui!",
 					"message-future": "{{event}} vai chegar {{timestamp}}!"
 				},
 				"17": {
@@ -2735,7 +2735,7 @@
 					"message-future": "{{heart}} Corações em dobro vai começar {{timestamp}}! Está quase na hora de compartilhar o amor! {{heart}}"
 				},
 				"20": {
-					"message-now": "{{seasonalCandle}} A luz de temporada em dobro começou! Colete os agrupamentos extras de velas de temporada! {{seasonalCandle}}",
+					"message-now": "{{seasonalCandle}} A luz sazonal em dobro começou! Colete os agrupamentos extras de velas sazonais! {{seasonalCandle}}",
 					"message-future": "{{seasonalCandle}} Luz de temporada em dobro vai começar {{timestamp}}! Agrupamentos extras de velas de temporada estão chegando! {{seasonalCandle}}"
 				},
 				"21": {
@@ -2743,7 +2743,7 @@
 					"message-future": "As velas do tesouro passarão a brilhar mais intensamente {{timestamp}}!"
 				},
 				"22": {
-					"message-now": "Boas-vindas de volta a Sky, {{spirits}}!",
+					"message-now": "Bem-vindo de volta a Sky, {{spirits}}!",
 					"message-future": "Prepare-se para dar as boas-vindas a {{spirits}}, de volta a Sky {{timestamp}}!"
 				}
 			},
@@ -2776,7 +2776,7 @@
 			"detailed-breakdown-two-hourly-message": "Disponível a cada 2 horas a partir de {{timestamp}}, com duração de 10 minutos.\n\n{{timestamps}}\n\n{{status}}",
 			"type": {
 				"13": "Cervo de Nove Cores",
-				"15": "Bênção da Anciã do Relicário",
+				"15": "Benção do Ancião do Relicário",
 				"17": "Chuva de meteoros",
 				"23": "Atualização",
 				"24": "Fogos de artifício de Ano Novo"
@@ -2846,7 +2846,7 @@
 			"detailed-breakdown-vault-elders-blessing-message": "Disponível a cada 20 minutos a partir de {{timestamp}}.\n\n{{timestamps}}\n\n{{status}}",
 			"detailed-breakdown-projector-of-memories-wiki-button-url": "https://sky-filhos-da-luz.fandom.com/pt-br/wiki/Temporada_das_Duas_Fagulhas_-_Parte_1#Projetor_de_Lembran%C3%A7as",
 			"detailed-breakdown-projector-of-memories-message": "Disponível a cada 80 minutos a partir de {{timestamp}}.\n\n{{timestamps}}\n\n{{status}}",
-			"detailed-breakdown-radiance-message": "Os Eventos do Resplendor aumentam a disponibilidade de algumas tintas.\n\n{{result}}",
+			"detailed-breakdown-radiance-message": "Eventos de resplendor aumentam a disponibilidade de algumas tintas.\n\n{{result}}",
 			"detailed-breakdown-radiance-event": "{{range}}: {{dyes}}",
 			"detailed-breakdown-nothing-planned": "Não há eventos programados."
 		},
@@ -3021,9 +3021,9 @@
 			"favourite-spirit": "Espírito favorito:",
 			"favourite-hangout": "Cantinho favorito:",
 			"catalogue-progression": "Progresso no Catálogo:",
-			"guess-rank-spirits": "Ranking no quiz de espíritos:",
-			"guess-rank-spirits-hard": "Ranking no quiz de espíritos (difícil):",
-			"guess-rank-events": "Ranking no quiz de eventos:",
+			"guess-rank-spirits": "Adivinhe os espíritos:",
+			"guess-rank-spirits-hard": "Adivinhe os espíritos (difícil):",
+			"guess-rank-events": "Adivinhe os eventos corretamente:",
 			"guess-rank-unranked": "Sem classificação",
 			"crowdin-support-server": "Esta criança de Sky é {{role}}! Você pode ajudar no {{crowdin}} também!",
 			"crowdin-other-server": "Esta criança de Sky ajuda a traduzir o que você vê! Você pode ajudar no {{crowdin}} também!",
@@ -3076,7 +3076,7 @@
 				"2": "Custo do espírito"
 			},
 			"order-natural": "Ordenar por aparição",
-			"order-label": "Ordem do histórico de espíritos",
+			"order-label": "Ordem por histórico de espíritos",
 			"order-rarity": "Ordenar por raridade",
 			"order-cost": "Ordenar por custo",
 			"include-unreturned": "Incluir espíritos que ainda não retornaram",
@@ -3130,11 +3130,11 @@
 		"welcome": {
 			"preview": "Esta é a área de pré-visualização da sua mensagem de boas-vindas. Ela está atualmente vazia.",
 			"title": "Configurar boas-vindas",
-			"main-description": "Você pode configurar mensagens para quando uma criança de Sky entrar no seu servidor!",
+			"main-description": "Você pode configurar as mensagens sempre que um Filho da Luz entrar no seu servidor!",
 			"edit-button-label": "Editar",
 			"missing-permissions-description": "⚠️Há problemas de permissão com a configuração atual.",
 			"channel-description-missing-permissions": "Para enviar mensagens no {{channel}}, eu preciso das seguintes permissões:\n  - `Ver Canais`\n  - `Enviar Mensagens`",
-			"hug-description-missing-permissions": "Para adicionar um botão de abraço, eu preciso das seguintes permissões em {{channel}}:\n  - `Ver canais`\n  - `Enviar mensagens`\n  - `Ver histórico de mensagens`",
+			"hug-description-missing-permissions": "Para adicionar um botão de abraço, eu preciso das seguintes permissões em {{channel}}:\n  - `Ver Canais`\n  - `Enviar Mensagens`\n  - `Ler Histórico de Mensagens`",
 			"edit-modal-title": "Customização da mensagem de boas-vindas",
 			"edit-modal-label-channel-label": "Canal de boas-vindas",
 			"edit-modal-label-channel-description": "Selecione um canal para onde as mensagens de boas-vindas serão enviadas.",

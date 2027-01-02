@@ -58,7 +58,7 @@
 			"double-treasure-candles_other": "Noch {{count}} Tage mit doppelten Schatzkerzen."
 		},
 		"error-timed-out": "Ich bin im Timeout.",
-		"event-tickets": "Event-Tickets",
+		"event-tickets": "Event Tickets",
 		"realms": {
 			"Isle of Dawn": "Insel der Dämmerung",
 			"Daylight Prairie": "Tageslichtprärie",
@@ -1137,7 +1137,7 @@
 			"43": "Türkise Farbe",
 			"44": "Grüne Farbe",
 			"45": "Grüne Farbe {{number}}",
-			"46": "Violette Farbe",
+			"46": "Violetter Farbe",
 			"47": "Rote Farbe",
 			"48": "Weiße Farbe",
 			"49": "Gelbe Farbe",
@@ -2160,7 +2160,7 @@
 			"command-name": "geister",
 			"command-description": "Schau dir Informationen zu Geistern an!",
 			"history": {
-				"command-description": "Sieh dir den Verlauf der Geister an, die zu Besuch kommen – auch derer, die schon lange weg sind.",
+				"command-description": "Schaue den Verlauf der Geister, die zu Besuch gekommen sind, in unterschiedlichen Reihenfolgen an.",
 				"command-option-order-name": "reihenfolge",
 				"command-option-order-description": "Wähle die Reihenfolge, wie die Geister angeordnet sind.",
 				"command-option-order-choice-name": {
@@ -2294,7 +2294,7 @@
 			"wing-buff-none-missing": "Du hast alle Flügelverbesserungen!",
 			"wing-buff-view-tree": "Sieh dir einen Freundschaftsbaum an",
 			"elders": "Älteste",
-			"starter-packs": "Starterpakete",
+			"starter-packs": "Starterpaket",
 			"secret-area": "Geheimbereich",
 			"clothing-shop": "Outfit-Werkstatt",
 			"loyalty": "Treueshop",
@@ -2659,7 +2659,7 @@
 					"message-future": "Ein neuer Tag bricht {{timestamp}} an!"
 				},
 				"1": {
-					"message-now": "Himmelskinder können wieder Statuen im Auge von Eden retten!",
+					"message-now": "Sky-Kinder können wieder Statuen im Auge von Eden retten!",
 					"message-future": "Die Statuen im Auge von Eden werden sich {{timestamp}} zurücksetzen!"
 				},
 				"2": {
