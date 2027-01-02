@@ -325,7 +325,7 @@ test("Individual purchases are indexed alongside packs.", () => {
 	ok(hat?.type === CatalogueSearchType.Season);
 
 	equal(names("TGC Guitar Pack", 1)[0], "TGC Guitar Pack");
-	equal(names("Little Prince Scarf", 1)[0], "Little Prince Scarf");
+	equal(names("Little Prince Scarf Cape", 1)[0], "Little Prince Scarf Cape");
 });
 
 test("Music sheets are indexed and target where they are offered.", () => {
