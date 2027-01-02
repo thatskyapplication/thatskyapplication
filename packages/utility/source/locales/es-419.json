@@ -2294,7 +2294,7 @@
 			"wing-buff-none-missing": "¡Tienes todas las mejoras de alas!",
 			"wing-buff-view-tree": "Ver un árbol de amistad",
 			"elders": "Ancianos",
-			"starter-packs": "Paquetes de principiante",
+			"starter-packs": "Packs de inicio",
 			"secret-area": "Zona Secreta",
 			"clothing-shop": "Tienda de ropa",
 			"loyalty": "Tienda de fidelidad",
@@ -2659,8 +2659,8 @@
 					"message-future": "¡Un nuevo día comenzará {{timestamp}}!"
 				},
 				"1": {
-					"message-now": "¡Los niños de Sky pueden volver a rescatar estatuas en el Ojo de Edén!",
-					"message-future": "¡Las estatuas del Ojo de Edén se reiniciarán {{timestamp}}!"
+					"message-now": "¡Los niños de Sky pueden volver a rescatar estatuas en el Ojo del Edén!",
+					"message-future": "¡Las estatuas del Ojo del Edén se resetearán {{timestamp}}!"
 				},
 				"2": {
 					"message-now": "¡La Estación Espacial Internacional es accesible!",
@@ -2695,12 +2695,12 @@
 					"message-future": "¡El concierto de AURORA empezará {{timestamp}}! ¡Trae a tus amigos!"
 				},
 				"10": {
-					"message-now": "¡Las misiones de la temporada de iniciación están empezando!",
-					"message-future": "¡Las misiones de la temporada de iniciación empezarán {{timestamp}}!"
+					"message-now": "¡Las misiones de la Temporada de Iniciación están empezando!",
+					"message-future": "¡Las misiones de la Temporada de Iniciación empezarán {{timestamp}}!"
 				},
 				"11": {
-					"message-now": "¡El Festival de fuegos artificiales de la Aldea aviaria está empezando!",
-					"message-future": "¡El Festival de fuegos artificiales de la Aldea aviaria empezará {{timestamp}}!"
+					"message-now": "¡El festival de fuegos artificiales del Aviario está empezando!",
+					"message-future": "¡El festival de fuegos artificiales del Aviario empezará {{timestamp}}!"
 				},
 				"12": {
 					"message-now": "¡{{spirit}} ha llegado!",

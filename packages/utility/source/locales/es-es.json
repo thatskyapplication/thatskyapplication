@@ -44,7 +44,7 @@
 			"event-ends-today": "{{name}} termina hoy.",
 			"event-end-unconfirmed": "{{name}}: fecha de finalización por confirmar.",
 			"double-hearts-ends-today": "La promoción de corazones dobles termina hoy.",
-			"double-seasonal-light-ends-today": "La luz de temporada doble termina hoy.",
+			"double-seasonal-light-ends-today": "El horario de doble luz estacional termina hoy.",
 			"double-treasure-candles-ends-today": "Las velas de tesoros dobles terminan hoy.",
 			"season_one": "Resta {{count}} día en la temporada.",
 			"season_other": "Restan {{count}} días en la temporada.",
@@ -2294,7 +2294,7 @@
 			"wing-buff-none-missing": "¡Tienes todas las mejoras de alas!",
 			"wing-buff-view-tree": "Consulta un árbol de amistad",
 			"elders": "Ancianos",
-			"starter-packs": "Paquetes de principiante",
+			"starter-packs": "Packs de inicio",
 			"secret-area": "Zona Secreta",
 			"clothing-shop": "Tienda de ropa",
 			"loyalty": "Tienda de fidelidad",
@@ -2659,8 +2659,8 @@
 					"message-future": "¡Un nuevo día comenzará {{timestamp}}!"
 				},
 				"1": {
-					"message-now": "¡Los niños de Sky pueden volver a salvar estatuas en el Ojo de Edén!",
-					"message-future": "¡Las estatuas del Ojo de Edén se restablecerán {{timestamp}}!"
+					"message-now": "¡Los niños de Sky pueden volver a salvar estatuas en el Ojo del Edén!",
+					"message-future": "¡Las estatuas del Ojo del Edén se resetearán {{timestamp}}!"
 				},
 				"2": {
 					"message-now": "¡La Estación Espacial Internacional es accesible!",
@@ -2695,12 +2695,12 @@
 					"message-future": "¡El concierto de AURORA empezará {{timestamp}}! ¡Trae a tus amigos!"
 				},
 				"10": {
-					"message-now": "¡Las misiones de la temporada de iniciación están empezando!",
-					"message-future": "¡Las misiones de la temporada de iniciación empezarán {{timestamp}}!"
+					"message-now": "¡Las misiones de la Temporada de Iniciación están empezando!",
+					"message-future": "¡Las misiones de la Temporada de Iniciación empezarán {{timestamp}}!"
 				},
 				"11": {
-					"message-now": "¡El festival de fuegos artificiales de la Aldea aviaria está empezando!",
-					"message-future": "¡El festival de fuegos artificiales de la Aldea aviaria empezará {{timestamp}}!"
+					"message-now": "¡El festival de fuegos artificiales del Aviario está empezando!",
+					"message-future": "¡El festival de fuegos artificiales del Aviario empezará {{timestamp}}!"
 				},
 				"12": {
 					"message-now": "¡{{spirit}} ha llegado!",

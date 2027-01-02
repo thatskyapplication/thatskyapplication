@@ -639,7 +639,7 @@
 		},
 		"sky-profile-winged-light-types": {
 			"0": "從目錄推斷",
-			"1": "無斗篷"
+			"1": "無披風"
 		},
 		"spirit-plural": "先靈",
 		"spirits": {
@@ -769,7 +769,7 @@
 			"123": "謙遜舞者",
 			"124": "破碎虛空",
 			"125": "遠古光輝（水母）",
-			"126": "遠古光輝（光鰩）",
+			"126": "遠古光輝（鰩鯤）",
 			"127": "遠古冥闇（植物）",
 			"128": "遠古冥闇（龍）",
 			"129": "AURORA",
@@ -1977,14 +1977,14 @@
 			"command-name": "計算",
 			"command-description": "包含各種計算器的命令。",
 			"ascended-candles": {
-				"command-name": "昇華燭",
-				"command-description": "計算達到一定數量的昇華燭所需的天數。",
-				"command-option-start-description": "昇華燭的起始數量。",
-				"command-option-goal-description": "期望的昇華燭數量。",
+				"command-name": "昇華蠟燭",
+				"command-description": "計算達到一定數量的昇華蠟燭所需的天數。",
+				"command-option-start-description": "昇華蠟燭的起始數量。",
+				"command-option-goal-description": "期望的昇華蠟燭數量。",
 				"command-option-eye-of-eden-name": "暴風眼",
 				"command-option-eye-of-eden-description": "是否將暴風眼納入計算。",
-				"command-option-shard-eruptions-name": "碎片爆發",
-				"command-option-shard-eruptions-description": "是否將碎片爆發納入計算中。"
+				"command-option-shard-eruptions-name": "碎片噴發",
+				"command-option-shard-eruptions-description": "是否將碎片噴發納入計算中。"
 			},
 			"event-tickets": {
 				"command-name": "活動票券",
@@ -1999,7 +1999,7 @@
 				"command-option-goal-description": "所需的季節蠟燭數量。"
 			},
 			"winged-light": {
-				"command-description": "計算你應該擁有多少翼之光。",
+				"command-description": "計算一個人應該擁有多少翼光。",
 				"command-option-wing-buffs-name": "永久翼",
 				"command-option-wing-buffs-description": "永久翼數量（從昇華先靈收集的總數量）。"
 			}
@@ -2089,7 +2089,7 @@
 				"command-option-user-description": "要贈送愛心的使用者。"
 			},
 			"history": {
-				"command-description": "顯示你的愛心紀錄！"
+				"command-description": "展現你獲得愛心的歷史紀錄！"
 			}
 		},
 		"quest": {
@@ -2104,12 +2104,12 @@
 			"command-option-type-description": "是否要查看特定時間表的詳細內容？"
 		},
 		"shard-eruption": {
-			"command-name": "碎片爆發",
-			"command-description": "查看碎片爆發時間表。",
+			"command-name": "碎片噴發",
+			"command-description": "查看碎片噴發時間表。",
 			"command-option-browse-name": "瀏覽",
-			"command-option-browse-description": "瀏覽碎片爆發。",
+			"command-option-browse-description": "瀏覽碎片噴發。",
 			"command-option-today-name": "今天",
-			"command-option-today-description": "查看今天的碎片爆發。"
+			"command-option-today-description": "觀看今天的碎片噴發。"
 		},
 		"shop": {
 			"command-name": "商店",
@@ -2125,10 +2125,10 @@
 				"command-option-icon-description": "上傳你的圖標！",
 				"command-option-banner-name": "橫幅",
 				"command-option-banner-description": "上傳你的橫幅（僅用於網站上）！",
-				"command-option-winged-light-description": "你的最高翼之光數量是多少？",
+				"command-option-winged-light-description": "您的最大翼光是多少？",
 				"command-option-winged-light-choice-name": {
 					"0": "從目錄推斷。",
-					"1": "無斗篷。"
+					"1": "無翼。"
 				},
 				"command-option-spirit-name": "先靈",
 				"command-option-country-name": "國家",
@@ -2209,7 +2209,7 @@
 			"required": "必需: ",
 			"ascended-candles": {
 				"no-source": "你必須有獲得昇華燭的來源！",
-				"title": "昇華燭計算器",
+				"title": "昇華蠟燭計算器",
 				"goal-first-achievable": "此目標將於 {{date}} ({{relative}}) 首次實現。",
 				"minimum-time-beginning": "最短時間由以下公式得出：",
 				"minimum-time-eye-of-eden": "暴風眼雕像"
@@ -2234,7 +2234,7 @@
 				"reborn-with": "重生",
 				"total": "總數",
 				"wedge-next": "下個等級: {{amount}}",
-				"title": "翼之光計算器",
+				"title": "翼光計算器",
 				"wedge-total_other": "{{count}}級"
 			}
 		},
@@ -2504,7 +2504,7 @@
 			"play-fight-app": "{{user}}是個機器人，相當耐打。我猜他們對打鬧免疫。",
 			"play-fight-message": "{{invoker}}正在和{{user}}打鬧！",
 			"krill-self": "讓冥龍撞自己可不是開玩笑的！",
-			"krill-missing-external-apps-permission": "你缺少`使用外部應用程式`權限，因此無法用冥龍撞{{user}}。需要有人調整權限！",
+			"krill-missing-external-apps-permission": "您缺少「使用外部應用程式」權限，因此 {{user}} 不會被冥龍。需要有人調整權限！",
 			"krill-not-in-server": "{{user}}不在此伺服器中，無法被冥龍撞。",
 			"krill-not-around": "{{user}}不在附近，沒辦法讓冥龍撞！",
 			"krill-app": "{{user}}是個機器人，相當強壯。我猜他們對冥龍免疫。",
@@ -2833,7 +2833,7 @@
 			"time-format-twenty-four": "24 小時"
 		},
 		"shard-eruption": {
-			"name-plural": "碎片爆發",
+			"name-plural": "碎片噴發",
 			"description-short": "查看碎片爆發時間表。",
 			"browse-description": "你目前正在瀏覽碎片爆發紀錄。開啟選單即可快速查看長時間範圍的資訊，選擇日期可檢視更多詳情。",
 			"no-shard-eruptions-today": "今天沒有碎片爆發。",
