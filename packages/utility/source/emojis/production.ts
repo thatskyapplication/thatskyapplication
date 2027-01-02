@@ -539,7 +539,7 @@ const OUTFIT_EMOJIS = {
 	 */
 	Outfit35: { id: "1313934034811883560", name: "35_outfit" },
 	/**
-	 * Sunlight Beach Shorts outfit.
+	 * Sunlight Swim Romper.
 	 */
 	Outfit36: { id: "1313934027878563913", name: "36_outfit" },
 	/**
@@ -2244,7 +2244,7 @@ const HAIR_EMOJIS = {
 	 */
 	Hair114: { id: "1313936482783727707", name: "114_hair" },
 	/**
-	 * Runaway Hairstyle.
+	 * Runaway Hair.
 	 */
 	Hair115: { id: "1313936464253423638", name: "115_hair" },
 	/**
@@ -2496,7 +2496,7 @@ const HAIR_EMOJIS = {
 	 */
 	Hair177: { id: "1561010470276694197", name: "177_hair" },
 	/**
-	 * Days of Nature 2026.
+	 * Nature Underwater Hair.
 	 */
 	Hair178: { id: "1492226482809077831", name: "178_hair" },
 	/**
@@ -2855,7 +2855,7 @@ const HAIR_ACCESSORY_EMOJIS = {
 	 */
 	HairAccessory73: { id: "1561010575226707968", name: "73_hair_accessory" },
 	/**
-	 * Ocean Veil hair accessory.
+	 * Ocean Wave Veil.
 	 */
 	HairAccessory74: { id: "1492226474005238001", name: "74_hair_accessory" },
 	/**
@@ -3002,7 +3002,7 @@ const HEAD_ACCESSORY_EMOJIS = {
 	 */
 	HeadAccessory17: { id: "1561009725942800417", name: "17_head_accessory" },
 	/**
-	 * Moonlight earrings.
+	 * Moonlight Earring.
 	 */
 	HeadAccessory18: { id: "1561009717273428128", name: "18_head_accessory" },
 	/**
@@ -3601,7 +3601,7 @@ const CAPE_EMOJIS = {
 	 */
 	Cape138: { id: "1313937622560936022", name: "138_cape" },
 	/**
-	 * Marching Band Cape.
+	 * Music Marching Jacket.
 	 */
 	Cape139: { id: "1313937650234691614", name: "139_cape" },
 	/**
@@ -4902,7 +4902,7 @@ const SMALL_PLACEABLE_PROPS_EMOJIS = {
 	 */
 	SmallPlaceableProp51: { id: "1313938856562917467", name: "51_small_placeable_prop" },
 	/**
-	 * Instrument stand.
+	 * Instrument Rack.
 	 */
 	SmallPlaceableProp52: { id: "1313938857955295334", name: "52_small_placeable_prop" },
 	/**

@@ -17,7 +17,7 @@ export default new Event({
 		},
 		{
 			cosmetic: Cosmetic.DaysOfLoveSeesaw,
-			cost: { candles: 66 },
+			cost: { money: 19.99 },
 		},
 	],
 });

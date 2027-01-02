@@ -8,10 +8,10 @@
 		"error-description": "糟了！發生了意料之外的錯誤。你可以返回首頁，或加入支援伺服器回報問題！\n\n不過這隻暗蟹會繼續卡在這裡。",
 		"show": "顯示",
 		"hide": "隱藏",
-		"show-all": "",
-		"hide-all": "",
-		"filters": "",
-		"only": "",
+		"show-all": "顯示全部",
+		"hide-all": "隱藏全部",
+		"filters": "篩選",
+		"only": "僅顯示",
 		"save": "儲存",
 		"saved": "已儲存",
 		"saving": "儲存中…",
@@ -22,7 +22,7 @@
 		"daily-quests": "每日任務",
 		"travelling-spirit": "旅行先靈",
 		"returning-spirits": "復刻先靈",
-		"wing-buffs": "",
+		"wing-buffs": "永久翼",
 		"dye-workshop": "光之染坊",
 		"note": "備註",
 		"currency": "貨幣",
@@ -134,12 +134,12 @@
 		"occurrences": {
 			"0": "每日重置",
 			"2": "太空站",
-			"3": "",
+			"3": "舞龍",
 			"4": "汙染間歇泉",
 			"5": "祖母",
 			"6": "海龜",
-			"7": "碎片噴發（常規）",
-			"8": "碎片噴發（強烈）",
+			"7": "碎片爆發（常規）",
+			"8": "碎片爆發（強烈）",
 			"10": "夜行",
 			"13": "圓夢村滑冰者",
 			"14": "築巢工坊"
@@ -635,11 +635,11 @@
 			"95": "https://sky-children-of-the-light.fandom.com/zh/wiki/搗蛋節/2026",
 			"96": "https://sky-children-of-the-light.fandom.com/zh/wiki/風格節/2026",
 			"97": "",
-			"98": ""
+			"98": "https://sky-children-of-the-light.fandom.com/zh/wiki/盛宴節/2026"
 		},
 		"sky-profile-winged-light-types": {
 			"0": "從目錄推斷",
-			"1": "無披風"
+			"1": "無斗篷"
 		},
 		"spirit-plural": "先靈",
 		"spirits": {
@@ -769,7 +769,7 @@
 			"123": "謙遜舞者",
 			"124": "破碎虛空",
 			"125": "遠古光輝（水母）",
-			"126": "遠古光輝（鰩鯤）",
+			"126": "遠古光輝（光鰩）",
 			"127": "遠古冥闇（植物）",
 			"128": "遠古冥闇（龍）",
 			"129": "AURORA",
@@ -1157,7 +1157,7 @@
 			"68": "表情{{number}}",
 			"69": "表情{{number}}Lv{{level}}",
 			"70": "站姿",
-			"71": "叫聲"
+			"71": "呼喊"
 		},
 		"cosmetic-pack-names": {
 			"0": "幸運節禮包",
@@ -1207,7 +1207,7 @@
 			"185": "界限",
 			"207": "光圈",
 			"227": "鋼琴",
-			"254": "",
+			"254": "低音提琴",
 			"288": "煙火杖",
 			"292": "喇叭",
 			"342": "桌子",
@@ -1244,7 +1244,7 @@
 			"558": "冬季鋼琴",
 			"559": "鴨子面具",
 			"568": "木琴",
-			"575": "愛之禮包",
+			"575": "雙人鞦韆",
 			"593": "頭巾",
 			"641": "打鬧1",
 			"646": "打鬧2",
@@ -1306,7 +1306,7 @@
 			"1012": "紅色斗篷",
 			"1013": "陶笛",
 			"1014": "精靈發飾",
-			"1015": "小王子圍巾",
+			"1015": "小王子圍巾斗篷",
 			"1016": "狐狸背包",
 			"1022": "玫瑰",
 			"1029": "青蛙面具",
@@ -1318,7 +1318,7 @@
 			"1097": "夏日陽傘禮包",
 			"1098": "夏日貝殼髮夾",
 			"1099": "日光浴躺椅",
-			"1105": "劍士服",
+			"1105": "小王子佩劍套裝",
 			"1106": "小王子星球夾克",
 			"1107": "水管",
 			"1110": "月華兔子飾品",
@@ -1392,7 +1392,7 @@
 			"1425": "營火帳篷",
 			"1426": "陽光水母搭肩小夥伴",
 			"1427": "陽光營火零嘴套組",
-			"1433": "Runaway髮型",
+			"1433": "Runaway 髮型",
 			"1434": "我們可以觸碰的頭冠",
 			"1435": "Runaway 套裝",
 			"1439": "AURORA髮型",
@@ -1491,7 +1491,7 @@
 			"1843": "暖洋洋雪人靴",
 			"1844": "冬季絎縫鋪雲斗篷",
 			"1846": "九色鹿的賜禮鹿角",
-			"1847": "九色鹿光輝",
+			"1847": "九色鹿的光輝",
 			"1876": "搖籃抱1",
 			"1877": "搖籃抱2",
 			"1884": "鹿之歌",
@@ -1592,14 +1592,14 @@
 			"2104": "雙人鞠躬1",
 			"2106": "雙人鞠躬2",
 			"2111": "陽光光鰩游泳圈",
-			"2112": "陽光海灘短褲",
+			"2112": "陽光海灘服",
 			"2113": "陽光日神耳環",
 			"2114": "陽光編織披肩",
 			"2117": "月華花朵頭飾",
 			"2118": "月華燈籠裝飾",
 			"2119": "月華耳環",
-			"2120": "月華長裙",
-			"2121": "月華盤髮",
+			"2120": "月華罩袍",
+			"2121": "月華高髻",
 			"2126": "風格黑暗頭花",
 			"2127": "風格耀眼洋裝",
 			"2128": "高格調西裝",
@@ -1622,9 +1622,9 @@
 			"2188": "搗蛋渡鴉羽毛斗篷",
 			"2189": "搗蛋枯枝掃把",
 			"2194": "懸掛面具",
-			"2198": "行進樂隊斗篷",
+			"2198": "音律行進夾克",
 			"2199": "音律行進制服",
-			"2200": "即興演奏台",
+			"2200": "即興演奏站",
 			"2201": "新手豎式鋼琴",
 			"2207": "姆明媽媽的傑作",
 			"2208": "仙境疊疊帽",
@@ -1642,7 +1642,7 @@
 			"2276": "幸運蠟燭掛旗",
 			"2277": "幸運盆栽",
 			"2278": "幸運折扇",
-			"2279": "",
+			"2279": "幸運蛇髮",
 			"2280": "幸運蛇斗篷",
 			"2286": "紫色水晶",
 			"2287": "辮子",
@@ -1777,9 +1777,10 @@
 			"2742": "花憩向日葵傘",
 			"2743": "花憩向日葵耳釘",
 			"2746": "燭台",
+			"2747": "自然潛游髮型",
 			"2750": "迷人小生靈服飾",
 			"2751": "迷人小生靈頭飾",
-			"2752": "",
+			"2752": "海浪面紗",
 			"2792": "飛艇",
 			"2817": "春日幸運草小苗",
 			"2823": "尋寶金幣斗篷",
@@ -1865,13 +1866,13 @@
 			"3065": "珍珠號",
 			"3071": "風格蓬鬆外套",
 			"3072": "風格蝴蝶髮夾",
-			"3076": "",
-			"3077": "",
+			"3076": "奇幻冬日配件斗篷",
+			"3077": "奇幻冬日配件頭飾",
 			"3078": "奇幻冬日雪花",
-			"3079": "",
-			"3080": "",
-			"3081": "",
-			"3082": ""
+			"3079": "冰製單人床",
+			"3080": "冰製玄關桌",
+			"3081": "冰製柴火烤爐",
+			"3082": "冰製沙發側件"
 		},
 		"interaction-error": "哎呀，發生預期外的錯誤！\n\n歡迎加入我們的[支援伺服器]({{url}})回報此問題！🩵",
 		"interaction-not-in-cached-guild": "此指令需要我加入伺服器才能使用。請使用機器人權限範圍[邀請我]({{url1}})後再試一次！\n如需協助，歡迎加入[支援伺服器]({{url2}})！",
@@ -1879,7 +1880,7 @@
 		"interaction-response-retired": "此回應已過期。請[加入支援伺服器]({{url}})以取得更多資訊！",
 		"cannot-view-thread": "我沒有權限檢視此討論串。",
 		"missing-use-activities-permission": "你缺少`使用活動`權限，需要有人調整一下權限！",
-		"unsupported-activities-channel": "",
+		"unsupported-activities-channel": "這裡無法啟動活動。請試試文字頻道、語音頻道或私人訊息！",
 		"clear": "清除",
 		"link-copied": "已複製連結！",
 		"no-results": "查無結果。",
@@ -1899,18 +1900,18 @@
 		"close": "關閉",
 		"active": "進行中",
 		"upcoming": "即將開始",
-		"now": "",
-		"next-window": "",
+		"now": "現在",
+		"next-window": "下一個時段",
 		"today": "今天",
 		"this-week": "本週",
-		"shard-eruption": "碎片噴發",
+		"shard-eruption": "碎片爆發",
 		"shard-memories": {
 			"0": "水母",
-			"1": "",
-			"2": "",
-			"3": "",
-			"4": "",
-			"5": ""
+			"1": "暗蟹",
+			"2": "光鰩",
+			"3": "冥龍",
+			"4": "鯨魚",
+			"5": "長老"
 		},
 		"donate": "贊助",
 		"wiki": "Wiki",
@@ -1952,19 +1953,19 @@
 			"go-to-next-day": "往後一天",
 			"go-to-latest-date": "前往最新日期"
 		},
-		"hidden-count_other": ""
+		"hidden-count_other": "已隱藏{{count}}項"
 	},
 	"commands": {
 		"common": {
 			"user": "用戶",
-			"type": "",
+			"type": "類型",
 			"goal": "目標",
 			"start": "起始",
 			"hide": "隱藏",
 			"hide-description": "確保只有您可以看到回應。",
 			"name": "名字",
 			"history": "歷史紀錄",
-			"search": "",
+			"search": "搜尋",
 			"daily-guides": "每日指南",
 			"winged-light": "翼之光"
 		},
@@ -1976,18 +1977,18 @@
 			"command-name": "計算",
 			"command-description": "包含各種計算器的命令。",
 			"ascended-candles": {
-				"command-name": "昇華蠟燭",
-				"command-description": "計算達到一定數量的昇華蠟燭所需的天數。",
-				"command-option-start-description": "昇華蠟燭的起始數量。",
-				"command-option-goal-description": "期望的昇華蠟燭數量。",
+				"command-name": "昇華燭",
+				"command-description": "計算達到一定數量的昇華燭所需的天數。",
+				"command-option-start-description": "昇華燭的起始數量。",
+				"command-option-goal-description": "期望的昇華燭數量。",
 				"command-option-eye-of-eden-name": "暴風眼",
 				"command-option-eye-of-eden-description": "是否將暴風眼納入計算。",
-				"command-option-shard-eruptions-name": "碎片噴發",
-				"command-option-shard-eruptions-description": "是否將碎片噴發納入計算中。"
+				"command-option-shard-eruptions-name": "碎片爆發",
+				"command-option-shard-eruptions-description": "是否將碎片爆發納入計算中。"
 			},
 			"event-tickets": {
 				"command-name": "活動票券",
-				"command-description": "",
+				"command-description": "計算獲得一定數量的活動票券所需的天數。",
 				"command-option-start-description": "活動票券的起始數量。",
 				"command-option-goal-description": "所需的活動票券數量。"
 			},
@@ -1998,7 +1999,7 @@
 				"command-option-goal-description": "所需的季節蠟燭數量。"
 			},
 			"winged-light": {
-				"command-description": "計算一個人應該擁有多少翼光。",
+				"command-description": "計算你應該擁有多少翼之光。",
 				"command-option-wing-buffs-name": "永久翼",
 				"command-option-wing-buffs-description": "永久翼數量（從昇華先靈收集的總數量）。"
 			}
@@ -2019,7 +2020,7 @@
 				"command-description": "在伺服器中設定每日指南的命令。"
 			},
 			"me": {
-				"command-name": "",
+				"command-name": "我",
 				"command-description": "設定我在您伺服器中的外觀！"
 			},
 			"notifications": {
@@ -2027,7 +2028,7 @@
 				"command-description": "設定事件通知的命令。"
 			},
 			"welcome": {
-				"command-name": "",
+				"command-name": "歡迎訊息",
 				"command-description": "為伺服器新成員設定歡迎訊息的指令。"
 			}
 		},
@@ -2044,27 +2045,27 @@
 			}
 		},
 		"friendship-action": {
-			"command-name": "",
+			"command-name": "好友互動",
 			"command-description": "與其他人分享一個好友互動動作！",
 			"hair-tousle": {
-				"command-name": "",
-				"command-description": "弄亂某人的頭髮！",
+				"command-name": "摸摸頭",
+				"command-description": "摸摸某人的頭！",
 				"command-option-user-description": "頭髮將會被弄亂的人。"
 			},
 			"high-five": {
 				"command-name": "擊掌",
 				"command-description": "擊掌慶祝！",
-				"command-option-user-description": ""
+				"command-option-user-description": "要擊掌的對象。"
 			},
 			"hug": {
 				"command-name": "擁抱",
 				"command-description": "擁抱某人！",
-				"command-option-user-description": ""
+				"command-option-user-description": "要擁抱的對象。"
 			},
 			"krill": {
 				"command-name": "冥龍",
 				"command-description": "冥龍某人！",
-				"command-option-user-description": ""
+				"command-option-user-description": "要用冥龍撞的對象。"
 			},
 			"play-fight": {
 				"command-name": "打鬧",
@@ -2073,7 +2074,7 @@
 			}
 		},
 		"games": {
-			"command-name": "",
+			"command-name": "小遊戲",
 			"command-description": "來玩光遇小遊戲吧！"
 		},
 		"Gift-Heart": {
@@ -2085,30 +2086,30 @@
 			"gift": {
 				"command-name": "贈送",
 				"command-description": "選擇要贈送愛心的人！",
-				"command-option-user-description": ""
+				"command-option-user-description": "要贈送愛心的使用者。"
 			},
 			"history": {
-				"command-description": "展現你獲得愛心的歷史紀錄！"
+				"command-description": "顯示你的愛心紀錄！"
 			}
 		},
 		"quest": {
-			"command-name": "",
+			"command-name": "任務",
 			"command-description": "查看每日任務的相關資訊。",
-			"command-option-daily-name": "",
+			"command-option-daily-name": "每日",
 			"command-option-daily-description": "選擇一項每日任務！"
 		},
 		"schedule": {
-			"command-name": "",
+			"command-name": "時間表",
 			"command-description": "顯示光遇中的活動時間表！",
 			"command-option-type-description": "是否要查看特定時間表的詳細內容？"
 		},
 		"shard-eruption": {
-			"command-name": "碎片噴發",
-			"command-description": "查看碎片噴發時間表。",
+			"command-name": "碎片爆發",
+			"command-description": "查看碎片爆發時間表。",
 			"command-option-browse-name": "瀏覽",
-			"command-option-browse-description": "瀏覽碎片噴發。",
+			"command-option-browse-description": "瀏覽碎片爆發。",
 			"command-option-today-name": "今天",
-			"command-option-today-description": "觀看今天的碎片噴發。"
+			"command-option-today-description": "查看今天的碎片爆發。"
 		},
 		"shop": {
 			"command-name": "商店",
@@ -2122,17 +2123,17 @@
 				"command-description": "編輯您的 Sky 個人資料。",
 				"command-option-icon-name": "圖示",
 				"command-option-icon-description": "上傳你的圖標！",
-				"command-option-banner-name": "",
-				"command-option-banner-description": "上傳您的橫幅（僅限於網站操作）！",
-				"command-option-winged-light-description": "您的最大翼光是多少？",
+				"command-option-banner-name": "橫幅",
+				"command-option-banner-description": "上傳你的橫幅（僅用於網站上）！",
+				"command-option-winged-light-description": "你的最高翼之光數量是多少？",
 				"command-option-winged-light-choice-name": {
 					"0": "從目錄推斷。",
-					"1": "無翼。"
+					"1": "無斗篷。"
 				},
 				"command-option-spirit-name": "先靈",
 				"command-option-country-name": "國家",
 				"command-option-country-description": "想要指定您的國家嗎？",
-				"command-option-hangout-name": "",
+				"command-option-hangout-name": "常駐地點",
 				"command-option-catalogue-progression-name": "目錄進展",
 				"command-option-catalogue-progression-description": "顯示您的目錄進度？",
 				"command-option-guess-rank-name": "猜測排名",
@@ -2140,21 +2141,21 @@
 			},
 			"explore": {
 				"command-name": "探索",
-				"command-description": "",
+				"command-description": "探索其他人的光遇個人簡介！",
 				"command-option-name-description": "透過姓名搜尋 Sky 個人資料！"
 			},
 			"show": {
 				"command-name": "展示",
-				"command-description": "",
+				"command-description": "顯示某人的光遇個人簡介。",
 				"command-option-user-description": "您希望查看其 Sky 個人資料的使用者。"
 			}
 		},
 		"spirits": {
-			"command-name": "",
+			"command-name": "先靈",
 			"command-description": "查詢先靈的資訊！",
 			"history": {
 				"command-description": "查看曾經造訪的先靈紀錄，包含許久未回歸的先靈。",
-				"command-option-order-name": "",
+				"command-option-order-name": "排序",
 				"command-option-order-description": "選擇先靈的排序方式。",
 				"command-option-order-choice-name": {
 					"0": "依出現順序排列（時間順序）。",
@@ -2164,8 +2165,8 @@
 			},
 			"search": {
 				"command-description": "顯示先靈的相關資訊。",
-				"command-option-query-name": "",
-				"command-option-query-description": "先靈的名稱、所屬季節或友誼動作。"
+				"command-option-query-name": "關鍵字",
+				"command-option-query-description": "先靈的名稱、所屬季節或好友互動。"
 			}
 		}
 	},
@@ -2195,9 +2196,9 @@
 		"acknowledgements": {
 			"name": "誌謝",
 			"description-short": "社群貢獻者與致謝名單。",
-			"friendship-actions": "友誼動作",
-			"friendship-actions-contributors": "友誼動作貢獻者",
-			"friendship-actions-contributors-description": "這些玩家為友誼動作貢獻了內容，讓大家都能一同享樂。",
+			"friendship-actions": "好友互動",
+			"friendship-actions-contributors": "好友互動貢獻者",
+			"friendship-actions-contributors-description": "這些玩家為好友互動貢獻了內容，讓大家都能一起享受。",
 			"translators": "譯者",
 			"translators-description": "這些光之子協助翻譯您所看到的內容！您也可以在Crowdin上一起幫忙！"
 		},
@@ -2207,8 +2208,8 @@
 			"goal": "目標: ",
 			"required": "必需: ",
 			"ascended-candles": {
-				"no-source": "",
-				"title": "昇華蠟燭計算器",
+				"no-source": "你必須有獲得昇華燭的來源！",
+				"title": "昇華燭計算器",
 				"goal-first-achievable": "此目標將於 {{date}} ({{relative}}) 首次實現。",
 				"minimum-time-beginning": "最短時間由以下公式得出：",
 				"minimum-time-eye-of-eden": "暴風眼雕像"
@@ -2233,8 +2234,8 @@
 				"reborn-with": "重生",
 				"total": "總數",
 				"wedge-next": "下個等級: {{amount}}",
-				"title": "翼光計算器",
-				"wedge-total_other": ""
+				"title": "翼之光計算器",
+				"wedge-total_other": "{{count}}級"
 			}
 		},
 		"calendar": {
@@ -2266,23 +2267,23 @@
 		"catalogue": {
 			"main-title": "目錄",
 			"description-short": "追蹤您的光遇飾品收集進度。",
-			"about": "",
-			"introduction": "",
+			"about": "關於目錄",
+			"introduction": "標記你擁有的飾品來追蹤進度。你可以分享進度、查看總花費，還有更多功能！",
 			"total-progress": "總進度：{{progress}}%",
 			"standard-spirits": "普通先靈",
-			"seasonal-spirits": "",
-			"wing-buff-progress": "",
-			"wing-buff-filter": "",
-			"wing-buff-filter-all": "",
-			"wing-buff-filter-owned": "",
-			"wing-buff-filter-missing": "",
-			"wing-buff-owned": "",
-			"wing-buff-missing": "",
-			"wing-buff-none-owned": "",
-			"wing-buff-none-missing": "",
-			"wing-buff-view-tree": "",
+			"seasonal-spirits": "季節先靈",
+			"wing-buff-progress": "{{owned}}/{{total}}個永久翼",
+			"wing-buff-filter": "篩選永久翼",
+			"wing-buff-filter-all": "全部{{number}}",
+			"wing-buff-filter-owned": "已擁有{{number}}",
+			"wing-buff-filter-missing": "未擁有{{number}}",
+			"wing-buff-owned": "已擁有",
+			"wing-buff-missing": "未擁有",
+			"wing-buff-none-owned": "你尚未將任何永久翼標記為已擁有。",
+			"wing-buff-none-missing": "你已擁有所有永久翼！",
+			"wing-buff-view-tree": "查看友誼樹",
 			"elders": "長老",
-			"starter-packs": "",
+			"starter-packs": "超值禮包",
 			"secret-area": "秘密區域",
 			"clothing-shop": "服飾店",
 			"loyalty": "酬賓商店",
@@ -2352,12 +2353,12 @@
 			"share-image-copy-error": "無法複製圖片，請再試一次。",
 			"share-image-share-error": "無法分享圖片，請再試一次。",
 			"share-image-download": "下載",
-			"wing-buff-count_other": ""
+			"wing-buff-count_other": "{{count}}個永久翼"
 		},
 		"checklist": {
 			"title": "清單",
-			"progress": "",
-			"none-available": "",
+			"progress": "已完成{{completed}}項，共{{total}}項",
+			"none-available": "沒有可進行的日常活動",
 			"description": "{{user}}，追蹤你的光遇日常活動吧！",
 			"description-short": "追蹤你的光遇日常活動。",
 			"complete": "完成",
@@ -2368,10 +2369,10 @@
 			"seasonal-candles-message-complete": "你已收集完所有季節蠟燭！繼續加油！",
 			"eye-of-eden-message-incomplete": "本週已經在暴風眼將翼之光獻給雕像了嗎？",
 			"eye-of-eden-message-complete": "你已經去過暴風眼了！太棒了！",
-			"shard-eruptions-message-none": "今天沒有需要完成的碎片噴發。",
-			"shard-eruptions-message-incomplete": "今天已經完成碎片噴發了嗎？",
-			"shard-eruptions-message-complete": "你已經完成碎片噴發了！讚！",
-			"shard-eruptions-show-button-label": "顯示碎片噴發",
+			"shard-eruptions-message-none": "今天沒有需要淨化的碎片爆發。",
+			"shard-eruptions-message-incomplete": "今天已經淨化碎片爆發了嗎？",
+			"shard-eruptions-message-complete": "你已經淨化碎片爆發了！讚！",
+			"shard-eruptions-show-button-label": "顯示碎片爆發",
 			"event-tickets-message-incomplete": "今天已經收集活動票券了嗎？",
 			"event-tickets-message-incomplete-all-events": "今天已經收集完所有活動的活動票券了嗎？",
 			"event-tickets-message-complete": "你已收集完所有活動票券！太棒了！",
@@ -2396,13 +2397,13 @@
 			"description-short": "瀏覽所有物品。",
 			"highlight-owned": "標示我已擁有的物品",
 			"no-source": "無來源。",
-			"part-of": "",
+			"part-of": "屬於{{name}}",
 			"search-placeholder": "搜尋物品……",
 			"sections": {
 				"outfits": "褲子",
 				"full-outfits": "連身服裝",
 				"masks": "面具",
-				"face-accessories": "臉飾",
+				"face-accessories": "臉部配件",
 				"necklaces": "項鍊",
 				"hair-accessories": "髮飾",
 				"head-accessories": "頭飾",
@@ -2419,12 +2420,12 @@
 			"distribution-type-label": {
 				"0": "精簡",
 				"1": "媒體",
-				"2": ""
+				"2": "可收合"
 			},
 			"distribution-type-description": {
 				"0": "精簡格式，易於瀏覽。",
 				"1": "所有媒體都會內嵌顯示，訊息篇幅會較大。",
-				"2": ""
+				"2": "所有媒體都會內嵌顯示，但在展開前會保持收合。"
 			},
 			"setup-description": "在你的伺服器設定每日指南推播！請使用下方選單選擇頻道，並可選擇偏好的格式。",
 			"setup-no-channel-selected": "尚未選擇頻道。",
@@ -2460,7 +2461,7 @@
 			"update-upcoming_other": "{{update}}將於{{count}}天後發布。"
 		},
 		"data": {
-			"delete-message": "",
+			"delete-message": "你確定要刪除你的資料嗎？這將會：\n- 刪除你的光遇個人簡介\n- 刪除你的目錄\n- 刪除你的愛心\n  - 你在其他人愛心紀錄中的使用者ID將會匿名化\n- 刪除你在猜謎遊戲中的最高連勝紀錄\n- 刪除你的清單資料\n- 將你的問卷回答匿名化\n- 關閉電子郵件通知並刪除你的電子郵件地址\n- 移除抽獎資料\n- 移除你的譯者身分組（如果有的話）",
 			"delete-my-data": "刪除本人資料",
 			"delete-error": "在刪除您的用戶資料時出了點問題，但請放心，系統已將該問題列入追蹤，並改為人工處理（非系統自動刪除）。我們會在30天內刪除您的資料。\n\n如果您想瞭解關於您的資料刪除進度，歡迎加入我們的[支援社群]({{url}})並提出請求。",
 			"delete-success": "已刪除您的資料，現在的您是一位萌新。"
@@ -2491,7 +2492,7 @@
 			"high-five-app": "{{user}}是個機器人，相當冷漠。我猜他們對擊掌免疫。",
 			"high-five-message": "{{user}}，{{invoker}}和你擊掌了！",
 			"hair-tousle-self": "去弄亂別人的頭髮吧！",
-			"hair-tousle-missing-external-apps-permission": "",
+			"hair-tousle-missing-external-apps-permission": "你缺少`使用外部應用程式`權限，因此{{user}}將無法收到你的摸摸頭。需要有人調整權限！",
 			"hair-tousle-not-in-server": "{{user}}不在此伺服器中，無法摸摸頭。",
 			"hair-tousle-not-around": "{{user}}不在附近，沒辦法摸摸頭！",
 			"hair-tousle-app": "{{user}}是個機器人，相當冷漠。我猜他們對摸摸頭免疫。",
@@ -2503,7 +2504,7 @@
 			"play-fight-app": "{{user}}是個機器人，相當耐打。我猜他們對打鬧免疫。",
 			"play-fight-message": "{{invoker}}正在和{{user}}打鬧！",
 			"krill-self": "讓冥龍撞自己可不是開玩笑的！",
-			"krill-missing-external-apps-permission": "您缺少「使用外部應用程式」權限，因此 {{user}} 不會被冥龍。需要有人調整權限！",
+			"krill-missing-external-apps-permission": "你缺少`使用外部應用程式`權限，因此無法用冥龍撞{{user}}。需要有人調整權限！",
 			"krill-not-in-server": "{{user}}不在此伺服器中，無法被冥龍撞。",
 			"krill-not-around": "{{user}}不在附近，沒辦法讓冥龍撞！",
 			"krill-app": "{{user}}是個機器人，相當強壯。我猜他們對冥龍免疫。",
@@ -2542,7 +2543,7 @@
 				"error-no-game-to-end": "目前沒有可結束的遊戲。",
 				"error-not-authenticated": "你尚未登入。",
 				"error-not-connected": "你尚未連線至此活動。",
-				"error-not-in-control": "",
+				"error-not-in-control": "只有擁有控制權的玩家才能這麼做。",
 				"error-rate-limited": "操作太快了，請稍後再試。",
 				"error-someone-else-in-control": "目前由其他玩家掌控中。",
 				"error-target-in-game": "該玩家已經有一場進行中的遊戲。",
@@ -2594,8 +2595,8 @@
 			"gift-hearts-left-to-gift-double": "你今天還可以再贈送{{number}}{{emoji}}。\n目前正在舉行雙倍愛心活動，期間為{{date1}}至{{date2}}！",
 			"history-no-hearts": "你目前有0{{emoji}}。",
 			"history-title": "愛心紀錄",
-			"history-gifted": "",
-			"history-received": "",
+			"history-gifted": "已贈送",
+			"history-received": "已收到",
 			"history-summary": "已贈送：{{gifted}}{{emoji}}\n已收到：{{received}}{{emoji}}",
 			"history-gifted-message": "於{{timestamp1}}（{{timestamp2}}）贈送{{emoji}}給{{user}}",
 			"history-gifted-message-extra": "於{{timestamp1}}（{{timestamp2}}）贈送{{amount}}{{emoji}}給{{user}}",
@@ -2658,12 +2659,12 @@
 					"message-future": "海龜將於{{timestamp}}需要淨化身上的黑暗！"
 				},
 				"7": {
-					"message-now": "常規碎片噴發正在{{location}}降落，並將於{{timestampEnd}}消散！",
-					"message-future": "常規碎片噴發將於{{timestampStart}}降落於{{location}}，並於{{timestampEnd}}消散！"
+					"message-now": "常規碎片爆發正在{{location}}降落，並將於{{timestampEnd}}消散！",
+					"message-future": "常規碎片爆發將於{{timestampStart}}降落於{{location}}，並於{{timestampEnd}}消散！"
 				},
 				"8": {
-					"message-now": "強烈碎片噴發正在{{location}}降落，並將於{{timestampEnd}}消散！",
-					"message-future": "強烈碎片噴發將於{{timestampStart}}降落於{{location}}，並於{{timestampEnd}}消散！"
+					"message-now": "強烈碎片爆發正在{{location}}降落，並將於{{timestampEnd}}消散！",
+					"message-future": "強烈碎片爆發將於{{timestampStart}}降落於{{location}}，並於{{timestampEnd}}消散！"
 				},
 				"9": {
 					"message-now": "AURORA演唱會即將開始！快帶上你的朋友吧！",
@@ -2710,8 +2711,8 @@
 					"message-future": "{{heart}}雙倍愛心活動將於{{timestamp}}開始！準備好分享你的愛吧！{{heart}}"
 				},
 				"20": {
-					"message-now": "",
-					"message-future": ""
+					"message-now": "{{seasonalCandle}}雙倍季節燭光已經開始！快去收集額外的季節蠟燭堆吧！{{seasonalCandle}}",
+					"message-future": "{{seasonalCandle}}雙倍季節燭光將於{{timestamp}}開始！額外的季節蠟燭堆即將出現！{{seasonalCandle}}"
 				},
 				"21": {
 					"message-now": "寶藏蠟燭正閃耀著光芒！各領域現在有更多寶藏蠟燭了！",
@@ -2726,23 +2727,23 @@
 			"edit-channel-channel-select-menu-placeholder": "選擇頻道。",
 			"edit-role-role-select-menu-placeholder": "選擇身分組。",
 			"edit-offset-string-select-menu-placeholder": "選擇提前通知時間。",
-			"push-description": "",
-			"push-offset-now": "",
-			"push-done-today": "",
-			"push-done-today-confirmation": "",
-			"push-window": "",
-			"push-window-start": "",
-			"push-window-end": "",
-			"push-install": "",
-			"push-install-step-safari": "",
-			"push-install-step-share": "",
-			"push-install-step-open": "",
-			"push-blocked": "",
-			"push-unsupported": "",
-			"push-dismissed": "",
-			"push-refused": "",
-			"push-error": "",
-			"push-offset-minutes_other": ""
+			"push-description": "選擇要在此裝置上接收哪些通知。",
+			"push-offset-now": "開始時",
+			"push-done-today": "今日已完成",
+			"push-done-today-confirmation": "在每日重置之前，你不會再收到這項通知。",
+			"push-window": "將重複出現的日常活動通知限制在特定時段",
+			"push-window-start": "從",
+			"push-window-end": "到",
+			"push-install": "若要在iPhone或iPad上接收通知，請先將此網站加入主畫面：",
+			"push-install-step-safari": "在Safari中開啟此頁面。",
+			"push-install-step-share": "開啟「分享」選單，然後選擇「加入主畫面」。",
+			"push-install-step-open": "從主畫面開啟此網站，然後回到時間表。",
+			"push-blocked": "你的瀏覽器已封鎖此網站的通知。請在瀏覽器設定中允許通知，然後再試一次。",
+			"push-unsupported": "此瀏覽器不支援通知。",
+			"push-dismissed": "請再按一次「儲存」，並在瀏覽器詢問時選擇「允許」。",
+			"push-refused": "你的瀏覽器無法開啟通知。請再按一次「儲存」。若使用Brave，請先在其隱私權設定中允許使用Google的推播訊息服務。",
+			"push-error": "發生錯誤。",
+			"push-offset-minutes_other": "{{count}}分鐘前"
 		},
 		"schedule": {
 			"timestamps": "{{timestamp1}}（{{timestamp2}}）",
@@ -2760,15 +2761,15 @@
 			"local-time-notice": "所有時間皆以你的當地時間顯示。",
 			"sky-time": "光遇時間",
 			"overview-available": "{{emoji}}可參與！",
-			"more-times": "",
-			"visible-schedules": "",
-			"filter-description": "",
-			"filter-activities": "",
-			"filter-resets": "",
-			"filter-events": "",
-			"filter-updates": "",
-			"no-matches": "",
-			"next-visit-unconfirmed": "",
+			"more-times": "更多時段",
+			"visible-schedules": "顯示的時間表",
+			"filter-description": "選擇要在此裝置上顯示哪些時間表。",
+			"filter-activities": "日常活動",
+			"filter-resets": "重置與造訪",
+			"filter-events": "季節與活動",
+			"filter-updates": "遊戲更新",
+			"no-matches": "沒有進行中或即將開始的時間表符合你的篩選條件。",
+			"next-visit-unconfirmed": "下一次造訪尚未確認",
 			"overview-next-timestamp": "下一次：{{timestamp}}",
 			"overview-next-available-timestamp": "下次可參與時間：{{timestamp}}",
 			"overview-ends-timestamp": "結束時間：{{timestamp}}",
@@ -2778,8 +2779,8 @@
 			"event-will-occur": "此活動將於{{timestamp}}再次舉行。",
 			"overview-detailed-breakdown-message": "你可以選擇一個活動來查看詳細說明！",
 			"overview-detailed-breakdown-string-select-menu-placeholder": "要查看某個活動的詳細說明嗎？",
-			"detailed-breakdown-daily-reset-message": "新的一天將於{{time}}重置。你可以再次送心火給朋友、迎接新一組每日任務，還有更多內容！",
-			"detailed-breakdown-eye-of-eden-message": "暴風眼每週日會重置一次昇華燭獎勵。下一個週日為{{time}}。\n\n碎片噴發也會提供昇華燭。",
+			"detailed-breakdown-daily-reset-message": "新的一天將於{{time}}開始。你可以再次向好友贈送光之禮、迎接新一組每日任務，還有更多內容！",
+			"detailed-breakdown-eye-of-eden-message": "暴風眼每週日會重置一次昇華燭獎勵。下一個週日為{{time}}。\n\n碎片爆發也會提供昇華燭。",
 			"detailed-breakdown-international-space-station-wiki-button-url": "https://sky-children-of-the-light.fandom.com/zh/wiki/秘密區域#國際太空站（ISS）",
 			"detailed-breakdown-international-space-station-message": "僅於每月的特定日期開放，請見下方日期列表：\n{{result}}",
 			"detailed-breakdown-international-space-station-requires": "-# 需要{{emoji1}}或{{emoji2}}",
@@ -2794,16 +2795,16 @@
 			"detailed-breakdown-polluted-geyser-wiki-button-url": "https://sky-children-of-the-light.fandom.com/zh/wiki/額外燭光來源#遭受汙染的間歇泉",
 			"detailed-breakdown-grandma-wiki-button-url": "https://sky-children-of-the-light.fandom.com/zh/wiki/額外燭光來源#奶奶的晚餐活動",
 			"detailed-breakdown-turtle-wiki-button-url": "https://sky-children-of-the-light.fandom.com/zh/wiki/額外燭光來源#日落聖域海龜",
-			"detailed-breakdown-shard-eruptions-view": "查看碎片噴發",
-			"detailed-breakdown-shard-eruptions-upcoming": "今天沒有碎片噴發。下一次碎片噴發將於{{timestamp}}發生。",
-			"detailed-breakdown-shard-eruptions-message": "每天可能會出現碎片噴發，且同一天內會多次出現。\n\n{{status}}",
+			"detailed-breakdown-shard-eruptions-view": "查看碎片爆發",
+			"detailed-breakdown-shard-eruptions-upcoming": "今天沒有碎片爆發。下一次碎片爆發將於{{timestamp}}發生。",
+			"detailed-breakdown-shard-eruptions-message": "每天可能會出現碎片爆發，且同一天內會多次出現。\n\n{{status}}",
 			"detailed-breakdown-dreams-skater-wiki-button-url": "https://sky-children-of-the-light.fandom.com/zh/wiki/額外燭光來源#圓夢滑冰者",
 			"detailed-breakdown-dreams-skater-message": "每週五、六、日自{{timestamp}}起每2小時開放一次，每次持續15分鐘。\n\n{{timestamps}}\n\n{{status}}",
 			"detailed-breakdown-aurora-wiki-button-url": "https://sky-children-of-the-light.fandom.com/zh/wiki/AURORA演唱會",
 			"detailed-breakdown-aurora-message": "自{{timestamp}}起每2小時開放一次，每次持續48分鐘。\n\n{{timestamps}}\n\n{{status}}",
 			"detailed-breakdown-passage-wiki-button-url": "https://sky-children-of-the-light.fandom.com/zh/wiki/夜行季#先靈記憶任務",
 			"detailed-breakdown-passage-message": "自{{timestamp}}起每15分鐘開放一次。\n\n{{timestamps}}\n\n{{status}}",
-			"detailed-breakdown-aviarys-firework-festival-message": "",
+			"detailed-breakdown-aviarys-firework-festival-message": "於每月1日自{{timestamp}}起每4小時開放一次，每次持續10分鐘。跨年期間則自吉里巴斯的午夜起每小時開放一次，直到豪蘭島的午夜為止。請見下方日期列表：\n{{timestamps}}\n\n{{status}}",
 			"detailed-breakdown-meteor-shower-message": "於愛之慶典期間，自{{timestamp1}}與{{timestamp2}}起每小時開放一次，每次持續10分鐘。\n\n{{timestamps}}\n\n{{status}}",
 			"detailed-breakdown-meteor-shower-message-unavailable": "此活動僅於愛之慶典期間開放。",
 			"detailed-breakdown-new-year-fireworks-message": "自{{timestamp1}}至{{timestamp2}}期間每小時開放一次，每次持續4分鐘。\n\n{{timestamps}}\n\n{{status}}",
@@ -2832,41 +2833,41 @@
 			"time-format-twenty-four": "24 小時"
 		},
 		"shard-eruption": {
-			"name-plural": "碎片噴發",
-			"description-short": "查看碎片噴發時間表。",
-			"browse-description": "你目前正在瀏覽碎片噴發紀錄。開啟選單即可快速查看長時間範圍的資訊，選擇日期可檢視更多詳情。",
-			"no-shard-eruptions-today": "今天沒有碎片噴發。",
-			"no-shard-eruptions-not-today": "這一天沒有碎片噴發。",
-			"browse-no-shard": "無碎片噴發。",
+			"name-plural": "碎片爆發",
+			"description-short": "查看碎片爆發時間表。",
+			"browse-description": "你目前正在瀏覽碎片爆發紀錄。開啟選單即可快速查看長時間範圍的資訊，選擇日期可檢視更多詳情。",
+			"no-shard-eruptions-today": "今天沒有碎片爆發。",
+			"no-shard-eruptions-not-today": "這一天沒有碎片爆發。",
+			"browse-no-shard": "無碎片爆發。",
 			"browse": "瀏覽",
 			"realm-area": "$t(general:realms.{{realm}})（$t(general:areas.{{area}})）",
-			"next": "",
-			"next-dangerous": "",
-			"next-matching": "",
-			"live": "",
-			"ended": "",
-			"ends": "",
-			"starts": "",
-			"ends-in": "",
-			"starts-in": "",
-			"back-to-now": "",
-			"outside-filters": "",
-			"outside-range": "",
-			"day-type": "",
-			"no-eruption": "",
-			"regular": "",
-			"dangerous": "",
-			"memories": "",
-			"reset-filters": "",
-			"no-matches": "",
-			"memories-require-dangerous": "",
-			"include-dangerous": "",
-			"clear-memories": "",
-			"local-windows": "",
-			"view-map": "",
-			"map-title": "",
-			"full-size": "",
-			"schedule-changes": ""
+			"next": "下一次爆發",
+			"next-dangerous": "下一次危險爆發",
+			"next-matching": "下一次符合條件的爆發",
+			"live": "現正進行中",
+			"ended": "爆發皆已結束",
+			"ends": "{{relative}}結束",
+			"starts": "{{relative}}開始",
+			"ends-in": "{{duration}}後結束",
+			"starts-in": "{{duration}}後開始",
+			"back-to-now": "回到現在",
+			"outside-filters": "此日期不符合你的篩選條件。",
+			"outside-range": "這次爆發晚於目前的日期範圍。",
+			"day-type": "日期類型",
+			"no-eruption": "無爆發",
+			"regular": "常規",
+			"dangerous": "危險",
+			"memories": "記憶",
+			"reset-filters": "重設篩選條件",
+			"no-matches": "此範圍內沒有符合條件的日期。",
+			"memories-require-dangerous": "只有危險爆發才有記憶。",
+			"include-dangerous": "包含危險爆發",
+			"clear-memories": "清除記憶篩選",
+			"local-windows": "爆發時間",
+			"view-map": "查看地圖",
+			"map-title": "{{area}}位置地圖",
+			"full-size": "以原始尺寸開啟",
+			"schedule-changes": "{{version}}版本變更"
 		},
 		"sky-profile": {
 			"name": "光遇個人簡介",
@@ -2875,9 +2876,9 @@
 			"description-website": "發掘來自社群的光遇個人簡介。",
 			"description-recent": "查看最新的光遇個人簡介！",
 			"explore-all": "探索所有光遇個人簡介",
-			"view": "",
-			"edit": "",
-			"create": "",
+			"view": "查看光遇個人簡介",
+			"edit": "編輯光遇個人簡介",
+			"create": "建立光遇個人簡介",
 			"search-by-name": "依名稱搜尋……",
 			"select-a-country": "選擇國家",
 			"select-a-spirit": "選擇先靈",
@@ -2949,7 +2950,7 @@
 			"edit-modal-label-description-description": "寫一段介紹你家光之子的可愛簡介吧！",
 			"edit-modal-label-icon-description": "為你的光之子上傳一張大頭貼吧！",
 			"edit-modal-label-banner-description": "為你的光之子上傳一張橫幅吧！橫幅僅用於網站上。",
-			"edit-winged-light-description": "你可以選擇翼之光的顯示方式。\n\n「依目錄推算」表示你的最高翼之光數量將以全部翼之光加上你在目錄中勾選的永久翼計算；也可以選擇「無翼」。",
+			"edit-winged-light-description": "你可以選擇翼之光的顯示方式。\n\n「從目錄推斷」表示你的最高翼之光數量將以全部翼之光加上你在目錄中勾選的永久翼計算；也可以選擇「無斗篷」。",
 			"edit-winged-light-string-select-menu-placeholder": "你想以哪種方式顯示翼之光？",
 			"edit-winged-light-invalid": "所選的翼之光項目無效。",
 			"edit-catalogue-progression-invalid": "所選的目錄收集進度項目無效。",
@@ -3057,36 +3058,36 @@
 			"exclude-unreturned": "排除尚未回歸的先靈"
 		},
 		"surveys": {
-			"banner-description": "",
-			"take-part": "",
-			"dismiss": "",
-			"upsell": "",
-			"upsell-once": "",
-			"sign-in-prompt": "",
-			"answering-as": "",
-			"anonymous": "",
-			"anonymous-description": "",
-			"anonymous-description-heart-reward": "",
-			"optional": "",
-			"clear-selection": "",
-			"page-of": "",
-			"submit": "",
-			"submitting": "",
-			"closed": "",
-			"responded": "",
-			"name-sky-kid-prompt": "",
-			"name-sky-kid": "",
-			"not-found-title": "",
-			"not-found-description": "",
-			"area-title": "",
-			"area-description": "",
-			"error-required": "",
-			"error-too-long": "",
-			"error-invalid-option": "",
-			"error-other-required": "",
-			"error-changed": "",
-			"heart-reward_other": "",
-			"hearts-given_other": ""
+			"banner-description": "有新問卷了！何不來幫個忙呢？",
+			"take-part": "填寫問卷",
+			"dismiss": "忽略",
+			"upsell": "嘿！很希望你能來填寫我們的問卷！",
+			"upsell-once": "你不會再看到這則訊息。",
+			"sign-in-prompt": "你的回答將保持匿名。如果想將回答連結到你的帳號，請使用Discord登入。",
+			"answering-as": "你正以{{name}}的身分作答。",
+			"anonymous": "匿名作答",
+			"anonymous-description": "不會記錄你的Discord帳號。",
+			"anonymous-description-heart-reward": "不會記錄你的Discord帳號，也不會發放愛心。",
+			"optional": "選填",
+			"clear-selection": "清除選擇",
+			"page-of": "第{{page}}頁，共{{total}}頁",
+			"submit": "送出",
+			"submitting": "送出中……",
+			"closed": "這份問卷已結束。",
+			"responded": "感謝你的作答！",
+			"name-sky-kid-prompt": "你的光之子還沒有名字。何不取一個呢？",
+			"name-sky-kid": "為你的光之子取名",
+			"not-found-title": "未知的問卷",
+			"not-found-description": "這裡沒有問卷。",
+			"area-title": "問卷",
+			"area-description": "這裡是問卷區。我們還在調查有沒有問卷。又或許問卷早已調查完畢，而且真的有一份問卷。我們可能得做份問卷調查才能弄清楚。",
+			"error-required": "這個問題需要作答。",
+			"error-too-long": "回答最多可輸入{{maximum}}個字元。",
+			"error-invalid-option": "請選擇其中一個選項。",
+			"error-other-required": "請輸入你的回答。",
+			"error-changed": "這份問卷在你作答時有所變更。請重新載入頁面以查看最新版本。",
+			"heart-reward_other": "用你的帳號作答即可獲得{{count}}顆愛心！",
+			"hearts-given_other": "已發放{{count}}顆愛心！"
 		},
 		"thatskylink": {
 			"description": "《Sky光·遇》的連結導向服務。",
@@ -3115,7 +3116,7 @@
 			"edit-modal-label-welcome-message-description": "在此輸入你的歡迎訊息。",
 			"edit-modal-label-welcome-message-text-input-placeholder": "歡迎加入伺服器，{{user}}！",
 			"edit-modal-label-accent-colour-label": "強調色",
-			"edit-modal-label-accent-colour-description": "",
+			"edit-modal-label-accent-colour-description": "選擇訊息框左側的顏色。",
 			"edit-modal-label-hug-label": "顯示擁抱按鈕",
 			"edit-modal-label-hug-description": "可在歡迎訊息中附加一個擁抱按鈕！",
 			"edit-modal-label-asset-label": "媒體",

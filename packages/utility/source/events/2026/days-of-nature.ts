@@ -21,7 +21,6 @@ export default new Event({
 	},
 	offer: [
 		{
-			translation: CosmeticCommon.Hair,
 			cosmetic: Cosmetic.DaysOfNature2026Hair,
 			cost: { eventTickets: 22 },
 		},

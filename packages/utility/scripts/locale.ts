@@ -4339,7 +4339,7 @@ const MAPPINGS: LocaleMapping[] = [
 		tsKey: "Cosmetic.MusicSheetLightingTheWay",
 	},
 	{
-		upstreamKey: "commerce_item_name_daysoflove_pack",
+		upstreamKey: "commerce_item_name_valentines_swing",
 		tsKey: "Cosmetic.DaysOfLoveSwing",
 	},
 	{
@@ -5231,6 +5231,48 @@ const MAPPINGS: LocaleMapping[] = [
 		tsKey: "Cosmetic.SternShepherdYellowDye",
 	},
 	{
+		upstreamKey: "commerce_item_name_littleprince_scarf",
+		tsKey: "Cosmetic.LittlePrinceScarf",
+	},
+	{
+		upstreamKey: "commerce_item_name_littleprince_sword",
+		tsKey: "Cosmetic.SwordOutfit",
+	},
+	{
+		upstreamKey: "commerce_item_name_aurora_runaway_hair",
+		tsKey: "Cosmetic.RunawayHairstyle",
+	},
+	{
+		upstreamKey: "commerce_item_name_deer_lotuscape",
+		overrides: {
+			Base: {
+				upstreamValue: "Radiance of the Nine-Colored Deer",
+				value: "Radiance of the Nine-Coloured Deer",
+			},
+		},
+		tsKey: "Cosmetic.RadianceOfTheNineColouredDeer",
+	},
+	{
+		upstreamKey: "placeable_instrumentrack_options_title",
+		tsKey: "Cosmetic.InstrumentStand",
+	},
+	{
+		upstreamKey: "commerce_item_name_sunlight_swimtrunks",
+		tsKey: "Cosmetic.SunlightBeachShorts",
+	},
+	{
+		upstreamKey: "commerce_item_name_musicshop_bandjacket",
+		tsKey: "Cosmetic.MarchingBandCape",
+	},
+	{
+		upstreamKey: "commerce_item_name_nature_naturefloating",
+		tsKey: "Cosmetic.DaysOfNature2026Hair",
+	},
+	{
+		upstreamKey: "commerce_item_name_nature_naturewaterveil",
+		tsKey: "Cosmetic.OceanVeilHairAccessory",
+	},
+	{
 		upstreamKey: "commerce_item_name_fortune_pack",
 		tsKey: "CosmeticPackName.DaysOfFortunePack",
 	},
@@ -5424,6 +5466,10 @@ const MAPPINGS: LocaleMapping[] = [
 			Base: {
 				upstreamValue: "Purple Dye",
 				value: "Purple dye",
+			},
+			de: {
+				upstreamValue: "Violetter Farbe",
+				value: "Violette Farbe",
 			},
 		},
 		tsKey: "CosmeticCommon.PurpleDye",
