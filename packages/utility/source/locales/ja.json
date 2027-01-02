@@ -45,14 +45,14 @@
 			"event-end-unconfirmed": "",
 			"double-hearts-ends-today": "ハート2倍期間は今日で終了します。",
 			"double-seasonal-light-ends-today": "シーズンキャンドル２倍期間は今日で終了します。",
-			"double-treasure-candles-ends-today": "大キャンドル２倍期間は今日で終了します。",
+			"double-treasure-candles-ends-today": "",
 			"season_other": "シーズン終了まであと{{count}} 日。",
 			"event_other": "{{name}}終了まであと{{count}}日。",
 			"double-hearts_other": "ハート２倍期間終了まであと{{count}}日",
 			"double-seasonal-light_other": "シーズンキャンドル２倍期間終了まであと{{count}}日",
-			"double-treasure-candles_other": "大キャンドル２倍期間終了まであと{{count}}日"
+			"double-treasure-candles_other": ""
 		},
-		"error-timed-out": "タイムアウトしました。",
+		"error-timed-out": "",
 		"event-tickets": "イベントチケット",
 		"realms": {
 			"Isle of Dawn": "孤島",
@@ -325,7 +325,7 @@
 			"176": "持ちものアイテムを変える",
 			"177": "マスクを変える",
 			"178": "ケープを着替える",
-			"179": "ズボンを変える",
+			"179": "",
 			"180": "お洒落な日々のランウェイでシェアメモリーズを鑑賞する",
 			"181": "お洒落な日々のランウェイでシェアメモリーズを記録する",
 			"206": "星月夜の砂漠で宝を探す繊細な漁師またはしたり顔の生徒を手伝いましょう",
@@ -498,7 +498,7 @@
 			"double-seasonal-light": "シーズンキャンドルのかけら2倍キャンペーン",
 			"double-treasure-candles": "",
 			"halloween-office-event": "",
-			"days-of-giving": "感謝の日々",
+			"days-of-giving": "",
 			"double-hearts": "",
 			"days-of-feast": "聖なる星の日々",
 			"lunar-new-year": "春節（旧正月）のお祝い",
@@ -771,7 +771,7 @@
 			"125": "万古の光（クラゲ）",
 			"126": "万古の光（マンタ）",
 			"127": "万古の闇（蝕む闇）",
-			"128": "万古の闇（闇の蟹）",
+			"128": "",
 			"129": "AURORA",
 			"130": "駆けゆく旅人",
 			"131": "覚醒の採掘者",
@@ -2014,7 +2014,7 @@
 		},
 		"configure": {
 			"command-name": "設定",
-			"command-description": "このサーバーの通知設定をします。",
+			"command-description": "",
 			"daily-guides": {
 				"command-description": "このサーバーにデイリーガイドを設置するコマンドです。"
 			},
@@ -2119,7 +2119,7 @@
 			"command-description": "",
 			"edit": {
 				"command-name": "編集",
-				"command-description": "あなたのSkyプロフィールを作成します。",
+				"command-description": "",
 				"command-option-icon-name": "アイコン",
 				"command-option-icon-description": "アイコンをアップロードしましょう！",
 				"command-option-banner-name": "バナー",
@@ -2599,7 +2599,7 @@
 			"customise-me-modal-title": "わたしのカスタマイズ",
 			"customise-me-modal-label-bio-label": "Bio",
 			"customise-me-modal-label-bio-description": "このサーバーに表示するわたしのbioを記入します。",
-			"customise-me-modal-label-avatar-label": "Avatar",
+			"customise-me-modal-label-avatar-label": "",
 			"customise-me-modal-label-avatar-description": "このサーバーに表示するわたしのアバターをアップロードします。",
 			"customise-me-modal-label-banner-description": "このサーバーに表示するわたしのバナーをアップロードします。",
 			"delete-bio-button-label": "bioの削除",

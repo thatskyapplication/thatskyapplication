@@ -41,19 +41,19 @@
 		"seasonal-hearts": "",
 		"days-left": {
 			"season-ends-today": "Сезон заканчивается сегодня.",
-			"event-ends-today": "{{name}} заканчивается сегодня.",
+			"event-ends-today": "",
 			"event-end-unconfirmed": "",
 			"double-hearts-ends-today": "",
 			"double-seasonal-light-ends-today": "",
 			"double-treasure-candles-ends-today": "",
-			"season_one": "День до конца сезона: {{count}}",
-			"season_few": "Дня до конца сезона: {{count}}",
-			"season_many": "Дней до конца сезона: {{count}}",
-			"season_other": "Дня до конца сезона: {{count}}",
-			"event_one": "{{count}} день остался в {{name}}.",
-			"event_few": "{{count}} дня осталось в {{name}}.",
-			"event_many": "{{count}} дней осталось в {{name}}.",
-			"event_other": "{{count}} дня осталось в {{name}}.",
+			"season_one": "",
+			"season_few": "",
+			"season_many": "",
+			"season_other": "",
+			"event_one": "",
+			"event_few": "",
+			"event_many": "",
+			"event_other": "",
 			"double-hearts_one": "",
 			"double-hearts_few": "",
 			"double-hearts_many": "",
@@ -67,8 +67,8 @@
 			"double-treasure-candles_many": "",
 			"double-treasure-candles_other": ""
 		},
-		"error-timed-out": "Время ожидания истекло.",
-		"event-tickets": "Ивентовые тикеты",
+		"error-timed-out": "",
+		"event-tickets": "",
 		"realms": {
 			"Isle of Dawn": "Остров рассвета",
 			"Daylight Prairie": "Полуденная прерия",
@@ -161,7 +161,7 @@
 		},
 		"page": "Страница",
 		"quests-common": {
-			"meet-up-with": "Соберите команду из игроков {{spirit}} в месте {{location}}"
+			"meet-up-with": ""
 		},
 		"quests": {
 			"0": "Соберите 30 ед. света",
@@ -1794,7 +1794,7 @@
 			"2746": "",
 			"2750": "Многослойное платье «Природа»",
 			"2751": "Уши «Природные плавники»",
-			"2752": "Набор «Океанская Вуаль»",
+			"2752": "",
 			"2792": "Дирижабль",
 			"2817": "Росток весеннего клевера",
 			"2823": "Плащ «Драгоценные монеты»",
@@ -1903,7 +1903,7 @@
 		"share-error": "",
 		"try-again": "Еще раз",
 		"website": "",
-		"view": "Вид",
+		"view": "",
 		"more": "",
 		"maintenance": "",
 		"maintenance-description-singular": "",
@@ -2720,12 +2720,12 @@
 					"message-future": "Черепахе понадобится помощь в очистке от тьмы {{timestamp}}!"
 				},
 				"7": {
-					"message-now": "Тёмный осколок приземлился в {{location}} и пропадёт {{timestampEnd}}!",
-					"message-future": "Тёмный осколок приземлится в {{location}} {{timestampStart}} и пропадёт {{timestampEnd}}!"
+					"message-now": "",
+					"message-future": ""
 				},
 				"8": {
-					"message-now": "Красный осколок приземлился в {{location}} и пропадёт {{timestampEnd}}!",
-					"message-future": "Красный осколок приземлится в {{location}} {{timestampStart}} и пропадёт {{timestampEnd}}!"
+					"message-now": "",
+					"message-future": ""
 				},
 				"9": {
 					"message-now": "Начинается концерт AURORA! Зовите друзей!",
@@ -2740,7 +2740,7 @@
 					"message-future": "Фестиваль Фейерверков в Птичьей Деревне начнётся {{timestamp}}!"
 				},
 				"12": {
-					"message-now": "{{spirit}} прибыл!",
+					"message-now": "",
 					"message-future": "{{spirit}} прибудет {{timestamp}}!"
 				},
 				"13": {

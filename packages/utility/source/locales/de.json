@@ -2171,7 +2171,7 @@
 			"search": {
 				"command-description": "Schaue Informationen über einen Geist nach.",
 				"command-option-query-name": "suchanfrage",
-				"command-option-query-description": "Der Name, die Saison, der Ausdruck, die Haltung oder der Ruf eines Geists."
+				"command-option-query-description": ""
 			}
 		}
 	},
@@ -2502,7 +2502,7 @@
 		},
 		"friendship-actions": {
 			"hug-self": "Teile die Liebe! Umarme jemand anderen!",
-			"hug-missing-external-apps-permission": "Dir fehlt die Externe App verwenden Berechtigung, weshalb {{user}} deine Umarmung nicht empfangen kann. Jemand muss die Rechte des Servers überprüfen!",
+			"hug-missing-external-apps-permission": "",
 			"hug-not-in-server": "{{user}} ist nicht auf diesem Server und kann nicht umarmt werden.",
 			"hug-not-around": "{{user}} ist nicht da, um umarmt zu werden!",
 			"hug-app": "{{user}} ist ein Bot. Sehr emotionslos. Und immun gegen Umarmungen würde ich sagen.",
@@ -2645,7 +2645,7 @@
 			"messages": {
 				"0": {
 					"message-now": "Ein neuer Tag ist angebrochen. Zeit, neue Kerzen zu schmieden!",
-					"message-future": "Eine neuer Tag wird {{timestamp}} anbrechen!"
+					"message-future": ""
 				},
 				"1": {
 					"message-now": "Sky-Kinder können wieder Statuen im Auge von Eden retten!",
@@ -2653,7 +2653,7 @@
 				},
 				"2": {
 					"message-now": "Die Internationale Raumstation ist zugänglich!",
-					"message-future": "Die Internationale Raumstation wird in {{timestamp}} zugänglich sein!"
+					"message-future": ""
 				},
 				"3": {
 					"message-now": "Der Drache belebt jetzt die Festlichkeiten!",
